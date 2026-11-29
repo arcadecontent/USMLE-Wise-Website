@@ -44,93 +44,99 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
 </head>
 <body class="bfp">
 
+<?php
+$check = '<svg class="bfp-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$wa_icon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+$months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+?>
+
 <header class="bfp-top">
   <div class="bfp-wrap bfp-top__in">
-    <img src="/assets/usmle-design-system/assets/Logo-Horizontal.svg" alt="USMLE Wise" class="bfp-logo" width="150" height="30">
-    <a class="bfp-top__wa" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      <span>Questions? WhatsApp us</span>
-    </a>
+    <img src="/assets/usmle-design-system/assets/Logo-Horizontal.svg" alt="USMLE Wise" class="bfp-logo" width="160" height="32">
+    <div class="bfp-top__actions">
+      <a class="bfp-top__wa" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener"><?php echo $wa_icon; ?><span>Questions? WhatsApp us</span></a>
+      <a class="btn btn--primary bfp-top__cta" href="#bft-start">Reserve my seat</a>
+    </div>
   </div>
 </header>
 
 <main>
 
-  <!-- 1. Hero -->
+  <!-- Hero -->
   <section class="bfp-hero" id="top">
     <div class="bfp-wrap bfp-hero__grid">
       <div class="bfp-hero__copy">
-        <p class="bfp-eyebrow bfp-eyebrow--on-dark"><span class="bfp-dot" aria-hidden="true"></span>Black Friday &middot; Ends Monday, Nov 30</p>
         <h1 class="bfp-h1">3 one-on-one tutoring sessions for <em>$120</em></h1>
-        <p class="bfp-hero__sub">One hour each with a USMLE Wise mentor, for Step 1, Step 2 CK and Step 3. Usually $300.</p>
-        <ul class="bfp-hero__facts">
-          <li>3 &times; 1-hour sessions</li>
-          <li>One-on-one</li>
-          <li>Step 1 &middot; Step 2 CK &middot; Step 3</li>
+        <p class="bfp-lede">One hour each with a USMLE Wise mentor, for Step 1, Step 2 CK and Step 3. Usually $300.</p>
+        <ul class="bfp-facts">
+          <li><?php echo $check; ?>3 &times; 1-hour sessions</li>
+          <li><?php echo $check; ?>One-on-one with a mentor</li>
+          <li><?php echo $check; ?>Step 1, Step 2 CK and Step 3</li>
         </ul>
       </div>
 
-      <div class="bfp-offer" aria-label="Offer">
+      <aside class="bfp-offer" aria-label="Black Friday offer">
+        <p class="bfp-offer__tag"><span class="bfp-dot" aria-hidden="true"></span>Black Friday &middot; ends Monday, Nov 30</p>
         <div class="bfp-offer__price">
-          <span class="bfp-offer__was"><span class="bfp-sr">Usually </span><s>$300</s></span>
           <span class="bfp-offer__now">$120</span>
+          <span class="bfp-offer__was"><span class="bfp-sr">Usually </span><s>$300</s></span>
         </div>
-        <p class="bfp-offer__what">3 one-on-one sessions, 1 hour each</p>
-        <div class="bfp-offer__status">
-          <span class="bfp-offer__seats"><span class="bfp-pulse" aria-hidden="true"></span><span data-bft-seats>Only 20 seats</span></span>
-          <span class="bfp-offer__clock" aria-live="polite"><span data-bft-countdown>Ends Monday, Nov 30 at 11:59 PM ET</span></span>
-        </div>
+        <p class="bfp-offer__what">3 one-on-one sessions &middot; 1 hour each</p>
+        <dl class="bfp-offer__status">
+          <div><dt>Seats</dt><dd><span class="bfp-live" aria-hidden="true"></span><span data-bft-seats>Only 20 seats</span></dd></div>
+          <div><dt>Time left</dt><dd class="bfp-mono" data-bft-countdown>Ends Monday, Nov 30 at 11:59 PM ET</dd></div>
+        </dl>
         <a class="btn btn--primary btn--lg bfp-cta" href="#bft-start" data-bfp-cta>Reserve my seat</a>
-        <a class="bfp-wa-link" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener">Ask a question on WhatsApp</a>
-      </div>
+        <a class="bfp-offer__wa" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener"><?php echo $wa_icon; ?>Ask a question on WhatsApp</a>
+      </aside>
     </div>
   </section>
 
-  <!-- 2. What you get -->
+  <!-- What you get -->
   <section class="bfp-sec" aria-labelledby="bfp-get">
     <div class="bfp-wrap">
-      <p class="bfp-eyebrow">What you get</p>
-      <h2 class="bfp-h2" id="bfp-get">Three sessions, each with a clear job</h2>
-      <ol class="bfp-cards">
-        <li class="bfp-card">
-          <span class="bfp-card__num">Session 1</span>
-          <h3 class="bfp-card__title">Baseline</h3>
+      <div class="bfp-head">
+        <h2 class="bfp-h2" id="bfp-get">Three sessions, each with a clear job</h2>
+        <p class="bfp-sub">Each session is one hour, one-on-one with your mentor.</p>
+      </div>
+      <ol class="bfp-sessions">
+        <li>
+          <span class="bfp-sessions__n">Session 1</span>
+          <h3 class="bfp-sessions__title">Baseline</h3>
           <p>Where you stand, from your latest practice questions and scores.</p>
         </li>
-        <li class="bfp-card">
-          <span class="bfp-card__num">Session 2</span>
-          <h3 class="bfp-card__title">Plan</h3>
+        <li>
+          <span class="bfp-sessions__n">Session 2</span>
+          <h3 class="bfp-sessions__title">Plan</h3>
           <p>A study plan built around your exam date and weak areas.</p>
         </li>
-        <li class="bfp-card">
-          <span class="bfp-card__num">Session 3</span>
-          <h3 class="bfp-card__title">Progress check</h3>
+        <li>
+          <span class="bfp-sessions__n">Session 3</span>
+          <h3 class="bfp-sessions__title">Progress check</h3>
           <p>What improved and what to do next.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 3. Who it's for -->
+  <!-- Who it's for -->
   <section class="bfp-sec bfp-sec--sunk" aria-labelledby="bfp-who">
     <div class="bfp-wrap bfp-split">
-      <div>
-        <p class="bfp-eyebrow">Who it's for</p>
-        <h2 class="bfp-h2" id="bfp-who">Step 1, Step 2 CK and Step 3 students who want one-on-one help</h2>
-      </div>
-      <ul class="bfp-checks">
-        <li><strong>A stuck score.</strong> Your practice scores have stopped moving and you want someone to look at why.</li>
-        <li><strong>A plan.</strong> You want a study plan that fits the time you have left.</li>
-        <li><strong>Exam timing.</strong> You are not sure when to sit the exam.</li>
+      <h2 class="bfp-h2" id="bfp-who">For Step 1, Step 2 CK and Step 3 students who want <em>one-on-one</em> help</h2>
+      <ul class="bfp-who">
+        <li><?php echo $check; ?><p><strong>A stuck score.</strong> Your practice scores have stopped moving and you want someone to look at why.</p></li>
+        <li><?php echo $check; ?><p><strong>A plan.</strong> You want a study plan that fits the time you have left.</p></li>
+        <li><?php echo $check; ?><p><strong>Exam timing.</strong> You are not sure when to sit the exam.</p></li>
       </ul>
     </div>
   </section>
 
-  <!-- 4. How it works -->
+  <!-- How it works -->
   <section class="bfp-sec" aria-labelledby="bfp-how">
     <div class="bfp-wrap">
-      <p class="bfp-eyebrow">How it works</p>
-      <h2 class="bfp-h2" id="bfp-how">From sign-up to session 1</h2>
+      <div class="bfp-head">
+        <h2 class="bfp-h2" id="bfp-how">From sign-up to session 1</h2>
+      </div>
       <ol class="bfp-steps">
         <li><span class="bfp-steps__n">1</span><p>Fill in a few details and pay</p></li>
         <li><span class="bfp-steps__n">2</span><p>Our team messages you on WhatsApp within 24 hours</p></li>
@@ -140,13 +146,12 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
     </div>
   </section>
 
-  <!-- 5. Honest price note + 6. Terms -->
+  <!-- Price note + terms -->
   <section class="bfp-sec bfp-sec--sunk" aria-labelledby="bfp-terms">
     <div class="bfp-wrap bfp-split">
-      <div class="bfp-note">
-        <p class="bfp-eyebrow">About the price</p>
-        <p class="bfp-note__text">$100 an hour normally. Same sessions, same mentors, only the price is lower until Monday.</p>
-      </div>
+      <figure class="bfp-quote">
+        <blockquote><p>$100 an hour normally. Same sessions, same mentors, <em>only the price is lower</em> until Monday.</p></blockquote>
+      </figure>
       <div class="bfp-terms">
         <h2 class="bfp-h3" id="bfp-terms">The terms</h2>
         <ul>
@@ -158,11 +163,12 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
     </div>
   </section>
 
-  <!-- 7. FAQ -->
+  <!-- FAQ -->
   <section class="bfp-sec" aria-labelledby="bfp-faq">
     <div class="bfp-wrap bfp-narrow">
-      <p class="bfp-eyebrow">Questions</p>
-      <h2 class="bfp-h2" id="bfp-faq">Before you book</h2>
+      <div class="bfp-head bfp-head--center">
+        <h2 class="bfp-h2" id="bfp-faq">Before you book</h2>
+      </div>
       <div class="bfp-faq">
         <details>
           <summary>Can I get a refund?</summary>
@@ -188,17 +194,20 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
     </div>
   </section>
 
-  <!-- 8. Intake form -->
+  <!-- Intake form -->
   <section class="bfp-sec bfp-start" id="bft-start" aria-labelledby="bfp-start-title">
     <div class="bfp-wrap bfp-start__grid">
       <div class="bfp-start__intro">
-        <p class="bfp-eyebrow bfp-eyebrow--on-dark">Reserve your seat</p>
-        <h2 class="bfp-h2 bfp-h2--on-dark" id="bfp-start-title">Tell us where you are</h2>
-        <p>A few quick answers help your mentor start session 1 faster.</p>
-        <div class="bfp-start__price">
-          <span><s>$300</s></span><strong>$120</strong><span>for 3 one-hour sessions</span>
+        <h2 class="bfp-h2" id="bfp-start-title">Reserve your seat</h2>
+        <p class="bfp-sub">A few quick answers help your mentor start session 1 faster. Name, email and WhatsApp come on the next step.</p>
+        <div class="bfp-recap">
+          <div class="bfp-recap__price"><strong>$120</strong><s>$300</s></div>
+          <p>3 one-on-one sessions, 1 hour each</p>
+          <ul class="bfp-recap__meta">
+            <li><span class="bfp-live" aria-hidden="true"></span><span data-bft-seats>Only 20 seats</span></li>
+            <li class="bfp-mono" data-bft-countdown>Ends Monday, Nov 30 at 11:59 PM ET</li>
+          </ul>
         </div>
-        <p class="bfp-start__meta"><span data-bft-seats>Only 20 seats</span> &middot; <span data-bft-countdown>Ends Monday, Nov 30 at 11:59 PM ET</span></p>
       </div>
 
       <form id="bftIntake" class="bfp-form" novalidate>
@@ -212,18 +221,36 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
             <option value="Other">Other</option>
           </select>
         </div>
+
+        <fieldset class="field bfp-date" aria-describedby="bfpDateHint">
+          <legend class="field__label">Planned exam date <span class="bfp-req" aria-hidden="true">*</span></legend>
+          <div class="bfp-date__row">
+            <label class="bfp-sr" for="bfpExamMonth">Exam month</label>
+            <select class="select" id="bfpExamMonth" required>
+              <option value="">Month</option>
+              <?php foreach ($months as $i => $m): ?>
+              <option value="<?php echo $i + 1; ?>"><?php echo $m; ?></option>
+              <?php endforeach; ?>
+            </select>
+            <label class="bfp-sr" for="bfpExamYear">Exam year</label>
+            <select class="select" id="bfpExamYear" required>
+              <option value="">Year</option>
+              <?php $y0 = (int) date('Y'); for ($y = $y0; $y <= $y0 + 2; $y++): ?>
+              <option value="<?php echo $y; ?>"><?php echo $y; ?></option>
+              <?php endfor; ?>
+            </select>
+          </div>
+          <input type="hidden" name="examDate" id="bfpExamDate" value="">
+          <span class="field__hint" id="bfpDateHint">A tentative date is fine.</span>
+        </fieldset>
+
         <div class="field">
-          <label class="field__label" for="bfpExamDate">Planned exam date <span class="bfp-req" aria-hidden="true">*</span></label>
-          <input class="input" id="bfpExamDate" name="examDate" type="month" min="2026-11" required>
-          <span class="field__hint">Month and year. A tentative date is fine.</span>
-        </div>
-        <div class="field">
-          <label class="field__label" for="bfpScore">Latest practice score or NBME (optional)</label>
+          <label class="field__label" for="bfpScore">Latest practice score or NBME <span class="bfp-opt">(optional)</span></label>
           <input class="input" id="bfpScore" name="score" type="text" maxlength="300" autocomplete="off" placeholder="e.g. NBME 12: 218">
         </div>
         <div class="field">
           <label class="field__label" for="bfpStruggle">Biggest struggle right now <span class="bfp-req" aria-hidden="true">*</span></label>
-          <textarea class="textarea" maxlength="300" id="bfpStruggle" name="struggle" rows="3" required></textarea>
+          <textarea class="textarea" id="bfpStruggle" name="struggle" rows="3" maxlength="300" required placeholder="e.g. Running out of time on blocks"></textarea>
         </div>
         <div class="field">
           <label class="field__label" for="bfpTimes">Preferred session times and time zone <span class="bfp-req" aria-hidden="true">*</span></label>
@@ -234,10 +261,10 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
           <span>I have read the terms: valid 30 days from payment, 24 hours' notice to reschedule, no refund after the first session is delivered.</span>
         </label>
 
-        <p class="bfp-form__error" id="bfpFormError" role="alert" aria-live="assertive"></p>
+        <p class="bfp-form__error" id="bfpFormError" role="alert"></p>
 
         <button type="submit" class="btn btn--primary btn--lg bfp-cta bfp-submit">Continue to payment &middot; $120</button>
-        <p class="bfp-form__note">Name, email and WhatsApp are on the next step.</p>
+        <p class="bfp-form__note"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Secure card payment on the next step</p>
 
         <div class="bfp-closed" id="bfpClosed" hidden>
           <p class="bfp-closed__msg" id="bfpClosedMsg"></p>
@@ -251,7 +278,7 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
 
 <footer class="bfp-foot">
   <div class="bfp-wrap bfp-foot__in">
-    <img src="/assets/usmle-design-system/assets/emblem.svg" alt="" width="28" height="28">
+    <img src="/assets/usmle-design-system/assets/Logo-Horizontal.svg" alt="USMLE Wise" width="130" height="26">
     <p>&copy; <?php echo date('Y'); ?> USMLE Wise &middot; Questions about this offer? WhatsApp <a href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener">+1 919 201 5700</a></p>
   </div>
 </footer>

@@ -96,6 +96,39 @@
     });
   }
 
+  /* ---------- Exam date: Month + Year selects ----------
+     The two selects have no name; their choice is written to the hidden
+     name="examDate" field (e.g. "March 2027") that the checkout popup sends.
+     Months already past in the current year cannot be picked. */
+  var monthSel = document.getElementById('bfpExamMonth');
+  var yearSel = document.getElementById('bfpExamYear');
+  var dateOut = document.getElementById('bfpExamDate');
+
+  function syncExamDate() {
+    if (!monthSel || !yearSel || !dateOut) return;
+    var now = new Date();
+    var thisYear = now.getFullYear();
+    var thisMonth = now.getMonth() + 1;
+    var year = parseInt(yearSel.value, 10);
+    for (var i = 0; i < monthSel.options.length; i++) {
+      var opt = monthSel.options[i];
+      var m = parseInt(opt.value, 10);
+      opt.disabled = !!(m && year === thisYear && m < thisMonth);
+    }
+    var month = parseInt(monthSel.value, 10);
+    if (month && year === thisYear && month < thisMonth) {
+      monthSel.value = '';
+      month = NaN;
+    }
+    dateOut.value = month && year ? monthSel.options[monthSel.selectedIndex].text + ' ' + year : '';
+  }
+
+  if (monthSel && yearSel) {
+    monthSel.addEventListener('change', syncExamDate);
+    yearSel.addEventListener('change', syncExamDate);
+    syncExamDate();
+  }
+
   /* ---------- Intake form ---------- */
   function clearInvalid() {
     if (!form) return;
@@ -108,6 +141,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (closed) return;
+      syncExamDate();
       clearInvalid();
       errorEl.textContent = '';
 
