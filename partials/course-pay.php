@@ -25,7 +25,7 @@
         <div id="cpDaysList"></div>
       </fieldset>
       <div class="cp__summary">
-        <div><strong id="cpItem">Course</strong><span><span id="cpItemSub">One-time payment</span> &middot; <span id="cpItemNote">instant access on our learning platform</span></span></div>
+        <div><strong id="cpItem">Course</strong><span><span id="cpItemSub">One-time payment</span> &middot; instant access on our learning platform</span></div>
         <div class="cp__price"><s id="cpWas" hidden></s><b id="cpPrice"></b></div>
       </div>
       <p class="cp__perk" id="cpPerk" hidden></p>
