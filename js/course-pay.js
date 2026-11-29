@@ -29,7 +29,10 @@
         { n: 2, title: 'Original studies', when: 'Sun, Nov 22' },
         { n: 3, title: 'Systematic reviews & meta-analyses', when: 'Sun, Nov 29' }
       ]
-    }
+    },
+    // Black Friday tutoring (a service, not a course): no promo codes, the page's intake form
+    // (#bftIntake) is sent with the payment, and the buyer is told a team member will contact them.
+    'bf-tutoring': { eyebrow: 'Black Friday tutoring', item: '3 one-on-one tutoring sessions', sub: '3 × 1-hour sessions', note: 'a team member contacts you within 24 hours', price: 12000, noPromo: true, service: true, intakeForm: 'bftIntake' }
   };
   // [ISO code, dial code, name]. The first block is the countries most of our students call from.
   var COUNTRIES = 'US 1 United States|CA 1 Canada|PK 92 Pakistan|IN 91 India|GB 44 United Kingdom|AE 971 United Arab Emirates|SA 966 Saudi Arabia|EG 20 Egypt|NG 234 Nigeria|BD 880 Bangladesh|NP 977 Nepal|LK 94 Sri Lanka|AF 93 Afghanistan|AL 355 Albania|DZ 213 Algeria|AR 54 Argentina|AM 374 Armenia|AU 61 Australia|AT 43 Austria|AZ 994 Azerbaijan|BH 973 Bahrain|BY 375 Belarus|BE 32 Belgium|BZ 501 Belize|BO 591 Bolivia|BA 387 Bosnia and Herzegovina|BR 55 Brazil|BG 359 Bulgaria|KH 855 Cambodia|CM 237 Cameroon|CL 56 Chile|CN 86 China|CO 57 Colombia|CR 506 Costa Rica|HR 385 Croatia|CU 53 Cuba|CY 357 Cyprus|CZ 420 Czechia|DK 45 Denmark|DO 1 Dominican Republic|EC 593 Ecuador|SV 503 El Salvador|EE 372 Estonia|ET 251 Ethiopia|FI 358 Finland|FR 33 France|GE 995 Georgia|DE 49 Germany|GH 233 Ghana|GR 30 Greece|GT 502 Guatemala|GY 592 Guyana|HT 509 Haiti|HN 504 Honduras|HK 852 Hong Kong|HU 36 Hungary|IS 354 Iceland|ID 62 Indonesia|IR 98 Iran|IQ 964 Iraq|IE 353 Ireland|IL 972 Israel|IT 39 Italy|JM 1 Jamaica|JP 81 Japan|JO 962 Jordan|KZ 7 Kazakhstan|KE 254 Kenya|KW 965 Kuwait|KG 996 Kyrgyzstan|LV 371 Latvia|LB 961 Lebanon|LY 218 Libya|LT 370 Lithuania|LU 352 Luxembourg|MY 60 Malaysia|MV 960 Maldives|MT 356 Malta|MU 230 Mauritius|MX 52 Mexico|MD 373 Moldova|MN 976 Mongolia|MA 212 Morocco|MM 95 Myanmar|NL 31 Netherlands|NZ 64 New Zealand|NI 505 Nicaragua|MK 389 North Macedonia|NO 47 Norway|OM 968 Oman|PS 970 Palestine|PA 507 Panama|PY 595 Paraguay|PE 51 Peru|PH 63 Philippines|PL 48 Poland|PT 351 Portugal|PR 1 Puerto Rico|QA 974 Qatar|RO 40 Romania|RU 7 Russia|RW 250 Rwanda|RS 381 Serbia|SG 65 Singapore|SK 421 Slovakia|SI 386 Slovenia|SO 252 Somalia|ZA 27 South Africa|KR 82 South Korea|ES 34 Spain|SD 249 Sudan|SE 46 Sweden|CH 41 Switzerland|SY 963 Syria|TW 886 Taiwan|TJ 992 Tajikistan|TZ 255 Tanzania|TH 66 Thailand|TT 1 Trinidad and Tobago|TN 216 Tunisia|TR 90 Turkey|TM 993 Turkmenistan|UG 256 Uganda|UA 380 Ukraine|UY 598 Uruguay|UZ 998 Uzbekistan|VE 58 Venezuela|VN 84 Vietnam|YE 967 Yemen|ZM 260 Zambia|ZW 263 Zimbabwe'.split('|').map(function (c) { var p = c.split(' '); return [p[0], p[1], p.slice(2).join(' ')]; });
@@ -317,6 +320,8 @@
     $('cpEyebrow').textContent = c.eyebrow;
     $('cpItem').textContent = c.item;
     $('cpItemSub').textContent = c.sub;
+    $('cpItemNote').textContent = c.note || 'instant access on our learning platform';
+    $('cpDoneGo').hidden = !!c.service;
     form.hidden = false;
     done.hidden = true;
     $('cpDoneGroup').hidden = true;
@@ -371,6 +376,12 @@
     var email = $('cpEmail').value.trim();
     form.hidden = true;
     done.hidden = false;
+    if (COURSES[courseId].service) {
+      doneText('Payment received. A member of our team will contact you on WhatsApp within 24 hours to match your mentor and book session 1. Your receipt is on its way to ', '', email + '.');
+      $('cpDoneGo').hidden = true;
+      track('Purchase', { content_name: COURSES[courseId].item, currency: 'USD', value: paidCents / 100 });
+      return;
+    }
     doneText('Your payment is confirmed. We’re emailing your receipt and your login for ', PLATFORM, ' to ' + email + '.');
     track('Purchase', { content_name: COURSES[courseId].days ? 'Research Wise ' + daysLabel() : COURSES[courseId].item, currency: 'USD', value: paidCents / 100 });
     post('/confirm', { paymentIntentId: intentId })
@@ -382,6 +393,18 @@
         if (d.groupUrl) { var g = $('cpDoneGroup'); g.href = d.groupUrl; g.hidden = false; }
       })
       .catch(function () { /* access is still granted by Mastery's 15-minute check */ });
+  }
+
+  // Every named field of the page's intake form: checkboxes become booleans, the rest trimmed strings.
+  function readIntake(formId) {
+    var out = {};
+    var f = document.getElementById(formId);
+    if (!f) return out;
+    Array.prototype.forEach.call(f.elements, function (el) {
+      if (!el.name) return;
+      out[el.name] = el.type === 'checkbox' ? !!el.checked : String(el.value).trim();
+    });
+    return out;
   }
 
   form.addEventListener('submit', function (e) {
@@ -403,6 +426,7 @@
         .then(function () {
           var body = { courseId: courseId, promo: quote ? quote.code : '', name: billing.name, email: billing.email, phone: billing.phone };
           if (COURSES[courseId].days) body.days = days.slice();
+          if (COURSES[courseId].intakeForm) body.intake = readIntake(COURSES[courseId].intakeForm);
           return post('/intent', body);
         })
         .then(function (d) {
@@ -466,6 +490,13 @@
     var p = e.target.querySelector('input[name="promo"]');
     openDialog(id, (p && p.value.trim().toUpperCase()) || linkPromo);
   });
+
+  // Lets a page open the popup itself (the tutoring page validates its intake form first).
+  window.uwCoursePay = {
+    open: function (id) {
+      if (Object.prototype.hasOwnProperty.call(COURSES, id)) openDialog(id, linkPromo);
+    }
+  };
 
   function productOnPage(id) {
     if (document.querySelector('[data-cp-course="' + id + '"]')) return true;
