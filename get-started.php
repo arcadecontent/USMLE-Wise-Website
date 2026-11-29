@@ -81,6 +81,7 @@ function gs_e($value) {
   gtag('config', 'G-1MMVZ5WKY2');
 </script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>Get Started | USMLE Wise</title>
 <meta name="description" content="Tell us where you are in your USMLE journey and our team will guide you on WhatsApp." />
 <!-- Form-only ad landing page: kept out of the sitemap and the search index. -->

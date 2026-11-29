@@ -14,6 +14,7 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
   gtag('config', 'G-1MMVZ5WKY2');
 </script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>USMLE Step 2 Recorded Crash Course | USMLE Wise</title>
 <meta name="description" content="USMLE Step 2 Recorded Crash Course by USMLE Wise — 70 hours of recorded, ultra high-yield training from a team of 270+ Step 2 scorers, rebuilt for the 2026 syllabus. Finish the course, and if you don't pass, get your money back." />
 <link rel="canonical" href="https://usmlewise.com/step-2-recorded-crash-course" />

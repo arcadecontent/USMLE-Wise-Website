@@ -13,6 +13,7 @@
 <script src="/js/mobile-nav.js" defer></script>
 <script src="/js/uw-track.js" defer></script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   if (window.lucide && typeof window.lucide.createIcons === 'function') {

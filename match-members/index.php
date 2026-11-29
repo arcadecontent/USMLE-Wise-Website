@@ -64,6 +64,7 @@
      </body> already tracks WhatsApp as a Lead; leaving the partial's generic
      CTA handler on would fire a second Lead for the same click. -->
 <?php $uw_pixel_cta_events = false; include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <!-- End Meta Pixel -->
 </head>
 <body>

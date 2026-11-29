@@ -33,6 +33,7 @@
   });
 </script>
 <?php $uw_pixel_consent_gated = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php $uw_supermetry_consent_gated = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title><?php echo $pageTitle; ?></title>
 <meta name="description" content="<?php echo $pageDescription; ?>" />
 <link rel="canonical" href="<?php echo $canonical; ?>" />

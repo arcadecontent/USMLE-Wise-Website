@@ -14,6 +14,7 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
   gtag('config', 'G-1MMVZ5WKY2');
 </script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>USMLE Step 1 Mastery: 6-Month Live Course | USMLE Wise</title>
 <meta name="description" content="A live, 6-month course that walks you through every page of First Aid, rebuilt for the new Step 1 syllabus and taught by doctors who scored 270+ on Step 2. If you don't pass, you get your money back." />
 <!-- Standalone ad/campaign landing page: kept out of the sitemap and out of the

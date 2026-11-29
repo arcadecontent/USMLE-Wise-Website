@@ -14,6 +14,7 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
   gtag('config', 'G-1MMVZ5WKY2');
 </script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>PS3x Personal Statement Editing | USMLE Wise</title>
 <meta name="description" content="PS3x is physician-led, 1:1 personal statement editing for residency applicants — mapped to the 3X framework program directors actually score. 100% money-back guarantee." />
 <!-- Standalone ad/campaign landing page: kept out of the sitemap and out of the

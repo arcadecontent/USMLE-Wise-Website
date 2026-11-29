@@ -14,6 +14,7 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
   gtag('config', 'G-1MMVZ5WKY2');
 </script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>Step 1 Ultra High-Yield Crash Course (Self-Paced) | USMLE Wise</title>
 <meta name="description" content="The self-paced USMLE Step 1 Ultra High-Yield Crash Course: 10 days, 60 hours, rebuilt for the 2026 Step 1 syllabus and taught by 270+ Step 2 scorers. Lifetime access." />
 <!-- Standalone ad/campaign landing page, kept out of the sitemap and out of the

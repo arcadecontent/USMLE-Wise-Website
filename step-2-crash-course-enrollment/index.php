@@ -14,6 +14,7 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
   gtag('config', 'G-1MMVZ5WKY2');
 </script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>USMLE Step 2 Live Crash Course | USMLE Wise</title>
 <meta name="description" content="USMLE Step 2 Live Crash Course by USMLE Wise: 8 days, 61 hours of live training with a team of 260+ Step 2 scorers, rebuilt for the new Step 2 syllabus. Finish the course, and if you don't pass, get your money back." />
 <!-- Standalone ad/campaign landing page for a dated live cohort: kept out of the
