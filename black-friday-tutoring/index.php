@@ -54,7 +54,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
   <div class="bfp-wrap bfp-top__in">
     <img src="/assets/usmle-design-system/assets/Logo-Horizontal.svg" alt="USMLE Wise" class="bfp-logo" width="160" height="32">
     <div class="bfp-top__actions">
-      <a class="bfp-top__wa" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener"><?php echo $wa_icon; ?><span>Questions? WhatsApp us</span></a>
+      <a class="bfp-wa-btn bfp-top__wa" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener" aria-label="Questions? WhatsApp us"><?php echo $wa_icon; ?><span class="bfp-top__wa-short" aria-hidden="true">WhatsApp</span><span class="bfp-top__wa-long" aria-hidden="true">WhatsApp us</span></a>
       <a class="btn btn--primary bfp-top__cta" href="#bft-start">Reserve my seat</a>
     </div>
   </div>
@@ -66,7 +66,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
   <section class="bfp-hero" id="top">
     <div class="bfp-wrap bfp-hero__grid">
       <div class="bfp-hero__copy">
-        <h1 class="bfp-h1">3 one-on-one tutoring sessions for <em>$120</em></h1>
+        <h1 class="bfp-h1">3 <span class="bfp-nowrap">one-on-one</span> tutoring sessions for <em>$120</em></h1>
         <p class="bfp-lede">One hour each with a USMLE Wise mentor, for Step 1, Step 2 CK and Step 3. Usually $300.</p>
         <ul class="bfp-facts">
           <li><?php echo $check; ?>3 &times; 1-hour sessions</li>
@@ -87,7 +87,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
           <div><dt>Time left</dt><dd class="bfp-mono" data-bft-countdown>Ends Monday, Nov 30 at 11:59 PM ET</dd></div>
         </dl>
         <a class="btn btn--primary btn--lg bfp-cta" href="#bft-start" data-bfp-cta>Reserve my seat</a>
-        <a class="bfp-offer__wa" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener"><?php echo $wa_icon; ?>Ask a question on WhatsApp</a>
+        <a class="bfp-wa-btn bfp-wa-btn--block" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener"><?php echo $wa_icon; ?>Ask a question on WhatsApp</a>
       </aside>
     </div>
   </section>
