@@ -219,15 +219,15 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
         </div>
         <div class="field">
           <label class="field__label" for="bfpScore">Latest practice score or NBME (optional)</label>
-          <input class="input" id="bfpScore" name="score" type="text" autocomplete="off" placeholder="e.g. NBME 12: 218">
+          <input class="input" id="bfpScore" name="score" type="text" maxlength="300" autocomplete="off" placeholder="e.g. NBME 12: 218">
         </div>
         <div class="field">
           <label class="field__label" for="bfpStruggle">Biggest struggle right now <span class="bfp-req" aria-hidden="true">*</span></label>
-          <textarea class="textarea" id="bfpStruggle" name="struggle" rows="3" required></textarea>
+          <textarea class="textarea" maxlength="300" id="bfpStruggle" name="struggle" rows="3" required></textarea>
         </div>
         <div class="field">
           <label class="field__label" for="bfpTimes">Preferred session times and time zone <span class="bfp-req" aria-hidden="true">*</span></label>
-          <input class="input" id="bfpTimes" name="times" type="text" autocomplete="off" placeholder="e.g. Weekday evenings, EST" required>
+          <input class="input" id="bfpTimes" name="times" type="text" maxlength="300" autocomplete="off" placeholder="e.g. Weekday evenings, EST" required>
         </div>
         <label class="bfp-terms-check">
           <input type="checkbox" name="terms" required>
