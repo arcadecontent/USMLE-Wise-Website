@@ -21,7 +21,7 @@
     <form id="bftForm" novalidate>
       <div class="bft__summary">
         <div><strong>3 one-on-one tutoring sessions</strong><span>3 &times; 1-hour sessions &middot; a team member contacts you within 24 hours</span></div>
-        <div class="bft__price"><s>$300</s><b id="bftPrice">$120</b></div>
+        <div class="bft__price"><s>$300</s><b id="bftPrice">$99</b></div>
       </div>
 
       <div class="bft-field">

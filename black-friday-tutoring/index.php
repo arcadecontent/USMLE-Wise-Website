@@ -9,7 +9,7 @@ $root = $_SERVER['DOCUMENT_ROOT'];
 $styles_v = @filemtime($root . '/assets/usmle-design-system/styles.css') ?: '1';
 $page_css_v = @filemtime($root . '/styles/bf-tutoring.css') ?: '1';
 $page_js_v = @filemtime($root . '/js/bf-tutoring.js') ?: '1';
-$wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a question about the Black Friday offer: 3 one-on-one tutoring sessions for $120.');
+$wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a question about the Black Friday offer: 3 one-on-one tutoring sessions for $99.');
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,13 +25,13 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
 </script>
 <?php include $root . '/partials/meta-pixel.php'; ?>
 <?php include $root . '/partials/supermetry.php'; ?>
-<title>3 One-on-One USMLE Tutoring Sessions for $120 | Black Friday | USMLE Wise</title>
-<meta name="description" content="Black Friday at USMLE Wise: 3 one-on-one, one-hour tutoring sessions with a USMLE Wise mentor for $120 instead of $300. For Step 1, Step 2 CK and Step 3. 20 seats, ends Monday, Nov 30." />
+<title>3 One-on-One USMLE Tutoring Sessions for $99 | Black Friday | USMLE Wise</title>
+<meta name="description" content="Black Friday at USMLE Wise: 3 one-on-one, one-hour tutoring sessions with a USMLE Wise mentor for $99 instead of $300. For Step 1, Step 2 CK and Step 3. 20 seats, ends Monday, Nov 30." />
 <!-- Standalone campaign page: kept out of the sitemap and the index. -->
 <meta name="robots" content="noindex, follow" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="3 one-on-one USMLE tutoring sessions for $120 | USMLE Wise" />
-<meta property="og:description" content="Black Friday: 3 one-hour sessions with a USMLE Wise mentor for $120 (usually $300). Step 1, Step 2 CK and Step 3. 20 seats, ends Monday, Nov 30." />
+<meta property="og:title" content="3 one-on-one USMLE tutoring sessions for $99 | USMLE Wise" />
+<meta property="og:description" content="Black Friday: 3 one-hour sessions with a USMLE Wise mentor for $99 (usually $300). Step 1, Step 2 CK and Step 3. 20 seats, ends Monday, Nov 30." />
 <meta property="og:url" content="https://usmlewise.com/black-friday-tutoring" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +66,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
   <section class="bfp-hero" id="top">
     <div class="bfp-wrap bfp-hero__grid">
       <div class="bfp-hero__copy">
-        <h1 class="bfp-h1">3 <span class="bfp-nowrap">one-on-one</span> tutoring sessions for <em>$120</em></h1>
+        <h1 class="bfp-h1">3 <span class="bfp-nowrap">one-on-one</span> tutoring sessions for <em>$99</em></h1>
         <p class="bfp-lede">One hour each with a USMLE Wise mentor, for Step 1, Step 2 CK and Step 3. Usually $300.</p>
         <ul class="bfp-facts">
           <li><?php echo $check; ?>3 &times; 1-hour sessions</li>
@@ -78,7 +78,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
       <aside class="bfp-offer" aria-label="Black Friday offer">
         <p class="bfp-offer__tag"><span class="bfp-dot" aria-hidden="true"></span>Black Friday &middot; ends Monday, Nov 30</p>
         <div class="bfp-offer__price">
-          <span class="bfp-offer__now">$120</span>
+          <span class="bfp-offer__now">$99</span>
           <span class="bfp-offer__was"><span class="bfp-sr">Usually </span><s>$300</s></span>
         </div>
         <p class="bfp-offer__what">3 one-on-one sessions &middot; 1 hour each</p>
@@ -201,7 +201,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
         <h2 class="bfp-h2" id="bfp-start-title">Reserve your seat</h2>
         <p class="bfp-sub">A few quick answers help your mentor start session 1 faster. Name, email and WhatsApp come on the next step.</p>
         <div class="bfp-recap">
-          <div class="bfp-recap__price"><strong>$120</strong><s>$300</s></div>
+          <div class="bfp-recap__price"><strong>$99</strong><s>$300</s></div>
           <p>3 one-on-one sessions, 1 hour each</p>
           <ul class="bfp-recap__meta">
             <li><span class="bfp-live" aria-hidden="true"></span><span data-bft-seats>Only 20 seats</span></li>
@@ -263,7 +263,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
 
         <p class="bfp-form__error" id="bfpFormError" role="alert"></p>
 
-        <button type="submit" class="btn btn--primary btn--lg bfp-cta bfp-submit">Continue to payment &middot; $120</button>
+        <button type="submit" class="btn btn--primary btn--lg bfp-cta bfp-submit">Continue to payment &middot; $99</button>
         <p class="bfp-form__note"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Secure card payment on the next step</p>
 
         <div class="bfp-closed" id="bfpClosed" hidden>
@@ -285,7 +285,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
 
 <!-- Mobile sticky CTA (shown by js/bf-tutoring.js once the hero CTA scrolls away) -->
 <div class="bfp-bar" id="bfpBar" hidden>
-  <div class="bfp-bar__price"><s>$300</s> <strong>$120</strong><span data-bft-countdown>Ends Mon, Nov 30</span></div>
+  <div class="bfp-bar__price"><s>$300</s> <strong>$99</strong><span data-bft-countdown>Ends Mon, Nov 30</span></div>
   <a class="btn btn--primary bfp-cta" href="#bft-start">Reserve my seat</a>
 </div>
 
