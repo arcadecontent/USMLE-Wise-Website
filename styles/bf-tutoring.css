@@ -1,4 +1,4 @@
-/* Black Friday tutoring sales page (black-friday-tutoring/index.php).
+/* Christmas (formerly Black Friday) tutoring sales page (black-friday-tutoring/index.php).
    Page classes use the "bfp-" prefix; "bft-"/".bft" belong to the checkout popup.
    Same editorial world as the main site: warm paper, Source Serif headlines with blue
    and red italic accents, navy-topped panels, red primary CTA. Mobile-first. */
@@ -273,3 +273,58 @@
   .bfp-cta.btn--primary:hover { transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Christmas theme (body.bfp--xmas) ----------
+   A winter-night hero with falling snow (canvas from js/bf-tutoring.js) and a snow
+   drift into the page; pine green replaces the blue accents, red stays the action
+   colour and gold lights the price. Remove the class to get the plain look back. */
+.bfp--xmas {
+  --x-pine: #1d5e3c;
+  --x-pine-600: #237047;
+  --x-pine-50: #e8f4ec;
+  --x-gold: #f2c45a;
+  --x-night: #0f1233;
+}
+.bfp--xmas .bfp-top::after { height: 5px; background: repeating-linear-gradient(-45deg, var(--uw-red-500) 0 7px, #fff 7px 12px, var(--x-pine) 12px 19px, #fff 19px 24px); }
+.bfp-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 35; }
+
+/* Hero: winter night */
+.bfp--xmas .bfp-hero {
+  overflow: hidden;
+  padding-bottom: clamp(72px, 11vw, 140px);
+  border-bottom: 0;
+  color: #fff;
+  background:
+    radial-gradient(520px 320px at 88% 8%, rgba(242, 196, 90, .16), transparent 70%),
+    radial-gradient(700px 460px at 0% 100%, rgba(35, 112, 71, .38), transparent 70%),
+    radial-gradient(900px 600px at 70% 120%, rgba(227, 33, 36, .16), transparent 70%),
+    linear-gradient(180deg, var(--x-night) 0%, var(--uw-blue-800) 100%);
+}
+.bfp--xmas .bfp-hero .bfp-h1 { color: #fff; }
+.bfp--xmas .bfp-hero .bfp-h1 em { color: var(--x-gold); }
+.bfp--xmas .bfp-hero .bfp-lede { color: rgba(255, 255, 255, .78); }
+.bfp--xmas .bfp-hero .bfp-facts li { color: #fff; }
+.bfp--xmas .bfp-hero .bfp-facts .bfp-ico { color: var(--x-gold); }
+.bfp--xmas .bfp-hero__grid { position: relative; z-index: 1; }
+.bfp-drift { position: absolute; left: 0; bottom: -3px; width: 100%; height: clamp(30px, 4.5vw, 64px); fill: var(--uw-bg); display: block; }
+
+/* Offer card on the night sky */
+.bfp--xmas .bfp-offer { border-top-color: var(--uw-red-500); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
+.bfp--xmas .bfp-offer__tag { background: var(--x-pine-50); color: var(--x-pine); }
+.bfp-flake { flex: none; }
+.bfp-xmas-note { color: var(--x-pine) !important; font-weight: 600; }
+.bfp--xmas .bfp-offer__status dd.bfp-xmas-note { font-size: var(--fs-14); }
+.bfp--xmas .bfp-recap__meta li.bfp-xmas-note { gap: 8px; }
+
+/* Pine accents through the page */
+.bfp--xmas .bfp-ico { color: var(--x-pine-600); }
+.bfp--xmas .bfp-h2 em, .bfp--xmas .bfp-quote em { color: var(--x-pine-600); }
+.bfp--xmas .bfp-sessions, .bfp--xmas .bfp-terms, .bfp--xmas .bfp-form { border-top-color: var(--x-pine); }
+.bfp--xmas .bfp-sessions__title { color: var(--x-pine); }
+.bfp--xmas .bfp-who .bfp-ico { background: var(--x-pine-50); }
+.bfp--xmas .bfp-steps__n { color: var(--x-pine); border-color: #bcdcc8; }
+.bfp--xmas .bfp-steps li:first-child .bfp-steps__n { background: var(--x-pine); border-color: var(--x-pine); color: #fff; }
+.bfp--xmas .bfp-steps li:not(:last-child)::after { background: #cfe6d7; }
+.bfp--xmas .bfp-terms li::before { background: var(--uw-red-500); }
+.bfp--xmas .bfp-start { background: radial-gradient(800px 480px at 100% 0%, var(--x-pine-50), transparent 70%), var(--uw-surface-sunk); }
+.bfp--xmas .bfp-bar__price span { color: var(--x-pine); font-family: var(--font-sans, inherit); font-weight: 600; }

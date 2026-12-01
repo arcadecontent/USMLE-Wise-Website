@@ -1,14 +1,12 @@
-/* Black Friday tutoring sales page (black-friday-tutoring/index.php).
-   Seats and deadline come from Mastery's quote endpoint; when that fails (for example
-   CORS on localhost) the page keeps its static text and counts down to the fixed
-   deadline. The intake form #bftIntake is validated here, then the checkout popup
+/* Christmas tutoring sales page (black-friday-tutoring/index.php).
+   A 3-day countdown runs per visitor. Seats and the on/off switch come from Mastery's quote endpoint; when that fails
+   (for example CORS on localhost) the page keeps its static text. No end date. The intake form #bftIntake is validated here, then the checkout popup
    (partials/bft-pay.php + js/bft-pay.js) opens and reads the answers itself.
    Plain ES5 on purpose. */
 (function () {
   'use strict';
 
   var QUOTE_URL = 'https://mastery.usmlewise.com/api/course-pay/quote';
-  var FALLBACK_ENDS_AT = '2026-12-01T04:59:59Z'; // Mon, Nov 30, 11:59 PM ET
   var WA_FALLBACK = 'Checkout could not load. Please message us on WhatsApp at +1 919 201 5700.';
 
   var form = document.getElementById('bftIntake');
@@ -18,8 +16,6 @@
   var closedMsg = document.getElementById('bfpClosedMsg');
   var bar = document.getElementById('bfpBar');
 
-  var endsAtMs = Date.parse(FALLBACK_ENDS_AT);
-  var timer = null;
   var closed = false;
 
   function each(selector, fn) {
@@ -31,7 +27,7 @@
     each(selector, function (el) { el.textContent = text; });
   }
 
-  /* ---------- Closed state (sold out or deadline passed) ---------- */
+  /* ---------- Closed state (sold out or switched off) ---------- */
   function setClosed(message) {
     closed = true;
     if (submitBtn) {
@@ -44,35 +40,105 @@
     each('[data-bfp-cta]', function (el) { el.textContent = 'See what’s next'; });
     document.documentElement.className += ' bfp-is-closed';
     if (bar) bar.hidden = true;
+    setText('[data-bft-countdown]', 'Offer ended');
   }
 
-  /* ---------- Countdown ---------- */
+  /* ---------- 3-day countdown ----------
+     Always a 3-day window per visitor: it starts on their first visit (kept in
+     localStorage) and starts a fresh 3 days when it runs out. It never closes the
+     sale; only Mastery's on/off switch or the seats do that. */
+  var WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
+  var END_KEY = 'bfpXmasEndsAt';
+
+  function windowEnd() {
+    var now = Date.now(), end = NaN;
+    try { end = parseInt(window.localStorage.getItem(END_KEY), 10); } catch (e) {}
+    if (isNaN(end) || end <= now || end > now + WINDOW_MS) {
+      end = now + WINDOW_MS;
+      try { window.localStorage.setItem(END_KEY, String(end)); } catch (e) {}
+    }
+    return end;
+  }
+
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
-  function renderCountdown(ms) {
-    if (typeof ms === 'number' && !isNaN(ms)) endsAtMs = ms;
-    if (timer) { clearInterval(timer); timer = null; }
-
-    function tick() {
-      var left = endsAtMs - Date.now();
-      if (left <= 0) {
-        setText('[data-bft-countdown]', 'Offer ended');
-        if (timer) { clearInterval(timer); timer = null; }
-        if (!closed) setClosed('This offer ended on Nov 30.');
-        return;
-      }
-      var mins = Math.floor(left / 60000);
-      var d = Math.floor(mins / 1440);
-      var h = Math.floor((mins % 1440) / 60);
-      var m = mins % 60;
-      setText('[data-bft-countdown]', 'Ends in ' + d + 'd ' + h + 'h ' + pad(m) + 'm');
-    }
-
-    tick();
-    if (endsAtMs - Date.now() > 0) timer = setInterval(tick, 30000);
+  function tickCountdown() {
+    var left = Math.max(0, windowEnd() - Date.now());
+    var mins = Math.ceil(left / 60000);
+    var d = Math.floor(mins / 1440);
+    var h = Math.floor((mins % 1440) / 60);
+    var m = mins % 60;
+    setText('[data-bft-countdown]', closed ? 'Offer ended' : 'Ends in ' + d + 'd ' + h + 'h ' + pad(m) + 'm');
   }
 
-  /* ---------- Seats + deadline from Mastery ---------- */
+  /* ---------- Snowfall ----------
+     One fixed canvas behind the header, sticky bar and popup, never catching clicks.
+     Flakes are white with a faint blue-grey rim so they read on the dark hero and
+     on the light sections. Off for prefers-reduced-motion; paused in hidden tabs. */
+  function startSnow() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var raf = window.requestAnimationFrame;
+    if (reduce || !raf) return;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'bfp-snow';
+    canvas.setAttribute('aria-hidden', 'true');
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    document.body.appendChild(canvas);
+
+    var w = 0, h = 0, flakes = [], running = true, last = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function flake(anywhere) {
+      var r = 1 + Math.random() * 2.6;
+      return { x: Math.random() * w, y: anywhere ? Math.random() * h : -6, r: r,
+        vy: 18 + r * 14 + Math.random() * 12, sway: 8 + Math.random() * 18,
+        phase: Math.random() * 6.283, freq: .4 + Math.random() * .8, a: .55 + Math.random() * .4 };
+    }
+
+    function resize() {
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var want = Math.round(Math.min(110, Math.max(36, w * h / 14000)));
+      while (flakes.length < want) flakes.push(flake(true));
+      flakes.length = want;
+    }
+
+    function frame(t) {
+      if (!running) return;
+      var dt = last ? Math.min((t - last) / 1000, .05) : 0;
+      last = t;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy * dt;
+        f.phase += f.freq * dt;
+        if (f.y > h + 6) { flakes[i] = f = flake(false); }
+        var x = f.x + Math.sin(f.phase) * f.sway;
+        ctx.beginPath();
+        ctx.arc(x, f.y, f.r + .8, 0, 6.283);
+        ctx.fillStyle = 'rgba(120, 138, 178, ' + (f.a * .22) + ')';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x, f.y, f.r, 0, 6.283);
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + f.a + ')';
+        ctx.fill();
+      }
+      raf(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', function () {
+      var hidden = document.hidden;
+      if (hidden) { running = false; }
+      else if (!running) { running = true; last = 0; raf(frame); }
+    });
+    raf(frame);
+  }
+
+  /* ---------- Seats and the on/off switch from Mastery ---------- */
   function fetchQuote() {
     if (!window.fetch) return;
     window.fetch(QUOTE_URL, {
@@ -88,11 +154,10 @@
       if (typeof q.seatsLeft === 'number') {
         setText('[data-bft-seats]', q.seatsLeft + ' of ' + total + ' seats left');
       }
-      var ends = q.endsAt ? Date.parse(q.endsAt) : NaN;
-      if (!isNaN(ends)) renderCountdown(ends);
-      if (q.seatsLeft === 0 && !closed) setClosed('All 20 seats are taken.');
+      if (q.open === false && !closed) setClosed('This Christmas offer has ended.');
+      else if (q.seatsLeft === 0 && !closed) setClosed('All ' + total + ' seats are taken.');
     })['catch'](function () {
-      /* Keep the static seat text and the fixed fallback deadline. */
+      /* Keep the static seat text; Mastery still refuses payment if the sale is off. */
     });
   }
 
@@ -201,8 +266,10 @@
     }, { rootMargin: '0px 0px -30% 0px' }).observe(start);
   })();
 
-  window.bfTutoring = { setClosed: setClosed, renderCountdown: renderCountdown, fetchQuote: fetchQuote };
+  window.bfTutoring = { setClosed: setClosed, fetchQuote: fetchQuote };
 
-  renderCountdown(endsAtMs);
+  tickCountdown();
+  setInterval(tickCountdown, 30000);
+  startSnow();
   fetchQuote();
 })();

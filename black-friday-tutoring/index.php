@@ -1,15 +1,16 @@
 <?php
 /*
- * Black Friday tutoring sales page (campaign funnel). Standalone: not linked from the
+ * Christmas tutoring sales page (campaign funnel; started as the Black Friday page, same URL). Standalone: not linked from the
  * nav, footer or sitemap, and noindex. The intake form (#bftIntake) is read by the
  * checkout popup in partials/bft-pay.php + js/bft-pay.js; price and payment run on Mastery.
- * Page behaviour (seats, countdown, validation, closed state): js/bf-tutoring.js.
+ * Page behaviour (seats, 3-day countdown, snowfall, validation, closed state): js/bf-tutoring.js.
+ * The sale has no end date; it is switched off on Mastery (BF_TUTORING_OPEN).
  */
 $root = $_SERVER['DOCUMENT_ROOT'];
 $styles_v = @filemtime($root . '/assets/usmle-design-system/styles.css') ?: '1';
 $page_css_v = @filemtime($root . '/styles/bf-tutoring.css') ?: '1';
 $page_js_v = @filemtime($root . '/js/bf-tutoring.js') ?: '1';
-$wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a question about the Black Friday offer: 3 one-on-one tutoring sessions for $99.');
+$wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a question about the Christmas offer: 3 one-on-one tutoring sessions for $99.');
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,13 +26,13 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
 </script>
 <?php include $root . '/partials/meta-pixel.php'; ?>
 <?php include $root . '/partials/supermetry.php'; ?>
-<title>3 One-on-One USMLE Tutoring Sessions for $99 | Black Friday | USMLE Wise</title>
-<meta name="description" content="Black Friday at USMLE Wise: 3 one-on-one, one-hour tutoring sessions with a USMLE Wise mentor for $99 instead of $300. For Step 1, Step 2 CK and Step 3. 20 seats, ends Monday, Nov 30." />
+<title>3 One-on-One USMLE Tutoring Sessions for $99 | Christmas Sale | USMLE Wise</title>
+<meta name="description" content="Christmas sale at USMLE Wise: 3 one-on-one, one-hour tutoring sessions with a USMLE Wise mentor for $99 instead of $300. For Step 1, Step 2 CK and Step 3. Only 20 seats." />
 <!-- Standalone campaign page: kept out of the sitemap and the index. -->
 <meta name="robots" content="noindex, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="3 one-on-one USMLE tutoring sessions for $99 | USMLE Wise" />
-<meta property="og:description" content="Black Friday: 3 one-hour sessions with a USMLE Wise mentor for $99 (usually $300). Step 1, Step 2 CK and Step 3. 20 seats, ends Monday, Nov 30." />
+<meta property="og:description" content="Christmas sale: 3 one-hour sessions with a USMLE Wise mentor for $99 (usually $300). Step 1, Step 2 CK and Step 3. Only 20 seats." />
 <meta property="og:url" content="https://usmlewise.com/black-friday-tutoring" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,11 +43,12 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
 <link rel="stylesheet" href="/styles/bf-tutoring.css?v=<?php echo $page_css_v; ?>" />
 <script src="/js/bf-tutoring.js?v=<?php echo $page_js_v; ?>" defer></script>
 </head>
-<body class="bfp">
+<body class="bfp bfp--xmas">
 
 <?php
 $check = '<svg class="bfp-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $wa_icon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+$flake = '<svg class="bfp-flake" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5M3 10.3l3.8.7-1.3 3.6M21 10.3l-3.8.7 1.3 3.6M3 13.7l3.8-.7M21 13.7l-3.8-.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 ?>
 
@@ -75,8 +77,8 @@ $months = ['January','February','March','April','May','June','July','August','Se
         </ul>
       </div>
 
-      <aside class="bfp-offer" aria-label="Black Friday offer">
-        <p class="bfp-offer__tag"><span class="bfp-dot" aria-hidden="true"></span>Black Friday &middot; ends Monday, Nov 30</p>
+      <aside class="bfp-offer" aria-label="Christmas offer">
+        <p class="bfp-offer__tag"><?php echo $flake; ?>Christmas sale &middot; 20 seats only</p>
         <div class="bfp-offer__price">
           <span class="bfp-offer__now">$99</span>
           <span class="bfp-offer__was"><span class="bfp-sr">Usually </span><s>$300</s></span>
@@ -84,12 +86,13 @@ $months = ['January','February','March','April','May','June','July','August','Se
         <p class="bfp-offer__what">3 one-on-one sessions &middot; 1 hour each</p>
         <dl class="bfp-offer__status">
           <div><dt>Seats</dt><dd><span class="bfp-live" aria-hidden="true"></span><span data-bft-seats>Only 20 seats</span></dd></div>
-          <div><dt>Time left</dt><dd class="bfp-mono" data-bft-countdown>Ends Monday, Nov 30 at 11:59 PM ET</dd></div>
+          <div><dt>Time left</dt><dd class="bfp-mono" data-bft-countdown>Ends in 3d 0h 00m</dd></div>
         </dl>
         <a class="btn btn--primary btn--lg bfp-cta" href="#bft-start" data-bfp-cta>Reserve my seat</a>
         <a class="bfp-wa-btn bfp-wa-btn--block" href="<?php echo htmlspecialchars($wa_ask); ?>" target="_blank" rel="noopener"><?php echo $wa_icon; ?>Ask a question on WhatsApp</a>
       </aside>
     </div>
+    <svg class="bfp-drift" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34c120-22 240-26 360-12s210 30 330 22 240-36 370-34 250 26 380 18v32H0Z"/></svg>
   </section>
 
   <!-- What you get -->
@@ -150,7 +153,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
   <section class="bfp-sec bfp-sec--sunk" aria-labelledby="bfp-terms">
     <div class="bfp-wrap bfp-split">
       <figure class="bfp-quote">
-        <blockquote><p>$100 an hour normally. Same sessions, same mentors, <em>only the price is lower</em> until Monday.</p></blockquote>
+        <blockquote><p>$100 an hour normally. Same sessions, same mentors, <em>only the price is lower</em> for Christmas.</p></blockquote>
       </figure>
       <div class="bfp-terms">
         <h2 class="bfp-h3" id="bfp-terms">The terms</h2>
@@ -205,7 +208,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
           <p>3 one-on-one sessions, 1 hour each</p>
           <ul class="bfp-recap__meta">
             <li><span class="bfp-live" aria-hidden="true"></span><span data-bft-seats>Only 20 seats</span></li>
-            <li class="bfp-mono" data-bft-countdown>Ends Monday, Nov 30 at 11:59 PM ET</li>
+            <li class="bfp-mono" data-bft-countdown>Ends in 3d 0h 00m</li>
           </ul>
         </div>
       </div>
@@ -268,7 +271,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
 
         <div class="bfp-closed" id="bfpClosed" hidden>
           <p class="bfp-closed__msg" id="bfpClosedMsg"></p>
-          <a class="btn btn--outline btn--lg bfp-cta" id="bfpClosedWa" href="https://wa.me/19192015700?text=<?php echo rawurlencode('Hi, I missed the Black Friday tutoring offer. Please let me know when the next round opens.'); ?>" target="_blank" rel="noopener">Message us to join the next round</a>
+          <a class="btn btn--outline btn--lg bfp-cta" id="bfpClosedWa" href="https://wa.me/19192015700?text=<?php echo rawurlencode('Hi, I missed the Christmas tutoring offer. Please let me know when the next round opens.'); ?>" target="_blank" rel="noopener">Message us to join the next round</a>
         </div>
       </form>
     </div>
@@ -285,7 +288,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
 
 <!-- Mobile sticky CTA (shown by js/bf-tutoring.js once the hero CTA scrolls away) -->
 <div class="bfp-bar" id="bfpBar" hidden>
-  <div class="bfp-bar__price"><s>$300</s> <strong>$99</strong><span data-bft-countdown>Ends Mon, Nov 30</span></div>
+  <div class="bfp-bar__price"><s>$300</s> <strong>$99</strong><span data-bft-countdown>Ends in 3d 0h 00m</span></div>
   <a class="btn btn--primary bfp-cta" href="#bft-start">Reserve my seat</a>
 </div>
 

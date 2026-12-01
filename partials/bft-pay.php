@@ -1,6 +1,6 @@
 <?php
 /*
- * Checkout popup used only by the Black Friday tutoring sales page. A copy of
+ * Checkout popup used only by the Christmas (formerly Black Friday) tutoring sales page. A copy of
  * partials/course-pay.php with every id and class prefixed "bft" so the two can
  * never clash, and with the promo code, recording days and learning-platform
  * parts removed. Price and payment run on Mastery (courseId "bft-tutoring" is
@@ -12,7 +12,7 @@
   <div class="bft__panel">
     <div class="bft__head">
       <div>
-        <span class="bft__eyebrow">Black Friday</span>
+        <span class="bft__eyebrow">Christmas sale</span>
         <h2 id="bftTitle" class="bft__title">Book your 3 sessions</h2>
       </div>
       <button type="button" class="bft__close" data-bft-close aria-label="Close">&times;</button>
