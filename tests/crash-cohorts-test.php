@@ -167,6 +167,130 @@ check('saves what it fetched to the cache', is_readable($cacheFile) && json_deco
 $r = scenario($root, ['UWCC_MASTERY_URL' => $dead, 'UWCC_MASTERY_CACHE' => $cacheFile], $summary('step3', $dec1));
 check('fresh cache is used without asking Mastery again', ($r['range'] ?? null) === 'Nov 24 to Dec 2, 2026', $r['__error'] ?? $r['range'] ?? null);
 
+// ---------------------------------------------------------------------------
+// A feed built here: Mastery cohorts in any zone, with any dates.
+function feed_cohort(string $id, string $step, string $label, string $firstDate, int $n, string $from, string $to, string $zone, string $status, array $subjects, bool $lastStep3Only = false): array
+{
+    $tz = new DateTimeZone($zone);
+    $utc = new DateTimeZone('UTC');
+    $days = [];
+    for ($i = 0; $i < $n; $i++) {
+        $date = (new DateTimeImmutable($firstDate, $tz))->modify("+$i days")->format('Y-m-d');
+        $days[] = [
+            'n' => $i + 1, 'date' => $date,
+            'startUtc' => (new DateTimeImmutable("$date $from", $tz))->setTimezone($utc)->format('Y-m-d\TH:i:s.000\Z'),
+            'endUtc' => (new DateTimeImmutable("$date $to", $tz))->setTimezone($utc)->format('Y-m-d\TH:i:s.000\Z'),
+            'step3Only' => $lastStep3Only && $i === $n - 1,
+            'subjects' => $subjects[$i % count($subjects)],
+        ];
+    }
+    return ['courseId' => $id, 'step' => $step, 'label' => $label, 'startDate' => $days[0]['date'], 'endDate' => end($days)['date'],
+        'timeZone' => $zone, 'dailyStart' => $from, 'dailyEnd' => $to, 'status' => $status,
+        'firstStartUtc' => $days[0]['startUtc'], 'finishesAtUtc' => end($days)['endUtc'], 'price' => 49900,
+        'checkoutProduct' => $step === 'step1' ? 'step1-live' : 'step23-live', 'days' => $days];
+}
+$s1Subjects = [[['name' => 'Genetics, Cell & Molecular Biology', 'hours' => 3], ['name' => 'Respiratory', 'hours' => 4]], [['name' => 'Biochemistry & Nutrition', 'hours' => 3.5], ['name' => 'Renal', 'hours' => 3.5]]];
+$s23Subjects = [[['name' => 'Pediatrics', 'hours' => 2.5], ['name' => 'Gastrointestinal', 'hours' => 5.5]], [['name' => 'Renal', 'hours' => 4], ['name' => 'Endocrine', 'hours' => 3.5]]];
+$january = ['generatedAt' => '2027-01-05T12:00:00.000Z', 'cohorts' => [
+    feed_cohort('usmlewisestep1cohort202612', 'step1', 'December 2026', '2026-12-08', 10, '07:00', '14:00', 'America/New_York', 'finished', $s1Subjects),
+    feed_cohort('usmlewisestep1cohort202701', 'step1', 'January 2027', '2027-01-12', 10, '07:00', '14:00', 'America/New_York', 'upcoming', $s1Subjects),
+    feed_cohort('usmlewisestep23cohort202701', 'step23', 'January 2027', '2027-01-19', 9, '07:00', '15:00', 'America/New_York', 'upcoming', $s23Subjects, true),
+]];
+file_put_contents("$tmp/january.json", json_encode($january));
+
+echo "Pages with the January feed (seen on Jan 5, 2027):\n";
+// Renders a page the way the server would and returns its HTML ('' plus a failure when PHP complains).
+function render_page(string $root, string $page, array $consts): array
+{
+    $pre = tempnam(sys_get_temp_dir(), 'uwccpre') . '.php';
+    $defs = '';
+    foreach ($consts as $k => $v) $defs .= 'define(' . var_export($k, true) . ', ' . var_export($v, true) . ');';
+    file_put_contents($pre, '<?php $_SERVER["DOCUMENT_ROOT"] = ' . var_export($root, true) . '; $_SERVER["REQUEST_URI"] = "/"; $_SERVER["HTTP_HOST"] = "usmlewise.com";' . $defs);
+    $proc = proc_open([PHP_BINARY, '-d', 'display_errors=1', '-d', 'error_reporting=E_ALL', '-d', 'auto_prepend_file=' . $pre, "$root/$page"], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $html = stream_get_contents($pipes[1]);
+    $err = stream_get_contents($pipes[2]);
+    $exit = proc_close($proc);
+    @unlink($pre);
+    $bad = $exit !== 0 || $err !== '' || preg_match('/(Warning|Notice|Deprecated|Fatal error|Parse error): /', $html);
+    return [$html, $bad ? "exit $exit " . trim($err) . ' ' . (preg_match('/(Warning|Notice|Deprecated|Fatal error|Parse error): [^\n]*/', $html, $m) ? $m[0] : '') : null];
+}
+$jan = ['UWCC_MASTERY_JSON' => "$tmp/january.json", 'UWCC_NOW' => '2027-01-05 10:00'];
+$stale = '/Dec(ember)? ?(1|2|8|17)\b|Nov(ember)? ?24|DEC \d|NOV 24|cdbu1brx0peuyo75xzpwjcota|usmlewisestep1cohort202612/';
+$pages = [
+    'step-1-live-crash-course/index.php'       => ['Jan 12 → Jan 21, 2027', 'January 12 to 21', '10-Day High-Yield', 'value="usmlewisestep1cohort202701"', 'data-cp-product="step1-live"', 'Tue, Jan 12', 'Pakistan (PKT)'],
+    'step-1-live-high-yield-crash-course.php'  => ['Jan 12 to 21, 2027', 'value="usmlewisestep1cohort202701"', 'data-cp-product="step1-live"', 'Day 1 · Tue, Jan 12'],
+    'step-2-crash-course-enrollment/index.php' => ['Jan 19 → Jan 26, 2027', 'Jan 19 to 26, 2027', '8-Day High-Yield', 'TUE, JAN 19', 'Pakistan (PKT)', 'value="cmtb3d8b90n2oqyu2t9a69zlc"'],
+    'step-3-crash-course-enrollment/index.php' => ['Jan 19 → Jan 27, 2027', 'Jan 19 to 27, 2027', '9-Day High-Yield', 'WED, JAN 27', 'Pakistan (PKT)', 'buy.stripe.com'],
+    'step-2-live-crash-course.php'             => ['Jan 19 to 26, 2027', 'Day 8 · Tue, Jan 26'],
+    'step-3-live-crash-course.php'             => ['Jan 19 to 27, 2027', 'Day 9 · Wed, Jan 27'],
+    'step-1-mastery-landing/index.php'         => ['your 10-day crash course'],
+    'events.php'                               => ['Jan 12 to 21, 2027', 'Jan 19 to 27, 2027'],
+];
+foreach ($pages as $page => $wants) {
+    [$html, $err] = render_page($root, $page, $jan);
+    check("$page renders without PHP warnings", $err === null, $err);
+    $missing = array_values(array_filter($wants, static fn($w) => strpos($html, $w) === false));
+    check("$page shows the January cohort", !$missing, $missing);
+    preg_match_all($stale, preg_replace('~<!--.*?-->~s', '', $html), $m);
+    check("$page has no December/November dates or old course ids left", !$m[0], array_slice(array_unique($m[0]), 0, 5));
+}
+
+echo "Pages with Mastery unreachable and nothing cached:\n";
+$down = ['UWCC_MASTERY_URL' => $dead, 'UWCC_MASTERY_CACHE' => "$tmp/none/x.json", 'UWCC_NOW' => '2027-01-05 10:00'];
+foreach (array_keys($pages) as $page) {
+    [$html, $err] = render_page($root, $page, $down);
+    check("$page renders without PHP warnings", $err === null, $err);
+    preg_match_all($stale, preg_replace('~<!--.*?-->~s', '', $html), $m);
+    $oldIdOk = $page === 'step-1-live-high-yield-crash-course.php' || $page === 'step-1-live-crash-course/index.php'; // falls back to the first cohort's id on purpose
+    $left = array_values(array_filter(array_unique($m[0]), static fn($x) => !($oldIdOk && $x === 'cdbu1brx0peuyo75xzpwjcota')));
+    check("$page shows no stale dates", !$left, array_slice($left, 0, 5));
+}
+foreach (['step-1-live-crash-course/index.php' => 'Notify me on WhatsApp', 'step-2-crash-course-enrollment/index.php' => 'Notify me on WhatsApp', 'step-3-crash-course-enrollment/index.php' => 'Notify me on WhatsApp'] as $page => $want) {
+    [$html] = render_page($root, $page, $down);
+    check("$page offers WhatsApp notify instead of the buy box", strpos($html, $want) !== false && strpos($html, 'Next dates coming soon') !== false && strpos($html, 'Yours today') === false);
+}
+
+echo "Persistent cache folder on the server:\n";
+@mkdir("$tmp/site/releases/20261201/data", 0777, true);
+@mkdir("$tmp/site/shared", 0777, true);
+$r = scenario($root, [], 'return [uwcc_cache_file(' . var_export("$tmp/site/releases/20261201/data", true) . '), uwcc_cache_file(' . var_export("$tmp/laptop/data", true) . ')];');
+check('in a release with a shared folder: shared/crash-cohorts-cache.json', ($r[0] ?? null) === "$tmp/site/shared/crash-cohorts-cache.json", $r);
+check('anywhere else: data/cache/crash-cohorts.json', ($r[1] ?? null) === "$tmp/laptop/data/cache/crash-cohorts.json", $r);
+rmdir("$tmp/site/shared");
+$r = scenario($root, [], 'return [uwcc_cache_file(' . var_export("$tmp/site/releases/20261201/data", true) . ')];');
+check('in a release without a shared folder: data/cache inside the release', $r === ["$tmp/site/releases/20261201/data/cache/crash-cohorts.json"], $r);
+
+echo "A valid empty feed:\n";
+$port2 = $port + 1;
+$srv = proc_open([PHP_BINARY, '-S', "127.0.0.1:$port2", '-t', $docroot], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $p);
+usleep(400000);
+$live = "http://127.0.0.1:$port2/api/public/crash-cohorts"; // serves the full December fixture
+file_put_contents($cacheFile, '{"generatedAt":"2026-12-01T15:00:00.000Z","cohorts":[]}');
+$r = scenario($root, ['UWCC_MASTERY_URL' => $live, 'UWCC_MASTERY_CACHE' => $cacheFile], $summary('step1', $dec1));
+check('fresh empty feed is trusted: nothing on sale, Mastery not asked again', ($r['state'] ?? null) === 'none' && array_key_exists('cohort', $r) && $r['cohort'] === null, $r['__error'] ?? $r['state'] ?? null);
+touch($cacheFile, time() - 3600);
+$r = scenario($root, ['UWCC_MASTERY_URL' => $live, 'UWCC_MASTERY_CACHE' => $cacheFile], $summary('step1', $dec1));
+check('stale empty feed is refreshed from Mastery', ($r['range'] ?? null) === 'Dec 8 to 17, 2026', $r['__error'] ?? $r['range'] ?? null);
+file_put_contents("$docroot/api/public/crash-cohorts", '{"generatedAt":"2026-12-01T15:00:00.000Z","cohorts":[]}');
+touch($cacheFile, time() - 3600);
+$r = scenario($root, ['UWCC_MASTERY_URL' => $live, 'UWCC_MASTERY_CACHE' => $cacheFile], $summary('step1', $dec1));
+clearstatcache();
+check('Mastery answering an empty feed: nothing on sale, and it is cached', ($r['state'] ?? null) === 'none' && json_decode((string) file_get_contents($cacheFile), true)['cohorts'] === [], $r['__error'] ?? $r['state'] ?? null);
+proc_terminate($srv);
+proc_close($srv);
+
+echo "Late joining ends at 11:59 PM in the cohort's own time zone:\n";
+$karachi = ['generatedAt' => '2027-02-01T00:00:00.000Z', 'cohorts' => [
+    feed_cohort('karachistep1', 'step1', 'February 2027', '2027-02-01', 10, '17:00', '23:00', 'Asia/Karachi', 'upcoming', $s1Subjects),
+]];
+file_put_contents("$tmp/karachi.json", json_encode($karachi));
+$k = ['UWCC_MASTERY_JSON' => "$tmp/karachi.json"];
+$r = scenario($root, $k, $summary('step1', '2027-02-10 13:30'));
+check('enroll_until is Feb 10 23:59 Karachi = 1:59 PM New York', ($r['cohort']['enroll_until'] ?? null) === '2027-02-10 13:59' && ($r['state'] ?? null) === 'open', [$r['cohort'] ?? null, $r['state'] ?? null]);
+check('Karachi 5:00 PM shows as 7:00 AM Eastern', ($r['startTime'] ?? null) === '7:00 AM Eastern', $r['startTime'] ?? null);
+$r = scenario($root, $k, $summary('step1', '2027-02-10 14:30'));
+check('after 11:59 PM Karachi on the last day it is no longer on sale', ($r['state'] ?? null) === 'none', $r['state'] ?? null);
+
 $rm = static function (string $dir) use (&$rm): void {
     foreach (glob("$dir/*") ?: [] as $f) is_dir($f) ? $rm($f) : unlink($f);
     rmdir($dir);

@@ -1,5 +1,10 @@
 <?php
 $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/styles.css') ?: '1';
+// The FAQ names the live Step 1 crash course's length, from the cohort on sale in
+// Mastery (data/crash-course-cohorts.php). The month-by-month plan further down
+// is this year-long Mastery program's own syllabus, not a crash course cohort.
+require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+$s1CrashDays = uwcc_day_subjects('step1') ? (int) uwcc_courses()['step1']['days'] : 10;
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -684,7 +689,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <div style="border:1px solid var(--uw-border);border-radius:var(--r-md);background:var(--uw-surface);overflow:hidden">
             <button type="button" class="cc-faq-btn" style="all:unset;box-sizing:border-box;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 20px;cursor:pointer">
-              <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">How is this different from your 7-day crash course?</span>
+              <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">How is this different from your <?= $s1CrashDays ?>-day crash course?</span>
               <span class="cc-faq-sign" style="flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--uw-blue-500);width:22px;text-align:center;margin-top:1px">+</span>
             </button>
             <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">The crash course is a high-yield sprint right before your exam. USMLE Step 1 Mastery is the full 6-month foundation that walks you through every page of First Aid, from the basics up.</div>

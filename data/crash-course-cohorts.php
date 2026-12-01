@@ -19,8 +19,8 @@
  *
  * From that cohort this file works out, in New York time:
  *   start         Day 1's start.
- *   enroll_until  The last class day at 11:59 PM, so students can join late
- *                 until the course's final day.
+ *   enroll_until  The last class day at 11:59 PM in the cohort's own time zone,
+ *                 so students can join late until the course's final day.
  *   end           When the last class ends.
  * plus 'days', 'hours' (the subject hours added up) and 'session_hours' (the
  * longest day). The day-by-day list comes from uwcc_day_subjects().
@@ -39,8 +39,26 @@
  */
 
 if (!defined('UWCC_TZ')) define('UWCC_TZ', 'America/New_York');
+
+/**
+ * Where the copy of Mastery's feed is kept, given this file's folder.
+ *
+ * On the server each deploy is a new folder (<site>/releases/<id>/), so a cache
+ * inside it would start empty after every deploy. When this file sits in such a
+ * release and <site>/shared/ exists and is writable, the cache goes there and
+ * survives deploys. Anywhere else (a laptop, tests) it is data/cache/.
+ */
+function uwcc_cache_file(string $dataDir): string
+{
+    $release = dirname($dataDir);
+    $site = dirname($release, 2);
+    if (basename(dirname($release)) === 'releases' && is_dir("$site/shared") && is_writable("$site/shared")) {
+        return "$site/shared/crash-cohorts-cache.json";
+    }
+    return $dataDir . '/cache/crash-cohorts.json';
+}
 if (!defined('UWCC_MASTERY_URL')) define('UWCC_MASTERY_URL', 'https://mastery.usmlewise.com/api/public/crash-cohorts');
-if (!defined('UWCC_MASTERY_CACHE')) define('UWCC_MASTERY_CACHE', __DIR__ . '/cache/crash-cohorts.json');
+if (!defined('UWCC_MASTERY_CACHE')) define('UWCC_MASTERY_CACHE', uwcc_cache_file(__DIR__));
 if (!defined('UWCC_MASTERY_TTL')) define('UWCC_MASTERY_TTL', 300);
 
 /**
@@ -72,8 +90,8 @@ function uwcc_mastery_cohorts(): array
     $age = $cached !== '' ? time() - (int) @filemtime($cache) : PHP_INT_MAX;
 
     if ($cached !== '' && $age < UWCC_MASTERY_TTL) {
-        $list = uwcc_parse_mastery($cached);
-        if ($list) return $memo = $list;
+        $list = uwcc_parse_mastery($cached, $valid);
+        if ($valid) return $memo = $list; // a valid empty feed counts too: nothing on sale
     }
 
     $context = stream_context_create(['http' => [
@@ -89,11 +107,11 @@ function uwcc_mastery_cohorts(): array
     $headers = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : ($http_response_header ?? null);
     $ok = is_string($body) && isset($headers[0]) && preg_match('~^HTTP/\S+\s+200\b~', $headers[0]);
     if ($ok) {
-        $decoded = json_decode($body, true);
-        if (is_array($decoded) && isset($decoded['cohorts']) && is_array($decoded['cohorts'])) {
+        $list = uwcc_parse_mastery($body, $valid);
+        if ($valid) {
             @file_put_contents($cache . '.tmp', $body, LOCK_EX);
             @rename($cache . '.tmp', $cache);
-            return $memo = uwcc_parse_mastery($body);
+            return $memo = $list;
         }
     }
 
@@ -105,15 +123,24 @@ function uwcc_mastery_cohorts(): array
     return $memo = [];
 }
 
-/** Decodes Mastery's JSON into its usable cohorts. Never warns; bad input gives []. */
-function uwcc_parse_mastery(string $json): array
+/**
+ * Decodes Mastery's JSON into its usable cohorts. Never warns; bad input gives [].
+ * $valid says whether the JSON was a real feed (a feed with no cohorts is valid).
+ */
+function uwcc_parse_mastery(string $json, ?bool &$valid = null): array
 {
     $decoded = $json !== '' ? json_decode($json, true) : null;
-    if (!is_array($decoded) || !isset($decoded['cohorts']) || !is_array($decoded['cohorts'])) return [];
+    $valid = is_array($decoded) && isset($decoded['cohorts']) && is_array($decoded['cohorts']);
+    if (!$valid) return [];
     $out = [];
     foreach ($decoded['cohorts'] as $c) {
         if (!is_array($c) || !in_array($c['step'] ?? null, ['step1', 'step23'], true)) continue;
         if (!is_string($c['status'] ?? null) || !isset($c['days']) || !is_array($c['days']) || !$c['days']) continue;
+        try {
+            $zone = new DateTimeZone(is_string($c['timeZone'] ?? null) && $c['timeZone'] !== '' ? $c['timeZone'] : UWCC_TZ);
+        } catch (Exception $e) {
+            $zone = new DateTimeZone(UWCC_TZ);
+        }
         $days = [];
         foreach ($c['days'] as $d) {
             if (!is_array($d)) continue 2;
@@ -125,10 +152,15 @@ function uwcc_parse_mastery(string $json): array
                 if (!is_array($s) || !is_string($s['name'] ?? null) || trim($s['name']) === '' || !is_numeric($s['hours'] ?? null)) continue;
                 $subjects[] = [trim($s['name']), (float) $s['hours']];
             }
-            $days[] = ['start' => $start, 'end' => $end, 'step3Only' => !empty($d['step3Only']), 'subjects' => $subjects];
+            // The class day's calendar date where the cohort was entered, for the late-joining cut-off.
+            $date = is_string($d['date'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d['date']) ? $d['date'] : $start->setTimezone($zone)->format('Y-m-d');
+            $days[] = ['start' => $start, 'end' => $end, 'step3Only' => !empty($d['step3Only']), 'subjects' => $subjects,
+                       'closes' => (new DateTimeImmutable($date . ' 23:59', $zone))->setTimezone(new DateTimeZone(UWCC_TZ))];
         }
         usort($days, static fn($a, $b) => $a['start'] <=> $b['start']);
-        $out[] = ['step' => $c['step'], 'status' => $c['status'], 'label' => (string) ($c['label'] ?? ''), 'days' => $days];
+        $out[] = ['step' => $c['step'], 'status' => $c['status'], 'label' => (string) ($c['label'] ?? ''),
+                  'courseId' => is_string($c['courseId'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,64}$/', $c['courseId']) ? $c['courseId'] : '',
+                  'days' => $days];
     }
     return $out;
 }
@@ -161,8 +193,7 @@ function uwcc_selling(string $step, ?DateTimeImmutable $now = null): ?array
         $days = $step === 'step2' ? array_values(array_filter($c['days'], static fn($d) => !$d['step3Only'])) : $c['days'];
         if (!$days) continue;
         $last = end($days);
-        $closes = max($last['end'], $last['start']->setTime(23, 59));
-        if ($now >= $closes) continue;
+        if ($now >= max($last['end'], $last['closes'])) continue;
         if (!$best || $days[0]['start'] < $best['days'][0]['start']) $best = ['cohort' => $c, 'days' => $days];
     }
     return $best;
@@ -221,9 +252,10 @@ function uwcc_courses(?DateTimeImmutable $now = null): array
         $course['session_hours'] = $longest == round($longest) ? (int) round($longest) : round($longest, 2);
         $course['cohort'] = [
             'start'        => $first['start']->format('Y-m-d H:i'),
-            'enroll_until' => $last['start']->format('Y-m-d') . ' 23:59',
+            'enroll_until' => $last['closes']->format('Y-m-d H:i'),
             'end'          => $last['end']->format('Y-m-d H:i'),
             'last_day'     => $last['start']->format('Y-m-d H:i'),
+            'course_id'    => $sel['cohort']['courseId'],
         ];
     }
     unset($course);
@@ -258,6 +290,28 @@ function uwcc_day_subjects(string $step, ?DateTimeImmutable $now = null): array
 function uwcc_subject_day_label(array $c, array $day): string
 {
     return 'Day ' . $day['n'] . ($c['start'] ? ' · ' . $day['dateText'] : '');
+}
+
+/**
+ * The Mastery course id that a buy form for this step should post: the cohort on
+ * sale, or $fallback when Mastery has none (or did not send an id).
+ */
+function uwcc_checkout_course_id(string $step, string $fallback): string
+{
+    $id = uwcc_courses()[$step]['cohort']['course_id'] ?? '';
+    return $id !== '' ? $id : $fallback;
+}
+
+/**
+ * Tells the site's Varnish cache to keep this page for $seconds instead of its
+ * default week, so dates that change with the clock (enrollment closing, a
+ * cohort finishing) do not stay stale for days. Mastery also purges these pages
+ * when a cohort is saved. Call it before any output; it does nothing after.
+ */
+function uwcc_cache_lifetime(int $seconds = 3600): void
+{
+    if (headers_sent()) return;
+    header('X-Cache-Lifetime: ' . max(60, $seconds));
 }
 
 /**

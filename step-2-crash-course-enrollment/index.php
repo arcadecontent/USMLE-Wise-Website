@@ -1,5 +1,22 @@
 <?php
 $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/styles.css') ?: '1';
+// Dates, day counts, the day-by-day curriculum, the time-zone table and the
+// buy box come from the Step 2 cohort on sale in Mastery
+// (data/crash-course-cohorts.php). With nothing on sale the page keeps its own
+// 8-day format and day list (without dates), and the buy box becomes "notify me".
+require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+uwcc_cache_lifetime(); // dates change with the clock
+$ccC = uwcc_live_cohort('step2');
+$ccPlan = uwcc_day_subjects('step2');
+$ccOpen = $ccC['state'] === 'open';
+$ccE = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$ccDays = $ccPlan ? (int) $ccC['days'] : 8;
+$ccHours = $ccPlan ? uwcc_hours_text($ccC['hours']) : '61';
+$ccDaily = $ccPlan ? uwcc_hours_text($ccC['session_hours']) : '8';
+$ccStart = $ccC['start'];
+$ccLast = $ccC['lastDay'];
+$ccCta = $ccOpen ? 'Enroll now' : 'Get notified';
+$ccAn = in_array($ccDays, [8, 11, 18], true) ? 'an' : 'a';
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,13 +33,13 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>USMLE Step 2 Live Crash Course | USMLE Wise</title>
-<meta name="description" content="USMLE Step 2 Live Crash Course by USMLE Wise: 8 days, 61 hours of live training with a team of 260+ Step 2 scorers, rebuilt for the new Step 2 syllabus. Finish the course, and if you don't pass, get your money back." />
+<meta name="description" content="USMLE Step 2 Live Crash Course by USMLE Wise: <?= $ccDays ?> days, <?= $ccE($ccHours) ?> hours of live training<?= $ccStart ? ' (' . $ccE($ccC['range']) . ')' : '' ?> with a team of 260+ Step 2 scorers, rebuilt for the new Step 2 syllabus. Finish the course, and if you don't pass, get your money back." />
 <!-- Standalone ad/campaign landing page for a dated live cohort: kept out of the
      sitemap and out of the index so it doesn't get indexed with stale dates/pricing. -->
 <meta name="robots" content="noindex, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="USMLE Step 2 Live Crash Course | USMLE Wise" />
-<meta property="og:description" content="Crush Step 2 in 8 days of live high-yield training, or your money back." />
+<meta property="og:description" content="Crush Step 2 in <?= $ccDays ?> days of live high-yield training, or your money back." />
 <meta property="og:url" content="https://usmlewise.com/step-2-crash-course-enrollment" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -201,14 +218,14 @@ document.addEventListener('DOMContentLoaded', function () {
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.31-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"></path></svg>
         <span>Request free sample lesson</span>
       </a>
-      <a class="cc-nav-enroll cc-hv2" href="#offer" style="display:inline-flex;align-items:center;background:var(--uw-red-500);color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:var(--r-md);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background var(--dur-fast)">Enroll now</a>
+      <a class="cc-nav-enroll cc-hv2" href="#offer" style="display:inline-flex;align-items:center;background:var(--uw-red-500);color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:var(--r-md);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background var(--dur-fast)"><?= $ccCta ?></a>
     </div>
   </nav>
 
   <header id="top" style="position:relative;overflow:hidden;background:radial-gradient(1000px 520px at 88% -8%, var(--uw-blue-50), transparent), var(--uw-surface)">
     <section class="cc-hero-sec" style="max-width:920px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(44px,6vw,84px) clamp(20px,5vw,48px)">
-      <div class="cc-hero-eyebrow" style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-blue-500);margin-bottom:16px">USMLE Step 2 8-Day High-Yield Course</div>
-      <h1 class="cc-hero-h1" style="font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1.16;letter-spacing:-0.005em;margin:0 auto;color:var(--uw-ink-900);max-width:15em;text-wrap:balance">Crush Step&nbsp;2 in just <em style="color:var(--uw-red-500);font-style:italic;font-weight:400">8 days</em> of live high-yield tutoring, or <em style="color:var(--uw-blue-500);font-style:italic;font-weight:400">your money back</em>.</h1>
+      <div class="cc-hero-eyebrow" style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-blue-500);margin-bottom:16px">USMLE Step 2 <?= $ccDays ?>-Day High-Yield Course</div>
+      <h1 class="cc-hero-h1" style="font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1.16;letter-spacing:-0.005em;margin:0 auto;color:var(--uw-ink-900);max-width:15em;text-wrap:balance">Crush Step&nbsp;2 in just <em style="color:var(--uw-red-500);font-style:italic;font-weight:400"><?= $ccDays ?> days</em> of live high-yield tutoring, or <em style="color:var(--uw-blue-500);font-style:italic;font-weight:400">your money back</em>.</h1>
 
       <p class="cc-hero-p" style="font-size:clamp(17px,1.55vw,20px);line-height:1.6;color:var(--uw-ink-600);max-width:60ch;margin:22px auto 0">You'll train live with a team of 260+ Step&nbsp;2 scorers, on a curriculum rebuilt line by line for the new Step&nbsp;2 syllabus. Finish the course. If you don't pass, you get your money back.</p>
 
@@ -224,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
         </div>
         <div class="cc-hero-pill" style="position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;width:fit-content;max-width:calc(100% - 24px);margin:18px auto 0;padding:13px 26px;background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:999px;box-shadow:var(--shadow-md);font-size:15px;color:var(--uw-ink-800)">
-          <span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><span>Nov 24 → Dec 1, 2026</span></span><span class="cc-hero-pill-sep" style="width:1px;height:22px;background:var(--uw-border);flex:none"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span>61 hours</span></span><span class="cc-hero-pill-sep" style="width:1px;height:22px;background:var(--uw-border);flex:none"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg><span>Recordings included</span></span>
+          <span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><span><?= $ccStart ? $ccE($ccStart->format('M j') . ' → ' . $ccLast->format('M j, Y')) : 'Next dates coming soon' ?></span></span><span class="cc-hero-pill-sep" style="width:1px;height:22px;background:var(--uw-border);flex:none"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span><?= $ccE($ccHours) ?> hours</span></span><span class="cc-hero-pill-sep" style="width:1px;height:22px;background:var(--uw-border);flex:none"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg><span>Recordings included</span></span>
         </div>
       </div>
 
@@ -319,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <p style="margin:10px 0 0;font-family:var(--font-display);font-weight:600;font-size:clamp(33px,5.1vw,64px);line-height:1.06;letter-spacing:-0.022em;color:#fff">They come with <span style="color:var(--uw-success-300)">PRECISION.</span></p>
           <div style="width:64px;height:1px;background:rgba(255,255,255,.22);margin:clamp(26px,3.2vw,36px) auto"></div>
           <p style="margin:0 auto;max-width:44ch;font-size:clamp(17px,1.85vw,21px);line-height:1.6;color:rgba(255,255,255,.82)">And precision comes from <b style="color:#fff;font-weight:600">high-yield focus</b>, <b style="color:#fff;font-weight:600">elite coaching</b>, and <b style="color:#fff;font-weight:600">battle-tested strategy</b>.</p>
-          <p style="display:inline-block;margin:clamp(28px,3.4vw,38px) 0 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-md);padding:15px 26px;font-family:var(--font-display);font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:#fff">That's exactly what these 8 days deliver.</p>
+          <p style="display:inline-block;margin:clamp(28px,3.4vw,38px) 0 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-md);padding:15px 26px;font-family:var(--font-display);font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:#fff">That's exactly what these <?= $ccDays ?> days deliver.</p>
         </div>
       </div>
     </div>
@@ -333,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="cc-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
         <div class="cc-hv3" style="background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:var(--r-lg);padding:26px;transition:transform var(--dur-med) var(--ease-out),box-shadow var(--dur-med)">
           <div style="width:42px;height:42px;background:var(--uw-blue-50);color:var(--uw-blue-500);border-radius:var(--r-md);display:grid;place-items:center;margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg></div>
-          <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-0.01em;color:var(--uw-ink-900)">8 days. 61 hours. 0 fluff.</h3>
+          <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-0.01em;color:var(--uw-ink-900)"><?= $ccDays ?> days. <?= $ccE($ccHours) ?> hours. 0 fluff.</h3>
           <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--uw-ink-600)">Every session laser-targets what NBME exam-writers love to test. If it's not high-yield, it's not in. Period.</p>
         </div>
         <div class="cc-hv3" style="background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:var(--r-lg);padding:26px;transition:transform var(--dur-med) var(--ease-out),box-shadow var(--dur-med)">
@@ -402,7 +419,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <span style="width:34px;height:34px;border-radius:var(--r-md);background:var(--uw-blue-50);color:var(--uw-blue-600);display:grid;place-items:center;flex:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg></span>
             <span style="font-size:12px;font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--uw-blue-600);line-height:1.3">Final stretch: your revision</span>
           </div>
-          <p style="margin:0;font-size:15px;line-height:1.65;color:var(--uw-ink-700)">Use it as your high-yield revision. 61 hours to consolidate what matters and walk in sharp.</p>
+          <p style="margin:0;font-size:15px;line-height:1.65;color:var(--uw-ink-700)">Use it as your high-yield revision. <?= $ccE($ccHours) ?> hours to consolidate what matters and walk in sharp.</p>
         </div>
       </div>
     </div>
@@ -451,7 +468,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="cc-offer-list" style="padding:clamp(22px,3.4vw,34px);display:flex;flex-direction:column;gap:2px">
           <div style="display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--uw-border)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>
-            <span style="font-size:15.5px;line-height:1.55;color:var(--uw-ink-800)">8 days of live teaching, 61 hours, covering every high-yield topic on the new Step 2 syllabus</span>
+            <span style="font-size:15.5px;line-height:1.55;color:var(--uw-ink-800)"><?= $ccDays ?> days of live teaching, <?= $ccE($ccHours) ?> hours, covering every high-yield topic on the new Step 2 syllabus</span>
           </div>
           <div style="display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--uw-border)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>
@@ -481,6 +498,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div id="offer" class="cc-offer-pay" style="scroll-margin-top:96px;background:var(--uw-blue-500);color:#fff;padding:clamp(24px,4vw,36px);position:relative;overflow:hidden">
           <div class="dot-tex" style="position:absolute;inset:0"></div>
           <div style="position:relative;z-index:1;max-width:440px;margin:0 auto;text-align:left">
+            <?php if ($ccOpen): ?>
             <div class="cc-offer-label" style="font-size:12px;color:rgba(255,255,255,.72);text-transform:uppercase;letter-spacing:.14em;font-family:var(--font-mono);margin-bottom:8px">Yours today</div>
             <div class="cc-pay-row" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px">
               <span class="cc-offer-price" style="font-family:var(--font-display);font-size:clamp(56px,8vw,76px);font-weight:400;line-height:.95;letter-spacing:-0.02em"><span id="s2-price">$499</span></span>
@@ -497,6 +515,15 @@ document.addEventListener('DOMContentLoaded', function () {
               <p id="s2-promo-result" class="cc-promo-result" aria-live="polite">One-time payment. Any promo code is verified at checkout.</p>
             </form>
             <div class="cc-pay-note" style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.9);text-wrap:pretty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-300)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span>Get <b style="color:var(--uw-success-300);font-weight:600">$100 off</b> with code "<b style="font-family:var(--font-mono);font-weight:700;color:#fff;letter-spacing:.02em">STEP100</b>". First 200 students only.</span></div>
+            <?php else: ?>
+            <div class="cc-offer-label" style="font-size:12px;color:rgba(255,255,255,.72);text-transform:uppercase;letter-spacing:.14em;font-family:var(--font-mono);margin-bottom:8px">Next live cohort</div>
+            <div style="font-family:var(--font-display);font-size:clamp(24px,3vw,30px);font-weight:600;line-height:1.2;color:#fff;margin:6px 0 10px"><?= $ccC['state'] === 'underway' ? 'The ' . $ccE($ccC['range']) . ' cohort is underway' : 'Dates to be announced' ?></div>
+            <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)">Get a WhatsApp message the moment enrollment opens for the next Step 2 live cohort, or start the recorded course today.</p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <a href="<?= $ccE(uwcc_notify_url('Step 2')) ?>" target="_blank" rel="noopener noreferrer"><span class="btn btn--primary btn--xl" style="width:100%">Notify me on WhatsApp</span></a>
+              <a href="<?= $ccE(uwcc_page_url('step2', 'recorded')) ?>"><span class="btn btn--xl" style="width:100%;background:#fff;color:var(--uw-blue-700)">Start the recorded course</span></a>
+            </div>
+            <?php endif; ?>
           </div>
         </div>
       </div>
@@ -531,42 +558,70 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="dot-tex" style="position:absolute;inset:0;opacity:.7"></div>
     <div style="position:relative;z-index:1;max-width:1080px;margin:0 auto">
       <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-300);margin-bottom:14px;text-align:center">Curriculum</div>
-      <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 0 10px;color:#fff;text-align:center">8 days, 8 hours daily. All 17 Step 2 subjects covered.</h2>
-      <p style="text-align:center;margin:0 0 clamp(32px,4vw,44px);font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.72)">64 HOURS OF LIVE TEACHING, INCLUDING Q&amp;A</p>
+      <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 0 10px;color:#fff;text-align:center"><?= $ccDays ?> days, <?= $ccE($ccDaily) ?> hours daily. All 17 Step 2 subjects covered.</h2>
+      <p style="text-align:center;margin:0 0 clamp(32px,4vw,44px);font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.72)"><?= $ccE(uwcc_hours_text($ccDays * (float) $ccDaily)) ?> HOURS OF LIVE TEACHING, INCLUDING Q&amp;A</p>
 
       <div style="display:flex;flex-direction:column;gap:10px">
+        <?php if ($ccPlan):
+          // Icon for each subject (matched on its name); any other subject gets a book.
+          $ccIcons = [
+          'pediatrics' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg>',
+          'gastrointestinal' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7 21h10"></path><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"></path><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7"></path></svg>',
+          'general surgery' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg>',
+          'screening and vaccination' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m18 2 4 4"></path><path d="m17 7 3-3"></path><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path><path d="m9 11 4 4"></path><path d="m5 19-3 3"></path><path d="m14 4 6 6"></path></svg>',
+          'obstetrics and gynecology' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 12h.01"></path><path d="M15 12h.01"></path><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"></path><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5S14.5 8 13 8c-.5 0-1-.2-1.4-.5"></path></svg>',
+          'dermatology' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>',
+          'neurology' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path></svg>',
+          'musculoskeletal' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"></path></svg>',
+          'cardiovascular' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>',
+          'hematology and oncology' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>',
+          'renal' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>',
+          'endocrine' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.58 16.5h12.85"></path></svg>',
+          'respiratory' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path><path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path><path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path></svg>',
+          'psychiatry' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>',
+          'ethics' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>',
+          'biostatistics' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>',
+          'nutrition' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.92 4.92 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"></path><path d="M10 2c1 .5 2 2 2 5"></path></svg>',
+          ];
+          foreach ($ccPlan as $ccDay): ?>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 1</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">TUE, NOV 24</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day <?= (int) $ccDay['n'] ?></div><?php if ($ccStart): ?><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap"><?= $ccE(strtoupper($ccDay['dateText'])) ?></div><?php endif; ?></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><?php foreach ($ccDay['subjects'] as [$ccName, $ccHrs]): $ccKey = preg_replace('/\s+/', ' ', str_replace('&', 'and', strtolower($ccName))); ?><span class="cc-subj" style="flex:<?= $ccE(uwcc_hours_text($ccHrs)) ?> 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><?= $ccIcons[$ccKey] ?? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-300)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>' ?><?= $ccE($ccName) ?><b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap"><?= $ccE(uwcc_hours_text($ccHrs)) ?>h</b></span><?php endforeach; ?></div>
+        </div>
+        <?php endforeach; else: ?>
+        <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 1</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:2.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg>Pediatrics<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">2.5h</b></span><span class="cc-subj" style="flex:5.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7 21h10"></path><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"></path><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7"></path></svg>Gastrointestinal<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">5.5h</b></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 2</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">WED, NOV 25</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 2</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:6 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg>General surgery<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">6h</b></span><span class="cc-subj" style="flex:1.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m18 2 4 4"></path><path d="m17 7 3-3"></path><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path><path d="m9 11 4 4"></path><path d="m5 19-3 3"></path><path d="m14 4 6 6"></path></svg>Screening and vaccination<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">1.5h</b></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 3</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">THU, NOV 26</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 3</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:5.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 12h.01"></path><path d="M15 12h.01"></path><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"></path><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5S14.5 8 13 8c-.5 0-1-.2-1.4-.5"></path></svg>Obstetrics and gynecology<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">5.5h</b></span><span class="cc-subj" style="flex:2.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>Dermatology<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">2.5h</b></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 4</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">FRI, NOV 27</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 4</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path></svg>Neurology<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">5h</b></span><span class="cc-subj" style="flex:3 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"></path></svg>Musculoskeletal<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">3h</b></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 5</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">SAT, NOV 28</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 5</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:4 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>Cardiovascular<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">4h</b></span><span class="cc-subj" style="flex:3.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>Hematology and oncology<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">3.5h</b></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 6</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">SUN, NOV 29</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 6</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:4 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>Renal<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">4h</b></span><span class="cc-subj" style="flex:3.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.58 16.5h12.85"></path></svg>Endocrine<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">3.5h</b></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 7</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">MON, NOV 30</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 7</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:3.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path><path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path><path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path></svg>Respiratory<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">3.5h</b></span><span class="cc-subj" style="flex:3.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Psychiatry<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">3.5h</b></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:18px 22px">
-          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 8</div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.58);margin-top:4px;white-space:nowrap">TUE, DEC 1</div></div>
+          <div><div style="font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.1;color:#fff">Day 8</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0"><span class="cc-subj" style="flex:3.5 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Ethics<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">3.5h</b></span><span class="cc-subj" style="flex:2 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Biostatistics<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">2h</b></span><span class="cc-subj" style="flex:2 1 auto;min-width:0;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 16px 11px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.92 4.92 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"></path><path d="M10 2c1 .5 2 2 2 5"></path></svg>Nutrition<b style="margin-left:auto;padding-left:12px;font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--uw-success-300);white-space:nowrap">2h</b></span></div>
         </div>
+        <?php endif; ?>
       </div>
 
       <p style="display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(28px,3.4vw,38px) 0 0;font-size:15.5px;color:rgba(255,255,255,.8)">
@@ -580,7 +635,8 @@ document.addEventListener('DOMContentLoaded', function () {
   <section id="timing" style="background:var(--uw-surface);padding:clamp(56px,7vw,96px) clamp(20px,5vw,48px)">
     <div style="max-width:820px;margin:0 auto">
       <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-500);margin-bottom:14px;text-align:center">Your timing</div>
-      <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 auto 28px;color:var(--uw-ink-900);text-align:center;max-width:26ch">Sessions start at 7:00 AM Eastern, every day.</h2>
+      <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 auto 28px;color:var(--uw-ink-900);text-align:center;max-width:26ch"><?= $ccStart ? 'Sessions start at ' . $ccE($ccC['startTime']) . ', every day.' : 'Sessions usually start at 7:00 AM Eastern, every day.' ?></h2>
+      <?php if ($ccStart): ?>
       <div style="border:1px solid var(--uw-border);border-radius:var(--r-lg);overflow:hidden">
         <table class="cc-tz" style="width:100%;border-collapse:collapse;font-size:15px">
           <thead>
@@ -591,39 +647,17 @@ document.addEventListener('DOMContentLoaded', function () {
             </tr>
           </thead>
           <tbody>
+          <?php foreach (uwcc_schedule_rows($ccC) as [$ccPlace, $ccFrom, $ccTo]): ?>
             <tr>
-              <td style="padding:15px 20px;font-weight:600;color:var(--uw-ink-900);border-bottom:1px solid var(--uw-border)">New York (ET)</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">7:00 AM</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">3:00 PM</td>
+              <td style="padding:15px 20px;font-weight:600;color:var(--uw-ink-900);border-bottom:1px solid var(--uw-border)"><?= $ccE($ccPlace) ?></td>
+              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)"><?= $ccE($ccFrom) ?></td>
+              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)"><?= $ccE($ccTo) ?></td>
             </tr>
-            <tr>
-              <td style="padding:15px 20px;font-weight:600;color:var(--uw-ink-900);border-bottom:1px solid var(--uw-border)">India (IST)</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">5:30 PM</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">1:30 AM</td>
-            </tr>
-            <tr>
-              <td style="padding:15px 20px;font-weight:600;color:var(--uw-ink-900);border-bottom:1px solid var(--uw-border)">London (GMT)</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">12:00 PM</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">8:00 PM</td>
-            </tr>
-            <tr>
-              <td style="padding:15px 20px;font-weight:600;color:var(--uw-ink-900);border-bottom:1px solid var(--uw-border)">Dubai (GST)</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">4:00 PM</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">12:00 AM</td>
-            </tr>
-            <tr>
-              <td style="padding:15px 20px;font-weight:600;color:var(--uw-ink-900);border-bottom:1px solid var(--uw-border)">Nepal (NPT)</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">5:45 PM</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700);border-bottom:1px solid var(--uw-border)">1:45 AM</td>
-            </tr>
-            <tr>
-              <td style="padding:15px 20px;font-weight:600;color:var(--uw-ink-900)">Pakistan (PKT)</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700)">5:00 PM</td>
-              <td style="padding:15px 20px;color:var(--uw-ink-700)">1:00 AM</td>
-            </tr>
+            <?php endforeach; ?>
           </tbody>
         </table>
       </div>
+      <?php endif; ?>
       <div style="display:flex;justify-content:center;margin-top:clamp(28px,3.4vw,40px)"><a href="#offer"><span class="btn btn--primary btn--xl">Save my seat</span></a></div>
     </div>
   </section>
@@ -647,7 +681,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   <section style="background:var(--uw-surface);border-top:1px solid var(--uw-border);padding:clamp(56px,7vw,96px) clamp(20px,5vw,48px)">
     <div style="max-width:1080px;margin:0 auto">
-      <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-500);margin-bottom:14px;text-align:center">8 days from now</div>
+      <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-500);margin-bottom:14px;text-align:center"><?= $ccDays ?> days from now</div>
       <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-0.02em;margin:0 0 clamp(34px,4vw,52px);color:var(--uw-ink-900);text-align:center;text-wrap:balance">You're going to spend them either way.</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.5vw,28px)">
         <div style="background:var(--uw-red-50);border:1px solid var(--uw-red-100);border-radius:var(--r-lg);padding:clamp(24px,3vw,34px)">
@@ -663,7 +697,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div style="font-size:17px;font-weight:600;color:var(--uw-blue-700);margin-bottom:20px">With this course</div>
           <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px">
             <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">Studying with a map, clear on exactly what to focus on and what to skip.</span></li>
-            <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">61 live hours spent only on what the USMLE actually tests.</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)"><?= $ccE($ccHours) ?> live hours spent only on what the USMLE actually tests.</span></li>
             <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">Calm, steady focus from the first question to the last.</span></li>
             <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">Walking in knowing what's coming, and passing.</span></li>
           </ul>
@@ -697,7 +731,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Is this live or self-paced?</span>
                 <span class="cc-faq-sign" style="flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--uw-blue-500);width:22px;text-align:center;margin-top:1px">&ndash;</span>
               </button>
-              <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch">It's live. 8 days on Zoom, Nov 24 to Dec 1, 2026, with Q&amp;A after every topic. Every session is also recorded and added to your library the same day, with lifetime access, so a missed hour isn't a lost hour.</div>
+              <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch">It's live. <?= $ccDays ?> days on Zoom, <?= $ccStart ? $ccE($ccC['range']) . ', ' : '' ?>with Q&amp;A after every topic. Every session is also recorded and added to your library the same day, with lifetime access, so a missed hour isn't a lost hour.</div>
             </div>
           </div>
         </div>
@@ -706,10 +740,10 @@ document.addEventListener('DOMContentLoaded', function () {
           <div style="display:flex;flex-direction:column;gap:10px">
             <div style="border:1px solid var(--uw-border);border-radius:var(--r-md);background:var(--uw-surface);overflow:hidden">
               <button type="button" class="cc-faq-btn" style="all:unset;box-sizing:border-box;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 20px;cursor:pointer">
-                <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Is an 8-day live crash course really worth it for 2026?</span>
+                <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Is <?= $ccAn ?> <?= $ccDays ?>-day live crash course really worth it for 2026?</span>
                 <span class="cc-faq-sign" style="flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--uw-blue-500);width:22px;text-align:center;margin-top:1px">+</span>
               </button>
-              <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">Yes. 61 live hours go straight at what the new Step 2 syllabus actually tests, so you close the highest-yield gaps fast instead of spending weeks re-reading everything.</div>
+              <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">Yes. <?= $ccE($ccHours) ?> live hours go straight at what the new Step 2 syllabus actually tests, so you close the highest-yield gaps fast instead of spending weeks re-reading everything.</div>
             </div>
             <div style="border:1px solid var(--uw-border);border-radius:var(--r-md);background:var(--uw-surface);overflow:hidden">
               <button type="button" class="cc-faq-btn" style="all:unset;box-sizing:border-box;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 20px;cursor:pointer">
@@ -858,7 +892,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div style="position:relative;z-index:1;max-width:800px;margin:0 auto;text-align:center">
       <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.8vw,46px);line-height:1.16;letter-spacing:-0.02em;margin:0 0 24px;color:#fff;text-wrap:pretty">The new Step&nbsp;2 syllabus is <span style="font-style:italic;color:var(--uw-blue-100)">already live.</span></h2>
       <p style="font-size:clamp(16.5px,1.7vw,19px);line-height:1.62;color:rgba(255,255,255,.82);margin:0 auto 18px;max-width:58ch">Every week on old material is a week training for an exam that doesn't exist anymore.</p>
-      <p style="font-size:clamp(16.5px,1.7vw,19px);line-height:1.62;color:rgba(255,255,255,.82);margin:0 auto;max-width:58ch">8 days from now, you either walk in hoping you studied the right things, or you walk in knowing what's coming.</p>
+      <p style="font-size:clamp(16.5px,1.7vw,19px);line-height:1.62;color:rgba(255,255,255,.82);margin:0 auto;max-width:58ch"><?= $ccDays ?> days from now, you either walk in hoping you studied the right things, or you walk in knowing what's coming.</p>
       <div style="height:clamp(30px,3.8vw,44px)"></div>
       <a href="#offer"><span class="btn btn--primary btn--xl">Save my seat</span></a>
     </div>

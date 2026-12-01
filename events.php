@@ -15,6 +15,7 @@
  */
 require_once $_SERVER['DOCUMENT_ROOT'] . '/data/conferences.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+uwcc_cache_lifetime(); // live course dates change with the clock
 require_once $_SERVER['DOCUMENT_ROOT'] . '/data/past-events.php';
 
 $evTz    = new DateTimeZone(UWCC_TZ);
@@ -231,7 +232,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <?php else: ?>
                 <span class="ev-pill">Next dates coming soon</span>
                 <?php endif; ?>
-                <span><i data-lucide="clock" width="13" height="13"></i><?= (int) $co['days'] ?> live days &middot; <?= (int) $co['hours'] ?> hours</span>
+                <span><i data-lucide="clock" width="13" height="13"></i><?= (int) $co['days'] ?> live days &middot; <?= $evEsc(uwcc_hours_text($co['hours'])) ?> hours</span>
               </p>
             </div>
             <?php if ($co['state'] === 'none'): ?>

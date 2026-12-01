@@ -1,10 +1,27 @@
 <?php
 $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/styles.css') ?: '1';
-// The day-by-day curriculum comes from the Step 1 cohort on sale in Mastery
-// (data/crash-course-cohorts.php); the hard-coded days below are the fallback.
+// Dates, day counts, the day-by-day curriculum, the time-zone table and the
+// enroll buttons come from the Step 1 cohort on sale in Mastery
+// (data/crash-course-cohorts.php). With nothing on sale the page keeps its own
+// 10-day format and hard-coded days, and the buy box becomes "notify me".
 require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+uwcc_cache_lifetime(); // dates change with the clock
 $s1Cohort = uwcc_live_cohort('step1');
 $s1Plan = uwcc_day_subjects('step1');
+$s1Open = $s1Cohort['state'] === 'open';
+$s1E = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$s1Days = $s1Plan ? (int) $s1Cohort['days'] : 10;
+$s1Hours = $s1Plan ? uwcc_hours_text($s1Cohort['hours']) : '70';
+$s1Daily = $s1Plan ? uwcc_hours_text($s1Cohort['session_hours']) : '7';
+$s1Start = $s1Cohort['start'];
+$s1Last = $s1Cohort['lastDay'];
+$s1SameMonth = $s1Start && $s1Start->format('Y-m') === $s1Last->format('Y-m');
+$s1Cta = $s1Open ? 'Enroll Now' : 'Get notified';
+// Buy form: the Step 1 cohort on sale in Mastery (the first cohort's id when there is none).
+$s1CourseId = uwcc_checkout_course_id('step1', 'cdbu1brx0peuyo75xzpwjcota');
+// The FAQ names the day nutrition is taught.
+$s1NutritionDay = 2;
+foreach ($s1Plan as $s1d) foreach ($s1d['subjects'] as [$s1n]) if (stripos($s1n, 'nutrition') !== false) { $s1NutritionDay = $s1d['n']; break 2; }
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,13 +38,13 @@ $s1Plan = uwcc_day_subjects('step1');
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/meta-pixel.php'; ?>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/supermetry.php'; ?>
 <title>Step 1 Ultra High-Yield Live Crash Course | USMLE Wise</title>
-<meta name="description" content="The live USMLE Step 1 Ultra High-Yield Crash Course: 10 days, 70 live hours on Zoom (December 8 to 17), rebuilt for the new Step 1 syllabus and taught by 270+ Step 2 scorers. Pass guarantee." />
+<meta name="description" content="The live USMLE Step 1 Ultra High-Yield Crash Course: <?= $s1Days ?> days, <?= $s1E($s1Hours) ?> live hours on Zoom<?= $s1Start ? ' (' . $s1E($s1Start->format('F j') . ' to ' . $s1Last->format($s1SameMonth ? 'j' : 'F j')) . ')' : '' ?>, rebuilt for the new Step 1 syllabus and taught by 270+ Step 2 scorers. Pass guarantee." />
 <!-- Standalone ad/campaign landing page, kept out of the sitemap and out of the
      index so it doesn't compete with the self-paced crash course pages in search. -->
 <meta name="robots" content="noindex, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Step 1 Ultra High-Yield Live Crash Course | USMLE Wise" />
-<meta property="og:description" content="Pass Step 1 in just 10 days of live high-yield training, or your money back." />
+<meta property="og:description" content="Pass Step 1 in just <?= $s1Days ?> days of live high-yield training, or your money back." />
 <meta property="og:url" content="https://usmlewise.com/step-1-live-crash-course" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -163,7 +180,7 @@ $s1Plan = uwcc_day_subjects('step1');
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex:none">
       <a href="https://wa.me/19192015700?text=Send%20me%20a%20FREE%20sample%20lesson%20of%20Step%201%20crash%20course" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:#25D366;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:var(--shadow-xs)" class="ccx-h1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.150c-1.52 0-3.01-.41-4.31-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.240zm4.52-6.160c-.25-.12-1.47-.72-1.690-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.990-1.23-.74-.66-1.230-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.180.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"></path></svg>Request free sample lesson</a>
-      <a href="#offer" class="cc-hide-sm"><span class="btn btn--primary btn--sm">Enroll Now</span></a>
+      <a href="#offer" class="cc-hide-sm"><span class="btn btn--primary btn--sm"><?= $s1Cta ?></span></a>
     </div>
   </nav>
 
@@ -175,7 +192,7 @@ $s1Plan = uwcc_day_subjects('step1');
     <section class="cc-hero" style="max-width:920px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(44px,6vw,84px) clamp(20px,5vw,48px)">
       
 
-      <div class="cc-eyebrow" style="font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--uw-blue-500);margin-bottom:14px;white-space:nowrap">USMLE Step&nbsp;1 10-Day High-Yield Course</div>
+      <div class="cc-eyebrow" style="font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--uw-blue-500);margin-bottom:14px;white-space:nowrap">USMLE Step&nbsp;1 <?= $s1Days ?>-Day High-Yield Course</div>
       <h1 class="cc-h1" style="font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1.14;letter-spacing:-0.015em;margin:0 auto;color:var(--uw-ink-900);max-width:13em;text-wrap:balance"><span style="display:block;white-space:nowrap">Pass Step&nbsp;1 in just <em style="color:var(--uw-red-500);font-style:italic;font-weight:400">10&nbsp;days</em></span><span style="display:block;white-space:nowrap">of live high‑yield training,</span><span style="display:block;white-space:nowrap;color:var(--uw-blue-500)">or your money back.</span></h1>
 
       <p style="font-size:clamp(17px,1.55vw,20px);line-height:1.6;color:var(--uw-ink-600);max-width:58ch;margin:22px auto 0">You'll learn only what the USMLE tests, from doctors who scored 270+ on Step&nbsp;2, in a course rebuilt for the new Step&nbsp;1 syllabus. Finish the course, and if you don't pass, you get a full refund.</p>
@@ -194,9 +211,9 @@ $s1Plan = uwcc_day_subjects('step1');
         </div>
       </div>
 
-      <div class="cc-meta" style="display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin:clamp(32px,4vw,44px) 0 22px;padding:12px 24px;background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:999px;box-shadow:var(--shadow-sm);font-size:15px;color:var(--uw-ink-800)"><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><span class="cc-date-long">Dec 8 → Dec 17, 2026</span><span class="cc-date-short" style="display:none"><span style="white-space:nowrap">Dec 8 –</span> <span style="white-space:nowrap">Dec 17</span></span></span><span class="cc-meta-sep" style="width:1px;height:20px;background:var(--uw-border)"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>70 hours</span><span class="cc-meta-sep" style="width:1px;height:20px;background:var(--uw-border)"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>Recordings included</span></div>
+      <div class="cc-meta" style="display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin:clamp(32px,4vw,44px) 0 22px;padding:12px 24px;background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:999px;box-shadow:var(--shadow-sm);font-size:15px;color:var(--uw-ink-800)"><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><?php if ($s1Start): ?><span class="cc-date-long"><?= $s1E($s1Start->format('M j') . ' → ' . $s1Last->format('M j, Y')) ?></span><span class="cc-date-short" style="display:none"><span style="white-space:nowrap"><?= $s1E($s1Start->format('M j')) ?> –</span> <span style="white-space:nowrap"><?= $s1E($s1Last->format('M j')) ?></span></span><?php else: ?><span class="cc-date-long">Next dates coming soon</span><span class="cc-date-short" style="display:none">Dates soon</span><?php endif; ?></span><span class="cc-meta-sep" style="width:1px;height:20px;background:var(--uw-border)"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><?= $s1E($s1Hours) ?> hours</span><span class="cc-meta-sep" style="width:1px;height:20px;background:var(--uw-border)"></span><span style="display:inline-flex;align-items:center;gap:9px;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>Recordings included</span></div>
 
-      <a href="#offer"><span class="btn btn--primary btn--xl">Enroll Now</span></a>
+      <a href="#offer"><span class="btn btn--primary btn--xl"><?= $s1Cta ?></span></a>
     </section>
   </header><section style="background:var(--uw-blue-700);color:#fff;position:relative;overflow:hidden">
     <div class="dot-tex" style="position:absolute;inset:0;opacity:.8"></div>
@@ -267,7 +284,7 @@ $s1Plan = uwcc_day_subjects('step1');
           <h3 style="font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2vw,23px);line-height:1.25;letter-spacing:-0.01em;color:var(--uw-ink-900);margin:36px 0 12px">So I built the resource I wish someone had handed me</h3>
           <p style="margin:0 0 14px"><strong style="color:var(--uw-ink-900);font-weight:600">The USMLE Step&nbsp;1 Ultra High-Yield Crash Course.</strong></p>
           <ul style="list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px">
-            <li style="display:grid;grid-template-columns:22px 1fr;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-top:4px"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="color:var(--uw-ink-900);font-weight:600">10 days.</strong> Only <strong style="color:var(--uw-ink-900);font-weight:600">what the USMLE actually tests today.</strong> No low-yield noise to sort through.</span></li>
+            <li style="display:grid;grid-template-columns:22px 1fr;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-top:4px"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="color:var(--uw-ink-900);font-weight:600"><?= $s1Days ?> days.</strong> Only <strong style="color:var(--uw-ink-900);font-weight:600">what the USMLE actually tests today.</strong> No low-yield noise to sort through.</span></li>
             <li style="display:grid;grid-template-columns:22px 1fr;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-blue-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-top:4px"><path d="M20 6 9 17l-5-5"></path></svg><span>Here's what makes it even more exciting: you'll also learn <strong style="color: var(--uw-ink-900); font-weight: 600;">test-taking strategies to rule out wrong answers</strong> and reach the correct answer, <strong style="color: var(--uw-ink-900); font-weight: 600;">even when you don't know it right away.</strong></span></li>
           </ul>
           <h3 style="font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2vw,23px);line-height:1.25;letter-spacing:-0.01em;color:var(--uw-ink-900);margin:36px 0 12px">And the results say it all</h3>
@@ -303,7 +320,7 @@ $s1Plan = uwcc_day_subjects('step1');
       <div class="cc-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
         <div style="background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:var(--r-lg);padding:26px;transition:transform var(--dur-med) var(--ease-out),box-shadow var(--dur-med)" class="ccx-h2">
           <div style="width:42px;height:42px;background:var(--uw-blue-50);color:var(--uw-blue-500);border-radius:var(--r-md);display:grid;place-items:center;margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
-          <h4 style="margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--uw-ink-900)">10 live days, 70 hours, zero fluff.</h4>
+          <h4 style="margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--uw-ink-900)"><?= $s1Days ?> live days, <?= $s1E($s1Hours) ?> hours, zero fluff.</h4>
           <p style="margin:0;font-size:14px;line-height:1.6;color:var(--uw-ink-600)">Every session targets what the USMLE tests most. If it's not high-yield, it's not in.</p>
         </div>
         <div style="background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:var(--r-lg);padding:26px;transition:transform var(--dur-med) var(--ease-out),box-shadow var(--dur-med)" class="ccx-h2">
@@ -332,7 +349,7 @@ $s1Plan = uwcc_day_subjects('step1');
           <p style="margin:0;font-size:14px;line-height:1.6;color:var(--uw-ink-600)">Every doubt cleared, every question answered live. You stay locked in, accountable, and coached every day of the course.</p>
         </div>
       </div>
-      <div style="margin-top:28px;text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg">Enroll Now</span></a></div>
+      <div style="margin-top:28px;text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg"><?= $s1Cta ?></span></a></div>
     </div>
   </section>
 
@@ -352,7 +369,7 @@ $s1Plan = uwcc_day_subjects('step1');
         </div>
         <div style="border-top:3px solid var(--uw-blue-500);background:var(--uw-bg);border-radius:0 0 var(--r-lg) var(--r-lg);padding:26px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:34px;height:34px;border-radius:var(--r-md);background:var(--uw-blue-50);color:var(--uw-blue-600);display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg></span><span style="font-size:12px;font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--uw-blue-600)">Final stretch: your revision</span></div>
-          <p style="margin:0;font-size:14.5px;line-height:1.65;color:var(--uw-ink-700)">Use it as your high-yield revision. 70 hours to consolidate what matters and walk in sharp.</p>
+          <p style="margin:0;font-size:14.5px;line-height:1.65;color:var(--uw-ink-700)">Use it as your high-yield revision. <?= $s1E($s1Hours) ?> hours to consolidate what matters and walk in sharp.</p>
         </div>
       </div>
       <div style="margin-top:40px;text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg">Save my seat</span></a></div>
@@ -451,7 +468,7 @@ $s1Plan = uwcc_day_subjects('step1');
           <thead>
             <tr>
               <th style="text-align:left;padding:18px 20px;background:var(--uw-bg);color:var(--uw-ink-500);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--uw-border);width:24%">Feature</th>
-              <th style="text-align:left;padding:18px 20px;background:var(--uw-blue-500);color:#fff;border-bottom:1px solid var(--uw-border);width:42%"><b style="font-size:15px;font-weight:600">Our 10-day live Step 1 crash course</b></th>
+              <th style="text-align:left;padding:18px 20px;background:var(--uw-blue-500);color:#fff;border-bottom:1px solid var(--uw-border);width:42%"><b style="font-size:15px;font-weight:600">Our <?= $s1Days ?>-day live Step 1 crash course</b></th>
               <th style="text-align:left;padding:18px 20px;background:var(--uw-bg);color:var(--uw-ink-600);font-weight:600;border-bottom:1px solid var(--uw-border)">Other crash courses</th>
             </tr>
           </thead>
@@ -463,7 +480,7 @@ $s1Plan = uwcc_day_subjects('step1');
             </tr>
             <tr>
               <td style="padding:16px 20px;font-weight:600;color:var(--uw-ink-900);border-bottom:1px solid var(--uw-border);vertical-align:top">Focus</td>
-              <td style="padding:16px 20px;color:var(--uw-ink-800);background:var(--uw-blue-50);border-bottom:1px solid var(--uw-border);vertical-align:top"><div style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span>70 live hours, zero fluff, only what the USMLE repeatedly tests</span></div></td>
+              <td style="padding:16px 20px;color:var(--uw-ink-800);background:var(--uw-blue-50);border-bottom:1px solid var(--uw-border);vertical-align:top"><div style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span><?= $s1E($s1Hours) ?> live hours, zero fluff, only what the USMLE repeatedly tests</span></div></td>
               <td style="padding:16px 20px;color:var(--uw-ink-500);border-bottom:1px solid var(--uw-border);vertical-align:top">Broad sweep, mixed yield, time dilution</td>
             </tr>
             <tr>
@@ -517,7 +534,7 @@ $s1Plan = uwcc_day_subjects('step1');
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>
                 <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--uw-red-500);font-weight:700">Us</div>
               </div>
-              <p style="margin:0 0 18px;padding-left:26px;font-size:15px;line-height:1.5;color:var(--uw-ink-900)">70 live hours, zero fluff, only what the USMLE repeatedly tests</p>
+              <p style="margin:0 0 18px;padding-left:26px;font-size:15px;line-height:1.5;color:var(--uw-ink-900)"><?= $s1E($s1Hours) ?> live hours, zero fluff, only what the USMLE repeatedly tests</p>
               <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--uw-ink-400);font-weight:700;margin-bottom:5px">Others</div>
               <p style="margin:0;font-size:15px;line-height:1.5;color:var(--uw-ink-500);font-style:italic">Broad sweep, mixed yield, time dilution</p>
             </div>
@@ -589,7 +606,7 @@ $s1Plan = uwcc_day_subjects('step1');
             </div>
         
       </div>
-      <div style="margin-top:40px;text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg">Enroll Now</span></a></div>
+      <div style="margin-top:40px;text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg"><?= $s1Cta ?></span></a></div>
     </div>
   </section>
 
@@ -600,7 +617,7 @@ $s1Plan = uwcc_day_subjects('step1');
       <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 0 32px;color:var(--uw-ink-900)" class="cc-offer-h">Everything you get today</h2>
       <div style="background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden;text-align:left">
         <div class="cc-offer-list" style="padding:clamp(8px,2vw,16px) clamp(20px,4vw,36px)">
-          <div class="cc-row" style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--uw-border)"><span style="width:36px;height:36px;flex:none;border-radius:var(--r-md);background:var(--uw-blue-50);color:var(--uw-blue-500);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span><div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:600;line-height:1.3;color:var(--uw-ink-900)">Live Step 1 Crash Course</div><div style="font-size:13px;line-height:1.5;margin-top:3px;color:var(--uw-ink-500)"><span style="white-space:nowrap">Dec 8–17, 2026 ·</span> <span style="white-space:nowrap">10 days ·</span> <span style="white-space:nowrap">70 live hours ·</span> <span style="white-space:nowrap">Q&amp;A after every topic ·</span> <span style="white-space:nowrap">Lifetime access to recordings</span></div></div><span style="flex:none;font-family:var(--font-mono);font-size:14px;color:var(--uw-ink-700);padding-top:2px">$999</span></div>
+          <div class="cc-row" style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--uw-border)"><span style="width:36px;height:36px;flex:none;border-radius:var(--r-md);background:var(--uw-blue-50);color:var(--uw-blue-500);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span><div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:600;line-height:1.3;color:var(--uw-ink-900)">Live Step 1 Crash Course</div><div style="font-size:13px;line-height:1.5;margin-top:3px;color:var(--uw-ink-500)"><span style="white-space:nowrap"><?= $s1Start ? $s1E($s1SameMonth ? $s1Start->format('M j') . '–' . $s1Last->format('j, Y') : $s1Start->format('M j') . ' – ' . $s1Last->format('M j, Y')) : 'Next dates soon' ?> ·</span> <span style="white-space:nowrap"><?= $s1Days ?> days ·</span> <span style="white-space:nowrap"><?= $s1E($s1Hours) ?> live hours ·</span> <span style="white-space:nowrap">Q&amp;A after every topic ·</span> <span style="white-space:nowrap">Lifetime access to recordings</span></div></div><span style="flex:none;font-family:var(--font-mono);font-size:14px;color:var(--uw-ink-700);padding-top:2px">$999</span></div>
           <div class="cc-row" style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--uw-border)"><span style="width:36px;height:36px;flex:none;border-radius:var(--r-md);background:var(--uw-blue-50);color:var(--uw-blue-500);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span><div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:600;line-height:1.3;color:var(--uw-ink-900)">1,400-question Ultra High-Yield Step 1 QBank</div><div style="font-size:13px;line-height:1.4;margin-top:3px;color:var(--uw-success-700)"><b style="display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--uw-success-50);border:1px solid var(--uw-success-300);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px">Bonus</b>90-day free access</div></div><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-top:2px;flex:none"><s style="font-family:var(--font-mono);font-size:13px;color:var(--uw-ink-400)">$299</s><b style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--uw-success-700)">Free</b></span></div>
           <div class="cc-row" style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--uw-border)"><span style="width:36px;height:36px;flex:none;border-radius:var(--r-md);background:var(--uw-blue-50);color:var(--uw-blue-500);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span><div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:600;line-height:1.3;color:var(--uw-ink-900)">Step 1 Rapid Review + Comprehensive Notes</div><div style="font-size:13px;line-height:1.4;margin-top:3px;color:var(--uw-success-700)"><b style="display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--uw-success-50);border:1px solid var(--uw-success-300);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px">Bonus</b>yours to keep</div></div><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-top:2px;flex:none"><s style="font-family:var(--font-mono);font-size:13px;color:var(--uw-ink-400)">$99</s><b style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--uw-success-700)">Free</b></span></div>
           <div class="cc-row" style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;"><span style="width:36px;height:36px;flex:none;border-radius:var(--r-md);background:var(--uw-blue-50);color:var(--uw-blue-500);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:600;line-height:1.3;color:var(--uw-ink-900)">Private WhatsApp community</div><div style="font-size:13px;line-height:1.4;margin-top:3px;color:var(--uw-ink-500)">24/7 access to your cohort and mentors</div></div><b style="flex:none;padding-top:2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--uw-success-700)">Included</b></div>
@@ -608,6 +625,7 @@ $s1Plan = uwcc_day_subjects('step1');
         <div class="cc-offer-pay" style="background:var(--uw-blue-500);color:#fff;padding:clamp(22px,4vw,36px);position:relative;overflow:hidden">
           <div class="dot-tex" style="position:absolute;inset:0"></div>
           <div style="position:relative;z-index:1;max-width:380px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+            <?php if ($s1Open): ?>
             <div class="cc-offer-price" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px">
               <div style="display:flex;flex-direction:column;gap:6px;text-align:left">
                 <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)">Yours today</span>
@@ -618,8 +636,8 @@ $s1Plan = uwcc_day_subjects('step1');
                 <span style="font-size:12.5px;font-weight:600;color:var(--uw-ink-900);background:var(--uw-success-300);border-radius:999px;padding:5px 11px;white-space:nowrap">You save <span id="s1-save">$898</span></span>
               </div>
             </div>
-            <form id="s1-checkout" action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" style="display:flex;flex-direction:column;gap:12px;margin:0">
-              <input type="hidden" name="courseId" value="cdbu1brx0peuyo75xzpwjcota">
+            <form id="s1-checkout" action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" data-cp-product="step1-live" style="display:flex;flex-direction:column;gap:12px;margin:0">
+              <input type="hidden" name="courseId" value="<?= $s1E($s1CourseId) ?>">
               <button type="submit" class="cc-offer-cta cc-checkout-btn" data-cta="checkout"><span class="btn btn--primary btn--xl" style="width:100%">Get Access Now</span></button>
               <div class="cc-promo" style="display:flex;align-items:center;height:46px;margin-top:4px;padding:4px 4px 4px 14px;box-sizing:border-box;border-radius:var(--r-md);border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08)">
                 <input id="ccPromo" name="promo" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Promo code" aria-label="Promo code" aria-describedby="s1-promo-result" style="flex:1;min-width:0;height:100%;border:0;background:transparent;color:#fff;font:inherit;font-size:14.5px;outline:none;text-transform:uppercase;letter-spacing:.04em">
@@ -629,6 +647,15 @@ $s1Plan = uwcc_day_subjects('step1');
               <p id="s1-promo-result" aria-live="polite" style="min-height:1.3em;margin:-4px 0 0;font-size:13px;line-height:1.4;text-align:center;color:rgba(255,255,255,.85)"></p>
             </form>
             <div style="display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:-2px;text-align:center;color:rgba(255,255,255,.85)"><div style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;line-height:1.3;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-300)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span>Get <b style="color:var(--uw-success-300);font-weight:600">$100 off</b> with code <b style="font-family:var(--font-mono);font-weight:600;color:#fff;letter-spacing:.04em">STEP100</b></span></div><div style="font-size:12px;line-height:1.3;color:rgba(255,255,255,.65)">First 200 students only.</div></div>
+            <?php else: ?>
+            <div style="display:flex;flex-direction:column;gap:12px;text-align:center">
+              <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)">Next live cohort</span>
+              <b style="font-family:var(--font-display);font-size:clamp(24px,3vw,30px);font-weight:600;line-height:1.2"><?= $s1Cohort['state'] === 'underway' ? 'The ' . $s1E($s1Cohort['range']) . ' cohort is underway' : 'Dates to be announced' ?></b>
+              <p style="margin:0 0 4px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)">Get a WhatsApp message the moment enrollment opens for the next Step 1 live cohort, or start the recorded course today.</p>
+              <a href="<?= $s1E(uwcc_notify_url('Step 1')) ?>" target="_blank" rel="noopener noreferrer"><span class="btn btn--primary btn--xl" style="width:100%">Notify me on WhatsApp</span></a>
+              <a href="<?= $s1E(uwcc_page_url('step1', 'recorded')) ?>"><span class="btn btn--xl" style="width:100%;background:#fff;color:var(--uw-blue-700)">Start the recorded course</span></a>
+            </div>
+            <?php endif; ?>
           </div>
         </div>
       </div>
@@ -658,8 +685,8 @@ $s1Plan = uwcc_day_subjects('step1');
     <div class="dot-tex" style="position:absolute;inset:0;opacity:.7"></div>
     <div style="position:relative;z-index:1;max-width:1080px;margin:0 auto">
       <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-300);margin-bottom:14px;text-align:center">Curriculum</div>
-      <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 0 10px;color:#fff;text-align:center">10 days, 7 hours daily. All 21 Step&nbsp;1 subjects covered.</h2>
-      <p style="text-align:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 36px">70 hours of live teaching, including Q&amp;A</p>
+      <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 0 10px;color:#fff;text-align:center"><?= $s1Days ?> days, <?= $s1E($s1Daily) ?> hours daily. All 21 Step&nbsp;1 subjects covered.</h2>
+      <p style="text-align:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 36px"><?= $s1E($s1Hours) ?> hours of live teaching, including Q&amp;A</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:1000px;margin:0 auto">
 <?php if ($s1Plan):
         $ccEsc = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -679,43 +706,43 @@ $s1Plan = uwcc_day_subjects('step1');
         </div>
         <?php endforeach; else: ?>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 1</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Tue, Dec 8</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 1</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🧬</span>Genetics, cell and molecular biology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🫁</span>Respiratory<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">4h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(120,140,255,.22),rgba(120,140,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 2</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Wed, Dec 9</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 2</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🧪</span>Biochemistry and nutrition<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🫘</span>Renal<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 3</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Thu, Dec 10</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 3</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🦋</span>Endocrine<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">📊</span>Biostatistics and epidemiology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(120,140,255,.22),rgba(120,140,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 4</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Fri, Dec 11</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 4</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🛡️</span>Immunology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🩸</span>Hematology and oncology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 5</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Sat, Dec 12</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 5</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🦠</span>Bacteriology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🍄</span>Virology, mycology and parasitology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">2.5h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">💊</span>Infectious disease pharmacology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">1.5h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(120,140,255,.22),rgba(120,140,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 6</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Sun, Dec 13</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 6</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🧴</span>Dermatology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">2h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🫀</span>Cardiovascular<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">5h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 7</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Mon, Dec 14</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 7</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">💉</span>General pharmacology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">2h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🧠</span>Neurology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">5h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(120,140,255,.22),rgba(120,140,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 8</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Tue, Dec 15</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 8</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🔬</span>General pathology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🍽️</span>Gastrointestinal<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">4h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 9</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Wed, Dec 16</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 9</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">💭</span>Psychiatry<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🤰</span>Reproductive<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">4h</span></span></div>
         </div>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(120,140,255,.22),rgba(120,140,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:var(--r-lg)">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 10</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Thu, Dec 17</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 10</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🦴</span>Musculoskeletal<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">⚖️</span>Ethics and communication<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span></div>
         </div>
         <?php endif; ?>
@@ -724,17 +751,16 @@ $s1Plan = uwcc_day_subjects('step1');
       <div style="margin:clamp(48px,6vw,72px) auto 0;max-width:640px;display:flex;flex-direction:column;gap:24px">
         <div style="text-align:center">
           <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-300);margin-bottom:12px">Your timing</div>
-          <h3 style="font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.6vw,32px);letter-spacing:-0.015em;line-height:1.2;margin:0 auto;max-width:16em;color:#fff;text-wrap:balance">Sessions start at 7:00 AM Eastern, every day.</h3>
+          <h3 style="font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.6vw,32px);letter-spacing:-0.015em;line-height:1.2;margin:0 auto;max-width:16em;color:#fff;text-wrap:balance"><?= $s1Start ? 'Sessions start at ' . $s1E($s1Cohort['startTime']) . ', every day.' : 'Sessions usually start at 7:00 AM Eastern, every day.' ?></h3>
         </div>
+        <?php if ($s1Start): ?>
         <div style="border:1px solid rgba(255,255,255,.14);border-radius:var(--r-lg);overflow:hidden">
           <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;background:rgba(255,255,255,.08);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)"><span></span><span>Starts</span><span>Ends</span></div>
-          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;color:#fff"><span style="color:rgba(255,255,255,.85)">New York (EST)</span><span>7:00 AM</span><span>2:00 PM</span></div>
-          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1);color:#fff"><span style="color:rgba(255,255,255,.85)">India (IST)</span><span>5:30 PM</span><span>12:30 AM</span></div>
-          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1);color:#fff"><span style="color:rgba(255,255,255,.85)">London (GMT)</span><span>12:00 PM</span><span>7:00 PM</span></div>
-          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1);color:#fff"><span style="color:rgba(255,255,255,.85)">Dubai (GST)</span><span>4:00 PM</span><span>11:00 PM</span></div>
-          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1);color:#fff"><span style="color:rgba(255,255,255,.85)">Nepal (NPT)</span><span>5:45 PM</span><span>12:45 AM</span></div>
-          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1);color:#fff"><span style="color:rgba(255,255,255,.85)">Pakistan (PKT)</span><span>5:00 PM</span><span>12:00 AM</span></div>
+          <?php foreach (uwcc_schedule_rows($s1Cohort) as $s1i => [$s1Place, $s1From, $s1To]): ?>
+          <div<?= $s1i ? ' style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1);color:#fff"' : ' style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;color:#fff"' ?>><span style="color:rgba(255,255,255,.85)"><?= $s1E($s1Place) ?></span><span><?= $s1E($s1From) ?></span><span><?= $s1E($s1To) ?></span></div>
+          <?php endforeach; ?>
         </div>
+          <?php endif; ?>
       </div>
       <div style="margin-top:40px;text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg">Save my seat</span></a></div>
     </div>
@@ -813,10 +839,10 @@ $s1Plan = uwcc_day_subjects('step1');
     </div>
   </section>
 
-  <!-- 10 DAYS FROM NOW -->
+  <!-- N DAYS FROM NOW -->
   <section style="background:var(--uw-surface);border-top:1px solid var(--uw-border);padding:clamp(56px,7vw,96px) clamp(20px,5vw,48px)">
     <div style="max-width:1080px;margin:0 auto">
-      <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-500);margin-bottom:14px;text-align:center">10 days from now</div>
+      <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-500);margin-bottom:14px;text-align:center"><?= $s1Days ?> days from now</div>
       <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-0.02em;margin:0 0 clamp(34px,4vw,52px);color:var(--uw-ink-900);text-align:center">You're going to spend them either way.</h2>
       <div class="cc-duality" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,28px)">
         <div style="background:var(--uw-red-50);border:1px solid var(--uw-red-100);border-radius:var(--r-lg);padding:clamp(24px,3vw,34px)">
@@ -832,7 +858,7 @@ $s1Plan = uwcc_day_subjects('step1');
           <div style="font-size:17px;font-weight:600;color:var(--uw-blue-700);margin-bottom:20px">With this course</div>
           <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px">
             <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">Studying with a map, clear on exactly what to focus on and what to skip.</span></li>
-            <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">70 live hours spent only on what the USMLE actually tests.</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)"><?= $s1E($s1Hours) ?> live hours spent only on what the USMLE actually tests.</span></li>
             <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">Calm, steady focus from the first question to the last.</span></li>
             <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;line-height:1.5;color:var(--uw-ink-700)">Walking in knowing what's coming, and passing.</span></li>
           </ul>
@@ -871,7 +897,7 @@ $s1Plan = uwcc_day_subjects('step1');
                   <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Is this live or self-paced?</span>
                   <span class="cc-faq-sign" style="flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--uw-blue-500);width:22px;text-align:center;margin-top:1px">+</span>
                 </button>
-                <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">It's live on Zoom, December 8 to December 17. Sessions start at 7:00 AM Eastern every day, and you can ask questions in real time as we teach.</div>
+                <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">It's live on Zoom<?= $s1Start ? ', ' . $s1E($s1Start->format('F j') . ' to ' . $s1Last->format('F j')) . '. Sessions start at ' . $s1E($s1Cohort['startTime']) . ' every day' : '. The next cohort\'s dates will be announced soon. Sessions usually start at 7:00 AM Eastern every day' ?>, and you can ask questions in real time as we teach.</div>
               </div>
           </div>
         </div>
@@ -881,10 +907,10 @@ $s1Plan = uwcc_day_subjects('step1');
 
               <div style="border:1px solid var(--uw-border);border-radius:var(--r-md);background:var(--uw-surface);overflow:hidden">
                 <button type="button" class="cc-faq-btn is-open ccx-h4" style="all:unset;box-sizing:border-box;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 20px;cursor:pointer">
-                  <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Is a 10-day live crash course really worth it?</span>
+                  <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Is a <?= $s1Days ?>-day live crash course really worth it?</span>
                   <span class="cc-faq-sign" style="flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--uw-blue-500);width:22px;text-align:center;margin-top:1px">–</span>
                 </button>
-                <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch">Yes. The new Step 1 rewards pattern recognition, ethics and communication, biostats, and chart-style stems, and our 70 live hours go straight at what actually shows up. So you close the highest-yield gaps fast and walk in confident.</div>
+                <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch">Yes. The new Step 1 rewards pattern recognition, ethics and communication, biostats, and chart-style stems, and our <?= $s1E($s1Hours) ?> live hours go straight at what actually shows up. So you close the highest-yield gaps fast and walk in confident.</div>
               </div>
               <div style="border:1px solid var(--uw-border);border-radius:var(--r-md);background:var(--uw-surface);overflow:hidden">
                 <button type="button" class="cc-faq-btn ccx-h4" style="all:unset;box-sizing:border-box;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 20px;cursor:pointer">
@@ -939,7 +965,7 @@ $s1Plan = uwcc_day_subjects('step1');
                   <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Does this cover nutrition topics?</span>
                   <span class="cc-faq-sign" style="flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--uw-blue-500);width:22px;text-align:center;margin-top:1px">+</span>
                 </button>
-                <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">Yes. Nutrition has its own dedicated section, taught on Day 2 alongside biochemistry. The current Step 1 tests nutrition more than older resources expect, so we give it focused time instead of a few slides.</div>
+                <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">Yes. Nutrition has its own dedicated section, taught on Day <?= (int) $s1NutritionDay ?> alongside biochemistry. The current Step 1 tests nutrition more than older resources expect, so we give it focused time instead of a few slides.</div>
               </div>
           </div>
         </div>
@@ -1047,7 +1073,7 @@ $s1Plan = uwcc_day_subjects('step1');
     <div style="position:relative;z-index:1;max-width:760px;margin:0 auto;text-align:center">
       <p style="font-family:var(--font-display);font-weight:400;font-size:clamp(22px,2.7vw,32px);line-height:1.4;letter-spacing:-0.015em;margin:0">The new Step 1 format is already live. Every week spent on old prep is a week training for an exam that <span style="font-style:italic;color:var(--uw-blue-100)">no longer exists.</span> The sooner you align to the current blueprint, the more of your study time actually counts.</p>
       <div style="display:flex;justify-content:center;margin-top:clamp(28px,3.5vw,40px)">
-        <a href="#offer"><span class="btn btn--primary btn--xl">Enroll Now</span></a>
+        <a href="#offer"><span class="btn btn--primary btn--xl"><?= $s1Cta ?></span></a>
       </div>
     </div>
   </section>
@@ -1095,7 +1121,7 @@ $s1Plan = uwcc_day_subjects('step1');
     <div style="max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
       <div style="display:flex;flex-direction:column;gap:12px">
         <img src="/assets/usmle-design-system/assets/Logo-Horizontal-Dark.svg" alt="USMLE Wise" style="height:30px">
-        <span style="font-size:12.5px;max-width:40ch;line-height:1.5">USMLE Step 1 Ultra High-Yield Live Crash Course: 10 days, 70 hours, zero fluff.</span>
+        <span style="font-size:12.5px;max-width:40ch;line-height:1.5">USMLE Step 1 Ultra High-Yield Live Crash Course: <?= $s1Days ?> days, <?= $s1E($s1Hours) ?> hours, zero fluff.</span>
       </div>
       <div style="font-size:12px;color:rgba(255,255,255,.5)">© 2026 USMLE Wise. All rights reserved.</div>
     </div>
