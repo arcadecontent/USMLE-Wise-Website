@@ -138,7 +138,7 @@ function uwcc_parse_mastery(string $json, ?bool &$valid = null): array
         if (!is_string($c['status'] ?? null) || !isset($c['days']) || !is_array($c['days']) || !$c['days']) continue;
         try {
             $zone = new DateTimeZone(is_string($c['timeZone'] ?? null) && $c['timeZone'] !== '' ? $c['timeZone'] : UWCC_TZ);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $zone = new DateTimeZone(UWCC_TZ);
         }
         $days = [];
@@ -153,9 +153,15 @@ function uwcc_parse_mastery(string $json, ?bool &$valid = null): array
                 $subjects[] = [trim($s['name']), (float) $s['hours']];
             }
             // The class day's calendar date where the cohort was entered, for the late-joining cut-off.
-            $date = is_string($d['date'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d['date']) ? $d['date'] : $start->setTimezone($zone)->format('Y-m-d');
-            $days[] = ['start' => $start, 'end' => $end, 'step3Only' => !empty($d['step3Only']), 'subjects' => $subjects,
-                       'closes' => (new DateTimeImmutable($date . ' 23:59', $zone))->setTimezone(new DateTimeZone(UWCC_TZ))];
+            // A date that is present but not a real calendar date makes the whole cohort unusable.
+            if (isset($d['date']) && !uwcc_real_date($d['date'])) continue 2;
+            $date = isset($d['date']) ? $d['date'] : $start->setTimezone($zone)->format('Y-m-d');
+            try {
+                $closes = (new DateTimeImmutable($date . ' 23:59', $zone))->setTimezone(new DateTimeZone(UWCC_TZ));
+            } catch (Throwable $e) {
+                continue 2;
+            }
+            $days[] = ['start' => $start, 'end' => $end, 'step3Only' => !empty($d['step3Only']), 'subjects' => $subjects, 'closes' => $closes];
         }
         usort($days, static fn($a, $b) => $a['start'] <=> $b['start']);
         $out[] = ['step' => $c['step'], 'status' => $c['status'], 'label' => (string) ($c['label'] ?? ''),
@@ -168,12 +174,20 @@ function uwcc_parse_mastery(string $json, ?bool &$valid = null): array
 /** An ISO UTC string as a New York DateTimeImmutable, or null when it is not one. */
 function uwcc_utc($iso): ?DateTimeImmutable
 {
-    if (!is_string($iso) || !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/', $iso)) return null;
+    if (!is_string($iso) || !preg_match('/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(\.\d+)?)?(Z|[+-](\d{2}):(\d{2}))$/', $iso, $m)) return null;
+    // Only real dates and times: PHP would otherwise roll "2026-02-30" over to March 2.
+    if (!uwcc_real_date($m[1]) || $m[2] > 23 || $m[3] > 59 || ($m[4] ?? '') > 59 || ($m[7] ?? '') > 14 || ($m[8] ?? '') > 59) return null;
     try {
         return (new DateTimeImmutable($iso))->setTimezone(new DateTimeZone(UWCC_TZ));
-    } catch (Exception $e) {
+    } catch (Throwable $e) {
         return null;
     }
+}
+
+/** True for a 'YYYY-MM-DD' string that is a real calendar date. */
+function uwcc_real_date($ymd): bool
+{
+    return is_string($ymd) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $ymd, $m) === 1 && checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
 }
 
 /**

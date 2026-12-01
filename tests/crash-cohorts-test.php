@@ -291,6 +291,35 @@ check('Karachi 5:00 PM shows as 7:00 AM Eastern', ($r['startTime'] ?? null) === 
 $r = scenario($root, $k, $summary('step1', '2027-02-10 14:30'));
 check('after 11:59 PM Karachi on the last day it is no longer on sale', ($r['state'] ?? null) === 'none', $r['state'] ?? null);
 
+echo "Impossible dates in the feed drop that cohort, never the page:\n";
+$badDate = feed_cohort('baddate', 'step1', 'Bad date', '2027-01-02', 10, '07:00', '14:00', 'America/New_York', 'upcoming', $s1Subjects);
+$badDate['days'][9]['date'] = '2026-13-45';
+$rollover = feed_cohort('rollover', 'step1', 'Rollover', '2027-01-03', 10, '07:00', '14:00', 'America/New_York', 'upcoming', $s1Subjects);
+$rollover['days'][0]['startUtc'] = '2026-02-30T12:00:00.000Z';
+$badHour = feed_cohort('badhour', 'step1', 'Bad hour', '2027-01-04', 10, '07:00', '14:00', 'America/New_York', 'upcoming', $s1Subjects);
+$badHour['days'][0]['startUtc'] = '2027-01-04T25:00:00.000Z';
+$garbage = feed_cohort('garbage', 'step23', 'Garbage', '2027-01-05', 9, '07:00', '15:00', 'America/New_York', 'upcoming', $s23Subjects, true);
+$garbage['days'][3]['endUtc'] = 'not-a-dateT99:99Z';
+$badZone = feed_cohort('badzone', 'step23', 'Bad zone', '2027-01-06', 9, '07:00', '15:00', 'America/New_York', 'upcoming', $s23Subjects, true);
+$badZone['timeZone'] = 'Mars/Olympus_Mons';
+$badZone['days'][0]['date'] = '2027-02-29';
+$good = feed_cohort('goodjan', 'step1', 'January 2027', '2027-01-12', 10, '07:00', '14:00', 'America/New_York', 'upcoming', $s1Subjects);
+file_put_contents("$tmp/baddates.json", json_encode(['generatedAt' => 'x', 'cohorts' => [$badDate, $rollover, $badHour, $garbage, $badZone, $good]]));
+$bd = ['UWCC_MASTERY_JSON' => "$tmp/baddates.json"];
+$r = scenario($root, $bd, 'return array_map(fn($c) => $c["courseId"], uwcc_mastery_cohorts());');
+check('only the good cohort survives (2026-13-45, Feb 30, hour 25, garbage, Feb 29 2027 dropped)', $r === ['goodjan'], $r);
+$r = scenario($root, $bd, $summary('step1', '2027-01-01 10:00'));
+check('step 1 sells the good January cohort, no warnings', ($r['range'] ?? null) === 'Jan 12 to 21, 2027' && ($r['cohort']['course_id'] ?? null) === 'goodjan', $r['__error'] ?? $r['range'] ?? null);
+$r = scenario($root, $bd, $summary('step3', '2027-01-01 10:00'));
+check('step 3 (only bad cohorts): nothing on sale, no warnings', !isset($r['__error']) && ($r['state'] ?? null) === 'none', $r['__error'] ?? $r['state'] ?? null);
+file_put_contents("$tmp/onlybad.json", json_encode(['generatedAt' => 'x', 'cohorts' => [$badDate]]));
+$r = scenario($root, ['UWCC_MASTERY_JSON' => "$tmp/onlybad.json"], 'return ["list" => uwcc_mastery_cohorts(), "state" => uwcc_live_cohort("step1")["state"]];');
+check('a feed of only a 2026-13-45 cohort gives [] and state none', ($r['list'] ?? null) === [] && ($r['state'] ?? null) === 'none', $r);
+foreach (array_keys($pages) as $page) {
+    [$html, $err] = render_page($root, $page, $bd + ['UWCC_NOW' => '2027-01-01 10:00']);
+    check("$page renders with the bad-dates feed (no fatal, no warnings)", $err === null && strlen($html) > 1000, $err);
+}
+
 $rm = static function (string $dir) use (&$rm): void {
     foreach (glob("$dir/*") ?: [] as $f) is_dir($f) ? $rm($f) : unlink($f);
     rmdir($dir);
