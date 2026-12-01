@@ -12,7 +12,6 @@
   <div class="bft__panel">
     <div class="bft__head">
       <div>
-        <span class="bft__eyebrow">Christmas sale</span>
         <h2 id="bftTitle" class="bft__title">Book your 3 sessions</h2>
       </div>
       <button type="button" class="bft__close" data-bft-close aria-label="Close">&times;</button>
@@ -81,8 +80,7 @@
   .bft__backdrop{position:absolute;inset:0;background:rgba(20,21,28,.55)}
   .bft__panel{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#14151c;border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(20,21,28,.3);font-family:var(--font-sans);text-align:left}
   .bft__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
-  .bft__eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#e32124}
-  .bft__title{font-family:var(--font-display);font-size:28px;line-height:1.15;margin:4px 0 0;color:#14151c;font-weight:400}
+  .bft__title{font-family:var(--font-display);font-size:28px;line-height:1.15;margin:0;color:#14151c;font-weight:400}
   .bft__close{border:0;background:#f5f5f7;color:#14151c;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}
   .bft__summary{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f5f5f7;border-radius:10px;padding:12px 14px;margin-bottom:12px}
   .bft__summary strong{display:block;font-size:15px;color:#14151c}

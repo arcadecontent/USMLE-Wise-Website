@@ -104,18 +104,15 @@ $months = ['January','February','March','April','May','June','July','August','Se
       </div>
       <ol class="bfp-sessions">
         <li>
-          <span class="bfp-sessions__n">Session 1</span>
-          <h3 class="bfp-sessions__title">Baseline</h3>
+          <h3 class="bfp-sessions__title"><span class="bfp-sessions__n" aria-hidden="true">1</span><span class="bfp-sr">Session 1: </span>Baseline</h3>
           <p>Where you stand, from your latest practice questions and scores.</p>
         </li>
         <li>
-          <span class="bfp-sessions__n">Session 2</span>
-          <h3 class="bfp-sessions__title">Plan</h3>
+          <h3 class="bfp-sessions__title"><span class="bfp-sessions__n" aria-hidden="true">2</span><span class="bfp-sr">Session 2: </span>Plan</h3>
           <p>A study plan built around your exam date and weak areas.</p>
         </li>
         <li>
-          <span class="bfp-sessions__n">Session 3</span>
-          <h3 class="bfp-sessions__title">Progress check</h3>
+          <h3 class="bfp-sessions__title"><span class="bfp-sessions__n" aria-hidden="true">3</span><span class="bfp-sr">Session 3: </span>Progress check</h3>
           <p>What improved and what to do next.</p>
         </li>
       </ol>
@@ -199,6 +196,7 @@ $months = ['January','February','March','April','May','June','July','August','Se
 
   <!-- Intake form -->
   <section class="bfp-sec bfp-start" id="bft-start" aria-labelledby="bfp-start-title">
+    <svg class="bfp-drift bfp-drift--top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34c120-22 240-26 360-12s210 30 330 22 240-36 370-34 250 26 380 18v32H0Z"/></svg>
     <div class="bfp-wrap bfp-start__grid">
       <div class="bfp-start__intro">
         <h2 class="bfp-h2" id="bfp-start-title">Reserve your seat</h2>

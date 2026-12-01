@@ -72,12 +72,11 @@
   }
 
   /* ---------- Snowfall ----------
-     Only on the dark night-sky hero (white flakes on white sections looked like
-     specks). The canvas sits inside .bfp-hero, behind its content, never catching
-     clicks. Off for prefers-reduced-motion; paused when the hero is off screen or
+     Only on the dark night-sky sections, the hero and the booking section (white
+     flakes on white sections looked like specks). Each canvas sits inside its
+     section, behind the content, never catching clicks. Off for prefers-reduced-motion; paused when the hero is off screen or
      the tab is hidden. */
-  function startSnow() {
-    var hero = document.querySelector('.bfp-hero');
+  function startSnow(hero) {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var raf = window.requestAnimationFrame;
     if (!hero || reduce || !raf) return;
@@ -268,6 +267,6 @@
 
   tickCountdown();
   setInterval(tickCountdown, 30000);
-  startSnow();
+  each('.bfp-hero, .bfp-start', startSnow);
   fetchQuote();
 })();
