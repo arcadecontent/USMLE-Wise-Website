@@ -1,11 +1,12 @@
 <?php
 // Dates, countdown and enroll buttons come from data/crash-course-cohorts.php.
 require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+uwcc_cache_lifetime(); // dates change with the clock; see data/crash-course-cohorts.php
 $cohort = uwcc_live_cohort('step2');
 $isOpen = $cohort['state'] === 'open';
 $h = static fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 $pageTitle = "Step 2 Live Crash Course | USMLE Wise";
-$pageDescription = "A {$cohort['days']}-day, {$cohort['hours']}-hour live Step 2 crash course on Zoom" . ($isOpen ? ", {$cohort['range']}" : "") . ", taught by a team of 270+ Step 2 scorers. Finish the course, and if you don't pass, get your money back.";
+$pageDescription = "A {$cohort['days']}-day, " . uwcc_hours_text($cohort['hours']) . "-hour live Step 2 crash course on Zoom" . ($isOpen ? ", {$cohort['range']}" : "") . ", taught by a team of 270+ Step 2 scorers. Finish the course, and if you don't pass, get your money back.";
 $canonical = "https://usmlewise.com/step-2-live-crash-course";
 $bodyClass = "msp";
 $preloadImage = "/assets/step-2-crash-course-enrollment/step-2-live-crash-course-hero.jpg";
@@ -29,7 +30,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   <div class="msp-wrap msp-hero__grid">
     <div class="msp-hero__copy reveal">
       <h1 id="heroTitle" class="msp-h1">Pass Step&nbsp;2 in just <em><?= (int) $cohort['days'] ?> live days</em>.</h1>
-      <p class="msp-lede"><?= (int) $cohort['hours'] ?> hours of live, high-yield instruction on Zoom<?= $isOpen ? ', ' . $h($cohort['range']) : '' ?>, from a team of 270+ Step&nbsp;2 scorers. Ask questions in real time. Finish the course, and if you don't pass, you get your money back.</p>
+      <p class="msp-lede"><?= $h(uwcc_hours_text($cohort['hours'])) ?> hours of live, high-yield instruction on Zoom<?= $isOpen ? ', ' . $h($cohort['range']) : '' ?>, from a team of 270+ Step&nbsp;2 scorers. Ask questions in real time. Finish the course, and if you don't pass, you get your money back.</p>
       <?php $ccCohort = $cohort; $ccVariant = 'hero'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/cohort-countdown.php'; ?>
       <div class="msp-cta-row">
         <?php if ($isOpen): ?>
@@ -96,7 +97,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <div class="pg-feat-grid">
       <div class="pg-feat reveal">
         <div class="pg-feat__icon"><i data-lucide="clock" width="20" height="20"></i></div>
-        <p class="pg-feat__title"><?= (int) $cohort['days'] ?> live days. <?= (int) $cohort['hours'] ?> hours. Zero fluff.</p>
+        <p class="pg-feat__title"><?= (int) $cohort['days'] ?> live days. <?= $h(uwcc_hours_text($cohort['hours'])) ?> hours. Zero fluff.</p>
         <p class="pg-feat__body">Every session targets exactly what the NBME tests most. If it's not high-yield, it's not in.</p>
       </div>
       <div class="pg-feat reveal">
@@ -133,11 +134,14 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   <div class="msp-wrap">
     <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
       <span class="msp-eyebrow" style="justify-content:center">Curriculum</span>
-      <h2 id="curriculumTitle" class="msp-h2" style="margin-inline:auto;max-width:26ch"><?= (int) $cohort['days'] ?> days, <?= (int) $cohort['session_hours'] ?> hours daily. All 17 Step&nbsp;2 subjects covered.</h2>
+      <h2 id="curriculumTitle" class="msp-h2" style="margin-inline:auto;max-width:26ch"><?= (int) $cohort['days'] ?> days, <?= $h(uwcc_hours_text($cohort['session_hours'])) ?> hours daily. All 17 Step&nbsp;2 subjects covered.</h2>
       <p class="msp-sub" style="margin-inline:auto"><?= $cohort['start'] ? $h($cohort['start']->format('l, M j')) . ' through ' . $h($cohort['lastDay']->format('l, M j, Y')) . '. ' : '' ?>Every session is recorded, with lifetime access.</p>
     </div>
     <?php
-    // Topics and hours per day. The dates come from data/crash-course-cohorts.php.
+    // Topics and hours per day come from the cohort on sale in Mastery
+    // (data/crash-course-cohorts.php). The list below is only shown when Mastery
+    // has no cohort on sale.
+    $s2_plan = uwcc_day_subjects('step2');
     $s2_days = [
       [['Pediatrics', '2.5'], ['Gastrointestinal', '5.5']],
       [['General Surgery', '6'], ['Screening & Vaccination', '1.5']],
@@ -150,12 +154,17 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     ];
     ?>
     <div class="msp-services__grid s1-curric s1-curric--list">
-      <?php foreach ($s2_days as $i => $topics): $dayHours = array_sum(array_column($topics, 1)); ?>
+      <?php if ($s2_plan): foreach ($s2_plan as $day): ?>
+      <div class="msp-svc reveal">
+        <span class="msp-svc__no"><?= str_pad((string) $day['n'], 2, '0', STR_PAD_LEFT) ?></span>
+        <div><h3><?= $h(uwcc_subject_day_label($cohort, $day)) ?></h3><p style="margin-bottom:8px"><?= $h(uwcc_hours_text($day['hours'])) ?> hours of live instruction.</p><div><?php foreach ($day['subjects'] as [$name, $hrs]): ?><span class="crs-tag"><?= $h($name) ?> &middot; <?= $h(uwcc_hours_text($hrs)) ?>h</span><?php endforeach; ?></div></div>
+      </div>
+      <?php endforeach; else: foreach ($s2_days as $i => $topics): $dayHours = array_sum(array_column($topics, 1)); ?>
       <div class="msp-svc reveal">
         <span class="msp-svc__no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
         <div><h3><?= $h(uwcc_day_label($cohort, $i)) ?></h3><p style="margin-bottom:8px"><?= $h($dayHours) ?> hours of live instruction.</p><div><?php foreach ($topics as [$name, $hrs]): ?><span class="crs-tag"><?= $h($name) ?> &middot; <?= $h($hrs) ?>h</span><?php endforeach; ?></div></div>
       </div>
-      <?php endforeach; ?>
+      <?php endforeach; endif; ?>
     </div>
 
     <div class="s1-sched reveal">
@@ -216,7 +225,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <?php
       $s2_compare_rows = [
         ['2026 alignment', 'Rebuilt line by line for the 2026 syllabus, including the shift toward longer chart-style stems and ethics items', 'Often reuses older decks with partial updates'],
-        ['Focus', (int) $cohort['hours'] . ' live hours, zero fluff, only what the NBME repeatedly tests', 'Broad sweep, mixed yield, time dilution'],
+        ['Focus', $h(uwcc_hours_text($cohort['hours'])) . ' live hours, zero fluff, only what the NBME repeatedly tests', 'Broad sweep, mixed yield, time dilution'],
         ['Teaching engine', 'Question-powered: NBME-style vignettes train knowledge and test-taking together', 'Lecture-heavy, QBank left for homework'],
         ['Session notes', 'Practice questions that explain why each option is right or wrong, flowcharts for next-best-step decisions, and cheat sheets that turn exam clues into a diagnosis', 'Slides or a transcript of the class'],
         ['Instructors', '270+ Step 2 scorers who reverse-engineered the patterns', 'Limited experience and credentials'],
@@ -254,7 +263,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="s1-offer__list">
         <div class="s1-offer__item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="s1-offer__item-name"><?= (int) $cohort['days'] ?> days of live teaching, <?= (int) $cohort['hours'] ?> hours, covering every high-yield topic on the 2026 Step 2 syllabus</span>
+          <span class="s1-offer__item-name"><?= (int) $cohort['days'] ?> days of live teaching, <?= $h(uwcc_hours_text($cohort['hours'])) ?> hours, covering every high-yield topic on the 2026 Step 2 syllabus</span>
         </div>
         <div class="s1-offer__item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>

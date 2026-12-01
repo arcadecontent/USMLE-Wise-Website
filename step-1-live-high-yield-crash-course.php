@@ -1,11 +1,14 @@
 <?php
 // Dates, countdown and enroll buttons come from data/crash-course-cohorts.php.
 require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+uwcc_cache_lifetime(); // dates change with the clock; see data/crash-course-cohorts.php
 $cohort = uwcc_live_cohort('step1');
 $isOpen = $cohort['state'] === 'open';
+// Buy forms sell the Step 1 cohort on sale in Mastery (the first cohort's id when there is none).
+$s1CourseId = uwcc_checkout_course_id('step1', 'cdbu1brx0peuyo75xzpwjcota');
 $h = static fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 $pageTitle = "Step 1 Live Crash Course | USMLE Wise";
-$pageDescription = "A {$cohort['days']}-day, {$cohort['hours']}-hour live Step 1 crash course on Zoom" . ($isOpen ? ", {$cohort['range']}" : "") . ", taught by a team of 270+ Step 2 scorers. Finish the course, and if you don't pass, get your money back.";
+$pageDescription = "A {$cohort['days']}-day, " . uwcc_hours_text($cohort['hours']) . "-hour live Step 1 crash course on Zoom" . ($isOpen ? ", {$cohort['range']}" : "") . ", taught by a team of 270+ Step 2 scorers. Finish the course, and if you don't pass, get your money back.";
 $canonical = "https://usmlewise.com/step-1-live-high-yield-crash-course";
 $bodyClass = "msp";
 $preloadImage = "/assets/step1-crash-course/step1-live-crash-course-image.jpg";
@@ -27,12 +30,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   <div class="msp-wrap msp-hero__grid">
     <div class="msp-hero__copy reveal">
       <h1 id="heroTitle" class="msp-h1">Pass Step&nbsp;1 in just <em><?= (int) $cohort['days'] ?> live days</em>.</h1>
-      <p class="msp-lede"><?= (int) $cohort['hours'] ?> hours of live, high-yield instruction on Zoom<?= $isOpen ? ', ' . $h($cohort['range']) : '' ?>, from a team of 270+ Step&nbsp;2 scorers. Ask questions in real time. Finish the course, and if you don't pass, you get your money back.</p>
+      <p class="msp-lede"><?= $h(uwcc_hours_text($cohort['hours'])) ?> hours of live, high-yield instruction on Zoom<?= $isOpen ? ', ' . $h($cohort['range']) : '' ?>, from a team of 270+ Step&nbsp;2 scorers. Ask questions in real time. Finish the course, and if you don't pass, you get your money back.</p>
       <?php $ccCohort = $cohort; $ccVariant = 'hero'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/cohort-countdown.php'; ?>
       <div class="msp-cta-row">
         <?php if ($isOpen): ?>
-        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank">
-          <input type="hidden" name="courseId" value="cdbu1brx0peuyo75xzpwjcota">
+        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" data-cp-product="step1-live">
+          <input type="hidden" name="courseId" value="<?= $h($s1CourseId) ?>">
           <button type="submit" class="cc-checkout-btn"><span class="btn btn--primary btn--xl">Enroll Now</span></button>
         </form>
         <a class="btn btn--outline btn--xl" href="#curriculum">See the Curriculum</a>
@@ -94,7 +97,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <div class="pg-feat-grid">
       <div class="pg-feat reveal">
         <div class="pg-feat__icon"><i data-lucide="clock" width="20" height="20"></i></div>
-        <p class="pg-feat__title"><?= (int) $cohort['days'] ?> live days. <?= (int) $cohort['hours'] ?> hours. Zero fluff.</p>
+        <p class="pg-feat__title"><?= (int) $cohort['days'] ?> live days. <?= $h(uwcc_hours_text($cohort['hours'])) ?> hours. Zero fluff.</p>
         <p class="pg-feat__body">Every session targets exactly what the USMLE tests most. If it's not high-yield, it's not in.</p>
       </div>
       <div class="pg-feat reveal">
@@ -131,11 +134,14 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   <div class="msp-wrap">
     <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
       <span class="msp-eyebrow" style="justify-content:center">Curriculum</span>
-      <h2 id="curriculumTitle" class="msp-h2" style="margin-inline:auto;max-width:26ch"><?= (int) $cohort['days'] ?> days, <?= (int) $cohort['hours'] ?> live hours, all 21 Step&nbsp;1 subjects.</h2>
+      <h2 id="curriculumTitle" class="msp-h2" style="margin-inline:auto;max-width:26ch"><?= (int) $cohort['days'] ?> days, <?= $h(uwcc_hours_text($cohort['hours'])) ?> live hours, all 21 Step&nbsp;1 subjects.</h2>
       <p class="msp-sub" style="margin-inline:auto"><?= $cohort['start'] ? $h($cohort['start']->format('l, M j')) . ' through ' . $h($cohort['lastDay']->format('l, M j, Y')) . '. ' : '' ?>Every session is recorded, with lifetime access.</p>
     </div>
     <?php
-    // Hours and topics per day. The dates come from data/crash-course-cohorts.php.
+    // Hours and topics per day come from the cohort on sale in Mastery
+    // (data/crash-course-cohorts.php). The list below is only shown when Mastery
+    // has no cohort on sale.
+    $s1_plan = uwcc_day_subjects('step1');
     $s1_days = [
       ['9.5', ['General Pathology', 'General Pharmacology', 'Cardiovascular']],
       ['10',  ['Biostatistics & Epidemiology', 'Respiratory', 'Renal']],
@@ -147,12 +153,17 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     ];
     ?>
     <div class="msp-services__grid s1-curric s1-curric--list">
-      <?php foreach ($s1_days as $i => [$hrs, $topics]): ?>
+      <?php if ($s1_plan): foreach ($s1_plan as $day): ?>
+      <div class="msp-svc reveal">
+        <span class="msp-svc__no"><?= str_pad((string) $day['n'], 2, '0', STR_PAD_LEFT) ?></span>
+        <div><h3><?= $h(uwcc_subject_day_label($cohort, $day)) ?></h3><p style="margin-bottom:8px"><?= $h(uwcc_hours_text($day['hours'])) ?> hours of live instruction.</p><div><?php foreach ($day['subjects'] as [$t]): ?><span class="crs-tag"><?= $h($t) ?></span><?php endforeach; ?></div></div>
+      </div>
+      <?php endforeach; else: foreach ($s1_days as $i => [$hrs, $topics]): ?>
       <div class="msp-svc reveal">
         <span class="msp-svc__no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
         <div><h3><?= $h(uwcc_day_label($cohort, $i)) ?></h3><p style="margin-bottom:8px"><?= $h($hrs) ?> hours of live instruction.</p><div><?php foreach ($topics as $t): ?><span class="crs-tag"><?= $h($t) ?></span><?php endforeach; ?></div></div>
       </div>
-      <?php endforeach; ?>
+      <?php endforeach; endif; ?>
     </div>
 
     <div class="s1-sched reveal">
@@ -250,7 +261,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="s1-offer__list">
         <div class="s1-offer__item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="s1-offer__item-name">The <?= (int) $cohort['days'] ?>-day, <?= (int) $cohort['hours'] ?>-hour live Step 1 crash course on Zoom</span>
+          <span class="s1-offer__item-name">The <?= (int) $cohort['days'] ?>-day, <?= $h(uwcc_hours_text($cohort['hours'])) ?>-hour live Step 1 crash course on Zoom</span>
         </div>
         <div class="s1-offer__item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -274,8 +285,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <p class="s1-offer__price-note">Today's price &middot; $1,397 of value included</p>
         <?php if ($isOpen): ?>
         <?php $ccVariant = 'line'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/cohort-countdown.php'; ?>
-        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank">
-          <input type="hidden" name="courseId" value="cdbu1brx0peuyo75xzpwjcota">
+        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" data-cp-product="step1-live">
+          <input type="hidden" name="courseId" value="<?= $h($s1CourseId) ?>">
           <button type="submit" class="cc-checkout-btn"><span class="btn btn--primary btn--xl" style="width:100%">Enroll Now</span></button>
         </form>
         <?php else: $ccVariant = 'block'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/cohort-cta.php'; endif; ?>
@@ -437,8 +448,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <?php if ($isOpen): $ccVariant = 'line'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/cohort-countdown.php'; endif; ?>
       <div class="msp-cta-row">
         <?php if ($isOpen): ?>
-        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank">
-          <input type="hidden" name="courseId" value="cdbu1brx0peuyo75xzpwjcota">
+        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" data-cp-product="step1-live">
+          <input type="hidden" name="courseId" value="<?= $h($s1CourseId) ?>">
           <button type="submit" class="cc-checkout-btn"><span class="btn btn--primary btn--xl">Enroll Now</span></button>
         </form>
         <a class="btn btn--outline btn--xl" href="https://wa.me/19192015700?text=I%20am%20interested%20in%20the%20step%201%20live%20crash%20course" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>

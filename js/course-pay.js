@@ -433,10 +433,12 @@
   var FORM_PRODUCT = { cmtb3d8b90n2oqyu2t9a69zlc: 'step2-live', cdbu1brx0peuyo75xzpwjcota: 'step1-live' };
   // Step 3 pages link to this Stripe payment link; clicks open the popup instead.
   var STEP3_LINK = 'buy.stripe.com/eVq9AUe5sfTDbx6604es03c';
+  // A form can also name its product with data-cp-product: Step 1 forms post the
+  // id of the cohort on sale (data/crash-course-cohorts.php), which changes each launch.
   function courseOf(f) {
     if (!f || !/\/api\/checkout\/single-course/.test(f.getAttribute('action') || '')) return null;
     var input = f.querySelector('input[name="courseId"]');
-    var id = input ? (FORM_PRODUCT[input.value] || input.value) : '';
+    var id = f.getAttribute('data-cp-product') || (input ? (FORM_PRODUCT[input.value] || input.value) : '');
     return Object.prototype.hasOwnProperty.call(COURSES, id) ? id : null;
   }
   document.addEventListener('click', function (e) {

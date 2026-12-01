@@ -1,0 +1,669 @@
+{
+    "generatedAt": "2026-12-01T15:00:00.000Z",
+    "cohorts": [
+        {
+            "courseId": "cdbu1brx0peuyo75xzpwjcota",
+            "step": "step1",
+            "label": "November 2026",
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-07",
+            "timeZone": "America/New_York",
+            "dailyStart": "07:00",
+            "dailyEnd": "17:00",
+            "status": "finished",
+            "firstStartUtc": "2026-11-01T12:00:00.000Z",
+            "finishesAtUtc": "2026-11-08T04:59:59.999Z",
+            "price": 49900,
+            "checkoutProduct": "step1-live",
+            "days": [
+                {
+                    "n": 1,
+                    "date": "2026-11-01",
+                    "startUtc": "2026-11-01T12:00:00.000Z",
+                    "endUtc": "2026-11-01T22:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 10
+                        }
+                    ]
+                },
+                {
+                    "n": 2,
+                    "date": "2026-11-02",
+                    "startUtc": "2026-11-02T12:00:00.000Z",
+                    "endUtc": "2026-11-02T22:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 10
+                        }
+                    ]
+                },
+                {
+                    "n": 3,
+                    "date": "2026-11-03",
+                    "startUtc": "2026-11-03T12:00:00.000Z",
+                    "endUtc": "2026-11-03T22:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 10
+                        }
+                    ]
+                },
+                {
+                    "n": 4,
+                    "date": "2026-11-04",
+                    "startUtc": "2026-11-04T12:00:00.000Z",
+                    "endUtc": "2026-11-04T22:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 10
+                        }
+                    ]
+                },
+                {
+                    "n": 5,
+                    "date": "2026-11-05",
+                    "startUtc": "2026-11-05T12:00:00.000Z",
+                    "endUtc": "2026-11-05T22:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 10
+                        }
+                    ]
+                },
+                {
+                    "n": 6,
+                    "date": "2026-11-06",
+                    "startUtc": "2026-11-06T12:00:00.000Z",
+                    "endUtc": "2026-11-06T22:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 10
+                        }
+                    ]
+                },
+                {
+                    "n": 7,
+                    "date": "2026-11-07",
+                    "startUtc": "2026-11-07T12:00:00.000Z",
+                    "endUtc": "2026-11-07T22:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 10
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "courseId": "usmlewisestep23cohort202611",
+            "step": "step23",
+            "label": "November 2026",
+            "startDate": "2026-11-24",
+            "endDate": "2026-12-02",
+            "timeZone": "America/New_York",
+            "dailyStart": "07:00",
+            "dailyEnd": "15:00",
+            "status": "running",
+            "firstStartUtc": "2026-11-24T12:00:00.000Z",
+            "finishesAtUtc": "2026-12-03T04:59:59.999Z",
+            "price": 49900,
+            "checkoutProduct": "step23-live",
+            "days": [
+                {
+                    "n": 1,
+                    "date": "2026-11-24",
+                    "startUtc": "2026-11-24T12:00:00.000Z",
+                    "endUtc": "2026-11-24T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Pediatrics",
+                            "hours": 2.5
+                        },
+                        {
+                            "name": "Gastrointestinal",
+                            "hours": 5.5
+                        }
+                    ]
+                },
+                {
+                    "n": 2,
+                    "date": "2026-11-25",
+                    "startUtc": "2026-11-25T12:00:00.000Z",
+                    "endUtc": "2026-11-25T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General surgery",
+                            "hours": 6
+                        },
+                        {
+                            "name": "Screening and vaccination",
+                            "hours": 1.5
+                        }
+                    ]
+                },
+                {
+                    "n": 3,
+                    "date": "2026-11-26",
+                    "startUtc": "2026-11-26T12:00:00.000Z",
+                    "endUtc": "2026-11-26T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Obstetrics and gynecology",
+                            "hours": 5.5
+                        },
+                        {
+                            "name": "Dermatology",
+                            "hours": 2.5
+                        }
+                    ]
+                },
+                {
+                    "n": 4,
+                    "date": "2026-11-27",
+                    "startUtc": "2026-11-27T12:00:00.000Z",
+                    "endUtc": "2026-11-27T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Neurology",
+                            "hours": 5
+                        },
+                        {
+                            "name": "Musculoskeletal",
+                            "hours": 3
+                        }
+                    ]
+                },
+                {
+                    "n": 5,
+                    "date": "2026-11-28",
+                    "startUtc": "2026-11-28T12:00:00.000Z",
+                    "endUtc": "2026-11-28T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Cardiovascular",
+                            "hours": 4
+                        },
+                        {
+                            "name": "Hematology and oncology",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 6,
+                    "date": "2026-11-29",
+                    "startUtc": "2026-11-29T12:00:00.000Z",
+                    "endUtc": "2026-11-29T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Renal",
+                            "hours": 4
+                        },
+                        {
+                            "name": "Endocrine",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 7,
+                    "date": "2026-11-30",
+                    "startUtc": "2026-11-30T12:00:00.000Z",
+                    "endUtc": "2026-11-30T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Respiratory",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Psychiatry",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 8,
+                    "date": "2026-12-01",
+                    "startUtc": "2026-12-01T12:00:00.000Z",
+                    "endUtc": "2026-12-01T20:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Ethics",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Biostatistics",
+                            "hours": 2
+                        },
+                        {
+                            "name": "Nutrition",
+                            "hours": 2
+                        }
+                    ]
+                },
+                {
+                    "n": 9,
+                    "date": "2026-12-02",
+                    "startUtc": "2026-12-02T12:00:00.000Z",
+                    "endUtc": "2026-12-02T20:00:00.000Z",
+                    "step3Only": true,
+                    "subjects": [
+                        {
+                            "name": "Step 3 CCS cases",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Step 3 exclusive",
+                            "hours": 4
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "courseId": "usmlewisestep1cohort202612",
+            "step": "step1",
+            "label": "December 2026",
+            "startDate": "2026-12-08",
+            "endDate": "2026-12-17",
+            "timeZone": "America/New_York",
+            "dailyStart": "07:00",
+            "dailyEnd": "14:00",
+            "status": "upcoming",
+            "firstStartUtc": "2026-12-08T12:00:00.000Z",
+            "finishesAtUtc": "2026-12-18T04:59:59.999Z",
+            "price": 49900,
+            "checkoutProduct": "step1-live",
+            "days": [
+                {
+                    "n": 1,
+                    "date": "2026-12-08",
+                    "startUtc": "2026-12-08T12:00:00.000Z",
+                    "endUtc": "2026-12-08T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Genetics, Cell & Molecular Biology",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Respiratory",
+                            "hours": 4
+                        }
+                    ]
+                },
+                {
+                    "n": 2,
+                    "date": "2026-12-09",
+                    "startUtc": "2026-12-09T12:00:00.000Z",
+                    "endUtc": "2026-12-09T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Biochemistry & Nutrition",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Renal",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 3,
+                    "date": "2026-12-10",
+                    "startUtc": "2026-12-10T12:00:00.000Z",
+                    "endUtc": "2026-12-10T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Endocrine",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Biostatistics & Epidemiology",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 4,
+                    "date": "2026-12-11",
+                    "startUtc": "2026-12-11T12:00:00.000Z",
+                    "endUtc": "2026-12-11T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Immunology",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Hematology & Oncology",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 5,
+                    "date": "2026-12-12",
+                    "startUtc": "2026-12-12T12:00:00.000Z",
+                    "endUtc": "2026-12-12T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Bacteriology",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Virology, Mycology & Parasitology",
+                            "hours": 2.5
+                        },
+                        {
+                            "name": "Infectious Disease Pharmacology",
+                            "hours": 1.5
+                        }
+                    ]
+                },
+                {
+                    "n": 6,
+                    "date": "2026-12-13",
+                    "startUtc": "2026-12-13T12:00:00.000Z",
+                    "endUtc": "2026-12-13T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Dermatology",
+                            "hours": 2
+                        },
+                        {
+                            "name": "Cardiovascular",
+                            "hours": 5
+                        }
+                    ]
+                },
+                {
+                    "n": 7,
+                    "date": "2026-12-14",
+                    "startUtc": "2026-12-14T12:00:00.000Z",
+                    "endUtc": "2026-12-14T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pharmacology",
+                            "hours": 2
+                        },
+                        {
+                            "name": "Neurology",
+                            "hours": 5
+                        }
+                    ]
+                },
+                {
+                    "n": 8,
+                    "date": "2026-12-15",
+                    "startUtc": "2026-12-15T12:00:00.000Z",
+                    "endUtc": "2026-12-15T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Gastrointestinal",
+                            "hours": 4
+                        }
+                    ]
+                },
+                {
+                    "n": 9,
+                    "date": "2026-12-16",
+                    "startUtc": "2026-12-16T12:00:00.000Z",
+                    "endUtc": "2026-12-16T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Psychiatry",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Reproductive",
+                            "hours": 4
+                        }
+                    ]
+                },
+                {
+                    "n": 10,
+                    "date": "2026-12-17",
+                    "startUtc": "2026-12-17T12:00:00.000Z",
+                    "endUtc": "2026-12-17T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Musculoskeletal",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Ethics & Communication",
+                            "hours": 3.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "courseId": "usmlewisestep1cohort202701",
+            "step": "step1",
+            "label": "January 2027",
+            "startDate": "2027-01-12",
+            "endDate": "2027-01-21",
+            "timeZone": "America/New_York",
+            "dailyStart": "07:00",
+            "dailyEnd": "14:00",
+            "status": "upcoming",
+            "firstStartUtc": "2027-01-12T12:00:00.000Z",
+            "finishesAtUtc": "2027-01-22T04:59:59.999Z",
+            "price": 49900,
+            "checkoutProduct": "step1-live",
+            "days": [
+                {
+                    "n": 1,
+                    "date": "2027-01-12",
+                    "startUtc": "2027-01-12T12:00:00.000Z",
+                    "endUtc": "2027-01-12T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Genetics, Cell & Molecular Biology",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Respiratory",
+                            "hours": 4
+                        }
+                    ]
+                },
+                {
+                    "n": 2,
+                    "date": "2027-01-13",
+                    "startUtc": "2027-01-13T12:00:00.000Z",
+                    "endUtc": "2027-01-13T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Biochemistry & Nutrition",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Renal",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 3,
+                    "date": "2027-01-14",
+                    "startUtc": "2027-01-14T12:00:00.000Z",
+                    "endUtc": "2027-01-14T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Endocrine",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Biostatistics & Epidemiology",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 4,
+                    "date": "2027-01-15",
+                    "startUtc": "2027-01-15T12:00:00.000Z",
+                    "endUtc": "2027-01-15T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Immunology",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Hematology & Oncology",
+                            "hours": 3.5
+                        }
+                    ]
+                },
+                {
+                    "n": 5,
+                    "date": "2027-01-16",
+                    "startUtc": "2027-01-16T12:00:00.000Z",
+                    "endUtc": "2027-01-16T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Bacteriology",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Virology, Mycology & Parasitology",
+                            "hours": 2.5
+                        },
+                        {
+                            "name": "Infectious Disease Pharmacology",
+                            "hours": 1.5
+                        }
+                    ]
+                },
+                {
+                    "n": 6,
+                    "date": "2027-01-17",
+                    "startUtc": "2027-01-17T12:00:00.000Z",
+                    "endUtc": "2027-01-17T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Dermatology",
+                            "hours": 2
+                        },
+                        {
+                            "name": "Cardiovascular",
+                            "hours": 5
+                        }
+                    ]
+                },
+                {
+                    "n": 7,
+                    "date": "2027-01-18",
+                    "startUtc": "2027-01-18T12:00:00.000Z",
+                    "endUtc": "2027-01-18T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pharmacology",
+                            "hours": 2
+                        },
+                        {
+                            "name": "Neurology",
+                            "hours": 5
+                        }
+                    ]
+                },
+                {
+                    "n": 8,
+                    "date": "2027-01-19",
+                    "startUtc": "2027-01-19T12:00:00.000Z",
+                    "endUtc": "2027-01-19T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "General Pathology",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Gastrointestinal",
+                            "hours": 4
+                        }
+                    ]
+                },
+                {
+                    "n": 9,
+                    "date": "2027-01-20",
+                    "startUtc": "2027-01-20T12:00:00.000Z",
+                    "endUtc": "2027-01-20T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Psychiatry",
+                            "hours": 3
+                        },
+                        {
+                            "name": "Reproductive",
+                            "hours": 4
+                        }
+                    ]
+                },
+                {
+                    "n": 10,
+                    "date": "2027-01-21",
+                    "startUtc": "2027-01-21T12:00:00.000Z",
+                    "endUtc": "2027-01-21T19:00:00.000Z",
+                    "step3Only": false,
+                    "subjects": [
+                        {
+                            "name": "Musculoskeletal",
+                            "hours": 3.5
+                        },
+                        {
+                            "name": "Ethics & Communication",
+                            "hours": 3.5
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
