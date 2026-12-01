@@ -72,41 +72,43 @@
   }
 
   /* ---------- Snowfall ----------
-     One fixed canvas behind the header, sticky bar and popup, never catching clicks.
-     Flakes are white with a faint blue-grey rim so they read on the dark hero and
-     on the light sections. Off for prefers-reduced-motion; paused in hidden tabs. */
+     Only on the dark night-sky hero (white flakes on white sections looked like
+     specks). The canvas sits inside .bfp-hero, behind its content, never catching
+     clicks. Off for prefers-reduced-motion; paused when the hero is off screen or
+     the tab is hidden. */
   function startSnow() {
+    var hero = document.querySelector('.bfp-hero');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var raf = window.requestAnimationFrame;
-    if (reduce || !raf) return;
+    if (!hero || reduce || !raf) return;
     var canvas = document.createElement('canvas');
     canvas.className = 'bfp-snow';
     canvas.setAttribute('aria-hidden', 'true');
     var ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
-    document.body.appendChild(canvas);
+    hero.insertBefore(canvas, hero.firstChild);
 
-    var w = 0, h = 0, flakes = [], running = true, last = 0;
+    var w = 0, h = 0, flakes = [], last = 0, onScreen = true, looping = false;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     function flake(anywhere) {
-      var r = 1 + Math.random() * 2.6;
+      var r = .9 + Math.random() * 2.4;
       return { x: Math.random() * w, y: anywhere ? Math.random() * h : -6, r: r,
-        vy: 18 + r * 14 + Math.random() * 12, sway: 8 + Math.random() * 18,
-        phase: Math.random() * 6.283, freq: .4 + Math.random() * .8, a: .55 + Math.random() * .4 };
+        vy: 16 + r * 13 + Math.random() * 10, sway: 8 + Math.random() * 18,
+        phase: Math.random() * 6.283, freq: .4 + Math.random() * .8, a: .45 + Math.random() * .5 };
     }
 
     function resize() {
-      w = window.innerWidth; h = window.innerHeight;
+      w = hero.clientWidth; h = hero.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var want = Math.round(Math.min(110, Math.max(36, w * h / 14000)));
+      var want = Math.round(Math.min(120, Math.max(40, w * h / 9000)));
       while (flakes.length < want) flakes.push(flake(true));
       flakes.length = want;
     }
 
     function frame(t) {
-      if (!running) return;
+      if (!onScreen || document.hidden) { looping = false; last = 0; return; }
       var dt = last ? Math.min((t - last) / 1000, .05) : 0;
       last = t;
       ctx.clearRect(0, 0, w, h);
@@ -115,27 +117,23 @@
         f.y += f.vy * dt;
         f.phase += f.freq * dt;
         if (f.y > h + 6) { flakes[i] = f = flake(false); }
-        var x = f.x + Math.sin(f.phase) * f.sway;
         ctx.beginPath();
-        ctx.arc(x, f.y, f.r + .8, 0, 6.283);
-        ctx.fillStyle = 'rgba(120, 138, 178, ' + (f.a * .22) + ')';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x, f.y, f.r, 0, 6.283);
+        ctx.arc(f.x + Math.sin(f.phase) * f.sway, f.y, f.r, 0, 6.283);
         ctx.fillStyle = 'rgba(255, 255, 255, ' + f.a + ')';
         ctx.fill();
       }
       raf(frame);
     }
 
+    function go() { if (!looping && onScreen && !document.hidden) { looping = true; raf(frame); } }
+
     resize();
     window.addEventListener('resize', resize);
-    document.addEventListener('visibilitychange', function () {
-      var hidden = document.hidden;
-      if (hidden) { running = false; }
-      else if (!running) { running = true; last = 0; raf(frame); }
-    });
-    raf(frame);
+    document.addEventListener('visibilitychange', go);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; go(); }).observe(hero);
+    }
+    go();
   }
 
   /* ---------- Seats and the on/off switch from Mastery ---------- */

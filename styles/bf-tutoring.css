@@ -275,7 +275,7 @@
 }
 
 /* ---------- Christmas theme (body.bfp--xmas) ----------
-   A winter-night hero with falling snow (canvas from js/bf-tutoring.js) and a snow
+   A winter-night hero with falling snow (canvas inside the hero, js/bf-tutoring.js) and a snow
    drift into the page; pine green replaces the blue accents, red stays the action
    colour and gold lights the price. Remove the class to get the plain look back. */
 .bfp--xmas {
@@ -286,9 +286,9 @@
   --x-night: #0f1233;
 }
 .bfp--xmas .bfp-top::after { height: 5px; background: repeating-linear-gradient(-45deg, var(--uw-red-500) 0 7px, #fff 7px 12px, var(--x-pine) 12px 19px, #fff 19px 24px); }
-.bfp-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 35; }
+.bfp-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
-/* Hero: winter night */
+/* Hero: winter night (the snow canvas lives here) */
 .bfp--xmas .bfp-hero {
   overflow: hidden;
   padding-bottom: clamp(72px, 11vw, 140px);
@@ -306,7 +306,7 @@
 .bfp--xmas .bfp-hero .bfp-facts li { color: #fff; }
 .bfp--xmas .bfp-hero .bfp-facts .bfp-ico { color: var(--x-gold); }
 .bfp--xmas .bfp-hero__grid { position: relative; z-index: 1; }
-.bfp-drift { position: absolute; left: 0; bottom: -3px; width: 100%; height: clamp(30px, 4.5vw, 64px); fill: var(--uw-bg); display: block; }
+.bfp-drift { z-index: 1; position: absolute; left: 0; bottom: -3px; width: 100%; height: clamp(30px, 4.5vw, 64px); fill: var(--uw-bg); display: block; }
 
 /* Offer card on the night sky */
 .bfp--xmas .bfp-offer { border-top-color: var(--uw-red-500); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
