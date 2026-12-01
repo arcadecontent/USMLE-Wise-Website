@@ -133,7 +133,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <p class="msp-sub" style="margin-inline:auto"><?= $cohort['start'] ? $h($cohort['start']->format('l, M j')) . ' through ' . $h($cohort['lastDay']->format('l, M j, Y')) . '. ' : '' ?>Every session is recorded, with lifetime access.</p>
     </div>
     <?php
-    // Topics and hours per day. The dates come from data/crash-course-cohorts.php.
+    // Topics and hours per day come from the cohort on sale in Mastery
+    // (data/crash-course-cohorts.php). The list below is only shown when Mastery
+    // has no cohort on sale.
+    $s3_plan = uwcc_day_subjects('step3');
     $s3_days = [
       [['Pediatrics', '2.5'], ['Gastrointestinal', '5.5']],
       [['General Surgery', '6'], ['Screening & Vaccination', '1.5']],
@@ -147,12 +150,17 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     ];
     ?>
     <div class="msp-services__grid s1-curric s1-curric--list">
-      <?php foreach ($s3_days as $i => $topics): $dayHours = array_sum(array_column($topics, 1)); ?>
+      <?php if ($s3_plan): foreach ($s3_plan as $day): ?>
+      <div class="msp-svc reveal">
+        <span class="msp-svc__no"><?= str_pad((string) $day['n'], 2, '0', STR_PAD_LEFT) ?></span>
+        <div><h3><?= $h(uwcc_subject_day_label($cohort, $day)) ?></h3><p style="margin-bottom:8px"><?= $h(uwcc_hours_text($day['hours'])) ?> hours of live instruction.</p><div><?php foreach ($day['subjects'] as [$name, $hrs]): ?><span class="crs-tag"><?= $h($name) ?> &middot; <?= $h(uwcc_hours_text($hrs)) ?>h</span><?php endforeach; ?></div></div>
+      </div>
+      <?php endforeach; else: foreach ($s3_days as $i => $topics): $dayHours = array_sum(array_column($topics, 1)); ?>
       <div class="msp-svc reveal">
         <span class="msp-svc__no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
         <div><h3><?= $h(uwcc_day_label($cohort, $i)) ?></h3><p style="margin-bottom:8px"><?= $h($dayHours) ?> hours of live instruction.</p><div><?php foreach ($topics as [$name, $hrs]): ?><span class="crs-tag"><?= $h($name) ?> &middot; <?= $h($hrs) ?>h</span><?php endforeach; ?></div></div>
       </div>
-      <?php endforeach; ?>
+      <?php endforeach; endif; ?>
     </div>
 
     <div class="s1-sched reveal">

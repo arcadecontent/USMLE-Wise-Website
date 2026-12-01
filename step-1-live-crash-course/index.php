@@ -1,5 +1,10 @@
 <?php
 $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/styles.css') ?: '1';
+// The day-by-day curriculum comes from the Step 1 cohort on sale in Mastery
+// (data/crash-course-cohorts.php); the hard-coded days below are the fallback.
+require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+$s1Cohort = uwcc_live_cohort('step1');
+$s1Plan = uwcc_day_subjects('step1');
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -656,6 +661,23 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
       <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 0 10px;color:#fff;text-align:center">10 days, 7 hours daily. All 21 Step&nbsp;1 subjects covered.</h2>
       <p style="text-align:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 36px">70 hours of live teaching, including Q&amp;A</p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:1000px;margin:0 auto">
+<?php if ($s1Plan):
+        $ccEsc = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+        // Emoji for each subject chip; a subject not listed here gets a book.
+        $ccIcons = [
+          'genetics, cell and molecular biology' => '🧬', 'respiratory' => '🫁', 'biochemistry and nutrition' => '🧪', 'renal' => '🫘',
+          'endocrine' => '🦋', 'biostatistics and epidemiology' => '📊', 'immunology' => '🛡️', 'hematology and oncology' => '🩸',
+          'bacteriology' => '🦠', 'virology, mycology and parasitology' => '🍄', 'infectious disease pharmacology' => '💊',
+          'dermatology' => '🧴', 'cardiovascular' => '🫀', 'general pharmacology' => '💉', 'neurology' => '🧠',
+          'general pathology' => '🔬', 'gastrointestinal' => '🍽️', 'psychiatry' => '💭', 'reproductive' => '🤰',
+          'musculoskeletal' => '🦴', 'ethics and communication' => '⚖️',
+        ];
+        foreach ($s1Plan as $i => $day): ?>
+        <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;<?= $i % 2 ? 'background:linear-gradient(135deg,rgba(120,140,255,.22),rgba(120,140,255,.06));border:1px solid rgba(255,255,255,.2)' : 'background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12)' ?>;border-radius:var(--r-lg)">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day <?= (int) $day['n'] ?></span><?php if ($s1Cohort['start']): ?><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)"><?= $ccEsc($day['dateText']) ?></span><?php endif; ?></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><?php foreach ($day['subjects'] as [$name, $hrs]): $key = preg_replace('/\s+/', ' ', str_replace('&', 'and', strtolower($name))); ?><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1"><?= $ccIcons[$key] ?? '📘' ?></span><?= $ccEsc($name) ?><span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)"><?= $ccEsc(uwcc_hours_text($hrs)) ?>h</span></span><?php endforeach; ?></div>
+        </div>
+        <?php endforeach; else: ?>
         <div class="cc-day" style="display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg)">
           <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 1</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Tue, Dec 8</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🧬</span>Genetics, cell and molecular biology<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🫁</span>Respiratory<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">4h</span></span></div>
@@ -696,6 +718,7 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
           <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1;color:#fff">Day 10</span><span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Thu, Dec 17</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">🦴</span>Musculoskeletal<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span><span class="cc-chip" style="display:inline-flex;align-items:center;gap:10px;flex:none;max-width:100%;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.2;color:#fff"><span aria-hidden="true" style="font-size:16px;line-height:1">⚖️</span>Ethics and communication<span style="font-family:var(--font-mono);font-size:12px;color:var(--uw-success-300)">3.5h</span></span></div>
         </div>
+        <?php endif; ?>
       </div>
       <div class="cc-inline-note" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;font-size:15px;color:rgba(255,255,255,.85);text-align:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-300)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>Every session is recorded, with lifetime access.</div>
       <div style="margin:clamp(48px,6vw,72px) auto 0;max-width:640px;display:flex;flex-direction:column;gap:24px">

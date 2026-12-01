@@ -135,7 +135,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <p class="msp-sub" style="margin-inline:auto"><?= $cohort['start'] ? $h($cohort['start']->format('l, M j')) . ' through ' . $h($cohort['lastDay']->format('l, M j, Y')) . '. ' : '' ?>Every session is recorded, with lifetime access.</p>
     </div>
     <?php
-    // Hours and topics per day. The dates come from data/crash-course-cohorts.php.
+    // Hours and topics per day come from the cohort on sale in Mastery
+    // (data/crash-course-cohorts.php). The list below is only shown when Mastery
+    // has no cohort on sale.
+    $s1_plan = uwcc_day_subjects('step1');
     $s1_days = [
       ['9.5', ['General Pathology', 'General Pharmacology', 'Cardiovascular']],
       ['10',  ['Biostatistics & Epidemiology', 'Respiratory', 'Renal']],
@@ -147,12 +150,17 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     ];
     ?>
     <div class="msp-services__grid s1-curric s1-curric--list">
-      <?php foreach ($s1_days as $i => [$hrs, $topics]): ?>
+      <?php if ($s1_plan): foreach ($s1_plan as $day): ?>
+      <div class="msp-svc reveal">
+        <span class="msp-svc__no"><?= str_pad((string) $day['n'], 2, '0', STR_PAD_LEFT) ?></span>
+        <div><h3><?= $h(uwcc_subject_day_label($cohort, $day)) ?></h3><p style="margin-bottom:8px"><?= $h(uwcc_hours_text($day['hours'])) ?> hours of live instruction.</p><div><?php foreach ($day['subjects'] as [$t]): ?><span class="crs-tag"><?= $h($t) ?></span><?php endforeach; ?></div></div>
+      </div>
+      <?php endforeach; else: foreach ($s1_days as $i => [$hrs, $topics]): ?>
       <div class="msp-svc reveal">
         <span class="msp-svc__no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
         <div><h3><?= $h(uwcc_day_label($cohort, $i)) ?></h3><p style="margin-bottom:8px"><?= $h($hrs) ?> hours of live instruction.</p><div><?php foreach ($topics as $t): ?><span class="crs-tag"><?= $h($t) ?></span><?php endforeach; ?></div></div>
       </div>
-      <?php endforeach; ?>
+      <?php endforeach; endif; ?>
     </div>
 
     <div class="s1-sched reveal">
