@@ -774,6 +774,7 @@ function usmlewise_team_members(): array
             ],
         ],
 
+        /* Shashank Choti: hidden from the site. Remove these comment markers to bring him back.
         'shashank-choti' => [
             'group'     => 'coaching',
             'name'      => 'Shashank Choti',
@@ -790,6 +791,7 @@ function usmlewise_team_members(): array
                 ['role' => 'Coaching Manager', 'org' => 'USMLE Wise'],
             ],
         ],
+        */
 
         'vanshitha' => [
             'group'     => 'coaching',
