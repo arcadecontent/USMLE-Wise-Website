@@ -130,7 +130,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   Each is a one-time payment with lifetime access:
                   <ul>
                   <li><a href="/step-1-high-yield-crash-course">Step 1 Recorded Crash Course</a> (recorded, 10 days, 60 hours): $199</li>
-                  <li><a href="/step-1-live-high-yield-crash-course">Step 1 Live Crash Course</a> (7 live days, 70 hours, every session recorded): $499</li>
+                  <li><a href="/step-1-live-high-yield-crash-course">Step 1 Live Crash Course</a> (10 live days, 70 hours, every session recorded): $499</li>
                   <li><a href="/step-2-high-yield-crash-course">Step 2 Recorded Crash Course</a> (recorded, 70 hours): $199</li>
                   <li><a href="/step-2-live-crash-course">Step 2 Live Crash Course</a> (8 live days, 61 hours, every session recorded): $499</li>
                   <li><a href="/step-3-high-yield-crash-course">Step 3 Recorded Crash Course</a> (recorded, 80 hours): $199</li>
@@ -145,7 +145,14 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   How much do Step 1 Mastery, NBME Style Coaching and 1:1 Tutoring cost?
                 </button>
                 <div class="accordion__body">
-                  These mentored programs do not have a fixed list price on the site. <a href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a free guidance call</a> or <a href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> and we will walk you through the format, the schedule and the cost before you decide.
+                  Each is a one-time price:
+                  <ul>
+                  <li><a href="/coaching-step1-mastery">Step 1 Mastery</a> (6-month live program): $899</li>
+                  <li><a href="/coaching-step23-mastery">NBME Style Coaching</a> (Step 1 or Step 2, 3 days a week for 6 months, with a weekly 1:1, a crash course and the Qbank): $2,500</li>
+                  <li><a href="/coaching-tutoring">1:1 Tutoring</a> for Step 1 or Step 2 CK (dedicated mentor, 6 months): $3,000</li>
+                  <li><a href="/coaching-tutoring">1:1 Tutoring</a> for Step 3 (dedicated mentor, 2 months): $2,000</li>
+                  </ul>
+                  <a href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a free guidance call</a> or <a href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> and we will walk you through the format, the schedule and which program fits before you decide.
                 </div>
               </div>
 

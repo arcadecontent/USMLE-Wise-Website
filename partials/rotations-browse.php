@@ -10,6 +10,9 @@
  *
  * Optional variables, set before including:
  *   $rotBrowseEyebrow, $rotBrowseTitle, $rotBrowseSub
+ *   (set $rotBrowseEyebrow = '' to omit the eyebrow label entirely)
+ *   $rotBrowseStacked = true keeps heading over subheading on wide screens
+ *   instead of the two-column split.
  *
  * The including page must load /styles/rotations.css and /js/rotations.js.
  */
@@ -117,8 +120,11 @@ $rotHeadEsc = static function ($v) { return htmlspecialchars((string) $v, ENT_NO
       <section class="msp-section rot-browse" id="rotations" aria-labelledby="rotTitle">
         <div class="msp-wrap">
 
-          <div class="msp-head reveal">
-            <span class="msp-eyebrow"><?php echo $rotHeadEsc($rotBrowseEyebrow ?? 'Available placements'); ?></span>
+          <div class="msp-head reveal<?php echo !empty($rotBrowseStacked) ? ' msp-head--stacked' : ''; ?>">
+<?php $rotEyebrowText = $rotBrowseEyebrow ?? 'Available placements'; ?>
+<?php if ($rotEyebrowText !== ''): ?>
+            <span class="msp-eyebrow"><?php echo $rotHeadEsc($rotEyebrowText); ?></span>
+<?php endif; ?>
             <h2 id="rotTitle" class="msp-h2"><?php echo $rotHeadEsc($rotBrowseTitle ?? 'Rotations that open doors. Not just fill weeks.'); ?></h2>
             <p class="msp-sub"><?php echo $rotHeadEsc($rotBrowseSub ?? 'IMG-friendly placements with hospital letterhead LORs, monthly starts, and full clinical exposure.'); ?></p>
           </div>

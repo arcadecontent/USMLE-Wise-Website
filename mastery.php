@@ -221,7 +221,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <h3 class="mst-card__title">Step 1 High-Yield Crash Course</h3>
               <p class="mst-card__desc">60 hours of recorded, subject-by-subject review built to refresh every high-yield Step 1 topic before your exam date.</p>
               <div class="mst-card__foot">
-                <span class="mst-card__price">$200</span>
+                <span class="mst-card__price">$199</span>
                 <a href="/step-1-high-yield-crash-course" class="btn btn--ghost btn--sm">View Course <i data-lucide="arrow-right" width="14" height="14"></i></a>
               </div>
             </article>
@@ -234,8 +234,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <h3 class="mst-card__title">Step 2 CK Crash Course</h3>
               <p class="mst-card__desc">A condensed, clinically-oriented run through every Step 2 CK subject, built for students refreshing before exam day.</p>
               <div class="mst-card__foot">
-                <span class="mst-card__price">$200</span>
-                <a href="/coaching" class="btn btn--ghost btn--sm">View Course <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                <span class="mst-card__price">$199</span>
+                <a href="/step-2-high-yield-crash-course" class="btn btn--ghost btn--sm">View Course <i data-lucide="arrow-right" width="14" height="14"></i></a>
               </div>
             </article>
 
@@ -247,8 +247,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <h3 class="mst-card__title">Step 3 Crash Course</h3>
               <p class="mst-card__desc">Focused, high-yield review of Step 3 content and CCS-style case reasoning, self-paced and exam-ready.</p>
               <div class="mst-card__foot">
-                <span class="mst-card__price">$200</span>
-                <a href="/coaching" class="btn btn--ghost btn--sm">View Course <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                <span class="mst-card__price">$199</span>
+                <a href="/step-3-high-yield-crash-course" class="btn btn--ghost btn--sm">View Course <i data-lucide="arrow-right" width="14" height="14"></i></a>
               </div>
             </article>
 
@@ -270,10 +270,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <span class="mst-card__cat">USMLE Exam Prep</span>
                 <span class="mst-card__format mst-card__format--live">Live</span>
               </div>
-              <h3 class="mst-card__title">NBME Live Coaching</h3>
-              <p class="mst-card__desc">Full-syllabus live coaching with 260-plus-scoring mentors, intensive and personalized for the highest possible score on any Step exam.</p>
+              <h3 class="mst-card__title">NBME Style Coaching</h3>
+              <p class="mst-card__desc">Interactive live group classes for Step 1 or Step 2, 3 days a week for 6 months, built around NBME-style questions, with a weekly 1:1, a crash course and the Qbank.</p>
               <div class="mst-card__foot">
-                <span class="mst-card__price"><span>from</span> $2,500</span>
+                <span class="mst-card__price">$2,500</span>
                 <a href="/coaching-step23-mastery" class="btn btn--ghost btn--sm">View Course <i data-lucide="arrow-right" width="14" height="14"></i></a>
               </div>
             </article>

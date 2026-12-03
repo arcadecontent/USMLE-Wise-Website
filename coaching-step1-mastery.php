@@ -79,13 +79,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 
         <div class="msp-bar msp-wrap" aria-label="Track record">
           <div class="msp-bar__inner">
-            <div class="msp-stat reveal"><b data-count="500" data-suffix="+">500+</b><span>Students coached</span></div>
+            <div class="msp-stat reveal"><b data-count="99.3" data-suffix="%" data-decimal="1">99.3%</b><span>Pass rate</span></div>
+            <div class="msp-divider" aria-hidden="true"></div>
+            <div class="msp-stat reveal"><b data-count="12000" data-suffix="+" data-comma>12,000+</b><span>Students trained</span></div>
             <div class="msp-divider" aria-hidden="true"></div>
             <div class="msp-stat reveal"><b data-count="260" data-suffix="+">260+</b><span>Avg. mentor score</span></div>
             <div class="msp-divider" aria-hidden="true"></div>
-            <div class="msp-stat reveal"><b>Step 1 &ndash; 3</b><span>All USMLE steps covered</span></div>
-            <div class="msp-divider" aria-hidden="true"></div>
-            <div class="msp-stat reveal"><b>IMG-focused</b><span>Built for international graduates</span></div>
+            <div class="msp-stat reveal"><b>20–40</b><span>Point jumps on practice NBMEs</span></div>
           </div>
         </div>
     </section>

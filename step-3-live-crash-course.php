@@ -45,13 +45,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 
   <div class="msp-bar msp-wrap" aria-label="Track record">
     <div class="msp-bar__inner">
-      <div class="msp-stat reveal"><b data-count="251">251</b><span>Average student Step 3 score</span></div>
+      <div class="msp-stat reveal"><b>99.3%</b><span>Pass rate</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
       <div class="msp-stat reveal"><b data-count="12000" data-comma="1" data-suffix="+">12,000+</b><span>Students trained</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
-      <div class="msp-stat reveal"><b data-count="270" data-suffix="+">270+</b><span>Instructor score</span></div>
+      <div class="msp-stat reveal"><b data-count="260" data-suffix="+">260+</b><span>Avg. mentor score</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
-      <div class="msp-stat reveal"><b>100%</b><span>Pass guarantee</span></div>
+      <div class="msp-stat reveal"><b>20–40</b><span>Point jumps on practice NBMEs</span></div>
     </div>
   </div>
 </section>

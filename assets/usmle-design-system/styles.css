@@ -2061,6 +2061,21 @@ svg.lucide {
 }
 .yt-play svg { display: block; margin-left: 2px; }
 
+/* A play button dropped straight into a .msp-video-trigger (the story
+   carousel markup) has no centering wrapper, so without this it falls below
+   the thumbnail and is clipped away. Centre it over the poster. Triggers that
+   nest it inside their own wrapper are not direct children and are unaffected. */
+.msp-video-trigger > .yt-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.22s var(--ease-out);
+}
+.msp-video-trigger:hover > .yt-play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
 /* ============================================================
    MOBILE NAV — hamburger button + off-canvas drawer
    Shown at ≤1199px (≤940px here, 941 to 1199px in the NAV DROPDOWN

@@ -11,7 +11,6 @@ $stylesheets = [
 ];
 $scripts = [
     "/js/research-catalyst.js",
-    "/js/promo-hint.js",
     "/js/story-carousel.js"
 ];
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
@@ -36,13 +35,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 
   <div class="msp-bar msp-wrap" aria-label="Track record">
     <div class="msp-bar__inner">
-      <div class="msp-stat reveal"><b data-count="251">251</b><span>Average student Step 3 score</span></div>
+      <div class="msp-stat reveal"><b>99.3%</b><span>Pass rate</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
       <div class="msp-stat reveal"><b data-count="12000" data-comma="1" data-suffix="+">12,000+</b><span>Students trained</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
-      <div class="msp-stat reveal"><b data-count="270" data-suffix="+">270+</b><span>Instructor score</span></div>
+      <div class="msp-stat reveal"><b data-count="260" data-suffix="+">260+</b><span>Avg. mentor score</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
-      <div class="msp-stat reveal"><b>100%</b><span>Pass guarantee</span></div>
+      <div class="msp-stat reveal"><b>20–40</b><span>Point jumps on practice NBMEs</span></div>
     </div>
   </div>
 </section>
@@ -260,15 +259,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="s1-offer__pay">
         <div class="s1-offer__price" id="s3-price">$199</div>
         <p class="s1-offer__price-note">One time &middot; Lifetime access</p>
-        <p class="s1-offer__promo">Get $100 off with code <button type="button" class="s1-offer__code" data-promo-code="STEP100" aria-label="Apply promo code STEP100">STEP100</button></p>
         <a data-checkout class="btn btn--primary btn--xl" href="https://buy.stripe.com/eVq9AUe5sfTDbx6604es03c" target="_blank" rel="noopener noreferrer" style="width:100%">Enroll Now</a>
-        <form id="s3-promo-form" novalidate>
-          <div class="s1-promo">
-            <input id="s3-promo" class="s1-promo__input" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Promo code" aria-label="Promo code" aria-describedby="s3-promo-result">
-            <button type="submit" class="s1-promo__apply">Apply</button>
-          </div>
-          <p id="s3-promo-result" class="s1-promo__result" role="status" aria-live="polite">Have a promo code? Enter it above and press Apply.</p>
-        </form>
         <div class="s1-offer__guarantee">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
           <span>Watch the first module risk-free. Finish the course and don't pass? Full refund.</span>
@@ -433,44 +424,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 </section>
 
 </main>
-
-<script>
-(function () {
-  // Promo code: STEP100 takes $100 off and pre-fills the code at Stripe checkout,
-  // on every Enroll button. The code itself must exist in Stripe (same as the
-  // standalone Step 3 page).
-  var STRIPE = 'https://buy.stripe.com/eVq9AUe5sfTDbx6604es03c';
-  var DEFAULT_MSG = 'Have a promo code? Enter it above and press Apply.';
-  var form = document.getElementById('s3-promo-form');
-  var input = document.getElementById('s3-promo');
-  var msg = document.getElementById('s3-promo-result');
-  var priceEl = document.getElementById('s3-price');
-  if (!form || !input || !msg) return;
-  // The price shown on the page is the starting point; the code takes $100 off it.
-  var BASE = priceEl ? parseInt(priceEl.textContent.replace(/[^0-9]/g, ''), 10) || 0 : 0;
-  function setApplied(on) {
-    if (priceEl && BASE) priceEl.textContent = '$' + (on ? BASE - 100 : BASE);
-    var url = on ? STRIPE + '?prefilled_promo_code=STEP100' : STRIPE;
-    document.querySelectorAll('[data-checkout]').forEach(function (a) { a.setAttribute('href', url); });
-  }
-  function say(text, cls) {
-    msg.textContent = text;
-    msg.className = 's1-promo__result' + (cls ? ' ' + cls : '');
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var code = input.value.trim().toUpperCase();
-    input.value = code;
-    if (code === 'STEP100') { setApplied(true); say('STEP100 applied. You save $100' + (BASE ? ': total $' + (BASE - 100) : '') + '. Applied at checkout.', 'is-ok'); }
-    else { setApplied(false); say(code ? "That code isn't valid." : 'Enter a promo code.', 'is-bad'); }
-  });
-  input.addEventListener('input', function () {
-    // Editing the field un-applies the code until Apply is pressed again.
-    setApplied(false);
-    say(DEFAULT_MSG, '');
-  });
-})();
-</script>
 
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/course-pay.php'; ?>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/footer.php'; ?>

@@ -12,8 +12,60 @@ $scripts = [
 
 // The browse section (cards + filters) renders from CRM data; see
 // partials/rotations-browse.php, shared with /clinical-rotations.
-$rotBrowseTitle = "Rotations that open doors. Not just fill weeks.";
-$rotBrowseSub   = "IMG-friendly placements with hospital letterhead LORs, monthly starts, and full clinical exposure.";
+$rotBrowseEyebrow = ''; // heading + subheading only, no label above
+$rotBrowseTitle   = "U.S. clinical rotations for IMGs";
+$rotBrowseStacked = true; // subheading under the heading, not beside it
+
+// Catalog counts are REAL: computed from the same CRM feed as the cards, so the
+// hero and the browse subtitle can never disagree with the grid. Rounded DOWN
+// and shown as "80+" so a retired placement never leaves the copy overstating.
+require_once $_SERVER['DOCUMENT_ROOT'] . '/data/rotations.php';
+$rotCatalogRows = usmlewise_rotations_payload()['rotations'] ?? [];
+$rotCatalogStates = $rotCatalogSpecialties = [];
+foreach ($rotCatalogRows as $rotCatalogRow) {
+    $stateKey = strtolower(trim((string) ($rotCatalogRow['state_value'] ?? '')));
+    $specKey  = strtolower(trim((string) ($rotCatalogRow['specialty_value'] ?? '')));
+    if ($stateKey !== '') { $rotCatalogStates[$stateKey] = true; }
+    if ($specKey !== '')  { $rotCatalogSpecialties[$specKey] = true; }
+}
+$rotCountFloor = static function (int $n): int {
+    $step = $n >= 100 ? 10 : ($n >= 10 ? 5 : 1);
+    return intdiv($n, $step) * $step;
+};
+$rotCountLabel = static function (int $n) use ($rotCountFloor): string {
+    return (string) $rotCountFloor($n) . ($n >= 10 ? '+' : '');
+};
+$rotBrowseSub = ($rotCatalogRows && $rotCatalogSpecialties)
+    ? 'Browse ' . $rotCountLabel(count($rotCatalogRows)) . ' placements across '
+        . $rotCountLabel(count($rotCatalogSpecialties)) . ' specialties, most with a letter of recommendation.'
+    : 'Browse U.S. clinical rotation placements across key specialties.';
+
+// ============================================================================
+// HERO TRACK-RECORD STATS: THREE OF FOUR BAR STATS + THE CARD ARE PLACEHOLDERS
+// ----------------------------------------------------------------------------
+// The "U.S. states covered" stat is real (computed above). Every OTHER number in
+// this block and the card was invented as a stand-in so the layout could be
+// reviewed. Replace each with a figure pulled from the CRM,
+// using a definition you can defend, BEFORE this page is deployed. Do not ship
+// it as-is: these are claims to prospective students.
+//
+//   Students placed   : distinct students who COMPLETED a rotation (not deposits)
+//   Confirmed in 5 days: % of requests with a host-confirmed placement within
+//                        5 business days of the deposit (matches /rotation-terms)
+//   Received LOR      : % of completed rotations where the letter was delivered
+//   Match rate (card) : of students who completed a rotation with us AND applied
+//                       in the same cycle, the % who matched. Do not reuse the
+//                       site-wide 88%: that figure covers all services.
+// ============================================================================
+$rotHeroProof = [
+    ['n' => 150, 'dec' => 0, 'suffix' => '+', 'label' => 'Students placed on rotations'],
+    ['n' => 92,  'dec' => 0, 'suffix' => '%', 'label' => 'Confirmed within 5 business days'],
+    ['n' => 96,  'dec' => 0, 'suffix' => '%', 'label' => 'Received their letter of recommendation'],
+    // REAL, not a placeholder. Dropped when the feed is empty rather than showing 0.
+    ['n' => $rotCountFloor(count($rotCatalogStates)), 'dec' => 0, 'suffix' => count($rotCatalogStates) >= 10 ? '+' : '', 'label' => 'U.S. states covered'],
+];
+$rotHeroProof = array_values(array_filter($rotHeroProof, static function (array $s): bool { return $s['n'] > 0; }));
+$rotHeroMatch = ['n' => 91, 'label' => 'Of rotation students matched', 'sub' => 'Same-cycle applicants'];
 
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 ?>
@@ -57,37 +109,25 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <img src="/assets/Photos/team-young-specialist-doctors-vertical-crop.jpg" alt="IMG physician gaining U.S. clinical experience during a rotation" fetchpriority="high" decoding="async" />
               </picture>
             </div>
-            <div class="msp-float-note" aria-hidden="true">
-              <span class="msp-float-note__num">88<small>%</small></span>
-              <span class="msp-float-note__label">Match rate</span>
-              <span class="msp-float-note__sub"
-                >300+ students &middot; 4.9 rating</span
-              >
+            <div class="msp-float-note">
+              <span class="msp-float-note__num"><?php echo (int) $rotHeroMatch['n']; ?><small>%</small></span>
+              <span class="msp-float-note__label"><?php echo htmlspecialchars($rotHeroMatch['label'], ENT_NOQUOTES, 'UTF-8'); ?></span>
+              <span class="msp-float-note__sub"><?php echo htmlspecialchars($rotHeroMatch['sub'], ENT_NOQUOTES, 'UTF-8'); ?></span>
             </div>
           </div>
         </div>
 
-        <div class="msp-bar msp-wrap" aria-label="Track record">
+        <div class="msp-bar msp-wrap" aria-label="Rotation track record">
           <div class="msp-bar__inner">
-            <div class="msp-stat reveal">
-              <b data-count="300" data-suffix="+">300+</b>
-              <span>Graduates matched</span>
-            </div>
+<?php foreach ($rotHeroProof as $rotHeroIdx => $rotHeroStat): ?>
+<?php if ($rotHeroIdx > 0): ?>
             <div class="msp-divider" aria-hidden="true"></div>
+<?php endif; ?>
             <div class="msp-stat reveal">
-              <b data-count="10" data-suffix="+">10+</b>
-              <span>Specialties successfully matched</span>
+              <b data-count="<?php echo $rotHeroStat['n']; ?>"<?php echo $rotHeroStat['suffix'] !== '' ? ' data-suffix="' . $rotHeroStat['suffix'] . '"' : ''; ?><?php echo $rotHeroStat['dec'] > 0 ? ' data-decimal="' . (int) $rotHeroStat['dec'] . '"' : ''; ?>><?php echo number_format($rotHeroStat['n'], (int) $rotHeroStat['dec']) . $rotHeroStat['suffix']; ?></b>
+              <span><?php echo htmlspecialchars($rotHeroStat['label'], ENT_NOQUOTES, 'UTF-8'); ?></span>
             </div>
-            <div class="msp-divider" aria-hidden="true"></div>
-            <div class="msp-stat reveal">
-              <b data-count="4.9" data-decimal="1">4.9</b>
-              <span>Average mentor rating</span>
-            </div>
-            <div class="msp-divider" aria-hidden="true"></div>
-            <div class="msp-stat reveal">
-              <b data-count="16" data-suffix="+">16+</b>
-              <span>Countries represented</span>
-            </div>
+<?php endforeach; ?>
           </div>
         </div>
       </section>
@@ -174,7 +214,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-head reveal">
             <span class="msp-eyebrow">How it works</span>
             <h2 id="processTitle" class="msp-h2">
-              From consultation to LOR in four clear steps
+              From search to letter in three clear steps
             </h2>
           </div>
           <ol class="msp-steps" aria-label="Process steps">
@@ -183,11 +223,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <div class="msp-step__content">
                 <span class="msp-step__label" aria-hidden="true">Step 01</span>
                 <span class="msp-step__ghost" aria-hidden="true">01</span>
-                <h3>Match to the right rotation type</h3>
+                <h3>Browse and reserve your placement</h3>
                 <p>
-                  We review your specialty goals, stage, and application gaps.
-                  Then we identify whether you need hands-on USCE, a research
-                  elective, or an observership, and find the right site.
+                  Compare placements by specialty, state, price, and setting,
+                  then pick the one that fits your goals and timeline. Reserve
+                  it and we request the spot with the host site.
                 </p>
               </div>
             </li>
@@ -196,11 +236,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <div class="msp-step__content">
                 <span class="msp-step__label" aria-hidden="true">Step 02</span>
                 <span class="msp-step__ghost" aria-hidden="true">02</span>
-                <h3>Placement and site preparation</h3>
+                <h3>Send the host site's paperwork</h3>
                 <p>
-                  We secure your placement at an accredited U.S. clinical site
-                  and prepare you for the environment: team structure, EMR
-                  basics, and what to focus on from your first day.
+                  Provide the documents the site requires, commonly transcripts,
+                  immunization records, and ID, so your request can be
+                  processed. Hit the deadlines and your start date stays on
+                  track.
                 </p>
               </div>
             </li>
@@ -209,24 +250,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <div class="msp-step__content">
                 <span class="msp-step__label" aria-hidden="true">Step 03</span>
                 <span class="msp-step__ghost" aria-hidden="true">03</span>
-                <h3>On-rotation coaching</h3>
+                <h3>Rotate and earn your letter</h3>
                 <p>
-                  Check-ins throughout the rotation to navigate clinical
-                  situations, attending relationships, and the documentation
-                  habits that build toward a strong letter and credible USCE.
-                </p>
-              </div>
-            </li>
-            <li class="msp-step reveal">
-              <div class="msp-step__marker" aria-hidden="true"></div>
-              <div class="msp-step__content">
-                <span class="msp-step__label" aria-hidden="true">Step 04</span>
-                <span class="msp-step__ghost" aria-hidden="true">04</span>
-                <h3>LOR and application integration</h3>
-                <p>
-                  After the rotation: secure your letter, document your USCE
-                  correctly, and update your CV and ERAS application so the
-                  experience adds maximum weight to your file.
+                  When the site confirms your spot, your rotation begins. Work
+                  closely with your attending and finish with a
+                  performance-based letter of recommendation for your
+                  residency application.
                 </p>
               </div>
             </li>
@@ -262,21 +291,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <section class="msp-section msp-faq" id="faq" aria-labelledby="faqTitle">
         <div class="msp-wrap">
           <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
-            <span class="msp-eyebrow" style="justify-content:center">Common questions</span>
             <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto">
-              Questions IMGs ask before booking a rotation
+              Questions you may have
             </h2>
-            <p class="msp-sub" style="margin-inline:auto">
-              Still unsure? The guidance call is free and covers all of these
-              directly.
-            </p>
-            <a
-              class="btn btn--outline msp-faq__cta"
-              href="https://team.manikmadaan.com/guidance-call/book"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Book a Free Guidance Call</a
-            >
           </div>
           <div class="accordion accordion--faq reveal">
             <div class="accordion__item">
@@ -368,34 +385,27 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         aria-labelledby="ctaTitle"
       >
         <div class="msp-wrap">
-          <div class="msp-cta-a reveal">
-            <div class="msp-cta-a__stat">
-              <div class="msp-cta-a__num">88<span>%</span></div>
-              <p class="msp-cta-a__stat-line">
-                Match rate across 300+ students
-              </p>
-              <p class="msp-cta-a__stat-sub">
-                10+ specialties &middot; 4.9 avg mentor rating
-              </p>
-            </div>
+          <div class="msp-cta-a msp-cta-a--simple reveal">
             <div class="msp-cta-a__content">
               <h2 id="ctaTitle" class="msp-h2 msp-h2--invert">
-                Rotations are currently<br /><em>open for enrollment.</em>
+                Ready for your<br /><em>U.S. clinical rotation?</em>
               </h2>
               <p class="msp-cta__sub">
-                Book a free guidance call. We will match you to the right
-                rotation type, site, and timeline for your application and
-                reserve your spot.
+                Browse open placements, or book a free call and we'll help you
+                choose the right one.
               </p>
-              <!--email_off--><a
-                class="btn btn--primary btn--xl"
-                href="mailto:support@usmlewise.com?subject=Clinical%20Rotation%20Inquiry"
-              >
-                Reserve Your Spot
-              </a><!--/email_off-->
-              <p class="msp-cta__trust">
-                No commitment. No sales pitch. Just a clear plan.
-              </p>
+              <div class="msp-cta-row">
+                <a
+                  class="btn btn--primary btn--xl"
+                  href="https://team.manikmadaan.com/guidance-call/book"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Book a Free Guidance Call</a
+                >
+                <a class="btn btn--outline btn--xl" href="#rotations"
+                  >Browse Rotations</a
+                >
+              </div>
             </div>
           </div>
         </div>

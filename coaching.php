@@ -47,8 +47,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-hero__frame-wrap">
             <div class="msp-hero__frame reveal">
               <picture>
-                <source srcset="/assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp" type="image/webp">
-                <img src="/assets/Photos/fotos-CCDMI3dfnIo-unsplash.jpg" alt="IMG physician working with a residency mentor" fetchpriority="high" decoding="async" />
+                <source srcset="/assets/Photos/bermix-studio-00heEp9LFP0-unsplash.webp" type="image/webp">
+                <img src="/assets/Photos/bermix-studio-00heEp9LFP0-unsplash.jpg" alt="Stack of medical textbooks beside a stethoscope and a pencil" fetchpriority="high" decoding="async" style="object-position: 58% center" />
               </picture>
             </div>
             <div class="msp-float-note" aria-hidden="true">
@@ -67,7 +67,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="msp-divider" aria-hidden="true"></div>
             <div class="msp-stat reveal">
-              <b data-count="17000" data-suffix="+" data-comma>17,000+</b>
+              <b data-count="12000" data-suffix="+" data-comma>12,000+</b>
               <span>Students trained</span>
             </div>
             <div class="msp-divider" aria-hidden="true"></div>
@@ -87,31 +87,33 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <!-- ============== 3. PROGRAMS ============== -->
       <section class="msp-section" id="services" aria-labelledby="servicesTitle">
         <div class="msp-wrap">
-          <div class="msp-head reveal">
-            <span class="msp-eyebrow">Programs</span>
+          <div class="msp-head msp-head--stacked reveal">
             <h2 id="servicesTitle" class="msp-h2">
-              Five programs, every stage of preparation
+              Our programs
             </h2>
             <p class="msp-sub">
-              From self-paced crash courses to one-on-one mentoring. Each
-              program is built around a specific exam and learning style.
+              For every stage of prep, from self-paced crash courses to
+              one-on-one mentoring.
             </p>
           </div>
 
-          <div class="msp-sva-list">
+          <?php
+            // Live course length comes from Mastery's schedule (falls back to the defaults in the cohorts file).
+            $uwcLive = uwcc_courses();
+          ?>
+          <div class="msp-cat-group" id="step-1-courses">
+            <h3 class="msp-cat-title reveal">Step 1 courses</h3>
+            <div class="msp-sva-list">
 
             <article class="msp-sva-row reveal">
               <div class="msp-sva-img" style="background-image: url('/assets/Photos/kaitlyn-baker-vZJdYl5JVXY-unsplash.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">01 &middot; Live</span>
-                <h3 class="msp-sva-title">Live Crash Courses</h3>
+                <h4 class="msp-sva-title">Step 1 Live Crash Course</h4>
                 <div class="msp-sva-price">$499</div>
-                <p class="msp-sva-desc">Daily live sessions on Zoom for Step 1, Step 2 CK, or Step 3, taught by a team of 270+ scorers with real-time Q&amp;A. Every session is recorded with lifetime access. Finish the course, and if you don't pass, you get your money back.</p>
+                <p class="msp-sva-desc">Daily live sessions on Zoom, <?= $uwcLive['step1']['days'] ?> days and <?= $uwcLive['step1']['hours'] ?> hours in total, taught by a team of 270+ scorers with real-time Q&amp;A. Every session is recorded with lifetime access. Finish the course, and if you don't pass, you get your money back.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
-                  <a href="<?= uwcc_page_url('step1', 'live') ?>" class="btn btn--ghost btn--sm" aria-label="Step 1 Live Crash Course">Step 1</a>
-                  <a href="<?= uwcc_page_url('step2', 'live') ?>" class="btn btn--ghost btn--sm" aria-label="Step 2 Live Crash Course">Step 2</a>
-                  <a href="<?= uwcc_page_url('step3', 'live') ?>" class="btn btn--ghost btn--sm" aria-label="Step 3 Live Crash Course">Step 3</a>
+                  <a href="<?= uwcc_page_url('step1', 'live') ?>" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
                 </div>
               </div>
             </article>
@@ -119,201 +121,329 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <article class="msp-sva-row msp-sva-row--flip reveal">
               <div class="msp-sva-img" style="background-image: url('/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">02 &middot; Recorded</span>
-                <h3 class="msp-sva-title">Recorded Crash Courses</h3>
+                <h4 class="msp-sva-title">Step 1 Recorded Crash Course</h4>
                 <div class="msp-sva-price">$199</div>
-                <p class="msp-sva-desc">Self-paced, start anytime, $199 per exam. Step 1 is 60 hours, Step 2 CK is 70 hours, and Step 3 is 80 hours with a full CCS module. Finish the course, and if you don't pass, you get your money back.</p>
+                <p class="msp-sva-desc">Self-paced, start anytime, 60 hours of lessons. Finish the course, and if you don't pass, you get your money back.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
-                  <a href="<?= uwcc_page_url('step1', 'recorded') ?>" class="btn btn--ghost btn--sm" aria-label="Step 1 Recorded Crash Course">Step 1</a>
-                  <a href="<?= uwcc_page_url('step2', 'recorded') ?>" class="btn btn--ghost btn--sm" aria-label="Step 2 Recorded Crash Course">Step 2</a>
-                  <a href="<?= uwcc_page_url('step3', 'recorded') ?>" class="btn btn--ghost btn--sm" aria-label="Step 3 Recorded Crash Course">Step 3</a>
+                  <a href="<?= uwcc_page_url('step1', 'recorded') ?>" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
                 </div>
               </div>
             </article>
 
             <article class="msp-sva-row reveal">
-              <div class="msp-sva-img" style="background-image: url('/assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp');"></div>
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/doctor-writing-with-stethoscope.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">03 &middot; Live &middot; 6 months</span>
-                <h3 class="msp-sva-title">Step 1 Mastery</h3>
+                <h4 class="msp-sva-title">Step 1 Mastery</h4>
                 <div class="msp-sva-price">$899</div>
                 <p class="msp-sva-desc">A guided 6-month Step 1 program that takes you through every high-yield subject in a deliberate sequence. Weekly live sessions, a personal 260+ scorer mentor, live Q&amp;A, and regular progress check-ins, in small cohorts.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
-                  <a href="/coaching-step1-mastery" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                  <a href="/coaching-step1-mastery" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
                 </div>
               </div>
             </article>
 
             <article class="msp-sva-row msp-sva-row--flip reveal">
-              <div class="msp-sva-img" style="background-image: url('/assets/Photos/doctors-day-cute-young-handsome-man-lab-coat-glasses-writing-notebook.webp');"></div>
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/annotated-skeletal-textbook-desk.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">04 &middot; Live &middot; Group classes</span>
-                <h3 class="msp-sva-title">NBME Style Coaching</h3>
+                <h4 class="msp-sva-title">NBME Style Coaching</h4>
                 <div class="msp-sva-price">$2,500</div>
                 <p class="msp-sva-desc">Interactive live group classes for Step 1 or Step 2, 3 days a week for 6 months, built around NBME-style questions. You solve questions live, learn the exam tactics as well as the facts, and get every mistake corrected in the session. Includes a weekly 1:1, a crash course and the Qbank.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
-                  <a href="/coaching-step23-mastery" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                  <a href="/coaching-step23-mastery" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </div>
+              </div>
+            </article>
+
+            </div>
+            <div class="msp-cmp reveal">
+              <h4 class="msp-cmp__heading">Compare Step 1 courses</h4>
+              <div class="msp-cmp__grid" style="--cols: 4">
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">Live Crash Course</h5>
+                  <div class="msp-cmp__price">$499</div>
+                  <p class="msp-cmp__tag">Ideal for a fast, high-yield push</p>
+                  <ul class="msp-cmp__list">
+                    <li>Live on Zoom with real-time Q&amp;A</li>
+                    <li><?= $uwcLive['step1']['days'] ?> days, <?= $uwcLive['step1']['hours'] ?> hours in total</li>
+                    <li>Every session recorded, lifetime access</li>
+                    <li>Pass guarantee</li>
+                  </ul>
+                  <a href="<?= uwcc_page_url('step1', 'live') ?>" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">Recorded Crash Course</h5>
+                  <div class="msp-cmp__price">$199</div>
+                  <p class="msp-cmp__tag">Ideal for flexible review</p>
+                  <ul class="msp-cmp__list">
+                    <li>Self-paced, start anytime</li>
+                    <li>60 hours of lessons</li>
+                    <li>Lifetime access</li>
+                    <li>Pass guarantee</li>
+                  </ul>
+                  <a href="<?= uwcc_page_url('step1', 'recorded') ?>" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">Step 1 Mastery</h5>
+                  <div class="msp-cmp__price">$899</div>
+                  <p class="msp-cmp__tag">Ideal for building from the basics</p>
+                  <ul class="msp-cmp__list">
+                    <li>Weekly live sessions with live Q&amp;A</li>
+                    <li>6 months, in small cohorts</li>
+                    <li>Personal 260+ scorer mentor</li>
+                    <li>Regular progress check-ins</li>
+                  </ul>
+                  <a href="/coaching-step1-mastery" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">NBME Style Coaching</h5>
+                  <div class="msp-cmp__price">$2,500</div>
+                  <p class="msp-cmp__tag">Ideal for mastering the exam format</p>
+                  <ul class="msp-cmp__list">
+                    <li>Live group classes, 3 days a week</li>
+                    <li>6 months of NBME-style questions</li>
+                    <li>A weekly 1:1 session</li>
+                    <li>Crash course and Qbank included</li>
+                  </ul>
+                  <a href="/coaching-step23-mastery" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="msp-cat-group" id="step-2-courses">
+            <h3 class="msp-cat-title reveal">Step 2 courses</h3>
+            <div class="msp-sva-list">
+
+            <article class="msp-sva-row reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/surface-XHSYzoIC_SM-unsplash.webp'); background-position: center 30%;"></div>
+              <div class="msp-sva-body">
+                <h4 class="msp-sva-title">Step 2 Live Crash Course</h4>
+                <div class="msp-sva-price">$499</div>
+                <p class="msp-sva-desc">Daily live sessions on Zoom, <?= $uwcLive['step2']['days'] ?> days and <?= $uwcLive['step2']['hours'] ?> hours in total, taught by a team of 270+ scorers with real-time Q&amp;A. Every session is recorded with lifetime access. Finish the course, and if you don't pass, you get your money back.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="<?= uwcc_page_url('step2', 'live') ?>" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="msp-sva-row msp-sva-row--flip reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/dan-dimmock-3mt71MKGjQ0-unsplash-(1).webp');"></div>
+              <div class="msp-sva-body">
+                <h4 class="msp-sva-title">Step 2 Recorded Crash Course</h4>
+                <div class="msp-sva-price">$199</div>
+                <p class="msp-sva-desc">Self-paced, start anytime, 70 hours of lessons. Finish the course, and if you don't pass, you get your money back.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="<?= uwcc_page_url('step2', 'recorded') ?>" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
                 </div>
               </div>
             </article>
 
             <article class="msp-sva-row reveal">
-              <div class="msp-sva-img" style="background-image: url('/assets/Photos/mentorship.webp');"></div>
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/annotated-skeletal-textbook-desk.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">05 &middot; One-on-one</span>
-                <h3 class="msp-sva-title">1:1 Tutoring</h3>
-                <div class="msp-sva-price">$2,000 &ndash; $3,000</div>
-                <p class="msp-sva-desc">A dedicated mentor and a plan built around you: personal tutoring, every concept taught, and full exam prep. Step 1 or Step 2 CK is 6 months ($3,000), and Step 3 is 2 months ($2,000). Your mentor designs your study timetable and tracks your progress with weekly check-ins.</p>
+                <h4 class="msp-sva-title">NBME Style Coaching</h4>
+                <div class="msp-sva-price">$2,500</div>
+                <p class="msp-sva-desc">Interactive live group classes for Step 1 or Step 2, 3 days a week for 6 months, built around NBME-style questions. You solve questions live, learn the exam tactics as well as the facts, and get every mistake corrected in the session. Includes a weekly 1:1, a crash course and the Qbank.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
-                  <a href="/coaching-tutoring" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                  <a href="/coaching-step23-mastery" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
                 </div>
               </div>
             </article>
 
+            </div>
+            <div class="msp-cmp reveal">
+              <h4 class="msp-cmp__heading">Compare Step 2 courses</h4>
+              <div class="msp-cmp__grid" style="--cols: 3">
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">Live Crash Course</h5>
+                  <div class="msp-cmp__price">$499</div>
+                  <p class="msp-cmp__tag">Ideal for a fast, high-yield push</p>
+                  <ul class="msp-cmp__list">
+                    <li>Live on Zoom with real-time Q&amp;A</li>
+                    <li><?= $uwcLive['step2']['days'] ?> days, <?= $uwcLive['step2']['hours'] ?> hours in total</li>
+                    <li>Every session recorded, lifetime access</li>
+                    <li>Pass guarantee</li>
+                  </ul>
+                  <a href="<?= uwcc_page_url('step2', 'live') ?>" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">Recorded Crash Course</h5>
+                  <div class="msp-cmp__price">$199</div>
+                  <p class="msp-cmp__tag">Ideal for flexible review</p>
+                  <ul class="msp-cmp__list">
+                    <li>Self-paced, start anytime</li>
+                    <li>70 hours of lessons</li>
+                    <li>Lifetime access</li>
+                    <li>Pass guarantee</li>
+                  </ul>
+                  <a href="<?= uwcc_page_url('step2', 'recorded') ?>" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">NBME Style Coaching</h5>
+                  <div class="msp-cmp__price">$2,500</div>
+                  <p class="msp-cmp__tag">Ideal for mastering the exam format</p>
+                  <ul class="msp-cmp__list">
+                    <li>Live group classes, 3 days a week</li>
+                    <li>6 months of NBME-style questions</li>
+                    <li>A weekly 1:1 session</li>
+                    <li>Crash course and Qbank included</li>
+                  </ul>
+                  <a href="/coaching-step23-mastery" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="msp-cat-group" id="step-3-courses">
+            <h3 class="msp-cat-title reveal">Step 3 courses</h3>
+            <div class="msp-sva-list">
+
+            <article class="msp-sva-row reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/researcher-in-lab-computer.webp'); background-position: 80% center;"></div>
+              <div class="msp-sva-body">
+                <h4 class="msp-sva-title">Step 3 Live Crash Course</h4>
+                <div class="msp-sva-price">$499</div>
+                <p class="msp-sva-desc">Daily live sessions on Zoom, <?= $uwcLive['step3']['days'] ?> days and <?= $uwcLive['step3']['hours'] ?> hours in total, taught by a team of 270+ scorers with real-time Q&amp;A. Every session is recorded with lifetime access. Finish the course, and if you don't pass, you get your money back.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="<?= uwcc_page_url('step3', 'live') ?>" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="msp-sva-row msp-sva-row--flip reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp');"></div>
+              <div class="msp-sva-body">
+                <h4 class="msp-sva-title">Step 3 Recorded Crash Course</h4>
+                <div class="msp-sva-price">$199</div>
+                <p class="msp-sva-desc">Self-paced, start anytime, 80 hours of lessons with a full CCS module. Finish the course, and if you don't pass, you get your money back.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="<?= uwcc_page_url('step3', 'recorded') ?>" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </div>
+              </div>
+            </article>
+
+            </div>
+            <div class="msp-cmp reveal">
+              <h4 class="msp-cmp__heading">Compare Step 3 courses</h4>
+              <div class="msp-cmp__grid" style="--cols: 2">
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">Live Crash Course</h5>
+                  <div class="msp-cmp__price">$499</div>
+                  <p class="msp-cmp__tag">Ideal for a fast, high-yield push</p>
+                  <ul class="msp-cmp__list">
+                    <li>Live on Zoom with real-time Q&amp;A</li>
+                    <li><?= $uwcLive['step3']['days'] ?> days, <?= $uwcLive['step3']['hours'] ?> hours in total</li>
+                    <li>Every session recorded, lifetime access</li>
+                    <li>Pass guarantee</li>
+                  </ul>
+                  <a href="<?= uwcc_page_url('step3', 'live') ?>" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+                <article class="msp-cmp__card">
+                  <h5 class="msp-cmp__name">Recorded Crash Course</h5>
+                  <div class="msp-cmp__price">$199</div>
+                  <p class="msp-cmp__tag">Ideal for flexible review</p>
+                  <ul class="msp-cmp__list">
+                    <li>Self-paced, start anytime</li>
+                    <li>80 hours of lessons, including a full CCS module</li>
+                    <li>Lifetime access</li>
+                    <li>Pass guarantee</li>
+                  </ul>
+                  <a href="<?= uwcc_page_url('step3', 'recorded') ?>" class="btn btn--outline btn--sm msp-cmp__cta">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="msp-cat-group" id="tutoring-courses">
+            <h3 class="msp-cat-title reveal">1:1 Tutoring</h3>
+            <div class="msp-sva-list">
+
+            <article class="msp-sva-row reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/mentorship.webp');"></div>
+              <div class="msp-sva-body">
+                <h4 class="msp-sva-title">1:1 Tutoring: Step 1 or Step 2 CK</h4>
+                <div class="msp-sva-price">$3,000</div>
+                <p class="msp-sva-desc">Six months with a dedicated mentor. Every concept taught, a study timetable built around you, and weekly check-ins to track your progress.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="/coaching-tutoring" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="msp-sva-row msp-sva-row--flip reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/calendar.webp');"></div>
+              <div class="msp-sva-body">
+                <h4 class="msp-sva-title">1:1 Tutoring: Step 3</h4>
+                <div class="msp-sva-price">$2,000</div>
+                <p class="msp-sva-desc">Two months with a dedicated mentor. Every concept taught, a study timetable built around you, and weekly check-ins to track your progress.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="/coaching-tutoring" class="btn btn--outline btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </div>
+              </div>
+            </article>
+
+            </div>
           </div>
         </div>
       </section>
 
-            <!-- ============== 4. COMPARISON TABLE ============== -->
-      <section class="msp-section cch-compare" aria-label="Program comparison">
-        <div class="msp-wrap">
-          <div class="msp-head reveal">
-            <span class="msp-eyebrow">Compare</span>
-            <h2 class="msp-h2">Program comparison at a glance</h2>
-          </div>
-          <div class="msp-compare reveal">
-            <table class="msp-compare__table msp-compare__table--wide" role="table">
-              <thead>
-                <tr>
-                  <th class="msp-compare__feat-col" scope="col">Feature</th>
-                  <th scope="col">
-                    <span class="msp-compare__tier-name">Live Crash Course</span>
-                    <span class="msp-compare__tier-price">$499</span>
-                  </th>
-                  <th scope="col">
-                    <span class="msp-compare__tier-name">Recorded Crash Course</span>
-                    <span class="msp-compare__tier-price">$199</span>
-                  </th>
-                  <th scope="col">
-                    <span class="msp-compare__tier-name">Step 1 Mastery</span>
-                    <span class="msp-compare__tier-price">$899</span>
-                  </th>
-                  <th scope="col">
-                    <span class="msp-compare__tier-name">NBME Style Coaching</span>
-                    <span class="msp-compare__tier-price">$2,500</span>
-                  </th>
-                  <th scope="col">
-                    <span class="msp-compare__tier-name">1:1 Tutoring</span>
-                    <span class="msp-compare__tier-price">$2,000&ndash;$3,000</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Format</td>
-                  <td>Live on Zoom</td>
-                  <td>Recorded</td>
-                  <td>Weekly live sessions</td>
-                  <td>Live group classes</td>
-                  <td>One-on-one</td>
-                </tr>
-                <tr>
-                  <td>Exam</td>
-                  <td>Step 1 / 2 CK / 3</td>
-                  <td>Step 1 / 2 CK / 3</td>
-                  <td>Step 1</td>
-                  <td>Step 1 / 2 CK</td>
-                  <td>Step 1 / 2 CK / 3</td>
-                </tr>
-                <tr>
-                  <td>Duration</td>
-                  <td>8 to 10 days</td>
-                  <td>60 to 80 hours</td>
-                  <td>6 months</td>
-                  <td>6 months</td>
-                  <td>2 to 6 months</td>
-                </tr>
-                <tr>
-                  <td>Flexibility</td>
-                  <td>Scheduled cohorts</td>
-                  <td>Self-paced</td>
-                  <td>Scheduled</td>
-                  <td>Scheduled</td>
-                  <td>Built around you</td>
-                </tr>
-                <tr>
-                  <td>Support</td>
-                  <td>Real-time Q&amp;A</td>
-                  <td>Self-study</td>
-                  <td>Personal mentor</td>
-                  <td>Weekly 1:1 and live groups</td>
-                  <td>Personal mentor</td>
-                </tr>
-                <tr>
-                  <td>Ideal for</td>
-                  <td>A fast, high-yield push</td>
-                  <td>Flexible review</td>
-                  <td>Building from the basics</td>
-                  <td>Mastering the exam format</td>
-                  <td>A personal plan</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
 
-      <!-- ============== 5. WHY IT WORKS ============== -->
+      <!-- ============== 5. WHY CHOOSE US ============== -->
       <section class="msp-why-a" aria-labelledby="whyATitle">
         <div class="msp-wrap">
           <div class="msp-why-a__head reveal">
-            <span class="msp-eyebrow">Why it works</span>
             <h2 id="whyATitle" class="msp-h2">
-              Most IMG services stop at exam prep. We start where they stop.
+              Why USMLE Wise
             </h2>
           </div>
-          <div class="msp-why-a__img reveal">
-            <picture>
-              <source srcset="/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.webp" type="image/webp">
-              <img src="/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg" alt="Physician mentors guiding IMG students through the U.S. residency match process" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="msp-why-a__cols">
-            <div class="msp-wi reveal">
-              <h3>Mentors who lived the IMG match</h3>
-              <p>
-                Our mentors matched as IMGs into competitive U.S. programs. They
-                know which program directors value research, which overlook
-                clinical gaps, and how to frame a timeline that looks
-                unconventional on paper.
-              </p>
+          <div class="msp-why-a__grid">
+            <div class="msp-why-a__text">
+              <div class="msp-why-a__cols">
+                <div class="msp-wi reveal">
+                  <h3>Designed by Dr. Manik Madaan</h3>
+                  <p>
+                    Every course we offer is designed and supervised by
+                    Dr. Madaan.
+                  </p>
+                </div>
+                <div class="msp-wi reveal">
+                  <h3>Mentors who scored 260+</h3>
+                  <p>
+                    Learn from physicians who have been through it and know
+                    exactly what the exam rewards.
+                  </p>
+                </div>
+                <div class="msp-wi reveal">
+                  <h3>Practice that moves your score</h3>
+                  <p>
+                    NBME-style questions, reviewed with a mentor. Students see
+                    20 to 40 point jumps on practice NBMEs.
+                  </p>
+                </div>
+                <div class="msp-wi reveal">
+                  <h3>Pass guarantee</h3>
+                  <p>
+                    Finish a crash course and if you don't pass, you get your
+                    money back.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div class="msp-wi reveal">
-              <h3>100% human, no AI</h3>
-              <p>
-                Every personal statement, CV edit, and strategy decision is made
-                by a physician who knows your file. No templates, no generated
-                text, no shortcuts.
-              </p>
-            </div>
-            <div class="msp-wi reveal">
-              <h3>One mentor, one plan, start to finish</h3>
-              <p>
-                No handoffs between services. Your mentor builds the strategy
-                and sees it through: ERAS, interviews, ROL, and beyond Match
-                Day.
-              </p>
-            </div>
-            <div class="msp-wi reveal">
-              <h3>Built for IMG profiles specifically</h3>
-              <p>
-                ECFMG, J-1 vs H-1B, clinical gaps, international transcripts: we
-                address what AMG-focused services ignore entirely.
-              </p>
+            <div class="msp-why-a__img reveal">
+              <picture>
+                <source srcset="/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.webp" type="image/webp">
+                <img src="/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg" alt="A student studying for the USMLE with a stethoscope on the desk" loading="lazy" decoding="async" />
+              </picture>
             </div>
           </div>
         </div>
@@ -490,73 +620,91 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       -->
 
       <!-- ============== 7. EXAM STORIES ============== -->
-      <?php $storyGroup = 'exam'; $storyLightbox = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>
+      <?php $storyGroup = 'exam'; $storyLightbox = true; $storyEyebrow = false; $storyTitle = 'Real scores, real stories'; $storySub = 'How students prepared for Step 1 and Step 2.'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>
 
       <!-- ============== 10. FAQ ============== -->
       <section class="msp-section msp-faq" id="faq" aria-labelledby="faqTitle">
         <div class="msp-wrap">
           <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
-            <span class="msp-eyebrow" style="justify-content:center">Common questions</span>
             <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto">
-              Questions IMGs ask before starting
+              Questions IMGs ask before starting Step prep
             </h2>
-            <p class="msp-sub" style="margin-inline:auto">
-              Still unsure? The guidance call is free and addresses these
-              directly.
-            </p>
-            <a
-              class="btn btn--outline msp-faq__cta"
-              href="https://team.manikmadaan.com/guidance-call/book"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Book a Free Guidance Call</a
-            >
           </div>
           <div class="accordion accordion--faq reveal">
             <div class="accordion__item">
               <button class="accordion__head" type="button">
-                When should I start working with a match mentor?
+                Which program is right for my Step exam?
               </button>
               <div class="accordion__body">
-                Ideally 6 to 12 months before ERAS opens in September. That
-                gives time to address gaps, strengthen your application, and
-                prepare for interviews without rushing. If you are closer to the
-                cycle, we can still build an effective plan; the strategy just
-                looks different.
+                It depends on how much time you have and how much guidance you
+                want:
+                <ul>
+                  <li><strong>Studying on your own schedule:</strong> a recorded crash course for your Step.</li>
+                  <li><strong>Want live teaching and real-time questions:</strong> a live crash course.</li>
+                  <li><strong>Starting Step 1 from the basics with a mentor:</strong> Step 1 Mastery.</li>
+                  <li><strong>Want to practice in the exam's format with a group:</strong> NBME Style Coaching.</li>
+                  <li><strong>Need a personal plan and accountability:</strong> 1:1 Tutoring.</li>
+                </ul>
+                Still unsure? A free 30-minute guidance call will narrow it down.
               </div>
             </div>
             <div class="accordion__item">
               <button class="accordion__head" type="button">
-                Can you help if my Step scores are below average?
+                Do you cover Step 2 CK and Step 3, or only Step 1?
               </button>
               <div class="accordion__body">
-                Yes. A below-average score is one data point in a complete
-                profile. We help you identify programs where your overall
-                application is competitive, strengthen the parts you can
-                control, and write a personal statement that addresses your
-                timeline honestly and confidently.
+                All three. Live and recorded crash courses run for Step 1,
+                Step 2 CK and Step 3 (the Step 3 course includes a full module
+                on CCS), and 1:1 Tutoring covers every Step. Step 1 Mastery is
+                built for Step 1, and NBME Style Coaching covers Step 1 or
+                Step 2.
               </div>
             </div>
             <div class="accordion__item">
               <button class="accordion__head" type="button">
-                Do you help with specialty selection, or only applications?
+                Can I join if I am retaking a Step?
               </button>
               <div class="accordion__body">
-                Both. Specialty selection is often where the Match is won or
-                lost. We assess your competitiveness across the specialties you
-                are considering and help you make a realistic decision before
-                committing to a program list.
+                Yes. Retakers are a significant part of the room. Repeat
+                attempts usually come down to gaps in fundamentals, testing
+                strategy under time pressure, and not knowing how the exam has
+                changed, and those are exactly what the courses cover. If you
+                want a plan built around you and your schedule, 1:1 Tutoring is
+                the closest fit.
               </div>
             </div>
             <div class="accordion__item">
               <button class="accordion__head" type="button">
-                What if I do not match in the main cycle?
+                Are the courses updated for the 2026 exams?
               </button>
               <div class="accordion__body">
-                We walk through SOAP with you in real time. If you do not match,
-                we immediately pivot to scramble strategy: identifying open
-                positions in your specialty and helping you submit supplemental
-                applications quickly and correctly.
+                Yes. The Step 1, Step 2 and Step 3 courses were rebuilt against
+                the 2026 blueprint, including the heavier weight on ethics and
+                communication, longer chart-style question stems, and more
+                emphasis on pathophysiology over trivia.
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button class="accordion__head" type="button">
+                Do I still need a Qbank?
+              </button>
+              <div class="accordion__body">
+                Yes. Keep the Qbank you already use. The crash courses teach
+                you what to memorize and how to apply it under time, but they
+                are not a replacement for practice volume. NBME Style Coaching
+                includes the Qbank.
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button class="accordion__head" type="button">
+                What happens if I do not pass my Step?
+              </button>
+              <div class="accordion__body">
+                Our crash courses carry a pass guarantee. Finish the course,
+                sit your exam, and if you do not pass, send us your score
+                report for a full refund. See the
+                <a href="/refund-policy">Refund &amp; Guarantee Policy</a> for
+                the exact terms.
               </div>
             </div>
           </div>
@@ -570,34 +718,30 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         aria-labelledby="ctaTitle"
       >
         <div class="msp-wrap">
-          <div class="msp-cta-a reveal">
-            <div class="msp-cta-a__stat">
-              <div class="msp-cta-a__num">88<span>%</span></div>
-              <p class="msp-cta-a__stat-line">
-                Match rate across 300+ students
-              </p>
-              <p class="msp-cta-a__stat-sub">
-                10+ specialties &middot; 4.9 avg mentor rating
-              </p>
-            </div>
-            <div class="msp-cta-a__content">
-              <h2 id="ctaTitle" class="msp-h2 msp-h2--invert">
-                The Match is not a lottery.<br /><em>It is a strategy.</em>
-              </h2>
-              <p class="msp-cta__sub">
-                Book a free 30-minute guidance call. We will review your
-                profile, answer your questions, and tell you exactly what the
-                next step is.
-              </p>
-              <!--email_off--><a
+          <div class="msp-cta-card reveal">
+            <h2 id="ctaTitle" class="msp-h2 msp-h2--invert">
+              Ready to pass your Step?<br /><em>Let's build your plan.</em>
+            </h2>
+            <p class="msp-sub">
+              Book a free 30-minute guidance call. We will review your exam
+              timeline and goals, then match you with the right program.
+            </p>
+            <div class="msp-cta-row">
+              <a
                 class="btn btn--primary btn--xl"
-                href="mailto:support@usmlewise.com?subject=Match%20Discovery%20Call"
+                href="https://team.manikmadaan.com/guidance-call/book"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Book a Free Guidance Call</a
               >
-                Book Your Free Guidance Call
-              </a><!--/email_off-->
-              <p class="msp-cta__trust">
-                No commitment. No sales pitch. Just a clear plan.
-              </p>
+              <a
+                class="btn btn--outline btn--xl"
+                href="https://wa.me/19192015700"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Text Us on WhatsApp
+              </a>
             </div>
           </div>
         </div>

@@ -11,8 +11,6 @@ $stylesheets = [
 ];
 $scripts = [
     "/js/research-catalyst.js",
-    "/js/step2-checkout.js",
-    "/js/promo-hint.js",
     "/js/story-carousel.js"
 ];
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
@@ -40,13 +38,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 
   <div class="msp-bar msp-wrap" aria-label="Track record">
     <div class="msp-bar__inner">
-      <div class="msp-stat reveal"><b data-count="253">253</b><span>Average student Step 2 score</span></div>
+      <div class="msp-stat reveal"><b>99.3%</b><span>Pass rate</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
       <div class="msp-stat reveal"><b data-count="12000" data-comma="1" data-suffix="+">12,000+</b><span>Students trained</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
-      <div class="msp-stat reveal"><b data-count="270" data-suffix="+">270+</b><span>Instructor Step 2 score</span></div>
+      <div class="msp-stat reveal"><b data-count="260" data-suffix="+">260+</b><span>Avg. mentor score</span></div>
       <div class="msp-divider" aria-hidden="true"></div>
-      <div class="msp-stat reveal"><b>100%</b><span>Pass guarantee</span></div>
+      <div class="msp-stat reveal"><b>20–40</b><span>Point jumps on practice NBMEs</span></div>
     </div>
   </div>
 </section>
@@ -256,15 +254,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="s1-offer__pay">
         <div class="s1-offer__price" id="s2-price">$199</div>
         <p class="s1-offer__price-note">One time &middot; Lifetime access</p>
-        <p class="s1-offer__promo">Get $100 off with code <button type="button" class="s1-offer__code" data-promo-code="STEP100" aria-label="Apply promo code STEP100">STEP100</button></p>
         <form id="s2-checkout" action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" style="width:100%">
           <input type="hidden" name="courseId" value="cmtb3d8b90n2oqyu2t9a69zlc">
           <button type="submit" class="cc-checkout-btn" data-cta="checkout"><span class="btn btn--primary btn--xl" style="width:100%">Enroll Now</span></button>
-          <div class="s1-promo">
-            <input id="s2-promo" class="s1-promo__input" name="promo" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Promo code" aria-label="Promo code" aria-describedby="s2-promo-result">
-            <button type="button" id="s2-promo-apply" class="s1-promo__apply">Apply</button>
-          </div>
-          <p id="s2-promo-result" class="s1-promo__result" aria-live="polite">One-time payment. Any promo code is verified at checkout.</p>
         </form>
         <div class="s1-offer__guarantee">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>

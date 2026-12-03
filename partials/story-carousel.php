@@ -16,9 +16,15 @@
  * prints it after the band (once per page).
  * Renders nothing when the group has no slides.
  *
+ * A page can trim the band's wording by setting these before the include
+ * (leave them unset to use the wording in data/story-videos.php):
+ *   $storyEyebrow = false;     // hide the eyebrow label
+ *   $storyTitle   = '...';     // replace the heading
+ *   $storySub     = '...';     // replace the subheading ('' hides it)
+ *
  * The body runs inside a closure so its variables do not leak into the page.
  */
-(static function (string $groupKey, bool $withLightbox): void {
+(static function (string $groupKey, bool $withLightbox, array $over): void {
     $data = require $_SERVER['DOCUMENT_ROOT'] . '/data/story-videos.php';
     $g = $data['groups'][$groupKey] ?? null;
     $slides = array_values(array_filter($data['slides'], static fn($s) => $s['group'] === $groupKey));
@@ -27,13 +33,16 @@
 
     $h = static fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     $titleId = 'stories-' . $groupKey . '-title';
+    $showEyebrow = ($over['eyebrow'] ?? null) !== false;
+    $title = $over['title'] ?? $g['title'];
+    $sub = $over['sub'] ?? $g['sub'];
     ?>
   <section class="msp-stories" id="stories-<?= $h($groupKey) ?>" aria-labelledby="<?= $h($titleId) ?>">
     <div class="msp-wrap">
       <div class="msp-stories__head reveal">
-        <span class="msp-eyebrow msp-eyebrow--light"><?= $h($g['eyebrow']) ?></span>
-        <h2 id="<?= $h($titleId) ?>" class="msp-h2 msp-h2--invert"><?= $h($g['title']) ?></h2>
-        <p class="msp-stories__sub"><?= $h($g['sub']) ?></p>
+        <?php if ($showEyebrow): ?><span class="msp-eyebrow msp-eyebrow--light"><?= $h($g['eyebrow']) ?></span>
+        <?php endif; ?><h2 id="<?= $h($titleId) ?>" class="msp-h2 msp-h2--invert"><?= $h($title) ?></h2>
+        <?php if ($sub !== ''): ?><p class="msp-stories__sub"><?= $h($sub) ?></p><?php endif; ?>
       </div>
 
       <div class="msp-carousel" role="group" aria-label="<?= $h($g['eyebrow']) ?>">
@@ -87,4 +96,8 @@
   </div>
     <?php endif; ?>
     <?php
-})((string) ($storyGroup ?? ''), !empty($storyLightbox));
+})((string) ($storyGroup ?? ''), !empty($storyLightbox), [
+    'eyebrow' => $storyEyebrow ?? null,
+    'title'   => $storyTitle ?? null,
+    'sub'     => $storySub ?? null,
+]);

@@ -15,14 +15,10 @@
   var priceEl = document.getElementById('s2-price');
   var applyBtn = document.getElementById('s2-promo-apply');
   var basePrice = priceEl ? priceEl.textContent : '';
-  // The price shown on the page ($499 live, $199 recorded) is what the codes work from.
-  // Pages without a #s2-price element keep the original $499.
-  var baseAmount = parseFloat(basePrice.replace(/[^0-9.]/g, '')) || 499;
   var PROMOS = {
-    STEP100: { total: baseAmount - 100, msg: 'STEP100: $100 off. Total: ' + usd(baseAmount - 100) + ' USD. Verified at checkout.' },
-    STEP50: { total: baseAmount / 2, msg: 'STEP50: 50% off. Total: ' + usd(baseAmount / 2) + ' USD. Verified at checkout.' }
+    STEP100: { total: 399, msg: 'STEP100: $100 off. Total: $399.00 USD. Verified at checkout.' },
+    STEP50: { total: 249.5, msg: 'STEP50: 50% off. Total: $249.50 USD. Verified at checkout.' }
   };
-  function usd(n) { return '$' + n.toFixed(2); }
   function money(n) { return '$' + (n % 1 ? n.toFixed(2) : String(n)); }
   function update(explicit) {
     var code = input.value.trim().toUpperCase();
@@ -30,7 +26,7 @@
     result.classList.remove('is-ok', 'is-bad');
     if (priceEl) priceEl.textContent = PROMOS[code] ? money(PROMOS[code].total) : basePrice;
     if (!code) {
-      result.textContent = explicit ? 'Enter a promo code.' : 'One-time payment: ' + usd(baseAmount) + ' USD.';
+      result.textContent = explicit ? 'Enter a promo code.' : 'One-time payment: $499.00 USD.';
       if (explicit) result.classList.add('is-bad');
     } else if (PROMOS[code]) {
       result.textContent = PROMOS[code].msg;
