@@ -56,7 +56,20 @@ $rotRenderFilterOptions = static function (string $filter, array $options): stri
     return implode("\n", $lines);
 };
 
-$rotRenderCard = static function (array $r): string {
+// City centre coordinates for the ZIP-distance filter, keyed "city|state-slug"
+// (built by tools/build-geo-data.py). The CRM feed has no address or ZIP, so a
+// city missing from this file just gets no data-lat/lng and drops out of
+// distance results instead of breaking anything.
+$rotCityCoords = [];
+$rotCoordFile  = $_SERVER['DOCUMENT_ROOT'] . '/data/rotation-city-coords.json';
+if (is_readable($rotCoordFile)) {
+    $rotCoordDecoded = json_decode((string) file_get_contents($rotCoordFile), true);
+    if (is_array($rotCoordDecoded)) {
+        $rotCityCoords = $rotCoordDecoded;
+    }
+}
+
+$rotRenderCard = static function (array $r) use ($rotCityCoords): string {
     $esc  = static function ($v) { return htmlspecialchars((string) $v, ENT_NOQUOTES, 'UTF-8'); };
     $attr = static function ($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); };
     $sep  = ' &nbsp;&middot;&nbsp; ';
@@ -88,9 +101,17 @@ $rotRenderCard = static function (array $r): string {
         $r['specialty'] ?? '',
     ])));
 
+    $coordKey = strtolower(trim((string) ($r['city'] ?? ''))) . '|' . strtolower(trim((string) ($r['state_value'] ?? '')));
+    $geoAttrs = '';
+    if (isset($rotCityCoords[$coordKey][0], $rotCityCoords[$coordKey][1])) {
+        $geoAttrs = '                     data-lat="' . (float) $rotCityCoords[$coordKey][0] . '"' . "\n" .
+                    '                     data-lng="' . (float) $rotCityCoords[$coordKey][1] . '"' . "\n";
+    }
+
     return
         '            <article class="rot-pg-card reveal"' . "\n" .
         '                     data-specialty="' . $attr($r['specialty_value'] ?? '') . '"' . "\n" .
+        $geoAttrs .
         '                     data-state="' . $attr($r['state_value'] ?? '') . '"' . "\n" .
         '                     data-price="' . $attr($r['price_bucket'] ?? '') . '"' . "\n" .
         '                     data-setting="' . $attr($r['setting_filter'] ?? '') . '"' . "\n" .
@@ -162,6 +183,32 @@ $rotHeadEsc = static function ($v) { return htmlspecialchars((string) $v, ENT_NO
               <div class="rot-sidebar__hd">
                 <span class="rot-sidebar__title">Filter</span>
                 <button class="rot-sidebar__reset" id="rotReset" type="button">Clear all</button>
+              </div>
+
+              <div class="rot-sidebar__group is-open">
+                <button class="rot-sidebar__gh" type="button" aria-expanded="true">
+                  <span>ZIP code</span>
+                  <i data-lucide="chevron-down" width="14" height="14"></i>
+                </button>
+                <!-- The ZIP is looked up in a file served from this site
+                     (/assets/geo/us-zip-centroids.json) in the browser, so it is
+                     never sent to a third party. See js/rotations.js. -->
+                <div class="rot-zip">
+                  <label class="rot-zip__label" for="rotZip">Your ZIP code</label>
+                  <input class="rot-zip__input" id="rotZip" type="text" inputmode="numeric"
+                         pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 77030"
+                         autocomplete="postal-code" aria-describedby="rotZipMsg">
+                  <label class="rot-zip__label" for="rotRadius">Distance</label>
+                  <select class="rot-zip__select" id="rotRadius" disabled>
+                    <option value="0">Any distance</option>
+                    <option value="25">Within 25 miles</option>
+                    <option value="50">Within 50 miles</option>
+                    <option value="100">Within 100 miles</option>
+                    <option value="250">Within 250 miles</option>
+                    <option value="500">Within 500 miles</option>
+                  </select>
+                  <p class="rot-zip__msg" id="rotZipMsg" role="status" aria-live="polite"></p>
+                </div>
               </div>
 
               <div class="rot-sidebar__group is-open">

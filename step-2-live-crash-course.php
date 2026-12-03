@@ -1,6 +1,7 @@
 <?php
 // Dates, countdown and enroll buttons come from data/crash-course-cohorts.php.
 require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/data/subject-photos.php';
 uwcc_cache_lifetime(); // dates change with the clock; see data/crash-course-cohorts.php
 $cohort = uwcc_live_cohort('step2');
 $isOpen = $cohort['state'] === 'open';
@@ -9,7 +10,6 @@ $pageTitle = "Step 2 Live Crash Course | USMLE Wise";
 $pageDescription = "A {$cohort['days']}-day, " . uwcc_hours_text($cohort['hours']) . "-hour live Step 2 crash course on Zoom" . ($isOpen ? ", {$cohort['range']}" : "") . ", taught by a team of 270+ Step 2 scorers. Finish the course, and if you don't pass, get your money back.";
 $canonical = "https://usmlewise.com/step-2-live-crash-course";
 $bodyClass = "msp";
-$preloadImage = "/assets/step-2-crash-course-enrollment/step-2-live-crash-course-hero.jpg";
 $stylesheets = [
     "/styles/match.css",
     "/styles/crash-course-brochure.css"
@@ -42,8 +42,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <?php else: $ccVariant = 'row'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/cohort-cta.php'; endif; ?>
       </div>
     </div>
-    <div class="msp-hero__frame" style="aspect-ratio:16/9">
-      <img src="/assets/step-2-crash-course-enrollment/step-2-live-crash-course-hero.jpg" alt="USMLE Step 2 Ultra High-Yield Crash Course" />
+    <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--2 reveal" role="img" aria-label="Step 2 Live Crash Course">
+      <span class="msp-hero__type-kicker">Live</span>
+      <span class="msp-hero__type-name">Step 2<br>Crash<br>Course</span>
+      <span class="msp-hero__type-sub"><?= (int) $cohort['days'] ?> days &middot; Live on Zoom</span>
     </div>
   </div>
 
@@ -156,11 +158,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <div class="msp-services__grid s1-curric s1-curric--list">
       <?php if ($s2_plan): foreach ($s2_plan as $day): ?>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(array_column($day['subjects'], 0)) ?>
         <span class="msp-svc__no"><?= str_pad((string) $day['n'], 2, '0', STR_PAD_LEFT) ?></span>
         <div><h3><?= $h(uwcc_subject_day_label($cohort, $day)) ?></h3><p style="margin-bottom:8px"><?= $h(uwcc_hours_text($day['hours'])) ?> hours of live instruction.</p><div><?php foreach ($day['subjects'] as [$name, $hrs]): ?><span class="crs-tag"><?= $h($name) ?> &middot; <?= $h(uwcc_hours_text($hrs)) ?>h</span><?php endforeach; ?></div></div>
       </div>
       <?php endforeach; else: foreach ($s2_days as $i => $topics): $dayHours = array_sum(array_column($topics, 1)); ?>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(array_column($topics, 0)) ?>
         <span class="msp-svc__no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
         <div><h3><?= $h(uwcc_day_label($cohort, $i)) ?></h3><p style="margin-bottom:8px"><?= $h($dayHours) ?> hours of live instruction.</p><div><?php foreach ($topics as [$name, $hrs]): ?><span class="crs-tag"><?= $h($name) ?> &middot; <?= $h($hrs) ?>h</span><?php endforeach; ?></div></div>
       </div>

@@ -2033,10 +2033,13 @@
 }
 
 /* Individual card */
+/* White surface + resting shadow so cards read as their own objects instead
+   of blending into the off-white page (--uw-bg). */
 .rot-pg-card {
-  background: var(--uw-bg);
+  background: var(--uw-surface);
   border: 1px solid var(--uw-border);
   border-radius: var(--r-xl);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2258,9 +2261,10 @@
 .rot-search__input {
   width: 100%;
   padding: 13px 42px;
-  border: 1px solid var(--uw-border);
+  border: 1px solid var(--uw-border-strong);
   border-radius: var(--r-lg);
-  background: var(--uw-bg);
+  background: var(--uw-surface);
+  box-shadow: var(--shadow-sm);
   color: var(--uw-ink-900);
   font-family: inherit;
   font-size: var(--fs-14-5);
@@ -2301,9 +2305,10 @@
   gap: 8px;
   margin-bottom: 20px;
   padding: 9px 18px;
-  border: 1px solid var(--uw-border);
+  border: 1px solid var(--uw-border-strong);
   border-radius: 999px;
-  background: var(--uw-bg);
+  background: var(--uw-surface);
+  box-shadow: var(--shadow-xs);
   color: var(--uw-ink-700);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -2336,7 +2341,8 @@
 .rot-sidebar {
   border: 1px solid var(--uw-border);
   border-radius: var(--r-xl);
-  background: var(--uw-bg);
+  background: var(--uw-surface);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
   position: sticky;
   top: calc(72px + 20px);
@@ -2479,6 +2485,58 @@
   background-position: center;
   background-size: 9px 7px;
 }
+
+/* ZIP code + distance (same open/close behaviour as the other groups) */
+.rot-zip {
+  display: none;
+  padding: 2px 16px 16px;
+}
+.rot-sidebar__group.is-open .rot-zip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rot-zip__label {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--uw-ink-500);
+}
+.rot-zip__label:first-child { margin-top: 0; }
+.rot-zip__input,
+.rot-zip__select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--uw-border-strong);
+  border-radius: var(--r-md);
+  background: var(--uw-surface);
+  color: var(--uw-ink-900);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.rot-zip__input { letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.rot-zip__input::placeholder { color: var(--uw-ink-400); letter-spacing: 0; }
+.rot-zip__input:focus,
+.rot-zip__select:focus {
+  outline: none;
+  border-color: var(--uw-blue-400);
+  box-shadow: 0 0 0 3px var(--uw-blue-50);
+}
+.rot-zip__select:disabled { opacity: 0.55; cursor: not-allowed; }
+.rot-zip__msg {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--uw-ink-500);
+}
+.rot-zip__msg:empty { display: none; }
+.rot-zip__msg.is-error { color: var(--uw-red-600); }
+
+/* "· 12 mi" appended to a card's location line once a ZIP is entered */
+.rot-pg-card__dist { color: var(--uw-blue-600); font-weight: 500; }
 
 /* Price range slider */
 .rot-price-slider {

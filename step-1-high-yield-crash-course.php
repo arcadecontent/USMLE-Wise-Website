@@ -1,9 +1,9 @@
 <?php
+require_once $_SERVER['DOCUMENT_ROOT'] . '/data/subject-photos.php';
 $pageTitle = "Step 1 High Yield Crash Course | USMLE Wise";
 $pageDescription = "A 10-day, 60-hour recorded crash course covering every high-yield Step 1 subject, taught by a team of 270+ Step 2 scorers. Finish the course, and if you don't pass, get your money back.";
 $canonical = "https://usmlewise.com/step-1-high-yield-crash-course";
 $bodyClass = "msp";
-$preloadImage = "/assets/step1-crash-course/step1-crash-course-image.jpg";
 $stylesheets = [
     "/styles/match.css",
     "/styles/crash-course-brochure.css"
@@ -27,8 +27,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <a class="btn btn--outline btn--xl" href="#curriculum">See the Curriculum</a>
       </div>
     </div>
-    <div class="msp-hero__frame" style="aspect-ratio:16/9">
-      <img src="/assets/step1-crash-course/step1-crash-course-image.jpg" alt="USMLE Step 1 Ultra High-Yield Crash Course" />
+    <div class="msp-hero__frame msp-hero__frame--type reveal" role="img" aria-label="Step 1 Recorded Crash Course">
+      <span class="msp-hero__type-kicker">Recorded</span>
+      <span class="msp-hero__type-name">Step 1<br>Crash<br>Course</span>
+      <span class="msp-hero__type-sub">60 hours &middot; Self-paced</span>
     </div>
   </div>
 
@@ -121,42 +123,52 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     </div>
     <div class="msp-services__grid s1-curric">
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Biochemistry and Genetics']) ?>
         <span class="msp-svc__no">01</span>
         <div><h3>Biochemistry and Genetics</h3><p>5.5 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Microbiology']) ?>
         <span class="msp-svc__no">02</span>
         <div><h3>Microbiology</h3><p>6 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Pathology, General Pharm & Immunology']) ?>
         <span class="msp-svc__no">03</span>
         <div><h3>Pathology, General Pharm &amp; Immunology</h3><p>6 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Endocrinology and Renal']) ?>
         <span class="msp-svc__no">04</span>
         <div><h3>Endocrinology and Renal</h3><p>6 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Biostats, Ethics and Cardiovascular']) ?>
         <span class="msp-svc__no">05</span>
         <div><h3>Biostats, Ethics and Cardiovascular</h3><p>6 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Respiratory and Psychiatry']) ?>
         <span class="msp-svc__no">06</span>
         <div><h3>Respiratory and Psychiatry</h3><p>6 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Gastrointestinal']) ?>
         <span class="msp-svc__no">07</span>
         <div><h3>Gastrointestinal</h3><p>8 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Hematology and Reproductive']) ?>
         <span class="msp-svc__no">08</span>
         <div><h3>Hematology and Reproductive</h3><p>6 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Musculoskeletal, Rheum, Derm']) ?>
         <span class="msp-svc__no">09</span>
         <div><h3>Musculoskeletal, Rheum, Derm</h3><p>6 hours of recorded instruction.</p></div>
       </div>
       <div class="msp-svc reveal">
+        <?= uw_subject_photo_img(['Neurology']) ?>
         <span class="msp-svc__no">10</span>
         <div><h3>Neurology</h3><p>4 hours of recorded instruction.</p></div>
       </div>

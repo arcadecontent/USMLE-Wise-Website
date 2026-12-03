@@ -163,6 +163,79 @@
       var shown = PAGE_SIZE;
       var matches = cards.slice();
 
+      /* ZIP-code distance. The CRM feed has no street addresses, so each card
+         carries its CITY's coordinates (data-lat/data-lng, from the server) and
+         distance is straight-line from the typed ZIP's centre to that city.
+         The ZIP is looked up in a file hosted on this site, so it is never sent
+         to a third party. Cards with no coordinates have no distance: they sort
+         last for "any distance" and drop out once a radius is chosen. */
+      var zipInput  = document.getElementById('rotZip');
+      var radiusSel = document.getElementById('rotRadius');
+      var zipMsg    = document.getElementById('rotZipMsg');
+      var ZIP_URL   = '/assets/geo/us-zip-centroids.json';
+      var originalOrder = cards.slice();
+      originalOrder.forEach(function (card, i) { card._i = i; });
+      var userLoc = null;     /* { lat, lng } once a valid ZIP is entered */
+      var radius = 0;         /* miles; 0 = any distance */
+      var orderDirty = false; /* grid order must be rebuilt on next applyFilters */
+      var zipTablePromise = null;
+
+      function loadZipTable() {
+        if (!zipTablePromise) {
+          zipTablePromise = fetch(ZIP_URL, { credentials: 'same-origin' })
+            .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+            .catch(function (err) { zipTablePromise = null; throw err; });
+        }
+        return zipTablePromise;
+      }
+
+      function haversineMiles(lat1, lng1, lat2, lng2) {
+        var rad = Math.PI / 180;
+        var dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 2 * 3958.8 * Math.asin(Math.sqrt(a));
+      }
+
+      function setDist(card, m) {
+        card._miles = m;
+        var loc = card.querySelector('.rot-pg-card__loc');
+        if (!loc) return;
+        var el = loc.querySelector('.rot-pg-card__dist');
+        if (m == null) { if (el) el.parentNode.removeChild(el); return; }
+        if (!el) {
+          el = document.createElement('span');
+          el.className = 'rot-pg-card__dist';
+          loc.appendChild(el);
+        }
+        el.textContent = '· ' + (m < 1 ? '<1' : Math.round(m)) + ' mi';
+      }
+
+      function setZipMsg(text, isError) {
+        if (!zipMsg) return;
+        zipMsg.textContent = text || '';
+        zipMsg.classList.toggle('is-error', !!isError);
+      }
+
+      /* Drop the location state without re-filtering (callers re-filter). */
+      function resetLoc() {
+        if (userLoc) {
+          cards.forEach(function (card) { setDist(card, null); });
+          orderDirty = true;
+        }
+        userLoc = null;
+        radius = 0;
+        if (radiusSel) { radiusSel.value = '0'; radiusSel.disabled = true; }
+      }
+
+      function byDistance(a, b) {
+        var ma = a._miles, mb = b._miles;
+        if (ma == null && mb == null) return a._i - b._i;
+        if (ma == null) return 1;
+        if (mb == null) return -1;
+        return (ma - mb) || (a._i - b._i);
+      }
+
       /* Slider range is set by the server from the rotations on the page. */
       var PRICE_MIN = sliderMin ? parseInt(sliderMin.min, 10) : 1000;
       var PRICE_MAX = sliderMax ? parseInt(sliderMax.max, 10) : 5000;
@@ -191,6 +264,7 @@
       function getTotalActive() {
         var n = Object.keys(activeFilters).reduce(function (acc, k) { return acc + activeFilters[k].length; }, 0);
         if (priceMin > PRICE_MIN || priceMax < PRICE_MAX) n++;
+        if (userLoc) n++;
         return n;
       }
 
@@ -203,6 +277,14 @@
       }
 
       function applyFilters() {
+        /* Re-order the grid when the ZIP changed: nearest first, or back to the
+           feed's original order once the ZIP is cleared. */
+        if (orderDirty) {
+          var ordered = userLoc ? cards.slice().sort(byDistance) : originalOrder.slice();
+          if (gridEl) ordered.forEach(function (card) { gridEl.appendChild(card); });
+          cards = ordered;
+          orderDirty = false;
+        }
         var visible = 0;
         matches = [];
         cards.forEach(function (card) {
@@ -217,6 +299,9 @@
           if (show && searchQuery) {
             var haystack = card.getAttribute('data-search') || '';
             show = haystack.indexOf(searchQuery) !== -1;
+          }
+          if (show && userLoc && radius > 0) {
+            show = card._miles != null && card._miles <= radius;
           }
           card.classList.toggle('is-hidden', !show);
           if (show) { visible++; matches.push(card); }
@@ -240,6 +325,9 @@
         searchQuery = '';
         if (searchInput) searchInput.value = '';
         if (searchClear) searchClear.hidden = true;
+        resetLoc();
+        if (zipInput) zipInput.value = '';
+        setZipMsg('');
         updateSliderUI();
         applyFilters();
       }
@@ -289,6 +377,56 @@
       /* Reset buttons */
       if (resetBtn)    resetBtn.addEventListener('click', resetAll);
       if (resetInline) resetInline.addEventListener('click', resetAll);
+
+      /* ZIP code: 5 digits -> look it up -> sort nearest first. Fewer digits, or
+         an unknown ZIP, clears the location filter. */
+      if (zipInput) {
+        /* Start downloading the ZIP table as soon as the field is touched. */
+        zipInput.addEventListener('focus', function () { loadZipTable().catch(function () {}); }, { once: true });
+        zipInput.addEventListener('input', function () {
+          var v = zipInput.value.replace(/\D/g, '').slice(0, 5);
+          zipInput.value = v;
+          if (v.length < 5) {
+            var had = !!userLoc;
+            resetLoc();
+            setZipMsg('');
+            if (had) applyFilters();
+            return;
+          }
+          setZipMsg('Looking up ZIP code…');
+          loadZipTable().then(function (table) {
+            if (zipInput.value !== v) return; /* they kept typing */
+            var p = table[v];
+            if (!p) {
+              resetLoc();
+              setZipMsg('We couldn’t find that ZIP code.', true);
+              applyFilters();
+              return;
+            }
+            userLoc = { lat: p[0], lng: p[1] };
+            cards.forEach(function (card) {
+              var lat = parseFloat(card.getAttribute('data-lat'));
+              var lng = parseFloat(card.getAttribute('data-lng'));
+              setDist(card, (isNaN(lat) || isNaN(lng)) ? null : haversineMiles(userLoc.lat, userLoc.lng, lat, lng));
+            });
+            orderDirty = true;
+            if (radiusSel) radiusSel.disabled = false;
+            setZipMsg('Nearest first. Distances are straight-line to each placement’s city.');
+            applyFilters();
+          }).catch(function () {
+            if (zipInput.value !== v) return;
+            resetLoc();
+            setZipMsg('ZIP lookup is unavailable right now. You can still filter by state.', true);
+            applyFilters();
+          });
+        });
+      }
+      if (radiusSel) {
+        radiusSel.addEventListener('change', function () {
+          radius = parseInt(radiusSel.value, 10) || 0;
+          applyFilters();
+        });
+      }
 
       /* Show more: reveal the next page, then move focus to its first card so
          keyboard and screen-reader users land on the new content. */

@@ -66,6 +66,25 @@
 .s1-curric--list .msp-svc:nth-last-child(-n+2) { border-bottom: 1px solid var(--uw-border); }
 .s1-curric--list .msp-svc:last-child { border-bottom: none; }
 
+/* Subject photo behind each curriculum row (data/subject-photos.php). It sits
+   on the right and fades into the row's own background toward the text. The
+   fade is a mask, so it matches the row colour on hover too. */
+.s1-curric .msp-svc { position: relative; isolation: isolate; overflow: hidden; }
+.s1-curric .crs-bg {
+  position: absolute; top: 0; right: 0; z-index: -1;
+  width: min(58%, 520px); height: 100%;
+  object-fit: cover; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 30%, transparent 100%);
+}
+/* Two-column grid (Step 1 recorded): the cells are narrower and the titles
+   run further right, so the photo takes less of the cell. */
+.s1-curric:not(.s1-curric--list) .crs-bg { width: 42%; }
+@media (max-width: 640px) {
+  /* The text runs the full width on phones, so the photo stays faint behind it. */
+  .s1-curric .crs-bg { width: 70%; opacity: 0.32; }
+}
+
 /* ---------- SCHEDULE / TIMEZONE TABLE ----------
    Used on live-cohort brochure pages to show session start/end times
    converted across the timezones students actually join from. */
@@ -187,7 +206,7 @@
 
 /* ---------- STUDENT RESULTS MARQUEE ---------- */
 .s1-marquee-mask {
-  position: relative; margin-top: clamp(32px, 4vw, 44px);
+  position: relative; overflow: hidden; margin-top: clamp(32px, 4vw, 44px);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
@@ -330,7 +349,7 @@
 .cc-stack { display: grid; gap: 10px; width: 100%; }
 
 /* "Prefer the other version?" strip between the hero and the first section. */
-.cc-alt-wrap { padding-block: clamp(4px, 1vw, 12px) 0; }
+.cc-alt-wrap { padding-block: clamp(4px, 1vw, 12px) clamp(32px, 4vw, 56px); }
 .cc-alt {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
   gap: 14px 24px; padding: 16px clamp(18px, 2.4vw, 26px);
