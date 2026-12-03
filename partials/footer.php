@@ -12,7 +12,7 @@
       <nav class="msp-foot__nav" aria-label="Footer navigation">
         <div class="msp-foot__nav-group">
           <span class="msp-foot__nav-label">Coaching</span>
-          <a href="/coaching">Coaching Overview</a>
+          <a href="/coaching">All Courses</a>
           <a href="/step-1-live-high-yield-crash-course">Step 1 Live Crash Course</a>
           <a href="/step-1-high-yield-crash-course">Step 1 Recorded Crash Course</a>
           <a href="/step-2-live-crash-course">Step 2 Live Crash Course</a>

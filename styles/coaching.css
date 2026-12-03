@@ -882,6 +882,12 @@
 }
 .msp-compare__cta-row td { padding-top: 20px; padding-bottom: 20px; }
 
+/* Five-program table: narrower label column and cells so all columns fit. */
+.msp-compare__table--wide .msp-compare__feat-col { width: 16%; }
+.msp-compare__table--wide thead th,
+.msp-compare__table--wide tbody td { padding-inline: 12px; }
+.msp-compare__table--wide .msp-compare__tier-price { font-size: 22px; }
+
 @media (max-width: 820px) {
   .msp-compare { display: none; }
   .cch-compare { display: none; }

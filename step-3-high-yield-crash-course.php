@@ -258,7 +258,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
       <div class="s1-offer__pay">
-        <div class="s1-offer__price" id="s3-price">$499</div>
+        <div class="s1-offer__price" id="s3-price">$199</div>
         <p class="s1-offer__price-note">One time &middot; Lifetime access</p>
         <p class="s1-offer__promo">Get $100 off with code <button type="button" class="s1-offer__code" data-promo-code="STEP100" aria-label="Apply promo code STEP100">STEP100</button></p>
         <a data-checkout class="btn btn--primary btn--xl" href="https://buy.stripe.com/eVq9AUe5sfTDbx6604es03c" target="_blank" rel="noopener noreferrer" style="width:100%">Enroll Now</a>
@@ -446,8 +446,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   var msg = document.getElementById('s3-promo-result');
   var priceEl = document.getElementById('s3-price');
   if (!form || !input || !msg) return;
+  // The price shown on the page is the starting point; the code takes $100 off it.
+  var BASE = priceEl ? parseInt(priceEl.textContent.replace(/[^0-9]/g, ''), 10) || 0 : 0;
   function setApplied(on) {
-    if (priceEl) priceEl.textContent = on ? '$399' : '$499';
+    if (priceEl && BASE) priceEl.textContent = '$' + (on ? BASE - 100 : BASE);
     var url = on ? STRIPE + '?prefilled_promo_code=STEP100' : STRIPE;
     document.querySelectorAll('[data-checkout]').forEach(function (a) { a.setAttribute('href', url); });
   }
@@ -459,7 +461,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     e.preventDefault();
     var code = input.value.trim().toUpperCase();
     input.value = code;
-    if (code === 'STEP100') { setApplied(true); say('STEP100 applied. You save $100: total $399. Applied at checkout.', 'is-ok'); }
+    if (code === 'STEP100') { setApplied(true); say('STEP100 applied. You save $100' + (BASE ? ': total $' + (BASE - 100) : '') + '. Applied at checkout.', 'is-ok'); }
     else { setApplied(false); say(code ? "That code isn't valid." : 'Enter a promo code.', 'is-bad'); }
   });
   input.addEventListener('input', function () {

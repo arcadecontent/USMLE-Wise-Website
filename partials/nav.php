@@ -19,7 +19,7 @@ $ccNavLive = static function (string $step): string {
         <a href="/coaching">Exam Coaching <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
         <div class="msp-nav__dropdown">
           <a href="/coaching" class="msp-nav__dd-link">
-            <span class="msp-nav__dd-name">Coaching Overview</span>
+            <span class="msp-nav__dd-name">All Courses</span>
             <span class="msp-nav__dd-meta">Step 1, Step 2 CK &amp; Step 3</span>
           </a>
           <?php foreach ([['step1', 'Step 1'], ['step2', 'Step 2'], ['step3', 'Step 3']] as [$ccKey, $ccName]): ?>

@@ -1,4 +1,5 @@
 <?php
+require_once $_SERVER['DOCUMENT_ROOT'] . '/data/crash-course-cohorts.php'; // page addresses for the live and recorded course buttons
 $pageTitle = "USMLE Exam Coaching | USMLE Wise";
 $pageDescription = "Live and recorded USMLE coaching for Step 1, Step 2 CK, and Step 3. Work one-on-one with mentors who scored 260-plus and know exactly what it takes to pass.";
 $canonical = "https://usmlewise.com/coaching";
@@ -51,11 +52,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               </picture>
             </div>
             <div class="msp-float-note" aria-hidden="true">
-              <span class="msp-float-note__num">260<small>+</small></span>
-              <span class="msp-float-note__label">Avg. mentor score</span>
-              <span class="msp-float-note__sub"
-                >Step 1 &middot; Step 2 CK &middot; Step 3</span
-              >
+              <span class="msp-float-note__num">100<small>%</small></span>
+              <span class="msp-float-note__label">Pass guarantee</span>
+              <span class="msp-float-note__sub">Pass or your<br>money back</span>
             </div>
           </div>
         </div>
@@ -73,8 +72,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="msp-divider" aria-hidden="true"></div>
             <div class="msp-stat reveal">
-              <b data-count="100" data-suffix="%">100%</b>
-              <span>Pass guarantee</span>
+              <b data-count="260" data-suffix="+">260+</b>
+              <span>Avg. mentor score</span>
             </div>
             <div class="msp-divider" aria-hidden="true"></div>
             <div class="msp-stat reveal">
@@ -85,43 +84,61 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </section>
 
-      <!-- ============== 3. PROGRAMS ============== -->
+            <!-- ============== 3. PROGRAMS ============== -->
       <section class="msp-section" id="services" aria-labelledby="servicesTitle">
         <div class="msp-wrap">
           <div class="msp-head reveal">
             <span class="msp-eyebrow">Programs</span>
             <h2 id="servicesTitle" class="msp-h2">
-              Three programs, every stage of preparation
+              Five programs, every stage of preparation
             </h2>
             <p class="msp-sub">
-              Self-paced crash courses to live intensive coaching. Each program
-              is built around a specific exam and learning style.
+              From self-paced crash courses to one-on-one mentoring. Each
+              program is built around a specific exam and learning style.
             </p>
           </div>
 
           <div class="msp-sva-list">
 
             <article class="msp-sva-row reveal">
-              <div class="msp-sva-img" style="background-image: url('assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.webp');"></div>
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/kaitlyn-baker-vZJdYl5JVXY-unsplash.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">01 &middot; Recorded</span>
-                <h3 class="msp-sva-title">Crash Course</h3>
-                <div class="msp-sva-price">$200</div>
-                <p class="msp-sva-desc">60 hours of recorded content per exam. A complete foundational overview of Step 1, Step 2 CK, or Step 3, self-paced and built to refresh before your exam date.</p>
+                <span class="msp-sva-eyebrow">01 &middot; Live</span>
+                <h3 class="msp-sva-title">Live Crash Courses</h3>
+                <div class="msp-sva-price">$499</div>
+                <p class="msp-sva-desc">Daily live sessions on Zoom for Step 1, Step 2 CK, or Step 3, taught by a team of 270+ scorers with real-time Q&amp;A. Every session is recorded with lifetime access. Finish the course, and if you don't pass, you get your money back.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
-                  <a href="/step-1-high-yield-crash-course" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                  <a href="<?= uwcc_page_url('step1', 'live') ?>" class="btn btn--ghost btn--sm" aria-label="Step 1 Live Crash Course">Step 1</a>
+                  <a href="<?= uwcc_page_url('step2', 'live') ?>" class="btn btn--ghost btn--sm" aria-label="Step 2 Live Crash Course">Step 2</a>
+                  <a href="<?= uwcc_page_url('step3', 'live') ?>" class="btn btn--ghost btn--sm" aria-label="Step 3 Live Crash Course">Step 3</a>
                 </div>
               </div>
             </article>
 
             <article class="msp-sva-row msp-sva-row--flip reveal">
-              <div class="msp-sva-img" style="background-image: url('assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp');"></div>
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">02 &middot; Live</span>
-                <h3 class="msp-sva-title">Mastery with First Aid</h3>
+                <span class="msp-sva-eyebrow">02 &middot; Recorded</span>
+                <h3 class="msp-sva-title">Recorded Crash Courses</h3>
+                <div class="msp-sva-price">$199</div>
+                <p class="msp-sva-desc">Self-paced, start anytime, $199 per exam. Step 1 is 60 hours, Step 2 CK is 70 hours, and Step 3 is 80 hours with a full CCS module. Finish the course, and if you don't pass, you get your money back.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="<?= uwcc_page_url('step1', 'recorded') ?>" class="btn btn--ghost btn--sm" aria-label="Step 1 Recorded Crash Course">Step 1</a>
+                  <a href="<?= uwcc_page_url('step2', 'recorded') ?>" class="btn btn--ghost btn--sm" aria-label="Step 2 Recorded Crash Course">Step 2</a>
+                  <a href="<?= uwcc_page_url('step3', 'recorded') ?>" class="btn btn--ghost btn--sm" aria-label="Step 3 Recorded Crash Course">Step 3</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="msp-sva-row reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp');"></div>
+              <div class="msp-sva-body">
+                <span class="msp-sva-eyebrow">03 &middot; Live &middot; 6 months</span>
+                <h3 class="msp-sva-title">Step 1 Mastery</h3>
                 <div class="msp-sva-price">$899</div>
-                <p class="msp-sva-desc">Live, subject-by-subject Step 1 coaching built around First Aid. Your mentor shows you how to use the resource, not just read it, building retention that holds on exam day.</p>
+                <p class="msp-sva-desc">A guided 6-month Step 1 program that takes you through every high-yield subject in a deliberate sequence. Weekly live sessions, a personal 260+ scorer mentor, live Q&amp;A, and regular progress check-ins, in small cohorts.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
                   <a href="/coaching-step1-mastery" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
@@ -129,16 +146,30 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               </div>
             </article>
 
-            <article class="msp-sva-row reveal">
-              <div class="msp-sva-img" style="background-image: url('assets/Photos/kaitlyn-baker-vZJdYl5JVXY-unsplash.webp');"></div>
+            <article class="msp-sva-row msp-sva-row--flip reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/doctors-day-cute-young-handsome-man-lab-coat-glasses-writing-notebook.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">03 &middot; Live</span>
-                <h3 class="msp-sva-title">NBME Live Coaching</h3>
-                <div class="msp-sva-price">$2,500 &ndash; $3,000</div>
-                <p class="msp-sva-desc">Full-syllabus live coaching with 260-plus-scoring mentors. Intensive and personalized, built for students who want the highest possible outcome on any USMLE exam.</p>
+                <span class="msp-sva-eyebrow">04 &middot; Live &middot; Group classes</span>
+                <h3 class="msp-sva-title">NBME Style Coaching</h3>
+                <div class="msp-sva-price">$2,500</div>
+                <p class="msp-sva-desc">Interactive live group classes for Step 1 or Step 2, 3 days a week for 6 months, built around NBME-style questions. You solve questions live, learn the exam tactics as well as the facts, and get every mistake corrected in the session. Includes a weekly 1:1, a crash course and the Qbank.</p>
                 <div class="msp-sva-ctas">
                   <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
                   <a href="/coaching-step23-mastery" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="msp-sva-row reveal">
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/mentorship.webp');"></div>
+              <div class="msp-sva-body">
+                <span class="msp-sva-eyebrow">05 &middot; One-on-one</span>
+                <h3 class="msp-sva-title">1:1 Tutoring</h3>
+                <div class="msp-sva-price">$2,000 &ndash; $3,000</div>
+                <p class="msp-sva-desc">A dedicated mentor and a plan built around you: personal tutoring, every concept taught, and full exam prep. Step 1 or Step 2 CK is 6 months ($3,000), and Step 3 is 2 months ($2,000). Your mentor designs your study timetable and tracks your progress with weekly check-ins.</p>
+                <div class="msp-sva-ctas">
+                  <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="/coaching-tutoring" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>
                 </div>
               </div>
             </article>
@@ -147,7 +178,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </section>
 
-      <!-- ============== 4. COMPARISON TABLE ============== -->
+            <!-- ============== 4. COMPARISON TABLE ============== -->
       <section class="msp-section cch-compare" aria-label="Program comparison">
         <div class="msp-wrap">
           <div class="msp-head reveal">
@@ -155,60 +186,80 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <h2 class="msp-h2">Program comparison at a glance</h2>
           </div>
           <div class="msp-compare reveal">
-            <table class="msp-compare__table" role="table">
+            <table class="msp-compare__table msp-compare__table--wide" role="table">
               <thead>
                 <tr>
                   <th class="msp-compare__feat-col" scope="col">Feature</th>
                   <th scope="col">
-                    <span class="msp-compare__tier-name">Crash Course</span>
-                    <span class="msp-compare__tier-price">$200</span>
+                    <span class="msp-compare__tier-name">Live Crash Course</span>
+                    <span class="msp-compare__tier-price">$499</span>
                   </th>
                   <th scope="col">
-                    <span class="msp-compare__tier-name">Mastery w/ First Aid</span>
+                    <span class="msp-compare__tier-name">Recorded Crash Course</span>
+                    <span class="msp-compare__tier-price">$199</span>
+                  </th>
+                  <th scope="col">
+                    <span class="msp-compare__tier-name">Step 1 Mastery</span>
                     <span class="msp-compare__tier-price">$899</span>
                   </th>
                   <th scope="col">
-                    <span class="msp-compare__tier-name">NBME Classes</span>
-                    <span class="msp-compare__tier-price">$2,500–$3,000</span>
+                    <span class="msp-compare__tier-name">NBME Style Coaching</span>
+                    <span class="msp-compare__tier-price">$2,500</span>
+                  </th>
+                  <th scope="col">
+                    <span class="msp-compare__tier-name">1:1 Tutoring</span>
+                    <span class="msp-compare__tier-price">$2,000&ndash;$3,000</span>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Format</td>
+                  <td>Live on Zoom</td>
                   <td>Recorded</td>
-                  <td>Live</td>
-                  <td>Live</td>
-                </tr>
-                <tr>
-                  <td>Hours</td>
-                  <td>60 hours</td>
-                  <td>Full syllabus</td>
-                  <td>Full syllabus</td>
+                  <td>Weekly live sessions</td>
+                  <td>Live group classes</td>
+                  <td>One-on-one</td>
                 </tr>
                 <tr>
                   <td>Exam</td>
                   <td>Step 1 / 2 CK / 3</td>
+                  <td>Step 1 / 2 CK / 3</td>
                   <td>Step 1</td>
-                  <td>All Steps</td>
+                  <td>Step 1 / 2 CK</td>
+                  <td>Step 1 / 2 CK / 3</td>
                 </tr>
                 <tr>
-                  <td>Mentor score</td>
-                  <td>Expert faculty</td>
-                  <td>Expert faculty</td>
-                  <td>260+ scorers</td>
+                  <td>Duration</td>
+                  <td>8 to 10 days</td>
+                  <td>60 to 80 hours</td>
+                  <td>6 months</td>
+                  <td>6 months</td>
+                  <td>2 to 6 months</td>
                 </tr>
                 <tr>
                   <td>Flexibility</td>
+                  <td>Scheduled cohorts</td>
                   <td>Self-paced</td>
                   <td>Scheduled</td>
                   <td>Scheduled</td>
+                  <td>Built around you</td>
+                </tr>
+                <tr>
+                  <td>Support</td>
+                  <td>Real-time Q&amp;A</td>
+                  <td>Self-study</td>
+                  <td>Personal mentor</td>
+                  <td>Weekly 1:1 and live groups</td>
+                  <td>Personal mentor</td>
                 </tr>
                 <tr>
                   <td>Ideal for</td>
-                  <td>Foundation prep</td>
-                  <td>FA-based deep dive</td>
-                  <td>Elite score target</td>
+                  <td>A fast, high-yield push</td>
+                  <td>Flexible review</td>
+                  <td>Building from the basics</td>
+                  <td>Mastering the exam format</td>
+                  <td>A personal plan</td>
                 </tr>
               </tbody>
             </table>

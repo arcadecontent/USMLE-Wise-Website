@@ -235,7 +235,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="lpx-svc-card__body">
             <span class="lpx-svc-card__eyebrow">Recorded</span>
             <h4 class="lpx-svc-card__title">Step 2 Crash Course</h4>
-            <div class="lpx-svc-card__price">$499</div>
+            <div class="lpx-svc-card__price">$199</div>
             <p class="lpx-svc-card__desc">A 7-module, 70-hour recorded crash course covering every high-yield Step 2 CK subject, taught by a team of 270+ scorers.</p>
             <div class="lpx-svc-card__ctas">
               <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>
@@ -249,7 +249,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="lpx-svc-card__body">
             <span class="lpx-svc-card__eyebrow">Recorded</span>
             <h4 class="lpx-svc-card__title">Step 3 Crash Course</h4>
-            <div class="lpx-svc-card__price">$499</div>
+            <div class="lpx-svc-card__price">$199</div>
             <p class="lpx-svc-card__desc">An 8-module, 80-hour recorded crash course covering every high-yield Step 3 subject plus a full module on CCS, taught by a team of 270+ scorers.</p>
             <div class="lpx-svc-card__ctas">
               <a href="https://team.manikmadaan.com/guidance-call/book" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Book a Call</a>

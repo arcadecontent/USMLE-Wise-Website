@@ -254,7 +254,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
       <div class="s1-offer__pay">
-        <div class="s1-offer__price" id="s2-price">$499</div>
+        <div class="s1-offer__price" id="s2-price">$199</div>
         <p class="s1-offer__price-note">One time &middot; Lifetime access</p>
         <p class="s1-offer__promo">Get $100 off with code <button type="button" class="s1-offer__code" data-promo-code="STEP100" aria-label="Apply promo code STEP100">STEP100</button></p>
         <form id="s2-checkout" action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" style="width:100%">
