@@ -15,6 +15,7 @@ $scripts = [
 $rotBrowseEyebrow = ''; // heading + subheading only, no label above
 $rotBrowseTitle   = "U.S. clinical rotations for IMGs";
 $rotBrowseStacked = true; // subheading under the heading, not beside it
+$rotBrowsePageSize = 12;  // first 12 placements, then a "Show more" button
 
 // Catalog counts are REAL: computed from the same CRM feed as the cards, so the
 // hero and the browse subtitle can never disagree with the grid. Rounded DOWN

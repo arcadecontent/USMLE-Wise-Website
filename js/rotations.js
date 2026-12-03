@@ -150,7 +150,18 @@
       var labelMax    = document.getElementById('priceMaxLabel');
       var searchInput = document.getElementById('rotSearchInput');
       var searchClear = document.getElementById('rotSearchClear');
+      var gridEl      = document.getElementById('rotGrid');
+      var moreWrap    = document.getElementById('rotMoreWrap');
+      var moreBtn     = document.getElementById('rotMore');
+      var showingEl   = document.getElementById('rotShowing');
       if (!cards.length) return;
+
+      /* Pagination: only the first PAGE_SIZE matching cards are shown; "Show
+         more" reveals another PAGE_SIZE. Filters decide which cards MATCH
+         (.is-hidden); paging decides how many matches are SHOWN (.is-paged). */
+      var PAGE_SIZE = (gridEl && parseInt(gridEl.getAttribute('data-page-size'), 10)) || Infinity;
+      var shown = PAGE_SIZE;
+      var matches = cards.slice();
 
       /* Slider range is set by the server from the rotations on the page. */
       var PRICE_MIN = sliderMin ? parseInt(sliderMin.min, 10) : 1000;
@@ -183,8 +194,17 @@
         return n;
       }
 
+      function paginate() {
+        if (!isFinite(PAGE_SIZE)) return; /* page opted out: every match shows */
+        matches.forEach(function (card, i) { card.classList.toggle('is-paged', i >= shown); });
+        var total = matches.length;
+        if (showingEl) showingEl.textContent = total > 0 ? 'Showing ' + Math.min(shown, total) + ' of ' + total : '';
+        if (moreWrap)  moreWrap.hidden = total <= shown;
+      }
+
       function applyFilters() {
         var visible = 0;
+        matches = [];
         cards.forEach(function (card) {
           var show = Object.keys(activeFilters).every(function (key) {
             var sel = activeFilters[key];
@@ -199,8 +219,12 @@
             show = haystack.indexOf(searchQuery) !== -1;
           }
           card.classList.toggle('is-hidden', !show);
-          if (show) visible++;
+          if (show) { visible++; matches.push(card); }
+          else      { card.classList.remove('is-paged'); }
         });
+        /* A new filter/search/reset starts again from the first page. */
+        shown = PAGE_SIZE;
+        paginate();
         if (emptyEl) emptyEl.hidden = visible > 0;
         var total = getTotalActive();
         if (resetBtn) resetBtn.classList.toggle('is-visible', total > 0);
@@ -265,6 +289,27 @@
       /* Reset buttons */
       if (resetBtn)    resetBtn.addEventListener('click', resetAll);
       if (resetInline) resetInline.addEventListener('click', resetAll);
+
+      /* Show more: reveal the next page, then move focus to its first card so
+         keyboard and screen-reader users land on the new content. */
+      if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+          var firstNew = shown;
+          shown += PAGE_SIZE;
+          paginate();
+          /* Fade the new batch in now. They were display:none, so the scroll-
+             reveal observer has nothing to fire on until laid out; flushing
+             layout first lets the opacity transition run from 0. */
+          var batch = matches.slice(firstNew, shown);
+          if (gridEl) void gridEl.offsetHeight;
+          batch.forEach(function (card) { card.classList.add('is-in'); });
+          var target = batch[0] && batch[0].querySelector('a');
+          if (target) target.focus();
+        });
+      }
+
+      /* Apply the initial page limit (all cards are in the HTML until now). */
+      applyFilters();
 
       /* Search input */
       if (searchInput) {

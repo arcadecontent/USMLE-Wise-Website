@@ -2048,9 +2048,27 @@
   border-color: var(--uw-blue-200);
 }
 
-.rot-pg-card.is-hidden {
+.rot-pg-card.is-hidden,
+.rot-pg-card.is-paged {
   display: none;
 }
+
+/* "Showing 12 of 82" status line above the grid, and the Show more button. */
+.rot-results {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--uw-ink-500);
+}
+.rot-results:empty { display: none; }
+.rot-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.rot-more[hidden] { display: none; }
 
 /* Card top: badges + location */
 .rot-pg-card__top {

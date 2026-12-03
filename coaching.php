@@ -47,8 +47,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-hero__frame-wrap">
             <div class="msp-hero__frame reveal">
               <picture>
-                <source srcset="/assets/Photos/bermix-studio-00heEp9LFP0-unsplash.webp" type="image/webp">
-                <img src="/assets/Photos/bermix-studio-00heEp9LFP0-unsplash.jpg" alt="Stack of medical textbooks beside a stethoscope and a pencil" fetchpriority="high" decoding="async" style="object-position: 58% center" />
+                <source srcset="/assets/Photos/stethoscope-tablet-notes-desk.webp" type="image/webp">
+                <img src="/assets/Photos/stethoscope-tablet-notes-desk.jpg" alt="Hands holding a stethoscope beside a laptop and a tablet with handwritten study notes" fetchpriority="high" decoding="async" style="object-position: center 40%" />
               </picture>
             </div>
             <div class="msp-float-note" aria-hidden="true">
@@ -87,11 +87,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <!-- ============== 3. PROGRAMS ============== -->
       <section class="msp-section" id="services" aria-labelledby="servicesTitle">
         <div class="msp-wrap">
-          <div class="msp-head msp-head--stacked reveal">
-            <h2 id="servicesTitle" class="msp-h2">
+          <div class="msp-head msp-head--stacked reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
+            <h2 id="servicesTitle" class="msp-h2" style="margin-inline:auto">
               Our programs
             </h2>
-            <p class="msp-sub">
+            <p class="msp-sub" style="margin-inline:auto;text-wrap:balance">
               For every stage of prep, from self-paced crash courses to
               one-on-one mentoring.
             </p>
@@ -318,7 +318,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </article>
 
             <article class="msp-sva-row msp-sva-row--flip reveal">
-              <div class="msp-sva-img" style="background-image: url('/assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp');"></div>
+              <div class="msp-sva-img" style="background-image: url('/assets/Photos/bermix-studio-00heEp9LFP0-unsplash.webp'); background-position: 58% center;"></div>
               <div class="msp-sva-body">
                 <h4 class="msp-sva-title">Step 3 Recorded Crash Course</h4>
                 <div class="msp-sva-price">$199</div>

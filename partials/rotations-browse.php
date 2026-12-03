@@ -13,6 +13,8 @@
  *   (set $rotBrowseEyebrow = '' to omit the eyebrow label entirely)
  *   $rotBrowseStacked = true keeps heading over subheading on wide screens
  *   instead of the two-column split.
+ *   $rotBrowsePageSize = 12 shows only the first 12 matching cards with a
+ *   "Show more" button (omit to show every card, as /clinical-rotations does).
  *
  * The including page must load /styles/rotations.css and /js/rotations.js.
  */
@@ -216,13 +218,23 @@ $rotHeadEsc = static function ($v) { return htmlspecialchars((string) $v, ENT_NO
 
             <!-- Main: card grid -->
             <div class="rot-browse-main">
-              <div class="rot-pg-grid" id="rotGrid">
+              <!-- Filled by rotations.js: "Showing 12 of 82". Empty without JS. -->
+              <p class="rot-results" id="rotShowing" aria-live="polite"></p>
+
+              <div class="rot-pg-grid" id="rotGrid"<?php echo !empty($rotBrowsePageSize) ? ' data-page-size="' . (int) $rotBrowsePageSize . '"' : ''; ?>>
 
 <?php foreach ($rotationsList as $rotationCard): ?>
 <?php echo $rotRenderCard($rotationCard) . "\n"; ?>
 
 <?php endforeach; ?>
               </div><!-- /.rot-pg-grid -->
+
+              <!-- Hidden until rotations.js finds more matches than are shown. All
+                   cards are in the HTML regardless, so without JS the full list
+                   shows and crawlers see every rotation link. -->
+              <div class="rot-more" id="rotMoreWrap" hidden>
+                <button class="btn btn--outline btn--lg" id="rotMore" type="button">Show more</button>
+              </div>
 
               <p class="rot-pg-empty" id="rotEmpty" hidden>
                 No rotations match your filters.
