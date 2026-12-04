@@ -12,13 +12,15 @@ $canonical = "https://usmlewise.com/step-3-live-crash-course";
 $bodyClass = "msp";
 $stylesheets = [
     "/styles/match.css",
-    "/styles/crash-course-brochure.css"
+    "/styles/crash-course-brochure.css",
+    "/styles/testimonial-wall.css"
 ];
 $scripts = [
     "/js/research-catalyst.js",
     "/js/cohort-countdown.js",
     "/js/promo-hint.js",
-    "/js/story-carousel.js"
+    "/js/story-carousel.js",
+    "/js/testimonial-wall.js"
 ];
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 ?>
@@ -314,24 +316,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   </div>
 </section>
 
-<!-- ============== STUDENT RESULTS ============== -->
-<section class="msp-section" aria-labelledby="resultsTitle" style="background:var(--uw-surface-sunk);border-block:1px solid var(--uw-border);padding-inline:0">
-  <div class="msp-wrap">
-    <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center;margin-bottom:0">
-      <span class="msp-eyebrow" style="justify-content:center">From our students</span>
-      <h2 id="resultsTitle" class="msp-h2" style="margin-inline:auto;max-width:24ch;margin-bottom:0">Hear what our students are saying.</h2>
-    </div>
-  </div>
-
-  <div class="s1-marquee-mask">
-    <div class="s1-marquee-track">
-      <?php
-      $s3_marquee = ['drishiti-280-step-2.png','step-2-272.png','vamsi-step-2.jpg','jasmine-step-2-scored.png','umar-step-2-scored.jpg','vucha-jyothika-step-2-scored.jpg','step-2-scored-2.jpg','step-1-and-step-2-scored.jpg','step-2-scored-3.jpg','step-2-scored-5.png','step-2-scored.jpg','vyshnavi-step-2-scored.jpg','ali-step-2.jpg','rishab-step-1-scored.jpg','step-1-scored-11.png','shriya-step-1-scored.jpg','step-1-scored-baban.jpg','gehna-step-1-scored.jpg','sweta-step-1-scored.jpg','carmen-step-1-scored.png','pukhraj-step-1-scored.png','ruchika-step-1-scored-xponential.jpg','step-1-scored-12.png','step-1-scored-p.png'];
-      foreach (array_merge($s3_marquee, $s3_marquee) as $img):
-      ?><img src="/assets/step-3-crash-course-enrollment/<?php echo htmlspecialchars($img); ?>" alt="Student testimonial screenshot" loading="lazy"><?php endforeach; ?>
-    </div>
-  </div>
-</section>
+<!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+<?php $twExam = 'step3'; $twProgram = 'crash-course'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
 <!-- ============== VIDEO REVIEWS ============== -->
 <section class="msp-section" aria-labelledby="videosTitle">

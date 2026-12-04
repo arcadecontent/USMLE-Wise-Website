@@ -5,10 +5,12 @@ $pageDescription = "Live and recorded USMLE coaching for Step 1, Step 2 CK, and 
 $canonical = "https://usmlewise.com/coaching";
 $bodyClass = "msp";
 $stylesheets = [
-    "/styles/coaching.css"
+    "/styles/coaching.css",
+    "/styles/testimonial-wall.css"
 ];
 $scripts = [
-    "/js/coaching.js"
+    "/js/coaching.js",
+    "/js/testimonial-wall.js"
 ];
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 ?>
@@ -618,6 +620,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </section>
       -->
+
+      <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+      <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
       <!-- ============== 7. EXAM STORIES ============== -->
       <?php $storyGroup = 'exam'; $storyLightbox = true; $storyEyebrow = false; $storyTitle = 'Real scores, real stories'; $storySub = 'How students prepared for Step 1 and Step 2.'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>

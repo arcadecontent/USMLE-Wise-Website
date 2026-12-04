@@ -4,10 +4,12 @@ $pageDescription = "USMLE Step 1 Mastery. Coming soon.";
 $canonical = "https://usmlewise.com/coaching-step1-mastery";
 $bodyClass = "msp";
 $stylesheets = [
-    "/styles/coaching.css"
+    "/styles/coaching.css",
+    "/styles/testimonial-wall.css"
 ];
 $scripts = [
-    "/js/coaching.js"
+    "/js/coaching.js",
+    "/js/testimonial-wall.js"
 ];
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 ?>
@@ -155,6 +157,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
     </section>
+    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+    <?php $twExam = 'step1'; $twProgram = 'mastery'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
+
     <!-- ============== EXAM STORIES ============== -->
     <?php $storyGroup = 'exam'; $storyLightbox = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>
 

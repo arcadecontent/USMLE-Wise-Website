@@ -6,11 +6,13 @@ $canonical = "https://usmlewise.com/step-1-high-yield-crash-course";
 $bodyClass = "msp";
 $stylesheets = [
     "/styles/match.css",
-    "/styles/crash-course-brochure.css"
+    "/styles/crash-course-brochure.css",
+    "/styles/testimonial-wall.css"
 ];
 $scripts = [
     "/js/research-catalyst.js",
-    "/js/story-carousel.js"
+    "/js/story-carousel.js",
+    "/js/testimonial-wall.js"
 ];
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 ?>
@@ -278,24 +280,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   </div>
 </section>
 
-<!-- ============== STUDENT RESULTS ============== -->
-<section class="msp-section" aria-labelledby="resultsTitle" style="background:var(--uw-surface-sunk);border-block:1px solid var(--uw-border);padding-inline:0">
-  <div class="msp-wrap">
-    <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center;margin-bottom:0">
-      <span class="msp-eyebrow" style="justify-content:center">From our students</span>
-      <h2 id="resultsTitle" class="msp-h2" style="margin-inline:auto;max-width:24ch;margin-bottom:0">Hear what our students are saying.</h2>
-    </div>
-  </div>
-
-  <div class="s1-marquee-mask">
-    <div class="s1-marquee-track">
-      <?php
-      $s1_marquee = ['t06','t14','t03','t04','t05','t15','t27','t28','t31','t32','t60','t82','t83','t16','t76','t52','t89','t11','t12','t38','t95','t17','t20','t90','t96'];
-      foreach (array_merge($s1_marquee, $s1_marquee) as $img):
-      ?><img src="/assets/step1-crash-course/testimonials/<?php echo htmlspecialchars($img); ?>.webp" alt="Student testimonial screenshot" loading="lazy"><?php endforeach; ?>
-    </div>
-  </div>
-</section>
+<!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+<?php $twExam = 'step1'; $twProgram = 'crash-course'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
 <!-- ============== VIDEO REVIEWS ============== -->
 <section class="msp-section" aria-labelledby="videosTitle">

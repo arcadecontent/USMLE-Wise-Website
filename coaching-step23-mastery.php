@@ -4,10 +4,12 @@ $pageDescription = "USMLE NBME Style Coaching (Step 1 and Step 2). Coming soon."
 $canonical = "https://usmlewise.com/coaching-step23-mastery";
 $bodyClass = "msp";
 $stylesheets = [
-    "/styles/coaching.css"
+    "/styles/coaching.css",
+    "/styles/testimonial-wall.css"
 ];
 $scripts = [
-    "/js/coaching.js"
+    "/js/coaching.js",
+    "/js/testimonial-wall.js"
 ];
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 ?>
@@ -161,6 +163,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
     </section>
+
+    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+    <?php $twProgram = 'nbme'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
     <!-- FINAL CTA -->
     <!-- ============== EXAM STORIES ============== -->
