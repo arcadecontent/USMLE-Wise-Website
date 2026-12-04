@@ -27,7 +27,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         color: var(--uw-blue-600); flex-shrink: 0;
       }
       .pg-feat__title { font-size: var(--fs-md); font-weight: 600; color: var(--uw-ink-900); margin: 0; }
-      .pg-feat__body { font-size: var(--fs-base); color: var(--uw-ink-600); line-height: 1.65; margin: 0; }
+      .pg-feat__body { font-size: var(--fs-base); color: var(--uw-ink-600); line-height: 1.65; margin: 0; text-wrap: pretty; }
       .pg-cta-wrap { padding-block: clamp(72px, 9vw, 120px); }
       .pg-cta-card {
         background: #08111f;
@@ -94,41 +94,40 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <!-- WHAT IT IS -->
     <section class="msp-section pg-about" aria-labelledby="aboutTitle">
       <div class="msp-wrap">
-        <div class="msp-head reveal">
-          <span class="msp-eyebrow">How it works</span>
-          <h2 id="aboutTitle" class="msp-h2">One mentor. One student. A plan built entirely around you.</h2>
-          <p class="msp-sub">Your mentor works closely with you to design study timetables, track your progress, and provide the motivation you need when it matters most. With structured planning and continuous feedback, you stay on track and build confidence that compounds — all the way to exam day.</p>
+        <div class="msp-head msp-head--stacked reveal">
+          <h2 id="aboutTitle" class="msp-h2">How it works</h2>
+          <p class="msp-sub" style="text-wrap:balance">You get a dedicated mentor who builds a study timetable around your schedule, checks in with you every week, and adjusts the plan as you go until exam day.</p>
         </div>
         <div class="pg-feat-grid">
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="map" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Personalised roadmap</p>
-            <p class="pg-feat__body">Your mentor designs a study plan tailored to your schedule, your strengths, and your weaknesses — not a generic template handed to every student.</p>
+            <p class="pg-feat__title">Personal study plan</p>
+            <p class="pg-feat__body">A timetable built around your schedule, strengths and weak spots, not a generic template.</p>
           </div>
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="bar-chart-2" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Accountability that sticks</p>
-            <p class="pg-feat__body">Weekly check-ins and progress tracking keep you on course, even when motivation dips. Your mentor notices before a bad week becomes a bad month.</p>
+            <p class="pg-feat__title">Accountability</p>
+            <p class="pg-feat__body">Weekly check-ins keep you on track, even when motivation dips.</p>
           </div>
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="hand-helping" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Guidance at every stage</p>
-            <p class="pg-feat__body">From building your timetable to refining test strategies, your mentor is there to guide every step — not just the hard ones.</p>
+            <p class="pg-feat__title">Full guidance</p>
+            <p class="pg-feat__body">Help with everything from your timetable to your test strategy.</p>
           </div>
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="refresh-cw" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Adaptive support</p>
-            <p class="pg-feat__body">Plans evolve as you do. Whether you need more practice questions, deeper theory, or help managing exam anxiety — your mentor adjusts.</p>
+            <p class="pg-feat__title">Flexible support</p>
+            <p class="pg-feat__body">Your plan changes as you do: more practice questions, deeper theory, or help with exam anxiety.</p>
           </div>
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="award" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Mentors who've done it themselves</p>
-            <p class="pg-feat__body">You're coached by doctors who have sat the same exams, scored high, and know exactly what separates a good prep from a great one.</p>
+            <p class="pg-feat__title">Experienced mentors</p>
+            <p class="pg-feat__body">Your mentor is a physician who scored 260+ on the same exam you are preparing for.</p>
           </div>
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="shield-check" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Confidence built daily</p>
-            <p class="pg-feat__body">With personalised guidance, you don't just prepare — you prepare with certainty, knowing you're never alone in the journey.</p>
+            <p class="pg-feat__title">Confidence</p>
+            <p class="pg-feat__body">Steady support so you go into exam day prepared and never study alone.</p>
           </div>
         </div>
       </div>
@@ -137,26 +136,25 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <!-- WHY IT WORKS -->
     <section class="msp-section" aria-labelledby="whyTitle">
       <div class="msp-wrap">
-        <div class="msp-head reveal">
-          <span class="msp-eyebrow">Why 1:1 mentoring works</span>
-          <h2 id="whyTitle" class="msp-h2">Generic prep plans fail most students. Yours won't.</h2>
-          <p class="msp-sub">The reason most IMGs struggle isn't lack of effort — it's lack of direction. A personalised mentor changes that by keeping your preparation deliberate, adaptive, and continuously pointed at the right goals.</p>
+        <div class="msp-head msp-head--stacked reveal">
+          <h2 id="whyTitle" class="msp-h2">Why USMLE Wise</h2>
+          <p class="msp-sub" style="text-wrap:balance">Mentors who have taken these exams, and a clear next step after every session.</p>
         </div>
         <div class="pg-feat-grid">
           <div class="pg-feat reveal">
-            <div class="pg-feat__icon"><i data-lucide="user-check" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Someone in your corner</p>
-            <p class="pg-feat__body">USMLE preparation is long and often isolating. Having a mentor who knows your case and checks in regularly makes a measurable difference in consistency and outcomes.</p>
-          </div>
-          <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="compass" width="20" height="20"></i></div>
-            <p class="pg-feat__title">IMG-specific understanding</p>
-            <p class="pg-feat__body">We understand the pressures IMGs face — time gaps, visa constraints, family responsibilities — and we build prep plans that work within your real life.</p>
+            <p class="pg-feat__title">Matched to you</p>
+            <p class="pg-feat__body">We pair you with the right mentor for your exam, your timeline and your goals.</p>
           </div>
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="zap" width="20" height="20"></i></div>
-            <p class="pg-feat__title">No wasted weeks</p>
-            <p class="pg-feat__body">Every session ends with a clear next step. You'll never leave a call wondering what to do — your mentor makes sure your prep is always moving forward.</p>
+            <p class="pg-feat__title">A clear next step</p>
+            <p class="pg-feat__body">Every session ends with a clear next step, so you never leave a call wondering what to do.</p>
+          </div>
+          <div class="pg-feat reveal">
+            <div class="pg-feat__icon"><i data-lucide="graduation-cap" width="20" height="20"></i></div>
+            <p class="pg-feat__title">Beyond the exam</p>
+            <p class="pg-feat__body">We also help with residency Match, research and clinical rotations when you are ready.</p>
           </div>
         </div>
       </div>

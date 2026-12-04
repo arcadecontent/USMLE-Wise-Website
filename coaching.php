@@ -627,7 +627,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap">
           <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
             <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto">
-              Questions IMGs ask before starting Step prep
+              Questions before you start Step prep
             </h2>
           </div>
           <div class="accordion accordion--faq reveal">
