@@ -172,6 +172,22 @@ $ccNavLive = static function (string $step): string {
             <span class="msp-nav__dd-name">Conference Finder</span>
             <span class="msp-nav__dd-meta">Find a conference to submit to</span>
           </a>
+          <div class="msp-nav__dd-item msp-nav__dd-item--has-sub">
+            <button type="button" class="msp-nav__dd-sub-trigger" aria-haspopup="true">
+              <span class="msp-nav__dd-name">Interactive Labs</span>
+              <i data-lucide="chevron-right" width="12" height="12" class="msp-nav__dd-sub-caret"></i>
+            </button>
+            <div class="msp-nav__dd-sub">
+              <a href="/murmur" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Heart Lab</span>
+                <span class="msp-nav__dd-meta">Interactive lab &middot; Murmurs &amp; MI</span>
+              </a>
+              <a href="/stroke-lab" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Stroke Lab</span>
+                <span class="msp-nav__dd-meta">Interactive lab &middot; 3D circle of Willis</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
       <div class="msp-nav__item msp-nav__item--has-dd">

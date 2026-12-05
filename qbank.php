@@ -32,7 +32,6 @@ $scripts = [
     "/js/match.js",
     "/js/qbank-pricing.js"
 ];
-$preloadImage = "/assets/stepninja/wise-tutor-explanation.webp";
 
 $snApp = "https://stepninja.usmlewise.com/";
 
@@ -65,27 +64,146 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       .pg-about { background: var(--uw-surface-sunk); border-block: 1px solid var(--uw-border); }
 
       /* hero: wider media column than the default 6fr/3fr, so the
-         screenshot is large enough to read */
-      .pg-hero__grid { grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 88px); }
+         app cards are large enough to read */
+      .pg-hero__grid { grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 4.4vw, 64px); }
       .pg-hero__trust { font-size: 13px; color: var(--uw-ink-500); margin: 16px 0 0; }
 
-      .pg-shot { margin: 0; }
-      .pg-shot__frame {
+      /* hero: a grid of mini app cards (built in HTML, not a screenshot).
+         Wise Tutor content is from the real app; the performance bars and
+         "2 of 5" style values are sample data. Cards carry .reveal, so give
+         them no `transition` of their own. */
+      .pg-ui { position: relative; isolation: isolate; }
+      .pg-ui::before {
+        content: "";
+        position: absolute;
+        inset: -14% -16%;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(closest-side, rgba(44, 51, 134, .2), rgba(44, 51, 134, 0));
+      }
+      .pg-ui__cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 14px; align-items: start; }
+      .pg-ui__col { display: flex; flex-direction: column; gap: 14px; }
+      .pg-ui__col--b { padding-top: 52px; }
+
+      .pg-card {
+        padding: 14px;
         background: var(--uw-surface);
         border: 1px solid var(--uw-border);
-        border-radius: clamp(14px, 1.6vw, 20px);
+        border-radius: 14px;
         box-shadow: var(--shadow-lg);
-        overflow: hidden;
-        padding: clamp(10px, 1.2vw, 14px) clamp(10px, 1.2vw, 14px) 0;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--uw-ink-700);
       }
-      .pg-shot__frame img {
+      .pg-card__head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .pg-card__icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 24px; height: 24px; flex: none;
+        border-radius: 7px;
+        background: var(--uw-blue-50);
+        color: var(--uw-blue-500);
+      }
+      .pg-card__icon svg { width: 14px; height: 14px; }
+      .pg-card__title { font-size: 13px; font-weight: 600; color: var(--uw-ink-900); line-height: 1.2; }
+      .pg-card p { margin: 0; }
+      .pg-mini-label {
+        margin: 14px 0 8px !important;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--uw-ink-500);
+      }
+
+      .pg-answer {
+        display: flex; align-items: center; gap: 10px;
+        padding: 9px 11px;
+        background: var(--uw-success-50);
+        border: 1px solid rgba(47, 138, 90, .28);
+        border-radius: 10px;
+      }
+      .pg-answer__tick {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 22px; height: 22px; flex: none;
+        border-radius: 50%;
+        background: var(--uw-success-500);
+        color: #fff;
+      }
+      .pg-answer__tick svg { width: 12px; height: 12px; }
+      .pg-answer__label { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--uw-success-700); }
+      .pg-answer b { display: block; font-size: 13px; font-weight: 600; color: var(--uw-ink-900); }
+
+      .pg-clue { padding: 10px 11px; border: 1px solid var(--uw-border); border-radius: 10px; }
+      .pg-clue__k { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--uw-ink-400); margin-bottom: 3px; }
+      .pg-clue em { display: block; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--uw-border); color: var(--uw-ink-800); }
+      .pg-clue span.pg-clue__t { display: block; color: var(--uw-blue-600); }
+
+      .pg-step { display: flex; gap: 8px; align-items: flex-start; }
+      .pg-step__n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 18px; height: 18px; flex: none;
+        border: 1px solid var(--uw-blue-200);
+        border-radius: 50%;
+        font-size: 10px; font-weight: 600;
+        color: var(--uw-blue-600);
+      }
+      .pg-step b { color: var(--uw-ink-900); font-weight: 600; }
+
+      .pg-assess { list-style: none; margin: 0; padding: 0; }
+      .pg-assess li { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--uw-ink-100); }
+      .pg-assess li:last-child { border-bottom: none; padding-bottom: 0; }
+      .pg-assess li:first-child { padding-top: 0; }
+      .pg-assess svg { width: 13px; height: 13px; color: var(--uw-ink-300); }
+      .pg-tag {
+        font-family: var(--font-mono);
+        font-size: 9.5px; font-weight: 500; letter-spacing: .04em;
+        color: var(--uw-success-700);
+        background: var(--uw-success-50);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      .pg-card__note { margin-top: 10px !important; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--uw-ink-500); }
+      .pg-card__note svg { width: 12px; height: 12px; flex: none; }
+
+      .pg-seg { display: grid; grid-template-columns: repeat(3, auto); padding: 3px; background: var(--uw-ink-75); border-radius: 999px; }
+      .pg-seg span { padding: 6px 8px; text-align: center; font-size: 11px; font-weight: 500; line-height: 1; color: var(--uw-ink-600); border-radius: 999px; white-space: nowrap; }
+      .pg-seg span.is-on { background: var(--uw-blue-500); color: #fff; }
+      .pg-card__foot { margin-top: 10px !important; color: var(--uw-ink-500); }
+      .pg-card__foot b { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--uw-ink-900); margin-right: 4px; }
+
+      .pg-perf { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+      .pg-perf li { display: grid; grid-template-columns: 90px 1fr 28px; gap: 8px; align-items: center; }
+      .pg-perf span { color: var(--uw-ink-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pg-perf b { text-align: right; font-weight: 600; color: var(--uw-ink-900); }
+      .pg-bar { display: block; height: 6px; border-radius: 999px; background: var(--uw-ink-100); overflow: hidden; }
+      .pg-bar::before {
+        content: "";
         display: block;
-        width: 100%;
-        height: auto;
-        /* the crop ends mid-explanation: fade it out rather than cut it */
-        -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
-                mask-image: linear-gradient(to bottom, #000 78%, transparent);
+        height: 100%;
+        width: var(--v);
+        border-radius: inherit;
+        background: var(--uw-blue-500);
+        transform-origin: left;
+        animation: pg-fill 1s var(--ease-out) .5s both;
       }
+      @keyframes pg-fill { from { transform: scaleX(0); } }
+
+      .pg-ask {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 6px 6px 6px 11px;
+        border: 1px solid var(--uw-border-strong);
+        border-radius: 10px;
+        color: var(--uw-ink-600);
+      }
+      .pg-ask i {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 22px; height: 22px; flex: none;
+        border-radius: 7px;
+        background: var(--uw-blue-500);
+        color: #fff;
+      }
+      .pg-ask svg { width: 12px; height: 12px; }
+      .pg-pill { display: inline-block; margin-top: 10px; padding: 4px 10px; font-size: 11px; font-weight: 500; color: var(--uw-blue-600); background: var(--uw-blue-50); border-radius: 999px; }
 
       /* what's covered: label column + chips */
       .pg-topics {
@@ -373,9 +491,19 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       .pg-cta-card .msp-sub { color: rgba(255,255,255,.65); max-width: 54ch; margin-inline: auto; margin-top: clamp(14px,2vw,20px); text-align: center; }
       .pg-cta-card .msp-cta-row { justify-content: center; margin-inline: auto; margin-top: clamp(28px,4vw,44px); }
 
-      @media (max-width: 768px) {
+      /* below 1060px the card grid is too narrow beside the copy: stack it
+         under the copy instead */
+      @media (max-width: 1060px) {
         .pg-hero__grid { grid-template-columns: 1fr; }
-        .pg-shot { max-width: 520px; margin-inline: auto; }
+        .pg-ui { max-width: 560px; width: 100%; margin-inline: auto; }
+      }
+      @media (max-width: 560px) {
+        .pg-ui__cols { grid-template-columns: 1fr; }
+        .pg-ui__col--b { padding-top: 0; }
+        .pg-card--assess, .pg-card--ask { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pg-bar::before { animation: none; }
       }
       @media (max-width: 640px) {
         .pg-topics__row { grid-template-columns: 1fr; gap: 12px; }
@@ -399,11 +527,65 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           </div>
           <p class="pg-hero__trust">5 free questions a day plus Assessment 1. No card needed.</p>
         </div>
-        <figure class="pg-shot reveal">
-          <div class="pg-shot__frame">
-            <img src="/assets/stepninja/wise-tutor-explanation.webp" width="820" height="960" alt="A Wise Tutor explanation in StepNinja: the correct answer, ABO blood group antigens, with each clue from the question stem quoted and translated, followed by step-by-step reasoning." fetchpriority="high" />
+        <div class="pg-ui" role="img" aria-label="A preview of the StepNinja app: a Wise Tutor explanation, NBME-style assessments, study modes, performance by system and Ask AI.">
+          <div class="pg-ui__cols">
+            <div class="pg-ui__col">
+              <div class="pg-card pg-card--tutor reveal">
+                <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span><span class="pg-card__title">Wise Tutor</span></div>
+                <div class="pg-answer">
+                  <span class="pg-answer__tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+                  <div><span class="pg-answer__label">Correct answer &middot; C</span><b>ABO blood group antigens</b></div>
+                </div>
+                <p class="pg-mini-label">Decoding the stem</p>
+                <div class="pg-clue">
+                  <span class="pg-clue__k">Clue</span>
+                  <em>&ldquo;Symptoms begin 15 minutes later&rdquo;</em>
+                  <span class="pg-clue__k">Translation</span>
+                  <span class="pg-clue__t">Very rapid onset strongly suggests an acute transfusion reaction from preformed antibodies.</span>
+                </div>
+                <p class="pg-mini-label">Step-by-step reasoning</p>
+                <div class="pg-step">
+                  <span class="pg-step__n">1</span>
+                  <p>Symptoms <b>15 minutes after a transfusion</b> point to an acute reaction, not a delayed one.</p>
+                </div>
+              </div>
+
+              <div class="pg-card pg-card--assess reveal">
+                <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="pg-card__title">NBME-style Assessments</span></div>
+                <ul class="pg-assess">
+                  <li><span>Assessment 1</span><b class="pg-tag">Free</b></li>
+                  <li><span>Assessment 2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
+                  <li><span>Assessment 3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
+                  <li><span>Assessment 4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pg-ui__col pg-ui__col--b">
+              <div class="pg-card pg-card--modes reveal">
+                <div class="pg-card__head"><span class="pg-card__title">Study modes</span></div>
+                <div class="pg-seg"><span>Tutor</span><span>Test</span><span class="is-on">High-Yield</span></div>
+                <p class="pg-card__foot"><b>1,740</b>must-know questions</p>
+              </div>
+
+              <div class="pg-card pg-card--perf reveal">
+                <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="pg-card__title">Performance by system</span></div>
+                <ul class="pg-perf">
+                  <li><span>Cardiovascular</span><i class="pg-bar" style="--v:78%"></i><b>78%</b></li>
+                  <li><span>Renal</span><i class="pg-bar" style="--v:64%"></i><b>64%</b></li>
+                  <li><span>Immune</span><i class="pg-bar" style="--v:85%"></i><b>85%</b></li>
+                  <li><span>Endocrine</span><i class="pg-bar" style="--v:52%"></i><b>52%</b></li>
+                </ul>
+              </div>
+
+              <div class="pg-card pg-card--ask reveal">
+                <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span><span class="pg-card__title">Ask AI</span></div>
+                <div class="pg-ask"><span>Why not a delayed reaction?</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+                <span class="pg-pill">Differential table</span>
+              </div>
+            </div>
           </div>
-        </figure>
+        </div>
       </div>
       <div class="msp-bar msp-wrap" aria-label="StepNinja at a glance">
         <div class="msp-bar__inner">
