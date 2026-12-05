@@ -25,6 +25,16 @@ return [
             'sub'     => 'Students on how they prepared for Step 1 and Step 2 CK.',
             'noun'    => 'exam story',
         ],
+        // The coaching pages' version of the exam band: same videos as 'exam' (see 'slides'),
+        // wording about how we helped, and no eyebrow label. Used by every main-site coaching page.
+        'coaching' => [
+            'eyebrow'     => 'Exam stories',
+            'showEyebrow' => false,
+            'title'       => 'See how we helped students succeed',
+            'sub'         => 'Students share their Step 1 and Step 2 results and how we helped.',
+            'noun'        => 'exam story',
+            'slides'      => 'exam',
+        ],
     ],
     'slides' => [
         [

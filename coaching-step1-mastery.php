@@ -161,7 +161,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <?php $twExam = 'step1'; $twProgram = 'mastery'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
     <!-- ============== EXAM STORIES ============== -->
-    <?php $storyGroup = 'exam'; $storyLightbox = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>
+    <?php $storyGroup = 'coaching'; $storyLightbox = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>
 
     <section class="pg-cta-wrap">
       <div class="msp-wrap">

@@ -625,7 +625,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
       <!-- ============== 7. EXAM STORIES ============== -->
-      <?php $storyGroup = 'exam'; $storyLightbox = true; $storyEyebrow = false; $storyTitle = 'Real scores, real stories'; $storySub = 'How students prepared for Step 1 and Step 2.'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>
+      <?php $storyGroup = 'coaching'; $storyLightbox = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>
 
       <!-- ============== 10. FAQ ============== -->
       <section class="msp-section msp-faq" id="faq" aria-labelledby="faqTitle">

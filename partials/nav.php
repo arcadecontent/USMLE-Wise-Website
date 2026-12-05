@@ -154,7 +154,7 @@ $ccNavLive = static function (string $step): string {
         </div>
       </div>
       <div class="msp-nav__item msp-nav__item--has-dd">
-        <a href="/match-maker">Tools <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
+        <a href="/match-maker">Free Tools <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
         <div class="msp-nav__dropdown">
           <a href="/mastery" class="msp-nav__dd-link">
             <span class="msp-nav__dd-name">Course Platform</span>
@@ -175,7 +175,7 @@ $ccNavLive = static function (string $step): string {
         </div>
       </div>
       <div class="msp-nav__item msp-nav__item--has-dd">
-        <a href="/blog">Resources <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
+        <a href="/blog">Free Resources <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
         <div class="msp-nav__dropdown">
           <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/data/wiki.php'; if (USMLEWISE_WIKI_NAV_LIVE || usmlewise_wiki_show_drafts()): ?>
           <a href="/wiki" class="msp-nav__dd-link">

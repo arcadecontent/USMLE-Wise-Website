@@ -8,6 +8,9 @@
  *   $storyGroup = 'exam';  include .../partials/story-carousel.php;  // after Exam Prep
  *   $storyGroup = 'match'; include .../partials/story-carousel.php;  // after Residency Match
  *
+ * The main-site coaching pages use $storyGroup = 'coaching': the same videos
+ * as 'exam' with their own wording (set once in data/story-videos.php).
+ *
  * Slides and wording live in data/story-videos.php. The page must load
  * /styles/match.css (or coaching.css) and the carousel behavior: /js/match.js,
  * /js/coaching.js, or /js/story-carousel.js for pages that run neither. Every
@@ -27,13 +30,15 @@
 (static function (string $groupKey, bool $withLightbox, array $over): void {
     $data = require $_SERVER['DOCUMENT_ROOT'] . '/data/story-videos.php';
     $g = $data['groups'][$groupKey] ?? null;
-    $slides = array_values(array_filter($data['slides'], static fn($s) => $s['group'] === $groupKey));
+    // A group can reuse another group's videos ('slides' => 'exam') and only change the wording.
+    $slideGroup = $g['slides'] ?? $groupKey;
+    $slides = array_values(array_filter($data['slides'], static fn($s) => $s['group'] === $slideGroup));
     $total = count($slides);
     if (!$g || !$total) return;
 
     $h = static fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     $titleId = 'stories-' . $groupKey . '-title';
-    $showEyebrow = ($over['eyebrow'] ?? null) !== false;
+    $showEyebrow = ($over['eyebrow'] ?? ($g['showEyebrow'] ?? true)) !== false;
     $title = $over['title'] ?? $g['title'];
     $sub = $over['sub'] ?? $g['sub'];
     ?>
