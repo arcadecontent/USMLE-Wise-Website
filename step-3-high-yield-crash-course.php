@@ -126,46 +126,46 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <span class="msp-eyebrow" style="justify-content:center">Curriculum</span>
       <h2 id="curriculumTitle" class="msp-h2" style="margin-inline:auto;max-width:26ch">8 modules, 80 hours, in the order that builds.</h2>
     </div>
-    <div class="msp-services__grid s1-curric">
+    <div class="msp-services__grid s1-curric s1-curric--list s1-curric--cards">
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['Cardiovascular']) ?>
         <span class="msp-svc__no">01</span>
-        <div><h3>Module 1</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">Cardiovascular</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 1</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>Cardiovascular</span></h3></div>
       </div>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['Pulmonary', 'Renal']) ?>
         <span class="msp-svc__no">02</span>
-        <div><h3>Module 2</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">Pulmonary</span><span class="crs-tag">Renal</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 2</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>Pulmonary</span> <span>Renal</span></h3></div>
       </div>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['Gastroenterology', 'Hepatology', 'Nutrition']) ?>
         <span class="msp-svc__no">03</span>
-        <div><h3>Module 3</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">Gastroenterology</span><span class="crs-tag">Hepatology</span><span class="crs-tag">Nutrition</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 3</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>Gastroenterology</span> <span>Hepatology</span> <span>Nutrition</span></h3></div>
       </div>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['Endocrinology', 'Hematology & Oncology', 'Screening & Vaccination']) ?>
         <span class="msp-svc__no">04</span>
-        <div><h3>Module 4</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">Endocrinology</span><span class="crs-tag">Hematology &amp; Oncology</span><span class="crs-tag">Screening &amp; Vaccination</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 4</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>Endocrinology</span> <span>Hematology &amp; Oncology</span> <span>Screening &amp; Vaccination</span></h3></div>
       </div>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['Obstetrics & Gynecology', 'Surgery']) ?>
         <span class="msp-svc__no">05</span>
-        <div><h3>Module 5</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">Obstetrics &amp; Gynecology</span><span class="crs-tag">Surgery</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 5</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>Obstetrics &amp; Gynecology</span> <span>Surgery</span></h3></div>
       </div>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['Pediatrics', 'Dermatology', 'Medical Ethics', 'Musculoskeletal & Ortho', 'Biostatistics']) ?>
         <span class="msp-svc__no">06</span>
-        <div><h3>Module 6</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">Pediatrics</span><span class="crs-tag">Dermatology</span><span class="crs-tag">Medical Ethics</span><span class="crs-tag">Musculoskeletal &amp; Ortho</span><span class="crs-tag">Biostatistics</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 6</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>Pediatrics</span> <span>Dermatology</span> <span>Medical Ethics</span> <span>Musculoskeletal &amp; Ortho</span> <span>Biostatistics</span></h3></div>
       </div>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['Neurology', 'Psychiatry']) ?>
         <span class="msp-svc__no">07</span>
-        <div><h3>Module 7</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">Neurology</span><span class="crs-tag">Psychiatry</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 7</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>Neurology</span> <span>Psychiatry</span></h3></div>
       </div>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(['CCS Practice Cases', 'Pharmacology', 'Microbiology', 'Biochemistry & General Pathology', 'Risk Factors']) ?>
         <span class="msp-svc__no">08</span>
-        <div><h3>Module 8</h3><p style="margin-bottom:8px">10 hours of recorded instruction.</p><div><span class="crs-tag">CCS Practice Cases</span><span class="crs-tag">Pharmacology</span><span class="crs-tag">Microbiology</span><span class="crs-tag">Biochemistry &amp; General Pathology</span><span class="crs-tag">Risk Factors</span></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b>Module 8</b> &middot; 10 hours recorded</p><h3 class="crs-day__subjects"><span>CCS Practice Cases</span> <span>Pharmacology</span> <span>Microbiology</span> <span>Biochemistry &amp; General Pathology</span> <span>Risk Factors</span></h3></div>
       </div>
     </div>
   </div>

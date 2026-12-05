@@ -156,18 +156,18 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       ['9',   ['Dermatology', 'Gastrointestinal', 'Musculoskeletal']],
     ];
     ?>
-    <div class="msp-services__grid s1-curric s1-curric--list">
+    <div class="msp-services__grid s1-curric s1-curric--list s1-curric--cards">
       <?php if ($s1_plan): foreach ($s1_plan as $day): ?>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img(array_column($day['subjects'], 0)) ?>
         <span class="msp-svc__no"><?= str_pad((string) $day['n'], 2, '0', STR_PAD_LEFT) ?></span>
-        <div><h3><?= $h(uwcc_subject_day_label($cohort, $day)) ?></h3><p style="margin-bottom:8px"><?= $h(uwcc_hours_text($day['hours'])) ?> hours of live instruction.</p><div><?php foreach ($day['subjects'] as [$t]): ?><span class="crs-tag"><?= $h($t) ?></span><?php endforeach; ?></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b><?= $h(uwcc_subject_day_label($cohort, $day)) ?></b> &middot; <?= $h(uwcc_hours_text($day['hours'])) ?> hours live</p><h3 class="crs-day__subjects"><?php foreach ($day['subjects'] as [$t]): ?><span><?= $h($t) ?></span> <?php endforeach; ?></h3></div>
       </div>
       <?php endforeach; else: foreach ($s1_days as $i => [$hrs, $topics]): ?>
       <div class="msp-svc reveal">
         <?= uw_subject_photo_img($topics) ?>
         <span class="msp-svc__no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-        <div><h3><?= $h(uwcc_day_label($cohort, $i)) ?></h3><p style="margin-bottom:8px"><?= $h($hrs) ?> hours of live instruction.</p><div><?php foreach ($topics as $t): ?><span class="crs-tag"><?= $h($t) ?></span><?php endforeach; ?></div></div>
+        <div class="crs-day"><p class="crs-day__meta"><b><?= $h(uwcc_day_label($cohort, $i)) ?></b> &middot; <?= $h($hrs) ?> hours live</p><h3 class="crs-day__subjects"><?php foreach ($topics as $t): ?><span><?= $h($t) ?></span> <?php endforeach; ?></h3></div>
       </div>
       <?php endforeach; endif; ?>
     </div>
@@ -178,7 +178,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="s1-sched__table">
         <div class="s1-sched__row s1-sched__row--head"><span></span><span>Starts</span><span>Ends</span></div>
         <?php foreach (uwcc_schedule_rows($cohort) as [$place, $starts, $ends]): ?>
-        <div class="s1-sched__row"><span><?= $h($place) ?></span><span><?= $h($starts) ?></span><span><?= $h($ends) ?></span></div>
+        <div class="s1-sched__row"><span><?= $h($place) ?></span><span><?= $h($starts) ?></span><span><?= $h($ends) ?></span><?= uwcc_zone_flag_img($place) ?></div>
         <?php endforeach; ?>
       </div>
       <?php else: ?>

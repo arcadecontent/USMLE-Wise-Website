@@ -436,6 +436,33 @@ function uwcc_schedule_rows(array $c): array
     return $rows;
 }
 
+/**
+ * Flag shown faded behind each row of the time-zone table, by the place name
+ * uwcc_schedule_rows() uses (the text before the bracket). Files are in
+ * /assets/Photos/Flags/. Add a line here when a zone is added above.
+ * The second value is the CSS object-position: a row is much wider than it is
+ * tall, so each flag is cropped to the part that still reads as that flag.
+ * Nepal's file is already cropped to its upper pennant, its own shape being tall.
+ */
+const UWCC_ZONE_FLAGS = [
+    'New York' => ['united-states.svg', 'left top'],
+    'India'    => ['india.svg', 'center'],
+    'London'   => ['united-kingdom.svg', 'center'],
+    'Dubai'    => ['united-arab-emirates.svg', 'left center'],
+    'Nepal'    => ['nepal.svg', 'left center'],
+    'Pakistan' => ['pakistan.svg', 'center'],
+];
+
+/** The decorative flag <img> for one time-zone row, or '' for a place with no flag. */
+function uwcc_zone_flag_img(string $place): string
+{
+    $name = trim(explode('(', $place)[0]);
+    if (!isset(UWCC_ZONE_FLAGS[$name])) return '';
+    [$file, $pos] = UWCC_ZONE_FLAGS[$name];
+    return '<img class="crs-flag" src="/assets/Photos/Flags/' . $file . '" alt="" loading="lazy" decoding="async"'
+        . ' style="object-position:' . $pos . '" />';
+}
+
 /** wa.me link a visitor taps to be told when the next cohort opens. */
 function uwcc_notify_url(string $label): string
 {

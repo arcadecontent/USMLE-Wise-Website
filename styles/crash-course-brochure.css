@@ -66,6 +66,12 @@
 .s1-curric--list .msp-svc:nth-last-child(-n+2) { border-bottom: 1px solid var(--uw-border); }
 .s1-curric--list .msp-svc:last-child { border-bottom: none; }
 
+/* Separate cards with a gap between them, instead of one joined list. */
+.s1-curric--cards { gap: clamp(10px, 1.1vw, 14px); border: 0; border-radius: 0; overflow: visible; }
+.s1-curric.s1-curric--cards > .msp-svc:nth-child(n) {
+  border: 1px solid var(--uw-border); border-radius: var(--r-xl);
+}
+
 /* Subject photo behind each curriculum row (data/subject-photos.php). It sits
    on the right and fades into the row's own background toward the text. The
    fade is a mask, so it matches the row colour on hover too. */
@@ -77,9 +83,35 @@
   -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 100%);
   mask-image: linear-gradient(to left, #000 30%, transparent 100%);
 }
-/* Two-column grid (Step 1 recorded): the cells are narrower and the titles
-   run further right, so the photo takes less of the cell. */
-.s1-curric:not(.s1-curric--list) .crs-bg { width: 42%; }
+/* Each row's text: a small day (or module / lesson) and hours line on top,
+   then the subject names as the title, separated by dots. A <small> after a
+   name holds that subject's own hours (Step 2 and 3 live). The column stops
+   short of the photo on the right. */
+.s1-curric .crs-day { max-width: 34rem; }
+.s1-curric .crs-day__meta {
+  margin: 0; max-width: none;
+  font-size: var(--fs-sm); line-height: 1.4; color: var(--uw-ink-500);
+}
+.s1-curric .crs-day__meta b { font-weight: 600; color: var(--uw-blue-600); }
+.s1-curric .crs-day__subjects {
+  margin: 6px 0 0;
+  font-size: var(--fs-17-5); font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.01em; color: var(--uw-ink-900);
+}
+.s1-curric .crs-day__subjects span { white-space: nowrap; }
+.s1-curric .crs-day__subjects small {
+  font-size: 0.72em; font-weight: 500; letter-spacing: 0; color: var(--uw-ink-400);
+}
+.s1-curric .crs-day__subjects span:not(:last-child)::after {
+  content: "\00a0\00b7"; font-weight: 700; color: var(--uw-blue-400);
+}
+@media (max-width: 640px) {
+  /* Narrow screens: one subject per line, so names never split mid-subject. */
+  .s1-curric .crs-day__subjects span { display: block; white-space: normal; }
+  .s1-curric .crs-day__subjects span + span { margin-top: 3px; }
+  .s1-curric .crs-day__subjects span:not(:last-child)::after { content: none; }
+}
+
 @media (max-width: 640px) {
   /* The text runs the full width on phones, so the photo stays faint behind it. */
   .s1-curric .crs-bg { width: 70%; opacity: 0.32; }
@@ -112,6 +144,24 @@
   letter-spacing: .1em; text-transform: uppercase; color: var(--uw-ink-500);
 }
 .s1-sched__row--head span:first-child { color: var(--uw-ink-500); }
+
+/* Flag behind each place (uwcc_zone_flag_img in data/crash-course-cohorts.php).
+   Same idea as the subject photos: it sits at the edge and fades out toward the
+   times, so the text stays easy to read. */
+.s1-sched__row { position: relative; isolation: isolate; overflow: hidden; }
+.s1-sched .crs-flag {
+  position: absolute; top: 0; left: 0; z-index: -1;
+  width: min(28%, 112px); height: 100%;
+  object-fit: cover; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.25) 0%, transparent 100%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,.25) 0%, transparent 100%);
+}
+/* Place names sit on the flag: darker and bolder than the default row text,
+   with a soft glow in the row colour so they lift off the stripes. */
+.s1-sched__row:not(.s1-sched__row--head) span:first-child {
+  color: var(--uw-ink-900); font-weight: 600;
+  text-shadow: 0 0 2px var(--uw-surface), 0 0 6px var(--uw-surface);
+}
 
 /* ---------- INSTRUCTOR ---------- */
 .s1-founder {
