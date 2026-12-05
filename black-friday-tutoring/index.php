@@ -10,6 +10,8 @@ $root = $_SERVER['DOCUMENT_ROOT'];
 $styles_v = @filemtime($root . '/assets/usmle-design-system/styles.css') ?: '1';
 $page_css_v = @filemtime($root . '/styles/bf-tutoring.css') ?: '1';
 $page_js_v = @filemtime($root . '/js/bf-tutoring.js') ?: '1';
+$twall_css_v = @filemtime($root . '/styles/testimonial-wall.css') ?: '1';
+$twall_js_v = @filemtime($root . '/js/testimonial-wall.js') ?: '1';
 $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a question about the Christmas offer: 3 one-on-one tutoring sessions for $99.');
 ?><!DOCTYPE html>
 <html lang="en">
@@ -40,8 +42,10 @@ $wa_ask = 'https://wa.me/19192015700?text=' . rawurlencode('Hi, I have a questio
 <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
 <link rel="icon" type="image/svg+xml" href="/assets/usmle-design-system/assets/emblem.svg" />
 <link rel="stylesheet" href="/assets/usmle-design-system/styles.css?v=<?php echo $styles_v; ?>" />
+<link rel="stylesheet" href="/styles/testimonial-wall.css?v=<?php echo $twall_css_v; ?>" />
 <link rel="stylesheet" href="/styles/bf-tutoring.css?v=<?php echo $page_css_v; ?>" />
 <script src="/js/bf-tutoring.js?v=<?php echo $page_js_v; ?>" defer></script>
+<script src="/js/testimonial-wall.js?v=<?php echo $twall_js_v; ?>" defer></script>
 </head>
 <body class="bfp bfp--xmas">
 
@@ -193,6 +197,77 @@ $months = ['January','February','March','April','May','June','July','August','Se
       </div>
     </div>
   </section>
+
+  <!-- Student results: the same screenshots as the Step 1 crash course page
+       (shared list in data/coaching-testimonials.php), then the same video reviews. -->
+  <?php $twExam = 'step1'; $twProgram = 'crash-course'; include $root . '/partials/testimonial-wall.php'; ?>
+
+  <section class="bfp-sec bfp-videos" aria-labelledby="bfp-videos">
+    <div class="bfp-wrap">
+      <div class="bfp-head bfp-head--center">
+        <h2 class="bfp-h2" id="bfp-videos">Hear it from students who <em>passed</em></h2>
+      </div>
+      <div class="s1-video-bento">
+        <div class="s1-video-bento__vertical">
+          <button type="button" class="msp-video-trigger" data-ytid="pcQuFkFmnAE" aria-label="Watch a student video review">
+            <img src="https://i.ytimg.com/vi/pcQuFkFmnAE/oardefault.jpg" alt="Student video review" class="msp-video-trigger__thumb" loading="lazy" decoding="async" />
+            <span class="yt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+          </button>
+        </div>
+        <div class="s1-video-bento__col">
+          <button type="button" class="msp-video-trigger" data-ytid="5qnypeUipdE" aria-label="Watch a student video review">
+            <img src="https://i.ytimg.com/vi/5qnypeUipdE/hqdefault.jpg" alt="Student video review" class="msp-video-trigger__thumb" loading="lazy" decoding="async" />
+            <span class="yt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+          </button>
+          <button type="button" class="msp-video-trigger" data-ytid="yljBSeYYx6s" aria-label="Watch a student video review">
+            <img src="https://i.ytimg.com/vi/yljBSeYYx6s/hqdefault.jpg" alt="Student video review" class="msp-video-trigger__thumb" loading="lazy" decoding="async" />
+            <span class="yt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video player (a vertical Short plays tall instead of letterboxed) -->
+  <div class="msp-lightbox" id="bfpVideoLb" role="dialog" aria-modal="true" aria-label="Student video review" tabindex="-1" hidden>
+    <button type="button" class="msp-lightbox__close" aria-label="Close video">&times;</button>
+    <div class="msp-lightbox__frame" id="bfpVideoFrame">
+      <iframe id="bfpVideoIframe" src="" allow="autoplay; fullscreen" allowfullscreen frameborder="0" title="Student video review"></iframe>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var VERTICAL_IDS = ['pcQuFkFmnAE'];
+    document.addEventListener('DOMContentLoaded', function () {
+      var lb = document.getElementById('bfpVideoLb');
+      var frame = document.getElementById('bfpVideoFrame');
+      var iframe = document.getElementById('bfpVideoIframe');
+      if (!lb || !frame || !iframe) return;
+      var opener = null;
+      function open(btn) {
+        opener = btn;
+        var id = btn.getAttribute('data-ytid');
+        frame.classList.toggle('is-vertical', VERTICAL_IDS.indexOf(id) !== -1);
+        iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+        lb.removeAttribute('hidden');
+        lb.focus();
+      }
+      function close() {
+        iframe.src = '';
+        lb.setAttribute('hidden', '');
+        if (opener) opener.focus();
+      }
+      document.querySelectorAll('.bfp-videos .msp-video-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () { open(btn); });
+      });
+      lb.querySelector('.msp-lightbox__close').addEventListener('click', close);
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lb.hasAttribute('hidden')) close();
+      });
+    });
+  })();
+  </script>
 
   <!-- Intake form -->
   <section class="bfp-sec bfp-start" id="bft-start" aria-labelledby="bfp-start-title">
