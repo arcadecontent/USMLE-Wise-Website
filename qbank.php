@@ -14,6 +14,12 @@
  * The systems/subjects lists in "What's covered" are the standard Step 1
  * outline, not pulled from the app (its filters sit behind login). Keep
  * them in step with the app's own filter names.
+ *
+ * Pricing is three plan cards with a Monthly / Yearly switch (js/qbank-pricing.js
+ * flips data-billing on .pg-plans). Each paid card carries both prices in the
+ * markup. The "Save 66%" / "Save 80%" figures are the yearly price against 12
+ * x the monthly price ($199.20 vs $588, $239.20 vs $1,188): recompute them if
+ * a price changes.
  */
 $pageTitle = "USMLE Wise Qbank: Step 1 Questions, Advised by Dr. Manik Madaan";
 $pageDescription = "StepNinja is the USMLE Wise Qbank, developed with Dr. Manik Madaan as advisor: 3,800+ Step 1 questions, 4 NBME-style assessments and 5 free questions a day.";
@@ -23,7 +29,8 @@ $stylesheets = [
     "/styles/match.css"
 ];
 $scripts = [
-    "/js/match.js"
+    "/js/match.js",
+    "/js/qbank-pricing.js"
 ];
 $preloadImage = "/assets/stepninja/wise-tutor-explanation.webp";
 
@@ -160,15 +167,185 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         text-align: center;
       }
 
-      /* pricing */
-      .pg-fee { max-width: 920px; margin: clamp(40px, 5vw, 60px) auto 0; }
-      .pg-tier__price-unit {
-        font-family: var(--font-sans);
-        font-size: var(--fs-14);
-        font-weight: 400;
-        letter-spacing: 0;
-        color: var(--uw-ink-500);
+      /* pricing: plan cards with a monthly / yearly switch.
+         No `transition` on .pg-plan: it carries .reveal, whose own
+         transition would be overridden. */
+      .pg-pricing-head { max-width: 68ch; margin-inline: auto; text-align: center; margin-bottom: clamp(28px, 3.4vw, 40px); }
+      .pg-pricing-head .msp-h2 { max-width: 26ch; margin-inline: auto; margin-bottom: 0; }
+
+      .pg-plans { --pg-pad: clamp(24px, 2.4vw, 32px); max-width: 1080px; margin-inline: auto; }
+
+      /* the switch: two native radios, a sliding pill, and a savings tag */
+      .pg-bill-wrap { position: relative; width: fit-content; margin-inline: auto; }
+      .pg-bill {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 4px;
+        background: var(--uw-surface);
+        border: 1px solid var(--uw-border-strong);
+        border-radius: 999px;
+        box-shadow: var(--shadow-xs);
       }
+      .pg-bill__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+      .pg-bill__label {
+        position: relative;
+        z-index: 1;
+        padding: 11px clamp(24px, 3vw, 32px);
+        text-align: center;
+        font-size: var(--fs-14);
+        font-weight: 500;
+        line-height: 1;
+        color: var(--uw-ink-600);
+        border-radius: 999px;
+        cursor: pointer;
+        user-select: none;
+        transition: color .2s;
+      }
+      .pg-bill__input:not(:checked) + .pg-bill__label:hover { color: var(--uw-ink-900); }
+      .pg-bill__input:checked + .pg-bill__label { color: #fff; }
+      .pg-bill__input:focus-visible + .pg-bill__label { outline: 2px solid var(--uw-blue-300); outline-offset: 2px; }
+      .pg-bill__thumb {
+        position: absolute;
+        top: 4px; bottom: 4px; left: 4px;
+        width: calc(50% - 4px);
+        border-radius: 999px;
+        background: var(--uw-blue-500);
+        transition: transform .28s var(--ease-out);
+      }
+      #pgBillYearly:checked ~ .pg-bill__thumb { transform: translateX(100%); }
+      .pg-bill__save {
+        position: absolute;
+        left: calc(100% + 12px);
+        top: 50%;
+        translate: 0 -50%;
+        white-space: nowrap;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .04em;
+        color: var(--uw-success-700);
+        background: var(--uw-success-50);
+        padding: 6px 11px;
+        border-radius: 999px;
+      }
+
+      /* cards */
+      .pg-plans__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 460px;
+        margin: clamp(40px, 4.4vw, 52px) auto 0;
+      }
+      .pg-plan {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: var(--pg-pad);
+        background: var(--uw-surface);
+        border: 1px solid var(--uw-border);
+        border-radius: clamp(16px, 1.6vw, 20px);
+        box-shadow: var(--shadow-sm);
+      }
+      .pg-plan--featured {
+        border-color: var(--uw-blue-500);
+        box-shadow: 0 0 0 1px var(--uw-blue-500), var(--shadow-xl);
+      }
+      .pg-plan__flag {
+        position: absolute;
+        top: 0; left: 50%;
+        translate: -50% -50%;
+        white-space: nowrap;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--uw-blue-500);
+        padding: 5px 12px;
+        border-radius: 999px;
+      }
+      .pg-plan__name {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--uw-ink-600);
+      }
+      .pg-plan__tag { margin: 6px 0 0; font-size: var(--fs-14); line-height: 1.4; color: var(--uw-ink-500); }
+
+      /* price and billing line: both periods sit in the markup, the
+         data-billing attribute on .pg-plans decides which one shows */
+      .pg-plan__price { display: flex; align-items: baseline; margin-top: 22px; line-height: 1; }
+      .pg-plan__bill { display: flex; align-items: center; min-height: 28px; margin: 12px 0 0; font-size: var(--fs-14); color: var(--uw-ink-500); }
+      .pg-swap { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+      .pg-plan__price .pg-swap { align-items: baseline; gap: 4px; flex-wrap: nowrap; }
+      .pg-plan__bill .pg-swap { align-items: center; }
+      .pg-plans[data-billing="yearly"] [data-for="monthly"],
+      .pg-plans[data-billing="monthly"] [data-for="yearly"] { display: none; }
+      .pg-plans.is-switched .pg-swap { animation: pg-swap .32s var(--ease-out) both; }
+      @keyframes pg-swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      .pg-amt {
+        font-family: var(--font-display);
+        font-size: clamp(40px, 3.6vw, 52px);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--uw-ink-900);
+      }
+      .pg-unit { font-size: var(--fs-14); color: var(--uw-ink-500); }
+      .pg-save {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .02em;
+        color: var(--uw-success-700);
+        background: var(--uw-success-50);
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .pg-plan__cta { width: 100%; margin-top: 20px; }
+
+      .pg-plan__list {
+        flex: 1;
+        list-style: none;
+        margin: 26px 0 0;
+        padding: 26px 0 0;
+        border-top: 1px solid var(--uw-border);
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+      .pg-plan__list li { position: relative; padding-left: 26px; font-size: var(--fs-14); line-height: 1.45; color: var(--uw-ink-700); text-wrap: pretty; }
+      .pg-plan__list li::before {
+        content: "";
+        position: absolute;
+        left: 0; top: .18em;
+        width: 16px; height: 16px;
+        background: var(--uw-blue-500);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+
+      @media (min-width: 1000px) {
+        .pg-plans__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: clamp(16px, 2vw, 24px); }
+        /* the featured card grows past its neighbours at top and bottom */
+        .pg-plan--featured { margin-block: -14px; padding-block: calc(var(--pg-pad) + 14px); }
+      }
+      @media (max-width: 560px) {
+        .pg-bill-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .pg-bill__save { position: static; translate: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pg-bill__thumb, .pg-bill__label { transition: none; }
+        .pg-plans.is-switched .pg-swap { animation: none; }
+      }
+
+      .pg-plans__grid + .pg-note { margin-top: clamp(32px, 4vw, 44px); }
       .pg-note {
         font-size: 13px;
         line-height: 1.65;
@@ -178,7 +355,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         text-align: center;
       }
 
-      .pg-faq__accordion { max-width: 760px; margin: clamp(40px, 5vw, 60px) auto 0; }
+      .pg-faq-head { max-width: none; margin-bottom: 0; text-align: center; }
+      .pg-faq-head .msp-h2 { max-width: 32ch; margin: 0 auto; text-wrap: balance; }
+      .pg-faq__accordion { max-width: 760px; margin: clamp(32px, 4vw, 48px) auto 0; }
 
       /* CTA card */
       .pg-cta-wrap { padding-block: clamp(72px, 9vw, 120px); }
@@ -358,35 +537,52 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <!-- PRICING -->
     <section class="msp-section" id="pricing" aria-labelledby="pricingTitle">
       <div class="msp-wrap">
-        <div class="msp-head reveal">
+        <div class="msp-head pg-pricing-head reveal">
           <span class="msp-eyebrow">Pricing</span>
           <h2 id="pricingTitle" class="msp-h2">Start free. Unlock everything when you're ready.</h2>
         </div>
-        <div class="pg-fee">
-          <div class="msp-pricing__rows reveal">
-            <div class="msp-tier">
-              <div class="msp-tier__info">
-                <span class="msp-tier__name">Free</span>
-                <div class="msp-tier__price">$0</div>
-                <p class="msp-tier__sub">For every new student. No card needed.</p>
-                <a class="btn btn--outline btn--sm" href="<?php echo $snApp; ?>" target="_blank" rel="noopener noreferrer">Start Free</a>
-              </div>
-              <ul class="msp-tier__features">
+
+        <div class="pg-plans" data-billing="yearly" data-plans>
+          <div class="pg-bill-wrap reveal">
+            <div class="pg-bill" role="radiogroup" aria-label="Billing period">
+              <input class="pg-bill__input" type="radio" name="pg-billing" id="pgBillMonthly" value="monthly" />
+              <label class="pg-bill__label" for="pgBillMonthly">Monthly</label>
+              <input class="pg-bill__input" type="radio" name="pg-billing" id="pgBillYearly" value="yearly" checked />
+              <label class="pg-bill__label" for="pgBillYearly">Yearly</label>
+              <span class="pg-bill__thumb" aria-hidden="true"></span>
+            </div>
+            <span class="pg-bill__save">Save up to 80%</span>
+          </div>
+
+          <div class="pg-plans__grid">
+            <article class="pg-plan reveal">
+              <h3 class="pg-plan__name">Free</h3>
+              <p class="pg-plan__tag">For every new student.</p>
+              <div class="pg-plan__price"><span class="pg-amt">$0</span></div>
+              <p class="pg-plan__bill">Free to start. No card needed.</p>
+              <a class="btn btn--outline btn--lg pg-plan__cta" href="<?php echo $snApp; ?>" target="_blank" rel="noopener noreferrer">Start Free</a>
+              <ul class="pg-plan__list">
                 <li>5 Qbank questions every day</li>
                 <li>Full Wise Tutor explanations</li>
                 <li>NBME-style Assessment 1</li>
                 <li>Daily questions reset at midnight (UTC)</li>
               </ul>
-            </div>
-            <div class="msp-tier msp-tier--featured">
-              <div class="msp-tier__info">
-                <span class="msp-tier__badge">Best for Step 1</span>
-                <span class="msp-tier__name">Single Step &middot; Step 1</span>
-                <div class="msp-tier__price">$16.60<span class="pg-tier__price-unit">/month</span></div>
-                <p class="msp-tier__sub">$199.20 billed yearly, or $49 monthly.</p>
-                <a class="btn btn--primary btn--sm" href="<?php echo $snApp; ?>" target="_blank" rel="noopener noreferrer">Get Started</a>
+            </article>
+
+            <article class="pg-plan pg-plan--featured reveal">
+              <span class="pg-plan__flag">Best for Step 1</span>
+              <h3 class="pg-plan__name">Single Step</h3>
+              <p class="pg-plan__tag">Everything for Step 1.</p>
+              <div class="pg-plan__price">
+                <span class="pg-swap" data-for="yearly"><span class="pg-amt">$16.60</span><span class="pg-unit">/month</span></span>
+                <span class="pg-swap" data-for="monthly"><span class="pg-amt">$49</span><span class="pg-unit">/month</span></span>
               </div>
-              <ul class="msp-tier__features">
+              <p class="pg-plan__bill">
+                <span class="pg-swap" data-for="yearly">$199.20 billed yearly <span class="pg-save">Save 66%</span></span>
+                <span class="pg-swap" data-for="monthly">Billed monthly. Cancel any time.</span>
+              </p>
+              <a class="btn btn--primary btn--lg pg-plan__cta" href="<?php echo $snApp; ?>" target="_blank" rel="noopener noreferrer">Get Started</a>
+              <ul class="pg-plan__list">
                 <li>Every Qbank question, 3,800+</li>
                 <li>All 4 NBME-style Assessments</li>
                 <li>High-Yield mode, 1,740 questions</li>
@@ -396,22 +592,29 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <li>Notebook, highlights and strike-outs</li>
                 <li>Lab values and calculator beside every question</li>
               </ul>
-            </div>
-            <div class="msp-tier">
-              <div class="msp-tier__info">
-                <span class="msp-tier__name">Complete &middot; Steps 1 to 3</span>
-                <div class="msp-tier__price">$19.93<span class="pg-tier__price-unit">/month</span></div>
-                <p class="msp-tier__sub">$239.20 billed yearly, or $99 monthly.</p>
-                <a class="btn btn--outline btn--sm" href="<?php echo $snApp; ?>" target="_blank" rel="noopener noreferrer">Get Started</a>
+            </article>
+
+            <article class="pg-plan reveal">
+              <h3 class="pg-plan__name">Complete</h3>
+              <p class="pg-plan__tag">One membership, Steps 1 to 3.</p>
+              <div class="pg-plan__price">
+                <span class="pg-swap" data-for="yearly"><span class="pg-amt">$19.93</span><span class="pg-unit">/month</span></span>
+                <span class="pg-swap" data-for="monthly"><span class="pg-amt">$99</span><span class="pg-unit">/month</span></span>
               </div>
-              <ul class="msp-tier__features">
+              <p class="pg-plan__bill">
+                <span class="pg-swap" data-for="yearly">$239.20 billed yearly <span class="pg-save">Save 80%</span></span>
+                <span class="pg-swap" data-for="monthly">Billed monthly. Cancel any time.</span>
+              </p>
+              <a class="btn btn--outline btn--lg pg-plan__cta" href="<?php echo $snApp; ?>" target="_blank" rel="noopener noreferrer">Get Started</a>
+              <ul class="pg-plan__list">
                 <li>Everything in Single Step</li>
                 <li>Step 2 CK as it launches</li>
                 <li>Step 3 as it launches</li>
                 <li>One membership from Step 1 to Step 3</li>
               </ul>
-            </div>
+            </article>
           </div>
+
           <p class="pg-note">Prices in US dollars. Plans also come in 6, 24 and 36-month periods, and the longer you choose, the more you save (up to 35%). You pay once for the period you choose, and the plan renews at the same price until you cancel. Cancel any time; access continues to the end of the paid period. Payments are handled securely by Stripe.</p>
           <p class="pg-note">Want live teaching too? Pair the Qbank with a <a href="/step-1-live-high-yield-crash-course">Step 1 crash course</a>, <a href="/coaching-step1-mastery">Step 1 Mastery</a> or <a href="/coaching-tutoring">1:1 tutoring</a>.</p>
         </div>
@@ -421,9 +624,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <!-- FAQ -->
     <section class="msp-section pg-about" id="faq" aria-labelledby="faqTitle">
       <div class="msp-wrap">
-        <div class="msp-head reveal">
-          <span class="msp-eyebrow">Questions</span>
-          <h2 id="faqTitle" class="msp-h2">Before you sign up.</h2>
+        <div class="msp-head pg-faq-head reveal">
+          <h2 id="faqTitle" class="msp-h2">Questions about our questions.</h2>
         </div>
         <div class="pg-faq__accordion accordion accordion--faq reveal">
           <?php foreach ($snFaqs as $faq): ?>
