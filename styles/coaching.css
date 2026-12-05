@@ -1582,6 +1582,36 @@
   border-top: 2px solid var(--uw-red-500, #e5383b);
 }
 
+/* Photo variant: the same lettering laid over a photo. Add .msp-hero__frame--photo
+   next to .msp-hero__frame--type and put a <picture> first inside the frame. The
+   ::before glow becomes a dark scrim so the white text stays readable. */
+.msp-hero__frame--photo picture,
+.msp-hero__frame--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.msp-hero__frame--photo picture { z-index: 0; }
+.msp-hero__frame--photo::before {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(8, 17, 31, 0) 0%,
+    rgba(8, 17, 31, 0) 36%,
+    rgba(8, 17, 31, 0.55) 62%,
+    rgba(8, 17, 31, 0.9) 100%);
+}
+.msp-hero__frame--photo .msp-hero__type-kicker,
+.msp-hero__frame--photo .msp-hero__type-name,
+.msp-hero__frame--photo .msp-hero__type-sub { z-index: 2; }
+/* For longer titles ("NBME Style Coaching"): smaller type so it sits on two
+   lines and leaves the people in the photo visible. */
+.msp-hero__frame--photo .msp-hero__type-name--compact { font-size: clamp(24px, 2.8vw, 40px); }
+
 /* Story band (shared with match.css): light eyebrow on the dark band, and the
    one-line subtitle under its heading. */
 .msp-eyebrow.msp-eyebrow--light { color: rgba(255,255,255,.5); }

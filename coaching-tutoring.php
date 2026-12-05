@@ -69,12 +69,15 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <p class="msp-lede">For students who want individualised support, our One-on-One Mentoring program offers tailored coaching throughout your entire preparation journey — so you never have to navigate it alone.</p>
           <div class="msp-cta-row">
             <a class="btn btn--primary btn--xl" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Free Guidance Call</a>
-            <a class="btn btn--outline btn--xl" href="/coaching">Back to Coaching</a>
+            <a class="btn btn--outline btn--xl" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
           </div>
         </div>
         <div class="msp-hero__frame-wrap reveal">
-          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--2" role="img" aria-label="1:1 Tutoring">
-            <span class="msp-hero__type-kicker">Steps</span>
+          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo">
+            <picture>
+              <source srcset="/assets/Photos/tutoring-mentors-tablet.webp" type="image/webp">
+              <img src="/assets/Photos/tutoring-mentors-tablet.jpg" alt="Two doctors in white coats reviewing a scan together on a tablet" fetchpriority="high" decoding="async" style="object-position: center 35%" />
+            </picture>
             <span class="msp-hero__type-name">1:1<br>Tutoring</span>
             <span class="msp-hero__type-sub">Done-with-you</span>
           </div>
@@ -135,6 +138,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       </div>
     </section>
 
+    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+    <?php $twProgram = 'tutoring'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
+
     <!-- WHY IT WORKS -->
     <section class="msp-section" aria-labelledby="whyTitle">
       <div class="msp-wrap">
@@ -161,9 +167,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
     </section>
-
-    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
-    <?php $twProgram = 'tutoring'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
     <!-- FINAL CTA -->
     <!-- ============== EXAM STORIES ============== -->

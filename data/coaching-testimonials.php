@@ -57,6 +57,7 @@ return [
         ['every-video-helps-feedback.webp', 'any', ['general'], 'A student says every video helps and has changed how they look at questions', 900, 1320],
         ['step-2-score-272-crash-course.webp', 'step2', ['crash-course'], 'Step 2 score of 272: a student thanks the crash course team and every tutor', 776, 1028],
         ['step-2-score-280-plus.webp', 'step2', ['general'], 'Step 2 score of 280 plus: a student thanks the team', 900, 386],
+        ['step-2-score-265-clinical-reasoning.webp', 'step2', ['general'], 'Email from a student who scored 265 on Step 2 CK and says learning to think through clinical reasoning changed how the questions felt', 684, 1000],
         ['step-2-score-262.webp', 'step2', ['general'], 'Step 2 score of 262 shared with thanks for the guidance', 900, 1014],
         ['step-2-score-259.webp', 'step2', ['general'], 'Step 2 score of 259 shared by a student', 900, 1126],
         ['step-2-score-255.webp', 'step2', ['general'], 'Step 2 pass with a 255 shared by a student', 900, 740],

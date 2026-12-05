@@ -67,12 +67,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <p class="msp-lede">A structured, live-mentored program for IMGs who want to go beyond memorisation and develop real, lasting clinical understanding — from biochemistry to neurology.</p>
           <div class="msp-cta-row">
             <a class="btn btn--primary btn--xl" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Free Guidance Call</a>
-            <a class="btn btn--outline btn--xl" href="/coaching">Back to Coaching</a>
+            <a class="btn btn--outline btn--xl" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
           </div>
         </div>
         <div class="msp-hero__frame-wrap reveal">
-          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--2" role="img" aria-label="Step 1 Mastery">
-            <span class="msp-hero__type-kicker">Steps</span>
+          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo">
+            <img src="/assets/Photos/doctor-writing-with-stethoscope.webp" alt="A doctor writing notes beside a stethoscope" fetchpriority="high" decoding="async" style="object-position: left center" />
             <span class="msp-hero__type-name">Step 1<br>Mastery</span>
             <span class="msp-hero__type-sub">6-month &middot; From the basics</span>
           </div>
@@ -132,6 +132,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
     </section>
+    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+    <?php $twExam = 'step1'; $twProgram = 'mastery'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
+
+    <!-- WHY USMLE WISE -->
     <section class="msp-section" aria-labelledby="whyTitle">
       <div class="msp-wrap">
         <div class="msp-head reveal">
@@ -157,8 +161,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
     </section>
-    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
-    <?php $twExam = 'step1'; $twProgram = 'mastery'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
     <!-- ============== EXAM STORIES ============== -->
     <?php $storyGroup = 'coaching'; $storyLightbox = true; include $_SERVER['DOCUMENT_ROOT'] . '/partials/story-carousel.php'; ?>

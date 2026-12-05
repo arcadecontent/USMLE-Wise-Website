@@ -69,13 +69,16 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <p class="msp-lede">Interactive group classes built around NBME-style questions — so by the time you sit the exam, the format is already familiar and the strategies are second nature.</p>
           <div class="msp-cta-row">
             <a class="btn btn--primary btn--xl" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Free Guidance Call</a>
-            <a class="btn btn--outline btn--xl" href="/coaching">Back to Coaching</a>
+            <a class="btn btn--outline btn--xl" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
           </div>
         </div>
         <div class="msp-hero__frame-wrap reveal">
-          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--3" role="img" aria-label="NBME Style Coaching">
-            <span class="msp-hero__type-kicker">Steps</span>
-            <span class="msp-hero__type-name">NBME Style<br>Coaching</span>
+          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo">
+            <picture>
+              <source srcset="/assets/Photos/nbme-doctors-laptop.webp" type="image/webp">
+              <img src="/assets/Photos/nbme-doctors-laptop.jpg" alt="Two doctors at a desk reviewing a tablet and laptop together" fetchpriority="high" decoding="async" style="object-position: center top" />
+            </picture>
+            <span class="msp-hero__type-name msp-hero__type-name--compact">NBME Style<br>Coaching</span>
             <span class="msp-hero__type-sub">NBME &middot; Step 1 &amp; Step 2</span>
           </div>
         </div>
@@ -136,6 +139,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       </div>
     </section>
 
+    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
+    <?php $twProgram = 'nbme'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
+
     <!-- WHY IT WORKS -->
     <section class="msp-section" aria-labelledby="whyTitle">
       <div class="msp-wrap">
@@ -163,9 +169,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
       </div>
     </section>
-
-    <!-- ============== STUDENT RESULTS (shared wall: data/coaching-testimonials.php) ============== -->
-    <?php $twProgram = 'nbme'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/testimonial-wall.php'; ?>
 
     <!-- FINAL CTA -->
     <!-- ============== EXAM STORIES ============== -->
