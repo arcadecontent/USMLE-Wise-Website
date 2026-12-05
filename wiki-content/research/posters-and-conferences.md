@@ -2,8 +2,9 @@
 title: Posters and Conferences: Presenting Your Work
 description: How IMGs can find conferences, write an abstract, build a poster, handle consent and funding questions, and describe presentations honestly on an application.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 7
 group: Going deeper
 keywords: [poster, abstract, conference, oral presentation, clinical vignette, imgs, research, eras]

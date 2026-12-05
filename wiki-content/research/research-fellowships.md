@@ -2,8 +2,9 @@
 title: Research Fellowships for IMGs: Types, Pay, Visas and Warning Signs
 description: What research fellowships and research-year positions look like for IMGs, who pays, how visas work at a high level, and the warning signs of a bad offer.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 4
 group: Going deeper
 keywords: [research fellowship, research year, postdoctoral, research scholar, j-1 research, unpaid research, imgs, visa]

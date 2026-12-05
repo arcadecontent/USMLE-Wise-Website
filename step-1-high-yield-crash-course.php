@@ -29,7 +29,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <a class="btn btn--outline btn--xl" href="#curriculum">See the Curriculum</a>
       </div>
     </div>
-    <div class="msp-hero__frame msp-hero__frame--type reveal" role="img" aria-label="Step 1 Recorded Crash Course">
+    <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo reveal" role="img" aria-label="Step 1 Recorded Crash Course">
+      <picture>
+        <source srcset="/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.webp" type="image/webp">
+        <img src="/assets/Photos/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg" alt="" fetchpriority="high" decoding="async" style="object-position: 55% center" />
+      </picture>
       <span class="msp-hero__type-kicker">Recorded</span>
       <span class="msp-hero__type-name">Step 1<br>Crash<br>Course</span>
       <span class="msp-hero__type-sub">60 hours &middot; Self-paced</span>

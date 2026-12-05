@@ -2,8 +2,9 @@
 title: Authorship and Author Order: What Is Ethical
 description: What the ICMJE authorship criteria require, how author order is usually decided, and why buying, selling or gifting authorship is research misconduct that can end careers.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 8
 group: Going deeper
 keywords: [authorship, author order, ICMJE, COPE, gift authorship, ghost authorship, paper mills, research misconduct, imgs]

@@ -1,9 +1,11 @@
 ---
 title: "How to Make a Scientific Research Poster: Layout, Results and Presenting"
 description: How to make a scientific research poster: layout, where results go, affiliations, results tables, figures, a QR code and a two-minute talk, written for IMGs.
-status: draft
-review: pending
-updated: 2026-11-21
+status: published
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
+published: 2026-12-05
 order: 12
 group: Going deeper
 keywords: [how to create a research poster, scientific poster, research poster layout, medical research posters, poster results table, affiliations on a poster, qr code on a poster, meta-analysis poster, poster presentation, imgs]

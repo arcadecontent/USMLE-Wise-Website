@@ -2,8 +2,9 @@
 title: Taking a Research Year: When It Helps and When It Does Not
 description: When a research year can strengthen an IMG application, how programs read it next to a gap, how to weigh paid and unpaid options, and the high-level visa questions to ask.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 11
 group: Core guides
 keywords: [research year, research gap year, research fellowship, gap, img, paid research, unpaid research, application timeline]

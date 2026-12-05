@@ -2,8 +2,9 @@
 title: Research Positions in the US for IMGs: How to Find One
 description: How to find a research position in the US as an IMG: the types of positions, where to look, how to email investigators, and what to ask before you join.
 status: published
-review: pending
-updated: 2026-11-21
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 2
 group: Core guides
 keywords: [research positions in the us, how to find a research position as an img, research position, research volunteer, research assistant, imgs, cold email, mentor, authorship]

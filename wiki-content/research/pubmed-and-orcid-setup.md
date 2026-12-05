@@ -2,8 +2,9 @@
 title: PubMed, ORCID and Making Your Work Findable
 description: How PubMed indexing works at a basic level, how to create an ORCID iD, set up NCBI My Bibliography, handle name variants, and what MyERAS asks for about your publications.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 10
 group: Core guides
 keywords: [pubmed, orcid, my bibliography, ncbi, pmid, name disambiguation, publications, eras scholarly work, imgs]

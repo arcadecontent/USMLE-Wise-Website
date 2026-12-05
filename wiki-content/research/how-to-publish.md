@@ -2,8 +2,9 @@
 title: How to Publish a Paper: From Idea to Acceptance
 description: The steps from study idea to published paper for an IMG: reporting guidelines, choosing a journal, submission, peer review, revisions, and what to expect on timing.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 6
 group: Going deeper
 keywords: [publish a paper, peer review, manuscript submission, cover letter, revision, EQUATOR, reporting guidelines, PubMed]

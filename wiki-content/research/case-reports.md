@@ -2,8 +2,9 @@
 title: Writing and Publishing a Case Report
 description: How an IMG can write a case report with the CARE guideline, protect patient privacy and consent, choose a venue, and set realistic expectations about its value.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 5
 group: Going deeper
 keywords: [case report, CARE guideline, patient consent, de-identification, HIPAA, clinical vignette, imgs, publication]

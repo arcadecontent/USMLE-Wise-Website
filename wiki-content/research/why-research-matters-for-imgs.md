@@ -2,8 +2,9 @@
 title: Why Research Matters for IMGs (and When It Does Not)
 description: When research helps an IMG residency application, when it matters less, what NRMP data shows about IMG research, and how to decide how much to invest.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 1
 group: Core guides
 keywords: [research, imgs, residency application, publications, abstracts, nrmp charting outcomes]

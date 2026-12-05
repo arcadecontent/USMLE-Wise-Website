@@ -2,8 +2,9 @@
 title: How Programs Actually View Research
 description: What publications, posters, abstracts and work in progress count for on an IMG application, how programs weigh quantity against quality, and what NRMP data shows.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 3
 group: Core guides
 keywords: [research, publications, posters, abstracts, work in progress, program directors, nrmp, imgs, eras]

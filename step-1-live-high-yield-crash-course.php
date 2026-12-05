@@ -44,7 +44,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <?php else: $ccVariant = 'row'; include $_SERVER['DOCUMENT_ROOT'] . '/partials/cohort-cta.php'; endif; ?>
       </div>
     </div>
-    <div class="msp-hero__frame msp-hero__frame--type reveal" role="img" aria-label="Step 1 Live Crash Course">
+    <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo reveal" role="img" aria-label="Step 1 Live Crash Course">
+      <picture>
+        <source srcset="/assets/Photos/kaitlyn-baker-vZJdYl5JVXY-unsplash.webp" type="image/webp">
+        <img src="/assets/Photos/kaitlyn-baker-vZJdYl5JVXY-unsplash.jpg" alt="" fetchpriority="high" decoding="async" style="object-position: 38% center" />
+      </picture>
       <span class="msp-hero__type-kicker">Live</span>
       <span class="msp-hero__type-name">Step 1<br>Crash<br>Course</span>
       <span class="msp-hero__type-sub"><?= (int) $cohort['days'] ?> days &middot; Live on Zoom</span>

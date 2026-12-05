@@ -1415,6 +1415,38 @@
   border-top: 2px solid var(--uw-red-500, #e5383b);
 }
 
+/* Photo variant: the same lettering laid over a photo. Add .msp-hero__frame--photo
+   next to .msp-hero__frame--type and put a <picture> first inside the frame. The
+   ::before glow becomes a scrim: dark at the top for the small kicker, clear in
+   the middle so the photo shows, dark at the bottom for the title. */
+.msp-hero__frame--photo picture,
+.msp-hero__frame--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.msp-hero__frame--photo picture { z-index: 0; }
+.msp-hero__frame--photo::before {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(8, 17, 31, 0.55) 0%,
+    rgba(8, 17, 31, 0) 22%,
+    rgba(8, 17, 31, 0) 28%,
+    rgba(8, 17, 31, 0.5) 50%,
+    rgba(8, 17, 31, 0.8) 72%,
+    rgba(8, 17, 31, 0.92) 100%);
+}
+.msp-hero__frame--photo .msp-hero__type-name { text-shadow: 0 2px 18px rgba(8, 17, 31, 0.45); }
+.msp-hero__frame--photo .msp-hero__type-kicker,
+.msp-hero__frame--photo .msp-hero__type-name,
+.msp-hero__frame--photo .msp-hero__type-sub { z-index: 2; }
+.msp-hero__frame--photo .msp-hero__type-kicker { color: #fff; }
+
 /* Shared "matched into" logo ticker (partials/matched-ticker.php) */
 .mp-matched { padding-block: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--uw-border); }
 .mp-matched__label {

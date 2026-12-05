@@ -2,8 +2,9 @@
 title: Predatory Journals: How to Spot Them and Why It Matters
 description: A checklist for verifying a journal before you submit, with DOAJ, Think. Check. Submit. and the NLM Catalog, and why a predatory publication can harm an IMG application.
 status: published
-review: pending
-updated: 2026-11-06
+reviewed_by: muhammad-barakat
+reviewed_on: 2026-12-05
+updated: 2026-12-05
 order: 9
 group: Going deeper
 keywords: [predatory journals, journal verification, DOAJ, Think Check Submit, NLM catalog, PubMed, MEDLINE, article processing charge]
