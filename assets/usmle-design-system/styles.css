@@ -1959,6 +1959,10 @@ svg.lucide {
   max-height: calc(100vh - 100px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* No scrollbar. A bar takes ~15px of width, and when it appeared or vanished the
+     text re-wrapped and rows moved under the cursor (a visible shake back when the
+     nested lists expanded downward). Wheel, touch and keyboard still scroll. */
+  scrollbar-width: none;
   background: var(--uw-bg);
   border: 1px solid var(--uw-border);
   border-radius: var(--r-lg);
@@ -1970,11 +1974,14 @@ svg.lucide {
   transition: opacity 0.15s ease, transform 0.15s ease;
   z-index: 200;
 }
+.msp-nav__dropdown::-webkit-scrollbar { display: none; }
 .msp-nav__item:hover .msp-nav__dropdown,
 .msp-nav__item:focus-within .msp-nav__dropdown {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+  /* "none", not translateY(0): any transform would make this scrolling box the
+     reference for the side lists inside it (see "Nested lists" below) and clip them. */
+  transform: none;
 }
 .msp-nav__dd-link {
   display: flex;
@@ -1999,11 +2006,11 @@ svg.lucide {
   color: var(--uw-ink-500);
 }
 
-/* ---- Nested submenu (e.g. Research > Research Courses) ----
-   Expands inline/downward rather than flying out sideways: the parent
-   .msp-nav__dropdown scrolls (overflow-y: auto) on short viewports, and an
-   absolutely-positioned side-flyout would get clipped by that scroll box.
-   An inline expand has no such escaping-container problem. */
+/* ---- Nested lists (Free Tools > Interactive Labs, Research > Research Courses, ...) ----
+   They open to the SIDE of the menu on hover or keyboard focus. The menu itself
+   scrolls on short windows (overflow-y: auto) and a scroll box clips anything that
+   sticks out of it, so the side list is position: fixed (a fixed box is not clipped
+   by a scrolling ancestor) and js/nav-flyouts.js places it next to its row. */
 .msp-nav__dd-sub-trigger {
   display: flex;
   align-items: center;
@@ -2020,28 +2027,44 @@ svg.lucide {
   transition: background 0.1s ease;
 }
 .msp-nav__dd-sub-trigger:hover,
-.msp-nav__dd-sub-trigger:focus-visible { background: var(--uw-ink-75); }
+.msp-nav__dd-sub-trigger:focus-visible,
+/* keep the row lit while the pointer is over its side list */
+.msp-nav__dd-item--has-sub:hover > .msp-nav__dd-sub-trigger,
+.msp-nav__dd-item--has-sub:focus-within > .msp-nav__dd-sub-trigger { background: var(--uw-ink-75); }
 .msp-nav__dd-sub-caret {
   color: var(--uw-ink-400);
   flex-shrink: 0;
   transition: transform 0.15s ease, color 0.15s ease;
 }
-.msp-nav__dd-item--has-sub:hover .msp-nav__dd-sub-caret,
-.msp-nav__dd-item--has-sub:focus-within .msp-nav__dd-sub-caret {
-  transform: rotate(90deg);
+.msp-nav__dd-item--has-sub:hover > .msp-nav__dd-sub-trigger .msp-nav__dd-sub-caret,
+.msp-nav__dd-item--has-sub:focus-within > .msp-nav__dd-sub-trigger .msp-nav__dd-sub-caret {
+  transform: translateX(2px);
   color: var(--uw-ink-700);
 }
 .msp-nav__dd-sub {
-  max-height: 0;
-  overflow: hidden;
-  margin-left: 10px;
-  padding-left: 8px;
-  border-left: 1px solid var(--uw-border);
-  transition: max-height 0.2s ease;
+  position: fixed;          /* top and left are set by js/nav-flyouts.js */
+  width: 260px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: var(--uw-bg);
+  border: 1px solid var(--uw-border);
+  border-radius: var(--r-lg);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  padding: 6px;
+  opacity: 0;
+  visibility: hidden;       /* also keeps a closed list's links out of the Tab order */
+  pointer-events: none;
+  transition: opacity 0.12s ease, visibility 0s linear 0.12s;
 }
-.msp-nav__dd-item--has-sub:hover .msp-nav__dd-sub,
-.msp-nav__dd-item--has-sub:focus-within .msp-nav__dd-sub {
-  max-height: 240px;
+.msp-nav__dd-sub::-webkit-scrollbar { display: none; }
+.msp-nav__dd-item--has-sub:hover > .msp-nav__dd-sub,
+.msp-nav__dd-item--has-sub:focus-within > .msp-nav__dd-sub {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
 /* ---------- YT-STYLE PLAY BUTTON (sitewide) ----------

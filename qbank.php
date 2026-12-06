@@ -35,6 +35,50 @@ $scripts = [
 
 $snApp = "https://stepninja.usmlewise.com/";
 
+// "What's covered": the standard Step 1 outline (see the note at the top), each
+// with an icon from data/qbank-icons.php.
+$snIcons = require $_SERVER['DOCUMENT_ROOT'] . '/data/qbank-icons.php';
+$snIcon = static function (string $name) use ($snIcons): string {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ($snIcons[$name] ?? '') . '</svg>';
+};
+$snSystems = [
+    ['Cardiovascular', 'heart-pulse'],
+    ['Respiratory', 'wind'],
+    ['Renal & Urinary', 'bean'],
+    ['Gastrointestinal', 'utensils'],
+    ['Endocrine', 'radio-tower'],
+    ['Reproductive', 'baby'],
+    ['Nervous System & Special Senses', 'brain'],
+    ['Behavioral Health', 'drama'],
+    ['Musculoskeletal', 'bone'],
+    ['Skin & Subcutaneous Tissue', 'fingerprint'],
+    ['Blood & Lymphoreticular', 'droplet'],
+    ['Immune System', 'shield-check'],
+    ['Multisystem Processes', 'network'],
+    ['Biostatistics & Epidemiology', 'chart-column'],
+    ['Social Sciences & Ethics', 'scale'],
+];
+$snSubjects = [
+    ['Anatomy', 'person-standing'],
+    ['Physiology', 'activity'],
+    ['Biochemistry', 'flask-conical'],
+    ['Pathology', 'microscope'],
+    ['Pharmacology', 'pill'],
+    ['Microbiology', 'bug'],
+    ['Immunology', 'syringe'],
+    ['Genetics', 'dna'],
+    ['Histology & Cell Biology', 'layers'],
+    ['Behavioral Science', 'users'],
+];
+// Descriptions follow the StepNinja brochure (Nov 2026), "Features" page.
+// [title, icon, text, big number or null, featured card?]
+$snModes = [
+    ['Tutor mode', 'graduation-cap', 'See each explanation as you go, with the Wise Tutor reasoning behind every answer.', null, false],
+    ['Test mode', 'clipboard-check', 'Simulate exam timing as you work through board-style questions.', null, false],
+    ['High-Yield mode', 'zap', 'Must-know questions that cover every core topic, for when time is short before the exam.', '1,740', false],
+    ['NBME-style Assessments', 'timer', 'Full forms run like the real exam, so test day holds no surprises. Assessment 1 is free for every student.', '4', true],
+];
+
 $snFaqs = [
     [
         'q' => "Is this Dr. Manik's Qbank?",
@@ -81,12 +125,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         pointer-events: none;
         background: radial-gradient(closest-side, rgba(44, 51, 134, .2), rgba(44, 51, 134, 0));
       }
-      .pg-ui__cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 14px; align-items: start; }
-      .pg-ui__col { display: flex; flex-direction: column; gap: 14px; }
-      .pg-ui__col--b { padding-top: 52px; }
+      .pg-ui__cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 12px; align-items: start; }
+      .pg-ui__col { display: flex; flex-direction: column; gap: 12px; }
+      .pg-ui__col--b { padding-top: 40px; }
 
       .pg-card {
-        padding: 14px;
+        padding: 12px;
         background: var(--uw-surface);
         border: 1px solid var(--uw-border);
         border-radius: 14px;
@@ -95,7 +139,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         line-height: 1.4;
         color: var(--uw-ink-700);
       }
-      .pg-card__head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .pg-card__head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
       .pg-card__icon {
         display: inline-flex; align-items: center; justify-content: center;
         width: 24px; height: 24px; flex: none;
@@ -107,17 +151,18 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       .pg-card__title { font-size: 13px; font-weight: 600; color: var(--uw-ink-900); line-height: 1.2; }
       .pg-card p { margin: 0; }
       .pg-mini-label {
-        margin: 14px 0 8px !important;
+        margin: 10px 0 6px !important;
         font-family: var(--font-mono);
         font-size: 9.5px;
         letter-spacing: .12em;
         text-transform: uppercase;
         color: var(--uw-ink-500);
       }
+      .pg-card > .pg-mini-label:first-child { margin-top: 0 !important; }
 
       .pg-answer {
         display: flex; align-items: center; gap: 10px;
-        padding: 9px 11px;
+        padding: 8px 10px;
         background: var(--uw-success-50);
         border: 1px solid rgba(47, 138, 90, .28);
         border-radius: 10px;
@@ -133,27 +178,21 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       .pg-answer__label { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--uw-success-700); }
       .pg-answer b { display: block; font-size: 13px; font-weight: 600; color: var(--uw-ink-900); }
 
-      .pg-clue { padding: 10px 11px; border: 1px solid var(--uw-border); border-radius: 10px; }
+      .pg-clue { padding: 8px 10px; border: 1px solid var(--uw-border); border-radius: 10px; }
       .pg-clue__k { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--uw-ink-400); margin-bottom: 3px; }
-      .pg-clue em { display: block; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--uw-border); color: var(--uw-ink-800); }
+      .pg-clue em { display: block; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--uw-border); color: var(--uw-ink-800); }
       .pg-clue span.pg-clue__t { display: block; color: var(--uw-blue-600); }
 
-      .pg-step { display: flex; gap: 8px; align-items: flex-start; }
-      .pg-step__n {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 18px; height: 18px; flex: none;
-        border: 1px solid var(--uw-blue-200);
-        border-radius: 50%;
-        font-size: 10px; font-weight: 600;
-        color: var(--uw-blue-600);
+      .pg-assess { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .pg-assess li {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        min-height: 44px; padding: 6px 2px;
+        border: 1px solid var(--uw-border);
+        border-radius: 9px;
       }
-      .pg-step b { color: var(--uw-ink-900); font-weight: 600; }
-
-      .pg-assess { list-style: none; margin: 0; padding: 0; }
-      .pg-assess li { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--uw-ink-100); }
-      .pg-assess li:last-child { border-bottom: none; padding-bottom: 0; }
-      .pg-assess li:first-child { padding-top: 0; }
-      .pg-assess svg { width: 13px; height: 13px; color: var(--uw-ink-300); }
+      .pg-assess li.is-free { background: var(--uw-blue-50); border-color: var(--uw-blue-200); }
+      .pg-assess b { font-size: 13px; font-weight: 600; line-height: 1; color: var(--uw-ink-900); }
+      .pg-assess svg { width: 12px; height: 12px; color: var(--uw-ink-300); }
       .pg-tag {
         font-family: var(--font-mono);
         font-size: 9.5px; font-weight: 500; letter-spacing: .04em;
@@ -162,16 +201,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         padding: 2px 8px;
         border-radius: 999px;
       }
-      .pg-card__note { margin-top: 10px !important; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--uw-ink-500); }
-      .pg-card__note svg { width: 12px; height: 12px; flex: none; }
-
       .pg-seg { display: grid; grid-template-columns: repeat(3, auto); padding: 3px; background: var(--uw-ink-75); border-radius: 999px; }
       .pg-seg span { padding: 6px 8px; text-align: center; font-size: 11px; font-weight: 500; line-height: 1; color: var(--uw-ink-600); border-radius: 999px; white-space: nowrap; }
       .pg-seg span.is-on { background: var(--uw-blue-500); color: #fff; }
-      .pg-card__foot { margin-top: 10px !important; color: var(--uw-ink-500); }
+      .pg-card__foot { margin-top: 8px !important; color: var(--uw-ink-500); }
       .pg-card__foot b { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--uw-ink-900); margin-right: 4px; }
 
-      .pg-perf { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+      .pg-perf { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
       .pg-perf li { display: grid; grid-template-columns: 90px 1fr 28px; gap: 8px; align-items: center; }
       .pg-perf span { color: var(--uw-ink-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .pg-perf b { text-align: right; font-weight: 600; color: var(--uw-ink-900); }
@@ -183,10 +219,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         width: var(--v);
         border-radius: inherit;
         background: var(--uw-blue-500);
-        transform-origin: left;
-        animation: pg-fill 1s var(--ease-out) .5s both;
+        animation: pg-fill 1s var(--ease-out) .5s backwards;
       }
-      @keyframes pg-fill { from { transform: scaleX(0); } }
+      @keyframes pg-fill { from { width: 0; } }
 
       .pg-ask {
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -203,51 +238,124 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         color: #fff;
       }
       .pg-ask svg { width: 12px; height: 12px; }
-      .pg-pill { display: inline-block; margin-top: 10px; padding: 4px 10px; font-size: 11px; font-weight: 500; color: var(--uw-blue-600); background: var(--uw-blue-50); border-radius: 999px; }
+      .pg-ask > svg { color: var(--uw-blue-500); flex: none; }
+      .pg-ask span { flex: 1; min-width: 0; }
 
-      /* what's covered: label column + chips */
-      .pg-topics {
-        max-width: 980px;
-        margin: clamp(40px, 5vw, 60px) auto 0;
-        border: 1px solid var(--uw-border);
-        border-radius: var(--r-xl);
-        overflow: hidden;
-        background: var(--uw-surface);
-      }
-      .pg-topics__row {
-        display: grid;
-        grid-template-columns: 170px 1fr;
-        gap: clamp(16px, 3vw, 40px);
-        padding: clamp(22px, 2.6vw, 32px) clamp(20px, 3vw, 40px);
-        border-bottom: 1px solid var(--uw-border);
-      }
-      .pg-topics__row:last-child { border-bottom: none; }
-      .pg-topics__label {
+      /* what's covered: system tiles, a dark subject band, study-mode cards.
+         The .reveal sits on each container, so tiles and cards can carry
+         their own hover transitions. */
+      .pg-cov-head { max-width: 62ch; margin-inline: auto; margin-bottom: clamp(36px, 4.6vw, 56px); }
+      .pg-cov-head .msp-h2 { max-width: 34ch; margin-inline: auto; text-wrap: balance; }
+      .pg-cov-head .msp-sub { margin-inline: auto; }
+      .pg-cov { max-width: 1080px; margin-inline: auto; display: grid; gap: clamp(36px, 4.6vw, 56px); }
+      .pg-cov__label {
+        display: flex; align-items: center; gap: 12px;
+        margin: 0 0 clamp(14px, 1.6vw, 18px);
         font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        font-size: 11px; font-weight: 400;
+        letter-spacing: .14em; text-transform: uppercase;
         color: var(--uw-ink-600);
-        padding-top: 7px;
       }
-      .pg-topics__label small {
-        display: block;
-        margin-top: 6px;
-        font-family: var(--font-sans);
-        font-size: 12.5px;
-        letter-spacing: 0;
-        text-transform: none;
-        color: var(--uw-ink-400);
+      .pg-cov__label b { font-weight: 500; color: var(--uw-blue-600); }
+      .pg-cov__label::after { content: ""; flex: 1; height: 1px; background: var(--uw-border); }
+
+      .pg-ico {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 48px; height: 48px; flex: none;
+        border-radius: 13px;
+        background: linear-gradient(145deg, var(--uw-blue-50), var(--uw-blue-100));
+        color: var(--uw-blue-500);
+        transition: background .2s, color .2s;
       }
-      .pg-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-      .pg-chips li {
-        font-size: var(--fs-14);
-        line-height: 1.3;
-        color: var(--uw-ink-800);
-        background: var(--uw-surface-sunk);
+      .pg-ico svg { width: 24px; height: 24px; }
+
+      .pg-sys { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+      .pg-sys li {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+        padding: 16px 16px 18px;
+        background: var(--uw-surface);
         border: 1px solid var(--uw-border);
-        border-radius: 999px;
-        padding: 6px 13px;
+        border-radius: 14px;
+        transition: transform .2s var(--ease-out), box-shadow .2s, border-color .2s;
+      }
+      .pg-sys li:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--uw-blue-200); }
+      .pg-sys li:hover .pg-ico { background: var(--uw-blue-500); color: #fff; }
+      .pg-sys__name { font-size: var(--fs-14-5); font-weight: 500; line-height: 1.3; color: var(--uw-ink-900); }
+
+      .pg-subj {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(28px, 4vw, 48px);
+        background: #08111f;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: clamp(20px, 2.4vw, 28px);
+        box-shadow: var(--shadow-lg);
+        color: #fff;
+      }
+      .pg-subj::before {
+        content: "";
+        position: absolute; inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(60% 90% at 100% 0%, rgba(82, 96, 181, .32), transparent 70%),
+          radial-gradient(50% 70% at 0% 100%, rgba(44, 51, 134, .38), transparent 70%);
+      }
+      .pg-subj > * { position: relative; }
+      .pg-subj__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; margin-bottom: clamp(22px, 3vw, 32px); }
+      .pg-subj__label { margin: 0 0 10px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+      .pg-subj__label b { font-weight: 500; color: var(--uw-blue-200); }
+      .pg-subj__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-2xl); line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+      .pg-subj__sub { margin: 0; max-width: 42ch; font-size: var(--fs-14); line-height: 1.6; color: rgba(255, 255, 255, .62); }
+      .pg-subj__grid {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        border-left: 1px solid rgba(255, 255, 255, .1);
+      }
+      .pg-subj__grid li {
+        display: flex; align-items: center; gap: 12px;
+        padding: 18px 16px;
+        border-right: 1px solid rgba(255, 255, 255, .1);
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        font-size: var(--fs-14-5); font-weight: 500; line-height: 1.3;
+        color: rgba(255, 255, 255, .92);
+        transition: background .2s;
+      }
+      .pg-subj__grid li:hover { background: rgba(255, 255, 255, .05); }
+      .pg-subj__grid svg { width: 22px; height: 22px; flex: none; color: var(--uw-blue-200); }
+
+      .pg-modes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .pg-mode {
+        position: relative;
+        display: flex; flex-direction: column; gap: 8px;
+        padding: clamp(18px, 2vw, 24px);
+        background: var(--uw-surface);
+        border: 1px solid var(--uw-border);
+        border-radius: 16px;
+      }
+      .pg-mode .pg-ico { margin-bottom: 8px; }
+      .pg-mode__title { margin: 0; font-size: var(--fs-md); font-weight: 600; line-height: 1.25; color: var(--uw-ink-900); }
+      .pg-mode p { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--uw-ink-600); }
+      .pg-mode__num { position: absolute; top: clamp(18px, 2vw, 24px); right: clamp(18px, 2vw, 24px); font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--uw-blue-500); }
+      .pg-mode--feat { background: var(--uw-blue-500); border-color: var(--uw-blue-500); }
+      .pg-mode--feat .pg-ico { background: rgba(255, 255, 255, .14); color: #fff; }
+      .pg-mode--feat .pg-mode__title, .pg-mode--feat .pg-mode__num { color: #fff; }
+      .pg-mode--feat p { color: rgba(255, 255, 255, .78); }
+
+      @media (max-width: 900px) {
+        .pg-sys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .pg-subj__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pg-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 560px) {
+        .pg-sys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .pg-sys li { padding: 14px; gap: 12px; }
+        .pg-subj__grid li { padding: 14px 12px; gap: 10px; }
+        .pg-modes { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pg-sys li, .pg-ico, .pg-subj__grid li { transition: none; }
+        .pg-sys li:hover { transform: none; }
       }
 
       /* advisor */
@@ -491,23 +599,25 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       .pg-cta-card .msp-sub { color: rgba(255,255,255,.65); max-width: 54ch; margin-inline: auto; margin-top: clamp(14px,2vw,20px); text-align: center; }
       .pg-cta-card .msp-cta-row { justify-content: center; margin-inline: auto; margin-top: clamp(28px,4vw,44px); }
 
-      /* below 1060px the card grid is too narrow beside the copy: stack it
-         under the copy instead */
-      @media (max-width: 1060px) {
-        .pg-hero__grid { grid-template-columns: 1fr; }
-        .pg-ui { max-width: 560px; width: 100%; margin-inline: auto; }
-      }
-      @media (max-width: 560px) {
+      /* Height: the card grid is sized to match the site's usual hero image
+         (a 4:5 frame, about 400px tall at 1280px). Like those images it
+         narrows with the screen and is hidden at 768px and below. */
+      @media (max-width: 1180px) {
+        .pg-ui { max-width: 380px; width: 100%; margin-inline: auto; }
         .pg-ui__cols { grid-template-columns: 1fr; }
-        .pg-ui__col--b { padding-top: 0; }
-        .pg-card--assess, .pg-card--ask { display: none; }
+        .pg-ui__col--b { display: none; }
+      }
+      @media (max-width: 1050px) {
+        .pg-card--modes { display: none; }
+      }
+      @media (max-width: 768px) {
+        .pg-hero__grid { grid-template-columns: 1fr; }
+        .pg-ui { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
         .pg-bar::before { animation: none; }
       }
       @media (max-width: 640px) {
-        .pg-topics__row { grid-template-columns: 1fr; gap: 12px; }
-        .pg-topics__label { padding-top: 0; }
         .pg-advisor { grid-template-columns: 1fr; }
         .pg-advisor__photo { width: 180px; }
       }
@@ -527,7 +637,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           </div>
           <p class="pg-hero__trust">5 free questions a day plus Assessment 1. No card needed.</p>
         </div>
-        <div class="pg-ui" role="img" aria-label="A preview of the StepNinja app: a Wise Tutor explanation, NBME-style assessments, study modes, performance by system and Ask AI.">
+        <div class="pg-ui" role="img" aria-label="A preview of the StepNinja app: a Wise Tutor explanation, study modes, performance by system, NBME-style assessments and Ask AI.">
           <div class="pg-ui__cols">
             <div class="pg-ui__col">
               <div class="pg-card pg-card--tutor reveal">
@@ -543,45 +653,38 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   <span class="pg-clue__k">Translation</span>
                   <span class="pg-clue__t">Very rapid onset strongly suggests an acute transfusion reaction from preformed antibodies.</span>
                 </div>
-                <p class="pg-mini-label">Step-by-step reasoning</p>
-                <div class="pg-step">
-                  <span class="pg-step__n">1</span>
-                  <p>Symptoms <b>15 minutes after a transfusion</b> point to an acute reaction, not a delayed one.</p>
-                </div>
               </div>
 
-              <div class="pg-card pg-card--assess reveal">
-                <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="pg-card__title">NBME-style Assessments</span></div>
-                <ul class="pg-assess">
-                  <li><span>Assessment 1</span><b class="pg-tag">Free</b></li>
-                  <li><span>Assessment 2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
-                  <li><span>Assessment 3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
-                  <li><span>Assessment 4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
-                </ul>
+              <div class="pg-card pg-card--modes reveal">
+                <p class="pg-mini-label">Study modes</p>
+                <div class="pg-seg"><span>Tutor</span><span>Test</span><span class="is-on">High-Yield</span></div>
+                <p class="pg-card__foot"><b>1,740</b>must-know questions</p>
               </div>
             </div>
 
             <div class="pg-ui__col pg-ui__col--b">
-              <div class="pg-card pg-card--modes reveal">
-                <div class="pg-card__head"><span class="pg-card__title">Study modes</span></div>
-                <div class="pg-seg"><span>Tutor</span><span>Test</span><span class="is-on">High-Yield</span></div>
-                <p class="pg-card__foot"><b>1,740</b>must-know questions</p>
-              </div>
-
               <div class="pg-card pg-card--perf reveal">
                 <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="pg-card__title">Performance by system</span></div>
                 <ul class="pg-perf">
                   <li><span>Cardiovascular</span><i class="pg-bar" style="--v:78%"></i><b>78%</b></li>
                   <li><span>Renal</span><i class="pg-bar" style="--v:64%"></i><b>64%</b></li>
                   <li><span>Immune</span><i class="pg-bar" style="--v:85%"></i><b>85%</b></li>
-                  <li><span>Endocrine</span><i class="pg-bar" style="--v:52%"></i><b>52%</b></li>
+                </ul>
+              </div>
+
+              <div class="pg-card pg-card--assess reveal">
+                <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="pg-card__title">NBME-style Assessments</span></div>
+                <ul class="pg-assess">
+                  <li class="is-free"><b>1</b><span class="pg-tag">Free</span></li>
+                  <li><b>2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
+                  <li><b>3</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
+                  <li><b>4</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
                 </ul>
               </div>
 
               <div class="pg-card pg-card--ask reveal">
-                <div class="pg-card__head"><span class="pg-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span><span class="pg-card__title">Ask AI</span></div>
-                <div class="pg-ask"><span>Why not a delayed reaction?</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
-                <span class="pg-pill">Differential table</span>
+                <p class="pg-mini-label">Ask AI</p>
+                <div class="pg-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg><span>Why not a delayed reaction?</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
               </div>
             </div>
           </div>
@@ -645,54 +748,48 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <!-- WHAT'S COVERED -->
     <section class="msp-section" aria-labelledby="topicsTitle">
       <div class="msp-wrap">
-        <div class="msp-head reveal">
+        <div class="msp-head pg-cov-head reveal" style="text-align:center">
           <span class="msp-eyebrow">What's covered</span>
           <h2 id="topicsTitle" class="msp-h2">Every Step 1 system and subject.</h2>
           <p class="msp-sub">Every question is tagged by system and subject, so you can build a block on exactly what you need and see your accuracy broken down the same way.</p>
         </div>
-        <div class="pg-topics reveal">
-          <div class="pg-topics__row">
-            <div class="pg-topics__label">Systems</div>
-            <ul class="pg-chips">
-              <li>Cardiovascular</li>
-              <li>Respiratory</li>
-              <li>Renal &amp; Urinary</li>
-              <li>Gastrointestinal</li>
-              <li>Endocrine</li>
-              <li>Reproductive</li>
-              <li>Nervous System &amp; Special Senses</li>
-              <li>Behavioral Health</li>
-              <li>Musculoskeletal</li>
-              <li>Skin &amp; Subcutaneous Tissue</li>
-              <li>Blood &amp; Lymphoreticular</li>
-              <li>Immune System</li>
-              <li>Multisystem Processes</li>
-              <li>Biostatistics &amp; Epidemiology</li>
-              <li>Social Sciences &amp; Ethics</li>
+
+        <div class="pg-cov">
+          <div>
+            <h3 class="pg-cov__label">Systems <b><?php echo count($snSystems); ?></b></h3>
+            <ul class="pg-sys reveal">
+              <?php foreach ($snSystems as [$snName, $snIco]): ?>
+              <li><span class="pg-ico"><?php echo $snIcon($snIco); ?></span><span class="pg-sys__name"><?php echo htmlspecialchars($snName, ENT_QUOTES, 'UTF-8'); ?></span></li>
+              <?php endforeach; ?>
             </ul>
           </div>
-          <div class="pg-topics__row">
-            <div class="pg-topics__label">Subjects</div>
-            <ul class="pg-chips">
-              <li>Anatomy</li>
-              <li>Physiology</li>
-              <li>Biochemistry</li>
-              <li>Pathology</li>
-              <li>Pharmacology</li>
-              <li>Microbiology</li>
-              <li>Immunology</li>
-              <li>Genetics</li>
-              <li>Histology &amp; Cell Biology</li>
-              <li>Behavioral Science</li>
+
+          <div class="pg-subj reveal">
+            <div class="pg-subj__head">
+              <div>
+                <h3 class="pg-subj__label">Subjects <b><?php echo count($snSubjects); ?></b></h3>
+                <p class="pg-subj__title">Then slice it by subject.</p>
+              </div>
+              <p class="pg-subj__sub">The same questions, grouped by discipline, so you can study one subject across every system.</p>
+            </div>
+            <ul class="pg-subj__grid">
+              <?php foreach ($snSubjects as [$snName, $snIco]): ?>
+              <li><?php echo $snIcon($snIco); ?><span><?php echo htmlspecialchars($snName, ENT_QUOTES, 'UTF-8'); ?></span></li>
+              <?php endforeach; ?>
             </ul>
           </div>
-          <div class="pg-topics__row">
-            <div class="pg-topics__label">Ways to study</div>
-            <ul class="pg-chips">
-              <li>Tutor mode</li>
-              <li>Test mode</li>
-              <li>High-Yield mode, 1,740 questions</li>
-              <li>4 NBME-style Assessments</li>
+
+          <div>
+            <h3 class="pg-cov__label">Ways to study</h3>
+            <ul class="pg-modes reveal">
+              <?php foreach ($snModes as [$snTitle, $snIco, $snText, $snNum, $snFeat]): ?>
+              <li class="pg-mode<?php echo $snFeat ? ' pg-mode--feat' : ''; ?>">
+                <span class="pg-ico"><?php echo $snIcon($snIco); ?></span>
+                <?php if ($snNum !== null): ?><span class="pg-mode__num"><?php echo $snNum; ?></span><?php endif; ?>
+                <h4 class="pg-mode__title"><?php echo htmlspecialchars($snTitle, ENT_QUOTES, 'UTF-8'); ?></h4>
+                <p><?php echo htmlspecialchars($snText, ENT_QUOTES, 'UTF-8'); ?></p>
+              </li>
+              <?php endforeach; ?>
             </ul>
           </div>
         </div>

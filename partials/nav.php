@@ -186,6 +186,42 @@ $ccNavLive = static function (string $step): string {
                 <span class="msp-nav__dd-name">Stroke Lab</span>
                 <span class="msp-nav__dd-meta">Interactive lab &middot; 3D circle of Willis</span>
               </a>
+              <a href="/lung-lab" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Lung Lab</span>
+                <span class="msp-nav__dd-meta">Interactive lab &middot; Breath sounds &amp; X-ray</span>
+              </a>
+              <a href="/lesion-localizer" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Lesion Localizer</span>
+                <span class="msp-nav__dd-meta">Interactive lab &middot; Spinal cord &amp; plexus</span>
+              </a>
+              <a href="/nephron-lab" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Nephron Lab</span>
+                <span class="msp-nav__dd-meta">Interactive lab &middot; Diuretics</span>
+              </a>
+            </div>
+          </div>
+          <div class="msp-nav__dd-item msp-nav__dd-item--has-sub">
+            <button type="button" class="msp-nav__dd-sub-trigger" aria-haspopup="true">
+              <span class="msp-nav__dd-name">Physiology Tools</span>
+              <i data-lucide="chevron-right" width="12" height="12" class="msp-nav__dd-sub-caret"></i>
+            </button>
+            <div class="msp-nav__dd-sub">
+              <a href="/pv-loops" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">PV Loops</span>
+                <span class="msp-nav__dd-meta">Physiology tool &middot; Cardiac cycle</span>
+              </a>
+              <a href="/oxygen-dissociation-curve" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Oxygen Dissociation Curve</span>
+                <span class="msp-nav__dd-meta">Physiology tool &middot; Hb shifts</span>
+              </a>
+              <a href="/acid-base-interpreter" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Acid-Base Interpreter</span>
+                <span class="msp-nav__dd-meta">Physiology tool &middot; ABG steps</span>
+              </a>
+              <a href="/pharmacokinetics-lab" class="msp-nav__dd-link">
+                <span class="msp-nav__dd-name">Pharmacokinetics Lab</span>
+                <span class="msp-nav__dd-meta">Physiology tool &middot; Dosing &amp; half-life</span>
+              </a>
             </div>
           </div>
         </div>
@@ -238,5 +274,6 @@ $ccNavLive = static function (string $step): string {
     <a class="btn btn--primary msp-nav__cta" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Guidance Call</a>
   </div>
 </header>
+<script src="/js/nav-flyouts.js?v=<?php echo @filemtime($_SERVER['DOCUMENT_ROOT'] . '/js/nav-flyouts.js') ?: '1'; ?>" defer></script>
 
 <main id="top">
