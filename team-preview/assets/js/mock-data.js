@@ -101,9 +101,16 @@
       cohorts: [
         { id: 'dec26', label: 'December 2026', start: '2026-12-08', end: '2026-12-17', instructor: INSTRUCTORS.omar, status: 'upcoming', omit: [] },
         { id: 'nov26', label: 'November 2026', start: '2026-11-24', end: '2026-12-03', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
+        { id: 'oct26', label: 'October 2026', start: '2026-10-13', end: '2026-10-22', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
+        { id: 'sep26', label: 'September 2026', start: '2026-09-08', end: '2026-09-17', instructor: INSTRUCTORS.priya, status: 'open', omit: [] },
         { id: 'aug26', label: 'August 2026', start: '2026-08-11', end: '2026-08-20', instructor: INSTRUCTORS.priya, status: 'open', omit: [] },
+        { id: 'jul26', label: 'July 2026', start: '2026-07-14', end: '2026-07-23', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
+        { id: 'jun26', label: 'June 2026', start: '2026-06-09', end: '2026-06-18', instructor: INSTRUCTORS.priya, status: 'open', omit: [] },
         { id: 'may26', label: 'May 2026', start: '2026-05-05', end: '2026-05-14', instructor: INSTRUCTORS.omar, status: 'open', omit: ['d8p2'] },
-        { id: 'feb26', label: 'February 2026', start: '2026-02-10', end: '2026-02-18', instructor: INSTRUCTORS.priya, status: 'open', omit: ['d10p1', 'd10p2'] }
+        { id: 'apr26', label: 'April 2026', start: '2026-04-07', end: '2026-04-16', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
+        { id: 'mar26', label: 'March 2026', start: '2026-03-10', end: '2026-03-19', instructor: INSTRUCTORS.priya, status: 'open', omit: [] },
+        { id: 'feb26', label: 'February 2026', start: '2026-02-10', end: '2026-02-18', instructor: INSTRUCTORS.priya, status: 'open', omit: ['d10p1', 'd10p2'] },
+        { id: 'jan26', label: 'January 2026', start: '2026-01-13', end: '2026-01-22', instructor: INSTRUCTORS.omar, status: 'open', omit: [] }
       ],
       files: [
         { id: 'cf1', name: 'Course syllabus and day-by-day plan.pdf', type: 'pdf', size: '640 KB', added: '2026-02-01' },
@@ -249,6 +256,10 @@
     // Step 1, Aug 2026 cohort: watched Day 1 Part 1 and started Day 5
     done('step1-crash.aug26.d1p1');
     p['step1-crash.aug26.d5p1'] = { pos: 250, done: false };
+    // Step 1, a few other monthly cohorts: partly watched
+    ['d1p1', 'd1p2'].forEach(function (x) { done('step1-crash.oct26.' + x); });
+    ['d1p1', 'd1p2', 'd2p1', 'd2p2', 'd2p3', 'd3p1'].forEach(function (x) { done('step1-crash.sep26.' + x); });
+    done('step1-crash.jul26.d1p1');
     // Step 2: one lesson done, one started
     done('step2-crash.nov26.d1p1');
     p['step2-crash.nov26.d1p2'] = { pos: 640, done: false };

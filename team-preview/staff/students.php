@@ -6,18 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Students (staff) | USMLE Wise Mastery</title>
   <link rel="icon" href="../assets/emblem.svg">
-  <script src="../assets/js/theme.js?v=7f4871e8eb"></script>
+  <script src="../assets/js/theme.js?v=b93f247af1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=7f4871e8eb">
-  <link rel="stylesheet" href="../assets/css/components.css?v=7f4871e8eb">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=7f4871e8eb">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=b93f247af1">
+  <link rel="stylesheet" href="../assets/css/components.css?v=b93f247af1">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=b93f247af1">
 </head>
 <body>
   <main id="main"><div class="page" id="page"></div></main>
-  <script src="../assets/vendor/lucide.min.js?v=7f4871e8eb"></script>
-  <script src="../assets/js/mock-data.js?v=7f4871e8eb"></script>
-  <script src="../assets/js/app.js?v=7f4871e8eb"></script>
-  <script src="../assets/js/pages/staff-students.js?v=7f4871e8eb"></script>
+  <script src="../assets/vendor/lucide.min.js?v=b93f247af1"></script>
+  <script src="../assets/js/mock-data.js?v=b93f247af1"></script>
+  <script src="../assets/js/app.js?v=b93f247af1"></script>
+  <script src="../assets/js/pages/staff-students.js?v=b93f247af1"></script>
 </body>
 </html>
