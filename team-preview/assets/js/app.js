@@ -117,8 +117,8 @@
   UW.courseThumb = function (c, cohortId) {
     var ls = M.getLessons(c.id, cohortId); var l = ls[0];
     return '<div class="thumb" role="img" aria-label="' + UW.esc(c.title) + '">' +
-      '<div class="thumb__day" style="font-size:15cqw;top:10cqw;max-width:86cqw;line-height:1.05">' + UW.esc(c.short) + '</div>' +
-      '<div class="thumb__sub" style="top:auto;bottom:11cqw">' + UW.esc(c.exam) + ' &middot; ' + UW.esc(c.format) + '</div></div>';
+      '<div class="thumb__day thumb__day--course">' + UW.esc(c.short) + '</div>' +
+      '<div class="thumb__sub thumb__sub--course">' + UW.esc(c.exam) + ' &middot; ' + UW.esc(c.format) + '</div></div>';
   };
   UW.statusBadge = function (l) {
     if (l.status === 'processing') return '<span class="badge badge--warn">' + UW.i('loader') + 'Processing</span>';

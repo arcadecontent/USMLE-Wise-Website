@@ -16,13 +16,14 @@
     return '<article class="ccard">' +
       '<a class="ccard__thumb" href="' + U.courseUrl(c.id) + '" aria-hidden="true" tabindex="-1">' + U.courseThumb(c, cid) + '</a>' +
       '<div class="ccard__body">' +
-        '<div class="row row--tight row--wrap"><span class="badge badge--outline">' + U.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + U.esc(c.format) + ' &middot; ' + U.fmt.hours(hours) + '</span></div>' +
+        '<div class="row row--tight"><span class="badge badge--outline">' + U.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + U.fmt.hours(hours) + (c.cohorts.length > 1 ? ' &middot; ' + open + ' cohorts' : '') + '</span></div>' +
         '<h2 class="ccard__title"><a href="' + U.courseUrl(c.id) + '">' + U.esc(c.title) + '</a></h2>' +
         '<p class="muted ccard__blurb">' + U.esc(c.blurb) + '</p>' +
-        (c.cohorts.length > 1 ? '<div class="ccard__cohort">' + U.i('calendar-days', 'lucide--sm') + '<span>Last watched: <strong>' + U.esc(h.label) + '</strong></span><span class="muted">&middot; ' + open + ' recorded cohorts</span></div>' : '') +
+        (c.cohorts.length > 1 ? '<div class="ccard__cohort">' + U.i('calendar-days', 'lucide--sm') + '<span>Last watched: <strong>' + U.esc(h.label) + '</strong></span></div>' : '') +
         '<div class="crow__prog" style="margin-top:auto"><div class="progress' + (st.pct === 100 ? ' is-done' : '') + '"><span style="width:' + st.pct + '%"></span></div><span class="pct">' + st.pct + '%</span></div>' +
-        '<div class="row" style="margin-top:var(--s-3)">' + (r ? '<a class="btn btn--primary" href="' + U.lessonUrl(r.lesson.id) + '">' + U.i('play') + (r.kind === 'resume' ? 'Resume' : r.kind === 'start' ? 'Start' : r.kind === 'rewatch' ? 'Rewatch' : 'Continue') + '</a>' : '') +
-        '<a class="btn btn--ghost" href="' + U.courseUrl(c.id) + '">Open course</a></div>' +
+        '<div class="ccard__acts">' + (r
+          ? '<a class="btn btn--primary" href="' + U.lessonUrl(r.lesson.id) + '">' + U.i('play') + (r.kind === 'resume' ? 'Resume' : r.kind === 'start' ? 'Start' : r.kind === 'rewatch' ? 'Rewatch' : 'Continue') + '</a>'
+          : '<a class="btn" href="' + U.courseUrl(c.id) + '">Open course</a>') + '</div>' +
       '</div></article>';
   }).join('');
 

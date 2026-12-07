@@ -82,16 +82,20 @@ li.frow--full:hover { background: var(--surface-2); }
 }
 
 /* ---------- My courses ---------- */
-.ccards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--s-6); }
+.ccards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--s-5); }
 .ccard { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; transition: border-color var(--dur-1) var(--ease); }
 .ccard:hover { border-color: var(--line-strong); }
 .ccard__thumb { display: block; }
-.ccard__thumb .thumb { border-radius: 0; aspect-ratio: 21 / 8; }
-.ccard__body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5); flex: 1; }
-.ccard__title { font-size: var(--fs-5); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.ccard__thumb .thumb { border-radius: 0; aspect-ratio: 16 / 7; }
+.ccard__thumb .thumb__day--course { font-size: 11cqw; top: 7cqw; left: 6cqw; max-width: 88cqw; }
+.ccard__thumb .thumb__sub--course { left: 6.5cqw; bottom: 5cqw; font-size: 3.2cqw; }
+.ccard__body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); flex: 1; }
+.ccard__title { font-size: var(--fs-4); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
 .ccard__title a { color: var(--text); }
-.ccard__blurb { font-size: var(--fs-3); max-width: 52ch; }
-.ccard__cohort { display: flex; align-items: center; gap: 8px; font-size: var(--fs-2); color: var(--text-2); flex-wrap: wrap; }
+.ccard__blurb { font-size: var(--fs-2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ccard__cohort { display: flex; align-items: center; gap: 6px; font-size: var(--fs-2); color: var(--text-2); flex-wrap: wrap; }
+.ccard__acts { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-2); }
+.ccard__acts .btn { flex: 1 1 auto; justify-content: center; }
 .lockrows { border-top: 1px solid var(--line); }
 .lockrow { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
 .lockrow__ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); color: var(--text-3); flex: none; }

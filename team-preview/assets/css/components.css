@@ -355,6 +355,8 @@ img, svg { display: block; max-width: 100%; }
 .thumb__day { position: absolute; left: 7cqw; top: 9cqw; font-family: var(--font-display); font-size: 21cqw; line-height: 1; letter-spacing: -.02em; }
 .thumb__day small { font-size: .42em; opacity: .7; margin-right: .1em; letter-spacing: 0; }
 .thumb__sub { position: absolute; left: 7.5cqw; top: 33cqw; font-family: var(--font-mono); font-size: 3.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--stage-text-2); max-width: 88cqw; line-height: 1.4; }
+.thumb__day--course { font-size: 15cqw; top: 10cqw; max-width: 86cqw; line-height: 1.05; }
+.thumb__sub--course { top: auto; bottom: 11cqw; }
 .thumb__len { position: absolute; right: 6px; bottom: 8px; font-family: var(--font-mono); font-size: 10.5px; background: rgba(0,0,0,.6); color: #eee; padding: 1px 5px; border-radius: 4px; }
 .thumb__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.14); }
 .thumb__bar > span { display: block; height: 100%; background: #8c97e6; }
