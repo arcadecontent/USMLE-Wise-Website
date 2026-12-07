@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design kit | USMLE Wise Mastery</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=644ffc36ae"></script>
+  <script src="assets/js/theme.js?v=bff9eacb51"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=644ffc36ae">
-  <link rel="stylesheet" href="assets/css/components.css?v=644ffc36ae">
-  <link rel="stylesheet" href="assets/css/pages.css?v=644ffc36ae">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=bff9eacb51">
+  <link rel="stylesheet" href="assets/css/components.css?v=bff9eacb51">
+  <link rel="stylesheet" href="assets/css/pages.css?v=bff9eacb51">
 </head>
 <body class="plain">
   <main class="kit">
@@ -88,9 +88,9 @@
       <div class="stack" style="gap:10px"><div class="callout"><i data-lucide="info" class="lucide"></i><div>Info: students can watch every cohort.</div></div><div class="callout callout--warn"><i data-lucide="triangle-alert" class="lucide"></i><div>Warning: 3 unsaved changes.</div></div><div class="callout callout--live"><i data-lucide="circle-alert" class="lucide"></i><div>Error: the upload stopped at 41%.</div></div></div>
     </div>
   </main>
-  <script src="assets/vendor/lucide.min.js?v=644ffc36ae"></script>
-  <script src="assets/js/mock-data.js?v=644ffc36ae"></script>
-  <script src="assets/js/app.js?v=644ffc36ae"></script>
+  <script src="assets/vendor/lucide.min.js?v=bff9eacb51"></script>
+  <script src="assets/js/mock-data.js?v=bff9eacb51"></script>
+  <script src="assets/js/app.js?v=bff9eacb51"></script>
   <script>
     var roles = [['--bg','Canvas'],['--surface','Surface'],['--surface-2','Sunk'],['--sidebar','Sidebar'],['--text','Text'],['--text-3','Muted text'],['--accent','Accent (blue)'],['--accent-soft','Accent soft'],['--live','Live / error (red)'],['--ok','Success'],['--warn','Warning'],['--stage','Video stage']];
     function swatches() { var cs = getComputedStyle(document.documentElement); document.getElementById('sw').innerHTML = roles.map(function (r) { return '<div class="sw"><i style="background:var(' + r[0] + ');border-bottom:1px solid var(--line)"></i><span>' + r[1] + '<b>' + r[0] + ' ' + cs.getPropertyValue(r[0]).trim() + '</b></span></div>'; }).join(''); }

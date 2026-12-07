@@ -56,14 +56,11 @@
         '<div class="row row--wrap" style="margin-top:auto;padding-top:var(--s-4)"><a class="btn btn--primary btn--lg" href="' + U.lessonUrl(last.id) + '">' + U.i('play') + resumeLabel + '</a>' +
         (last.files.length ? '<a class="btn btn--lg" href="' + U.lessonUrl(last.id, '&tab=files') + '">' + U.i('paperclip') + last.files.length + ' file' + (last.files.length > 1 ? 's' : '') + '</a>' : '') + '</div>' +
       '</div></section>' +
-    '<div class="home-grid">' +
-      '<div class="home-main">' +
+    '<div class="home-main">' +
         '<section aria-labelledby="coursesH"><div class="section-head"><h2 class="section-title" id="coursesH">Your courses</h2><a href="courses.php" class="small-link">My courses</a></div><ul class="crows">' + courseRows + '</ul></section>' +
         '<section aria-labelledby="newH"><div class="section-head"><h2 class="section-title" id="newH">New files</h2><a href="files.php" class="small-link">All files</a></div>' +
           (fileRows ? '<ul class="flist">' + fileRows + '</ul>' : '<div class="empty" style="padding:24px"><p>Files your instructors add will show up here.</p></div>') + '</section>' +
-      '</div>' +
-      '<aside class="home-side">' +
         '<section aria-labelledby="annH"><div class="section-head"><h2 class="section-title" id="annH">From the team</h2></div><ul class="anns">' + ann + '</ul></section>' +
-      '</aside></div>';
+      '</div>';
   U.icons();
 })();
