@@ -92,6 +92,11 @@ li.frow--full:hover { background: var(--surface-2); }
 .ccard__title a { color: var(--text); }
 .ccard__blurb { font-size: var(--fs-3); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ccard__cohort { display: flex; align-items: center; gap: 6px; font-size: var(--fs-3); color: var(--text-2); flex-wrap: wrap; }
+.ccard__thumb { position: relative; }
+.ccard__flag { position: absolute; top: var(--s-3); left: var(--s-3); display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 7px; border-radius: var(--r-pill); background: var(--surface); color: var(--ok); font-size: var(--fs-1); font-weight: 600; box-shadow: var(--shadow-sm); }
+.ccard__flag .lucide { width: 14px; height: 14px; }
+.ccard__price { display: flex; align-items: baseline; gap: 8px; }
+.ccard__price strong { font-size: var(--fs-6); font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
 .ccard__acts { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-2); }
 .ccard__acts .btn { flex: 1 1 auto; justify-content: center; }
 .lockrows { border-top: 1px solid var(--line); }

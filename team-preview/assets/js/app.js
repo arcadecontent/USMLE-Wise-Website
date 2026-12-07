@@ -122,6 +122,39 @@
       '<div class="thumb__day thumb__day--course">' + UW.esc(c.short) + '</div>' +
       '<div class="thumb__sub thumb__sub--course">' + UW.esc(c.exam) + ' &middot; ' + UW.esc(c.format) + '</div></div>';
   };
+  // Card for a course the student is enrolled in. Used by My courses and All courses.
+  // opts.flag adds an "Enrolled" tag over the photo (All courses, where owned and unowned mix).
+  UW.courseCard = function (c, opts) {
+    opts = opts || {};
+    var cid = UW.cohortSel.get(c.id), h = M.getCohort(c.id, cid), st = UW.stats(c.id, cid), r = UW.resume(c.id, cid);
+    var hours = M.getLessons(c.id, cid).reduce(function (a, l) { return a + l.dur; }, 0);
+    var open = c.cohorts.filter(function (x) { return x.status === 'open'; }).length;
+    return '<article class="ccard">' +
+      '<a class="ccard__thumb" href="' + UW.courseUrl(c.id) + '" aria-hidden="true" tabindex="-1">' + UW.courseThumb(c, cid) + (opts.flag ? '<span class="ccard__flag">' + UW.i('check', 'lucide--sm') + 'Enrolled</span>' : '') + '</a>' +
+      '<div class="ccard__body">' +
+        '<div class="row row--tight"><span class="badge badge--outline">' + UW.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + UW.fmt.hours(hours) + (c.cohorts.length > 1 ? ' &middot; ' + open + ' cohorts' : '') + '</span></div>' +
+        '<h2 class="ccard__title"><a href="' + UW.courseUrl(c.id) + '">' + UW.esc(c.title) + '</a></h2>' +
+        '<p class="muted ccard__blurb">' + UW.esc(c.blurb) + '</p>' +
+        (c.cohorts.length > 1 ? '<div class="ccard__cohort">' + UW.i('calendar-days', 'lucide--sm') + '<span>Last watched: <strong>' + UW.esc(h.label) + '</strong></span></div>' : '') +
+        '<div class="crow__prog" style="margin-top:auto"><div class="progress' + (st.pct === 100 ? ' is-done' : '') + '"><span style="width:' + st.pct + '%"></span></div><span class="pct">' + st.pct + '%</span></div>' +
+        '<div class="ccard__acts">' + (r
+          ? '<a class="btn btn--primary" href="' + UW.lessonUrl(r.lesson.id) + '">' + UW.i('play') + (r.kind === 'resume' ? 'Resume' : r.kind === 'start' ? 'Start' : r.kind === 'rewatch' ? 'Rewatch' : 'Continue') + '</a>'
+          : '<a class="btn" href="' + UW.courseUrl(c.id) + '">Open course</a>') + '</div>' +
+      '</div></article>';
+  };
+  // Card for a course the student can buy (All courses). Until the in-platform preview exists it opens the public page.
+  UW.availCard = function (c) {
+    var ext = ' href="' + UW.esc(c.url) + '" target="_blank" rel="noopener"';
+    return '<article class="ccard">' +
+      '<a class="ccard__thumb"' + ext + ' aria-hidden="true" tabindex="-1">' + UW.courseThumb(c) + '</a>' +
+      '<div class="ccard__body">' +
+        '<div class="row row--tight"><span class="badge badge--outline">' + UW.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + UW.fmt.hours(c.hours * 3600) + ' &middot; ' + c.lessons + ' lessons</span></div>' +
+        '<h2 class="ccard__title"><a' + ext + '>' + UW.esc(c.title) + '</a></h2>' +
+        '<p class="muted ccard__blurb">' + UW.esc(c.blurb) + '</p>' +
+        '<div class="ccard__price" style="margin-top:auto"><strong>$' + c.price + '</strong></div>' +
+        '<div class="ccard__acts"><a class="btn"' + ext + '>View course' + UW.i('arrow-up-right', 'lucide--sm') + '</a></div>' +
+      '</div></article>';
+  };
   UW.statusBadge = function (l) {
     if (l.status === 'processing') return '<span class="badge badge--warn">' + UW.i('loader') + 'Processing</span>';
     if (l.status === 'draft') return '<span class="badge">Draft</span>';
@@ -241,7 +274,7 @@
     var user = role === 'staff' ? M.STAFF : M.STUDENT;
     var nav = role === 'staff'
       ? [['overview', 'Overview', 'layout-dashboard', 'index.php'], ['courses', 'Courses', 'library', 'courses.php'], ['students', 'Students', 'users', 'students.php']]
-      : [['home', 'Home', 'house', 'index.php'], ['courses', 'My courses', 'book-open', 'courses.php'], ['files', 'Files', 'folder-open', 'files.php']];
+      : [['home', 'Home', 'house', 'index.php'], ['courses', 'My courses', 'book-open', 'courses.php'], ['catalog', 'All courses', 'layout-grid', 'catalog.php'], ['files', 'Files', 'folder-open', 'files.php']];
     var base = role === 'staff' ? UW.base.staff : UW.base.student;
 
     var courseLinks = '';
@@ -262,7 +295,7 @@
     var topbar = UW.el('<header class="topbar"><button type="button" class="btn btn--ghost btn--icon topbar__menu" id="menuBtn" aria-label="Open menu">' + UW.i('menu') + '</button><nav class="crumbs" aria-label="Breadcrumb">' + crumbs + '</nav>' +
       '<div class="topbar__actions"><button type="button" class="search-trigger" id="searchBtn" aria-label="Search">' + UW.i('search') + '<span>' + (role === 'staff' ? 'Search students and courses' : 'Search lessons and files') + '</span><kbd class="kbd">/</kbd></button></div></header>');
 
-    var bottom = UW.el('<nav class="bottomnav" aria-label="Mobile">' + nav.map(function (n) { return '<a href="' + base + n[3] + '" class="' + (o.active === n[0] ? 'is-active' : '') + '">' + UW.i(n[2]) + n[1].replace('My courses', 'Courses') + '</a>'; }).join('') +
+    var bottom = UW.el('<nav class="bottomnav" aria-label="Mobile">' + nav.map(function (n) { return '<a href="' + base + n[3] + '" class="' + (o.active === n[0] ? 'is-active' : '') + '">' + UW.i(n[2]) + n[1] + '</a>'; }).join('') +
       '<a href="#" id="moreBtn" data-up="1">' + UW.i('circle-user-round') + 'Account</a></nav>');
 
     var app = document.createElement('div'); app.className = 'app';

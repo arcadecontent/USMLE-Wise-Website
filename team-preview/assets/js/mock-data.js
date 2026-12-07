@@ -139,11 +139,28 @@
     }
   ];
 
-  // courses the student can see in the catalog but has not purchased
-  var CATALOG_LOCKED = [
-    { id: 'nbme', title: 'NBME Style Coaching', exam: 'Step 1 and Step 2', format: 'Live coaching', blurb: 'Weekly NBME-style question review with a mentor.', url: 'https://usmlewise.com/coaching' },
-    { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', format: 'Self-paced', blurb: 'Build an ERAS CV that survives a 30-second read.', url: 'https://usmlewise.com/mastery' },
-    { id: 'research', title: 'Research Cohort Access', exam: 'Research', format: 'Cohort', blurb: 'Join a mentored research cohort and finish a paper.', url: 'https://usmlewise.com/mastery' }
+  // Recorded courses the student can buy but does not own yet (shown in All courses with a price).
+  // Prices, hours and lesson counts are invented placeholders. `url` is the public course page; until
+  // the in-platform course preview exists, "View course" opens it.
+  var CATALOG = [
+    { id: 'step3-crash', title: 'Step 3 High-Yield Crash Course', exam: 'Step 3', format: 'Recorded sessions',
+      blurb: 'CCS cases, biostatistics and management questions, taught as short recorded sessions.',
+      photo: 'assets/img/courses/step3-crash.webp', photoPos: '50% 35%', price: 199, hours: 14, lessons: 16,
+      url: 'https://usmlewise.com/step-3-high-yield-crash-course' },
+    { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', format: 'Self-paced',
+      blurb: 'Build an ERAS CV that survives a 30-second read.',
+      photo: 'assets/img/courses/eras-cv.webp', photoPos: '50% 50%', price: 149, hours: 3.5, lessons: 8,
+      url: 'https://usmlewise.com/match-eras-cv' },
+    { id: 'research-wise', title: 'Research Wise', exam: 'Research', format: 'Recorded sessions',
+      blurb: 'Case reports, original studies and systematic reviews, from first idea to submission.',
+      photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3,
+      url: 'https://usmlewise.com/research-wise' }
+  ];
+
+  // Coaching and services are not recorded courses: no price in the app, they link out.
+  var SERVICES = [
+    { id: 'nbme', title: 'NBME Style Coaching', exam: 'Step 1 and Step 2', format: 'Live coaching', icon: 'users', blurb: 'Weekly NBME-style question review with a mentor.', url: 'https://usmlewise.com/coaching' },
+    { id: 'research', title: 'Research Cohort Access', exam: 'Research', format: 'Cohort', icon: 'flask-conical', blurb: 'Join a mentored research cohort and finish a paper.', url: 'https://usmlewise.com/research-cohort' }
   ];
 
   /* ---------- Lesson builder ---------- */
@@ -278,7 +295,7 @@
   }
 
   window.MOCK = {
-    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG_LOCKED: CATALOG_LOCKED,
+    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, SERVICES: SERVICES,
     STUDENTS: STUDENTS, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
     seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
     hash: hash, rnd: rnd, addDays: addDays
