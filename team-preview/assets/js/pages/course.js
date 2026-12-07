@@ -4,7 +4,7 @@
   var M = MOCK, U = UW;
   var courseId = U.qs('c') || 'step1-crash';
   // A course the student has not enrolled in has no lessons to open: send them to its overview instead.
-  if (!M.getCourse(courseId) && M.getCatalog(courseId)) { location.replace(U.previewUrl(courseId)); return; }
+  if (!M.isOwned(courseId) && M.getCatalog(courseId)) { location.replace(U.previewUrl(courseId)); return; }
   var course = M.getCourse(courseId) || M.COURSES[0];
   courseId = course.id;
 
@@ -204,5 +204,10 @@
     document.getElementById('nLessons').textContent = M.getLessons(courseId, cohortId).length;
   }
   renderAll(); setTab(tab);
+  var welcome = U.store.get('welcome', null);
+  if (welcome && welcome.course === courseId) {
+    U.store.del('welcome');
+    setTimeout(function () { U.toast('Added to My courses. It is free, so every lesson and file is open.', { icon: 'check-circle-2', ms: 5200 }); }, 500);
+  }
   if (location.hash === '#cohorts') { var c = document.getElementById('cohorts'); if (c && !c.hidden) { c.scrollIntoView(); var on = U.$('.cchip.is-on'); if (on) on.focus(); } }
 })();

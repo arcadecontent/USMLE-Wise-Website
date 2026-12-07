@@ -100,6 +100,13 @@
   UW.lessonUrl = function (id, extra) { return UW.base.student + 'lesson.php?l=' + encodeURIComponent(id) + (extra || ''); };
   UW.courseUrl = function (id) { return UW.base.student + 'course.php?c=' + encodeURIComponent(id); };
   UW.previewUrl = function (id) { return UW.base.student + 'course-preview.php?c=' + encodeURIComponent(id); };
+  // Enrolling (free courses for now; paid ones will go through checkout). The course moves from All courses
+  // into My courses the next time a page loads, then we open it.
+  UW.enroll = function (id) {
+    var list = UW.store.get('enrolled', []); if (list.indexOf(id) < 0) list.push(id); UW.store.set('enrolled', list);
+    UW.store.set('welcome', { course: id });
+    location.href = UW.courseUrl(id);
+  };
 
   /* ---------- UI builders ---------- */
   UW.fileTile = function (t, sm) { return '<span class="ft' + (sm ? ' ft--sm' : '') + '" data-t="' + t + '" aria-hidden="true">' + (t === 'pptx' ? 'PPT' : t === 'docx' ? 'DOC' : t === 'xlsx' ? 'XLS' : t.toUpperCase()) + '</span>'; };
@@ -157,7 +164,7 @@
         '<div class="row row--tight"><span class="badge badge--outline">' + UW.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + UW.fmt.hours(c.hours * 3600) + ' &middot; ' + c.lessons + ' lessons</span></div>' +
         '<h2 class="ccard__title"><a' + ext + '>' + UW.esc(c.title) + '</a></h2>' +
         '<p class="muted ccard__blurb">' + UW.esc(c.blurb) + '</p>' +
-        '<div class="ccard__price" style="margin-top:auto"><strong>$' + c.price + '</strong></div>' +
+        '<div class="ccard__price" style="margin-top:auto">' + (c.price === 0 ? '<strong class="ccard__price--free">Free</strong><span class="muted">Watch any lesson now</span>' : '<strong>$' + c.price + '</strong>' + (c.preview && c.preview.length ? '<span class="muted">&middot; ' + c.preview.length + ' free preview lesson' + (c.preview.length > 1 ? 's' : '') + '</span>' : '')) + '</div>' +
         '<div class="ccard__acts"><a class="btn"' + ext + '>View course</a></div>' +
       '</div></article>';
   };

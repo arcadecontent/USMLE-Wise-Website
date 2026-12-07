@@ -95,7 +95,7 @@
   var COURSES = [
     {
       id: 'step1-crash', title: 'Step 1 High-Yield Crash Course', short: 'Step 1 Crash Course', exam: 'Step 1',
-      photo: 'assets/img/courses/step1-crash.webp', photoPos: '50% 55%', url: 'https://usmlewise.com/step-1-high-yield-crash-course',
+      photo: 'assets/img/courses/step1-crash.webp', photoPos: '50% 55%', url: 'https://usmlewise.com/step-1-high-yield-crash-course', price: 199,
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Ten days through every high-yield system, taught live and recorded. Watch any cohort, in any order.',
       cohorts: [
@@ -122,7 +122,7 @@
     },
     {
       id: 'step2-crash', title: 'Step 2 CK Crash Course', short: 'Step 2 CK Crash Course', exam: 'Step 2 CK',
-      photo: 'assets/img/courses/step2-crash.webp', photoPos: '50% 50%', url: 'https://usmlewise.com/step-2-high-yield-crash-course',
+      photo: 'assets/img/courses/step2-crash.webp', photoPos: '50% 50%', url: 'https://usmlewise.com/step-2-high-yield-crash-course', price: 199,
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Eight days of clinical-science review built around the way CK asks questions.',
       cohorts: [
@@ -135,7 +135,7 @@
     },
     {
       id: 'interview-prep', title: 'Interview Prep Intensive', short: 'Interview Prep Intensive', exam: 'Match',
-      photo: 'assets/img/courses/interview-prep.webp', photoPos: '50% 40%',
+      photo: 'assets/img/courses/interview-prep.webp', photoPos: '50% 40%', price: 149,
       format: 'Self-paced', category: 'match', dayLabel: 'Module',
       blurb: 'How interviews are scored, how to answer, and what strong and weak mock interviews look like.',
       cohorts: [
@@ -170,7 +170,7 @@
         { label: 'October 2026', start: '2026-10-12', end: '2026-10-21', status: 'open' },
         { label: 'September 2026', start: '2026-09-14', end: '2026-09-23', status: 'open' }
       ],
-      photo: 'assets/img/courses/step3-crash.webp', photoPos: '50% 35%', price: 199, hours: 14, lessons: 16,
+      photo: 'assets/img/courses/step3-crash.webp', photoPos: '50% 35%', price: 199, hours: 14, lessons: 16, preview: [0],
       url: 'https://usmlewise.com/step-3-high-yield-crash-course' },
     { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', format: 'Self-paced',
       blurb: 'Build an ERAS CV that survives a 30-second read.',
@@ -182,7 +182,7 @@
         { t: 'Finishing', lessons: ['Formatting and proofreading', 'CV review: before and after, part 1', 'CV review: before and after, part 2'] }
       ],
       instructor: INSTRUCTORS.priya, files: 6,
-      photo: 'assets/img/courses/eras-cv.webp', photoPos: '50% 50%', price: 149, hours: 3.5, lessons: 8,
+      photo: 'assets/img/courses/eras-cv.webp', photoPos: '50% 50%', price: 149, hours: 3.5, lessons: 8, preview: [0, 1],
       url: 'https://usmlewise.com/match-eras-cv' },
     // No `url` on purpose: shows a course that has no public website page.
     { id: 'research-wise', title: 'Research Wise', exam: 'Research', format: 'Recorded sessions',
@@ -193,7 +193,17 @@
         { t: 'Sessions', lessons: ['Case reports and case series', 'Original studies', 'Systematic reviews and meta-analyses'] }
       ],
       instructor: INSTRUCTORS.omar, files: 6,
-      photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3 }
+      photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3, preview: [0] },
+    // A completely free course: price 0 means every lesson can be watched right away and adding it to My courses takes one click.
+    { id: 'step1-plan', title: 'Step 1 Study Plan Workshop', exam: 'Step 1', format: 'Recorded sessions',
+      blurb: 'A free three-part workshop on setting a target, building a schedule you can keep, and choosing resources.',
+      about: 'A short, free introduction to Step 1 preparation. It covers how the exam works and what to aim for, how to turn the time you have into a realistic weekly schedule, and how to choose resources without burning out.',
+      learn: ['How the exam works and what to aim for', 'How to build a weekly schedule you can actually keep', 'How to choose resources and avoid common study traps'],
+      outline: [
+        { t: 'Workshop', lessons: ['How Step 1 works and what to aim for', 'Building a realistic study schedule', 'Choosing resources and avoiding burnout'] }
+      ],
+      instructor: INSTRUCTORS.priya, files: 3,
+      photo: 'assets/img/courses/step1-plan.webp', photoPos: '50% 45%', price: 0, hours: 2.5, lessons: 3 }
   ];
   function getCatalog(id) { return CATALOG.filter(function (c) { return c.id === id; })[0] || null; }
 
@@ -210,12 +220,26 @@
     c.fileList = [];
     ls.forEach(function (o, i) {
       o.files = base + (i < extra ? 1 : 0);
+      o.free = c.price === 0 || (c.preview || []).indexOf(i) > -1;
       for (var k = 0; k < o.files; k++) {
         var slides = k % 2 === 0;
         c.fileList.push({ name: o.t + (slides ? ' (slides).pptx' : ' (handout).pdf'), type: slides ? 'pptx' : 'pdf', size: (0.4 + (hash(o.t + k) % 55) / 10).toFixed(1) + ' MB', lesson: o.t, module: c.outline[o.m].t });
       }
     });
   });
+
+  // A catalog course (not owned yet) as a full course object: its free lessons can be watched, and once the student
+  // enrolls it behaves exactly like any other course. Lessons come from CURRICULUM: [title, topics, minutes, files, free].
+  function monthShort(label) { return label.slice(0, 3).toLowerCase() + label.slice(-2); }
+  function courseFromCatalog(c) {
+    if (c._course) return c._course;
+    var cohorts = c.cohorts ? c.cohorts.map(function (h) { return { id: monthShort(h.label), label: h.label, start: h.start, end: h.end, instructor: c.instructor, status: h.status, omit: [] }; })
+      : [{ id: 'on-demand', label: 'On demand', start: null, end: null, instructor: c.instructor, status: 'open', omit: [] }];
+    CURRICULUM[c.id] = c.outline.map(function (m) { return { t: m.t, l: m.lessons.map(function (l) { return [l.t, l.t, l.min, l.files, l.free ? 1 : 0]; }) }; });
+    c._course = { id: c.id, title: c.title, short: c.short || c.title, exam: c.exam, format: c.format, category: c.exam === 'Match' ? 'match' : 'exam', dayLabel: 'Module',
+      blurb: c.blurb, photo: c.photo, photoPos: c.photoPos, url: c.url, price: c.price, cohorts: cohorts, files: [] };
+    return c._course;
+  }
 
   // Coaching and services are not recorded courses: no price in the app, they link out.
   var SERVICES = [
@@ -243,7 +267,7 @@
         if (cohort.omit.indexOf(slot) !== -1) return;
         var id = course.id + '.' + cohort.id + '.' + slot;
         var seed = id;
-        var dur = rnd(seed + 'dur', 2400, 3900);
+        var dur = ls[2] ? ls[2] * 60 : rnd(seed + 'dur', 2400, 3900);
         var topics = ls[1].split('|');
         var chapters = [{ t: 0, title: 'Overview and goals' }];
         topics.forEach(function (tp, k) { chapters.push({ t: Math.round(dur * (k + 1) / (topics.length + 1) / 5) * 5, title: tp }); });
@@ -255,9 +279,13 @@
           var ex = FILE_EXTRAS[rnd(seed + 'exk', 0, FILE_EXTRAS.length - 1)];
           files.push({ id: id + '.f3', name: ls[0].split(' and ')[0] + ' ' + ex[0].toLowerCase() + '.' + ex[1], type: ex[1], size: sizeStr(rnd(seed + 's3', ex[2], ex[3])), added: baseAdded });
         }
+        if (ls[3] != null) {
+          while (files.length < ls[3]) files.push({ id: id + '.fx' + files.length, name: ls[0] + ' (notes).pdf', type: 'pdf', size: sizeStr(rnd(seed + 'sx' + files.length, 300, 3000)), added: baseAdded });
+          files = files.slice(0, ls[3]);
+        }
         var upcoming = cohort.status === 'upcoming';
         out.push({
-          id: id, course: course.id, cohort: cohort.id, day: dayN, part: part, slot: slot,
+          id: id, course: course.id, cohort: cohort.id, day: dayN, part: part, slot: slot, free: !!ls[4],
           title: ls[0], dayTitle: day.t, dur: dur, instructor: cohort.instructor,
           status: upcoming ? 'upcoming' : 'published',
           availableOn: upcoming ? addDays(cohort.start, di) : null,
@@ -346,7 +374,13 @@
 
   /* ---------- Expose ---------- */
   var cache = {};
-  function getCourse(id) { return COURSES.filter(function (c) { return c.id === id; })[0] || null; }
+  function isOwned(id) { return COURSES.some(function (c) { return c.id === id; }); }
+  function getCourse(id) {
+    var own = COURSES.filter(function (c) { return c.id === id; })[0];
+    if (own) return own;
+    var cat = getCatalog(id);
+    return cat ? courseFromCatalog(cat) : null;
+  }
   function getCohort(courseId, cohortId) { var c = getCourse(courseId); return c ? (c.cohorts.filter(function (h) { return h.id === cohortId; })[0] || null) : null; }
   function getLessons(courseId, cohortId) {
     var key = courseId + '/' + cohortId;
@@ -358,8 +392,20 @@
     return getLessons(p[0], p[1]).filter(function (l) { return l.id === id; })[0] || null;
   }
 
+  (function () {
+    var ids = [];
+    try { ids = JSON.parse(localStorage.getItem('uw.enrolled') || '[]'); } catch (e) {}
+    ids.forEach(function (id) {
+      var c = getCatalog(id); if (!c) return;
+      var course = courseFromCatalog(c);
+      CATALOG.splice(CATALOG.indexOf(c), 1);
+      COURSES.push(course);
+      STUDENT.enrolled[id] = (course.cohorts.filter(function (h) { return h.status === 'open'; })[0] || course.cohorts[0]).id;
+    });
+  })();
+
   window.MOCK = {
-    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, getCatalog: getCatalog, SERVICES: SERVICES,
+    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, getCatalog: getCatalog, isOwned: isOwned, SERVICES: SERVICES,
     STUDENTS: STUDENTS, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
     seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
     hash: hash, rnd: rnd, addDays: addDays

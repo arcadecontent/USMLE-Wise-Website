@@ -14,6 +14,8 @@
     { tag: 'States', title: 'Row states to design for', body: 'Published, Draft, Uploading, Processing, Failed (with Retry) and "Awaiting recording" (a scheduled lesson for a cohort that has not run yet).' },
     { tag: 'Access', title: 'Who can see a cohort', body: 'Anyone enrolled in <b>any</b> cohort of this course can watch <b>every</b> published cohort. The "Visible to students" switch hides a whole cohort while it is being prepared.' },
     { tag: 'Many cohorts', title: 'Tabs stay one row', body: 'The tab row shows the newest few cohorts plus the one being edited, then <b>All N cohorts</b> (a searchable dropdown of every cohort, with year headings) and <b>New cohort</b>. Pick any cohort from the dropdown and it joins the tab row. A course that runs every month never gets a tab strip that scrolls off the screen.' },
+    { tag: 'Free previews', title: 'Let people try a paid course', body: 'Open any lesson and turn on <b>Free preview</b>. People who have not enrolled can watch just that lesson (video only; files and notes stay locked) and see an Enroll button beside it. The Lessons heading shows how many previews a cohort has.' },
+    { tag: 'Pricing', title: 'Paid or completely free', body: 'In Course page, <b>Price</b> is Paid (with an amount) or Free. A free course shows "Free" instead of a price, every lesson can be watched, and students add it to My courses in one click with no checkout. Not wired to real payments yet.' },
     { tag: 'Website link', title: 'Optional, per course', body: 'The "Website page" field in Course page is optional. When filled in, students see a small "View on usmlewise.com" link on the course\'s overview page (the page they get when they open a course they are not enrolled in). When empty, no link is shown and nothing else changes. Not every course needs a public page.' }
   ];
   U.shell({ role: 'staff', active: 'courses', crumbs: [['Courses', 'courses.php'], [course.short]] });
@@ -26,6 +28,8 @@
     work = M.getLessons(courseId, cohortId).map(function (l) {
       var c = JSON.parse(JSON.stringify(l));
       if (h.status === 'upcoming') c.status = 'awaiting';
+      // demo: the first lesson of Step 1 is a free preview
+      if (courseId === 'step1-crash' && c.slot === 'd1p1') c.free = true;
       // staff-only demo states on the November Step 1 cohort
       if (courseId === 'step1-crash' && cohortId === 'nov26') {
         if (c.slot === 'd9p3') { c.status = 'processing'; c.pct = 62; }
@@ -60,7 +64,7 @@
     var open = !!expanded[l.id], u = uploads[l.id], first = i === 0, last = i === work.length - 1;
     var h = '<li class="erow' + (open ? ' is-open' : '') + '" draggable="true" data-id="' + l.id + '">' +
       '<div class="erow__main"><button type="button" class="grip" aria-label="Drag to reorder" tabindex="-1">' + U.i('grip-vertical', 'lucide--sm') + '</button>' +
-      '<button type="button" class="erow__open" aria-expanded="' + open + '" data-open="' + l.id + '"><span class="erow__num mono">' + l.day + '.' + l.part + '</span><span class="grow"><span class="erow__t truncate" style="display:block">' + U.esc(l.title) + '</span>' +
+      '<button type="button" class="erow__open" aria-expanded="' + open + '" data-open="' + l.id + '"><span class="erow__num mono">' + l.day + '.' + l.part + '</span><span class="grow"><span class="erow__t truncate" style="display:block">' + U.esc(l.title) + (l.free ? ' <span class="badge badge--ok" style="vertical-align:1px">Free preview</span>' : '') + '</span>' +
       (u && u.pct < 100 ? '<span class="row row--tight" style="margin-top:6px;max-width:280px"><span class="progress grow"><span style="width:' + u.pct + '%"></span></span><span class="pct">' + Math.round(u.pct) + '%</span></span>' : (l.status === 'processing' || l.status === 'failed' ? '<span class="row row--tight" style="margin-top:6px;max-width:280px"><span class="progress grow"><span style="width:' + (l.pct || 0) + '%;' + (l.status === 'failed' ? 'background:var(--live)' : '') + '"></span></span><span class="pct">' + (l.pct || 0) + '%</span></span>' : '')) + '</span>' +
       '<span class="erow__meta"><span class="erow__status">' + statusBadge(l) + '</span><span class="muted erow__dur">' + (l.status === 'awaiting' ? '--' : U.fmt.dur(l.dur)) + '</span><span class="muted erow__files">' + U.i('paperclip', 'lucide--sm') + l.files.length + '</span></span>' + U.i('chevron-down', 'erow__chev') + '</button>' +
       '<span class="erow__moves"><button type="button" class="btn btn--sm btn--icon btn--ghost" data-mv="-1" data-id="' + l.id + '" aria-label="Move up"' + (first ? ' disabled' : '') + '>' + U.i('arrow-up', 'lucide--sm') + '</button><button type="button" class="btn btn--sm btn--icon btn--ghost" data-mv="1" data-id="' + l.id + '" aria-label="Move down"' + (last ? ' disabled' : '') + '>' + U.i('arrow-down', 'lucide--sm') + '</button></span></div>';
@@ -68,6 +72,7 @@
       h += '<div class="erow__edit"><div class="edit-grid">' +
         '<div class="field"><label for="t-' + i + '">Title</label><input class="input" id="t-' + i + '" data-f="title" data-id="' + l.id + '" value="' + U.esc(l.title) + '"></div>' +
         '<div class="field"><label for="s-' + i + '">Status</label><select class="select" id="s-' + i + '" data-f="status" data-id="' + l.id + '"' + (l.status === 'processing' || l.status === 'awaiting' ? ' disabled' : '') + '>' + ['published', 'draft'].map(function (s) { return '<option value="' + s + '"' + (l.status === s ? ' selected' : '') + '>' + (s === 'published' ? 'Published (visible to students)' : 'Draft (hidden)') + '</option>'; }).join('') + (l.status === 'processing' ? '<option selected>Processing</option>' : '') + (l.status === 'awaiting' ? '<option selected>Awaiting recording</option>' : '') + (l.status === 'failed' ? '<option selected>Upload failed</option>' : '') + '</select></div>' +
+        '<div class="field edit-grid__wide"><span class="label">Free preview</span><label class="row row--tight" style="cursor:pointer"><input type="checkbox" class="switch" data-f="free" data-id="' + l.id + '"' + (l.free ? ' checked' : '') + ' aria-label="Free preview"><span style="font-size:13px">Anyone can watch this lesson without enrolling.</span><span class="muted" style="font-size:13px">Files and notes stay locked.</span></label></div>' +
         '<div class="field edit-grid__wide"><label for="d-' + i + '">Description</label><textarea class="textarea" id="d-' + i + '" data-f="desc" data-id="' + l.id + '">' + U.esc(l.desc) + '</textarea></div>' +
         '<div class="field edit-grid__wide"><span class="label">Video</span><div class="slot">' + (l.status === 'awaiting' ? '<span class="muted">No video yet. Recordings are usually dropped in right after the live session.</span><button type="button" class="btn btn--sm" data-upl="' + l.id + '">' + U.i('upload', 'lucide--sm') + 'Upload video</button>'
           : l.status === 'failed' ? '<span class="callout callout--live" style="padding:8px 12px">' + U.i('circle-alert') + 'The upload stopped at ' + l.pct + '%.</span><button type="button" class="btn btn--sm" data-retry="' + l.id + '">' + U.i('rotate-cw', 'lucide--sm') + 'Retry upload</button>'
@@ -82,6 +87,8 @@
     var host = document.getElementById('lessons'), h = M.getCohort(courseId, cohortId);
     renumber();
     var lc = document.getElementById('lcount'); if (lc) lc.textContent = work.length;
+    var fc = document.getElementById('fcount'), fn = work.filter(function (l) { return l.free; }).length;
+    if (fc) { fc.hidden = !fn; fc.textContent = fn + ' free preview' + (fn === 1 ? '' : 's'); }
     if (!work.length) { host.innerHTML = '<div class="empty">' + U.i('film') + '<h3>No lessons in this cohort yet</h3><p>Drop videos above, or copy the lesson plan from an earlier cohort and upload recordings as each session finishes.</p><button type="button" class="btn" data-copy>' + U.i('copy') + 'Copy lessons from another cohort</button></div>'; U.icons(); return; }
     var groups = []; work.forEach(function (l, i) { var g = groups[groups.length - 1]; if (!g || g.n !== l.day) { g = { n: l.day, title: l.dayTitle, ls: [] }; groups.push(g); } g.ls.push({ l: l, i: i }); });
     host.innerHTML = groups.map(function (g) {
@@ -95,7 +102,11 @@
     U.$$('[data-open]', host).forEach(function (b) { b.addEventListener('click', function () { expanded[b.dataset.open] = !expanded[b.dataset.open]; renderLessons(); var nb = U.$('[data-open="' + b.dataset.open + '"]'); if (nb) nb.focus(); }); });
     U.$$('[data-mv]', host).forEach(function (b) { b.addEventListener('click', function () { move(b.dataset.id, +b.dataset.mv); var nb = U.$('[data-mv="' + b.dataset.mv + '"][data-id="' + b.dataset.id + '"]'); if (nb && !nb.disabled) nb.focus(); }); });
     U.$$('[data-f]', host).forEach(function (el) {
-      el.addEventListener('change', function () { var l = byId(el.dataset.id); l[el.dataset.f] = el.value; markDirty(); if (el.dataset.f === 'title' || el.dataset.f === 'status') renderLessons(); });
+      el.addEventListener('change', function () {
+        var l = byId(el.dataset.id); l[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value; markDirty();
+        if (el.dataset.f === 'free') U.toast(el.checked ? 'Free preview on: people who have not enrolled can watch this lesson (not saved yet)' : 'Free preview off (not saved yet)', { icon: el.checked ? 'circle-play' : 'lock' });
+        if (el.dataset.f === 'title' || el.dataset.f === 'status' || el.dataset.f === 'free') renderLessons();
+      });
     });
     U.$$('[data-rmf]', host).forEach(function (b) { b.addEventListener('click', function () { var l = byId(b.dataset.id); l.files = l.files.filter(function (f) { return f.id !== b.dataset.rmf; }); markDirty(); renderLessons(); U.toast('File removed from this lesson (not saved yet)', { icon: 'file-minus' }); }); });
     U.$$('[data-addf]', host).forEach(function (b) { b.addEventListener('click', function () { var l = byId(b.dataset.addf); l.files.push({ id: 'new' + (++uploadSeq), name: 'New handout ' + uploadSeq + '.pdf', type: 'pdf', size: '1.2 MB', added: M.TODAY }); markDirty(); renderLessons(); U.toast('File added (demo)', { icon: 'paperclip' }); }); });
@@ -169,9 +180,10 @@
         '<div class="panel--pad edit-grid edit-grid--4"><div class="field"><label for="cl">Name</label><input class="input" id="cl" value="' + U.esc(h.label) + '"></div><div class="field"><label for="cs">Starts</label><input class="input" id="cs" type="date" value="' + (h.start || '') + '"></div><div class="field"><label for="ce">Ends</label><input class="input" id="ce" type="date" value="' + (h.end || '') + '"></div><div class="field"><label for="ci">Instructor</label><select class="select" id="ci">' + Object.keys(M.INSTRUCTORS).map(function (k) { var v = M.INSTRUCTORS[k]; return '<option' + (v === h.instructor ? ' selected' : '') + '>' + U.esc(v) + '</option>'; }).join('') + '</select></div></div>' +
         '<div class="panel--pad" style="padding-top:0"><div class="callout">' + U.i('info') + '<div>Students enrolled in any cohort of this course can watch <strong>all</strong> published cohorts. This cohort has <strong>' + (courseId === 'step1-crash' ? (cohortId === 'nov26' ? 186 : cohortId === 'dec26' ? 64 : 142) : 73) + '</strong> enrolled students.</div></div></div></section>' +
       '<section class="panel" style="margin-top:var(--s-4)" aria-labelledby="cpH"><div class="panel__head"><h2 class="section-title" id="cpH" style="font-size:var(--fs-4)">Course page</h2></div>' +
-        '<div class="panel--pad"><div class="field" style="max-width:640px"><label for="cw">Website page <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="cw" type="url" inputmode="url" placeholder="https://usmlewise.com/..." value="' + U.esc(course.url || '') + '"><div class="hint" style="margin-top:6px">Students see a small &ldquo;View on usmlewise.com&rdquo; link on this course\'s overview page. Leave it empty if the course has no public page and no link is shown.</div></div></div></section>' +
+        '<div class="panel--pad"><div class="field" style="max-width:640px"><span class="label">Price</span><div class="row row--wrap"><div class="seg" role="group" aria-label="Pricing"><button type="button" data-pr="paid" aria-pressed="' + (course.price !== 0) + '">Paid</button><button type="button" data-pr="free" aria-pressed="' + (course.price === 0) + '">Free</button></div><input class="input" id="cprice" type="number" min="1" step="1" inputmode="numeric" value="' + (course.price ? course.price : '') + '" placeholder="Price in USD" aria-label="Price in US dollars" style="width:150px"' + (course.price === 0 ? ' disabled' : '') + '></div><div class="hint" id="priceHint" style="margin-top:6px">' + priceHint(course.price === 0) + '</div></div>' +
+        '<div class="field" style="max-width:640px;margin-top:var(--s-5)"><label for="cw">Website page <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="cw" type="url" inputmode="url" placeholder="https://usmlewise.com/..." value="' + U.esc(course.url || '') + '"><div class="hint" style="margin-top:6px">Students see a small &ldquo;View on usmlewise.com&rdquo; link on this course\'s overview page. Leave it empty if the course has no public page and no link is shown.</div></div></div></section>' +
       (live ? '<div class="callout callout--live" style="margin-top:var(--s-4)">' + U.i('radio') + '<div><strong>This cohort has not started.</strong> Lessons are scheduled placeholders. Upload each recording after its live session and it unlocks for students automatically.</div></div>' : '') +
-      '<section id="uploads" style="margin-top:var(--s-8)"><div class="section-head"><h2 class="section-title">Lessons <span class="pct" id="lcount"></span></h2><div class="row row--tight"><button type="button" class="btn btn--sm" id="copyBtn">' + U.i('copy', 'lucide--sm') + 'Copy from cohort</button><button type="button" class="btn btn--sm" id="addLesson">' + U.i('plus', 'lucide--sm') + 'Add lesson</button></div></div>' +
+      '<section id="uploads" style="margin-top:var(--s-8)"><div class="section-head"><h2 class="section-title">Lessons <span class="pct" id="lcount"></span> <span class="badge badge--ok" id="fcount" hidden></span></h2><div class="row row--tight"><button type="button" class="btn btn--sm" id="copyBtn">' + U.i('copy', 'lucide--sm') + 'Copy from cohort</button><button type="button" class="btn btn--sm" id="addLesson">' + U.i('plus', 'lucide--sm') + 'Add lesson</button></div></div>' +
         '<div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Upload videos"><span class="dropzone__ico">' + U.i('upload-cloud', 'lucide--xl') + '</span><div><strong>Drop videos here</strong><div class="muted" style="font-size:13px">or <u>choose files</u>. Each video becomes a draft lesson you can name while it uploads.</div></div></div>' +
         '<div id="lessons"></div></section>' +
       '<div class="savebar" id="savebar" hidden role="region" aria-label="Unsaved changes"><span class="savebar__n"></span><span class="grow"></span><button type="button" class="btn btn--ghost" id="discard">Discard</button><button type="button" class="btn btn--primary" id="save">Save changes</button></div>';
@@ -203,8 +215,22 @@
     document.getElementById('save').addEventListener('click', function (e) { var b = e.currentTarget; b.classList.add('is-loading'); setTimeout(function () { b.classList.remove('is-loading'); dirty = 0; renderBar(); U.toast('Saved. Students see the changes now.', { icon: 'check-circle-2' }); }, 900); });
     document.getElementById('discard').addEventListener('click', function () { load(); renderPage(); U.toast('Changes discarded', { icon: 'undo-2' }); });
     var vis = document.getElementById('vis'); vis.addEventListener('change', function () { markDirty(); U.toast(vis.checked ? 'Cohort visible to students (not saved yet)' : 'Cohort hidden from students (not saved yet)', { icon: vis.checked ? 'eye' : 'eye-off' }); });
+    U.$$('[data-pr]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.pr === 'free';
+        U.$$('[data-pr]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        var inp = document.getElementById('cprice'); inp.disabled = f; if (!f && !inp.value) inp.value = 199;
+        document.getElementById('priceHint').textContent = priceHint(f);
+        markDirty(); U.toast(f ? 'Course set to free (not saved yet)' : 'Course set to paid (not saved yet)', { icon: f ? 'gift' : 'credit-card' });
+      });
+    });
+    document.getElementById('cprice').addEventListener('change', function () { markDirty(); });
     ['cl', 'cs', 'ce', 'ci', 'cw'].forEach(function (id) { document.getElementById(id).addEventListener('change', function () { markDirty(); }); });
     renderBar();
+  }
+  function priceHint(free) {
+    return free ? 'Free: every lesson can be watched without paying, and adding the course to My courses takes one click. No checkout.'
+      : 'Paid. To let people try it first, turn on Free preview for individual lessons below (open a lesson to find the switch).';
   }
   function switchCohort(id) {
     if (id === cohortId) return;

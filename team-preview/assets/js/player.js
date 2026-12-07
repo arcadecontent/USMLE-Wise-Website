@@ -77,7 +77,7 @@
         els.end.hidden = false; U.icons();
         countdownTimer = setInterval(function () { left--; var cd = $('[data-r="cd"]'); if (cd) cd.textContent = left; if (left <= 0) { clearInterval(countdownTimer); location.href = U.lessonUrl(n.id, '&autoplay=1'); } }, 1000);
       } else {
-        els.end.innerHTML = '<div class="eyebrow" style="color:var(--stage-text-2)">End of cohort</div><div class="player__endttl">That was the last recording in this cohort.</div><div class="row" style="justify-content:center;margin-top:14px"><a class="btn btn--primary" href="' + U.courseUrl(lesson.course) + '">Back to course</a><button type="button" class="btn btn--ghost" data-a="replay" style="color:var(--stage-text)">Replay</button></div>';
+        els.end.innerHTML = o.endHtml ? (o.endHtml + '<div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn btn--ghost" data-a="replay" style="color:var(--stage-text)">Replay</button></div>') : '<div class="eyebrow" style="color:var(--stage-text-2)">End of cohort</div><div class="player__endttl">That was the last recording in this cohort.</div><div class="row" style="justify-content:center;margin-top:14px"><a class="btn btn--primary" href="' + U.courseUrl(lesson.course) + '">Back to course</a><button type="button" class="btn btn--ghost" data-a="replay" style="color:var(--stage-text)">Replay</button></div>';
         els.end.hidden = false;
       }
     }

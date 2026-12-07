@@ -122,6 +122,24 @@ li.frow--full:hover { background: var(--surface-2); }
 .checks { display: grid; gap: var(--s-3); max-width: 66ch; }
 .checks li { display: flex; align-items: flex-start; gap: 10px; color: var(--text-2); line-height: 1.5; }
 .checks .lucide { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--ok); }
+/* free previews and free courses */
+.cprev__price--free, .ccard__price--free { color: var(--ok); }
+.cprev__fact--free, .cprev__fact--free .lucide { color: var(--ok); }
+.cprev .ls-state.is-free { color: var(--ok); }
+.cprev a.lrow { cursor: pointer; }
+.cprev a.lrow:hover { background: var(--surface-2); }
+.cprev a.lrow .lrow__t { color: var(--text); }
+.srow.is-locked { opacity: .6; cursor: default; }
+.srow.is-locked:hover { background: transparent; }
+.cpv__banner { margin-bottom: var(--s-4); align-items: center; flex-wrap: wrap; }
+.cpv__banner .grow { flex: 1 1 0; min-width: 200px; }
+.cpv__banner .btn { flex: none; }
+.ov__main, .ov__side { min-width: 0; }
+.frow .grow { min-width: 0; }
+.cpv__enroll { display: flex; flex-direction: column; gap: var(--s-3); border-bottom: 1px solid var(--line); }
+.cpv__price { font-size: var(--fs-7); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.cpv__enroll .btn { width: 100%; justify-content: center; }
+.frow.is-locked .frow__name { color: var(--text-2); }
 
 @media (min-width: 901px) and (max-width: 1180px) {
   .cprev__card { grid-template-columns: 220px minmax(0, 1fr); }

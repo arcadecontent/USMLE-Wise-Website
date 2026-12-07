@@ -131,7 +131,7 @@ img, svg { display: block; max-width: 100%; }
 .page-title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-7); line-height: var(--lh-tight); letter-spacing: -.015em; color: var(--text); }
 .page-sub { color: var(--text-2); margin-top: 6px; font-size: var(--fs-4); max-width: 62ch; }
 .section-title { font-size: var(--fs-5); font-weight: 600; letter-spacing: -.005em; }
-.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2) var(--s-3); margin-bottom: var(--s-3); }
 
 .sb-scrim { display: none; }
 .bottomnav { display: none; }

@@ -4,6 +4,8 @@
   var M = MOCK, U = UW;
   var lessonId = U.qs('l') || U.last().id;
   var lesson = M.getLesson(lessonId) || U.last();
+  // Not enrolled in this course: a free preview lesson plays in its own lean view (lesson-preview.js).
+  if (!M.isOwned(lesson.course)) { window.UW_LESSON_PREVIEW = lesson; return; }
   var course = M.getCourse(lesson.course), cohort = M.getCohort(lesson.course, lesson.cohort);
   var multi = course.cohorts.length > 1;
 
