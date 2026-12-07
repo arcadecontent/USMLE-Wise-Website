@@ -102,24 +102,27 @@ li.frow--full:hover { background: var(--surface-2); }
 .cprev__buy { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-3) var(--s-5); margin-top: auto; padding-top: var(--s-5); }
 .cprev__price { font-size: var(--fs-7); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
 .cprev__site { margin-left: auto; }
-.cprev__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-12); margin-top: var(--s-10); align-items: start; }
-.cprev__sec + .cprev__sec { margin-top: var(--s-10); }
+.cprev__cohorts { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
+.cprev__cohorts-lbl { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-size: var(--fs-3); }
+.cchip--locked { cursor: default; background: transparent; color: var(--text-2); }
+.cchip--locked:hover { border-color: var(--line-strong); color: var(--text-2); }
+.cchip--locked .lucide { color: var(--text-3); }
+.cprev__tabs { margin-top: var(--s-8); }
+/* the locked course structure reuses the real course page's day and lesson rows */
+.cprev .lrow { cursor: default; opacity: 1; }
+.cprev .lrow:hover { background: transparent; }
+.cprev .lrow__t { color: var(--text-2); }
+.cprev .day__num { width: 84px; white-space: nowrap; }
+.cprev .day__done { color: var(--text-3); }
+.frow--full.is-locked .frow__name { color: var(--text-2); }
+.cprev__sec { margin-top: var(--s-8); }
+.cprev__sec:first-child { margin-top: var(--s-6); }
 .cprev__sec .section-title { margin-bottom: var(--s-3); }
 .cprev__sec > p { max-width: 66ch; color: var(--text-2); line-height: 1.65; }
 .checks { display: grid; gap: var(--s-3); max-width: 66ch; }
 .checks li { display: flex; align-items: flex-start; gap: 10px; color: var(--text-2); line-height: 1.5; }
 .checks .lucide { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--ok); }
-.outline { border-top: 1px solid var(--line); }
-.outline__mod { border-bottom: 1px solid var(--line); }
-.outline__mod > summary { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) 0; cursor: pointer; list-style: none; }
-.outline__mod > summary::-webkit-details-marker { display: none; }
-.outline__t { font-weight: 600; flex: 1; }
-.outline__n { font-size: var(--fs-2); }
-.outline__chev { color: var(--text-3); transition: transform var(--dur-1) var(--ease); }
-.outline__mod[open] .outline__chev { transform: rotate(180deg); }
-.outline__list { padding: 0 0 var(--s-3); }
-.outline__row { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: var(--text-2); font-size: var(--fs-3); }
-.outline__row .lucide { flex: none; color: var(--text-3); }
+
 @media (min-width: 901px) and (max-width: 1180px) {
   .cprev__card { grid-template-columns: 220px minmax(0, 1fr); }
   .cprev__img { min-height: 200px; max-height: 240px; }
@@ -129,7 +132,6 @@ li.frow--full:hover { background: var(--surface-2); }
   .cprev__img { min-height: 0; max-height: none; aspect-ratio: 16 / 8; }
   .cprev__info { padding: 0 var(--s-2) var(--s-2); }
   .cprev__site { margin-left: 0; width: 100%; }
-  .cprev__cols { grid-template-columns: minmax(0, 1fr); gap: var(--s-10); }
 }
 
 /* ---------- My courses ---------- */

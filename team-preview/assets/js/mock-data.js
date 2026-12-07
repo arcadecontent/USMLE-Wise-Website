@@ -153,7 +153,7 @@
   // opens an in-platform overview page. Prices, hours, lesson counts and every descriptive line are invented
   // placeholders. `url` is the OPTIONAL public website page: a course without one simply shows no website link.
   var CATALOG = [
-    { id: 'step3-crash', title: 'Step 3 High-Yield Crash Course', exam: 'Step 3', format: 'Recorded sessions',
+    { id: 'step3-crash', title: 'Step 3 High-Yield Crash Course', exam: 'Step 3', format: 'Recorded live sessions',
       blurb: 'CCS cases, biostatistics and management questions, taught as short recorded sessions.',
       about: 'Step 3 tests whether you can manage a patient from the first visit to follow-up. This course walks through the exam in the order it is usually tested: how the exam works, outpatient care, inpatient and emergency care, then the computer-based case simulations (CCS), with practice cases at the end.',
       learn: ['How Step 3 is structured, scored and paced', 'Biostatistics, study design and ethics questions', 'A reliable approach to outpatient and inpatient management questions', 'How to work through CCS cases efficiently, step by step'],
@@ -164,6 +164,12 @@
         { t: 'CCS cases', lessons: ['The CCS software, step by step', 'Ordering and sequencing', 'Practice case: chest pain', 'Practice case: abdominal pain'] }
       ],
       instructor: INSTRUCTORS.nadia, files: 32,
+      cohorts: [
+        { label: 'December 2026', start: '2026-12-14', end: '2026-12-23', status: 'upcoming' },
+        { label: 'November 2026', start: '2026-11-09', end: '2026-11-18', status: 'open' },
+        { label: 'October 2026', start: '2026-10-12', end: '2026-10-21', status: 'open' },
+        { label: 'September 2026', start: '2026-09-14', end: '2026-09-23', status: 'open' }
+      ],
       photo: 'assets/img/courses/step3-crash.webp', photoPos: '50% 35%', price: 199, hours: 14, lessons: 16,
       url: 'https://usmlewise.com/step-3-high-yield-crash-course' },
     { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', format: 'Self-paced',
@@ -190,6 +196,26 @@
       photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3 }
   ];
   function getCatalog(id) { return CATALOG.filter(function (c) { return c.id === id; })[0] || null; }
+
+  // Give every outline lesson a length (min) and a file count, and build the file list, so the locked preview of a
+  // course the student has not bought shows the same detail as a real course page. Deterministic, invented.
+  CATALOG.forEach(function (c) {
+    var ls = [];
+    c.outline.forEach(function (m, mi) { m.lessons = m.lessons.map(function (t) { var o = { t: t, m: mi }; ls.push(o); return o; }); });
+    var total = Math.round(c.hours * 60), used = 0;
+    var w = ls.map(function (o) { return 0.75 + (hash(o.t) % 50) / 100; });
+    var ws = w.reduce(function (a, b) { return a + b; }, 0);
+    ls.forEach(function (o, i) { o.min = i === ls.length - 1 ? Math.max(10, total - used) : Math.max(10, Math.round(total * w[i] / ws)); used += o.min; });
+    var base = Math.floor(c.files / ls.length), extra = c.files - base * ls.length;
+    c.fileList = [];
+    ls.forEach(function (o, i) {
+      o.files = base + (i < extra ? 1 : 0);
+      for (var k = 0; k < o.files; k++) {
+        var slides = k % 2 === 0;
+        c.fileList.push({ name: o.t + (slides ? ' (slides).pptx' : ' (handout).pdf'), type: slides ? 'pptx' : 'pdf', size: (0.4 + (hash(o.t + k) % 55) / 10).toFixed(1) + ' MB', lesson: o.t, module: c.outline[o.m].t });
+      }
+    });
+  });
 
   // Coaching and services are not recorded courses: no price in the app, they link out.
   var SERVICES = [
