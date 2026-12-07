@@ -105,8 +105,12 @@
   UW.fileKind = function (t) { return { pdf: 'PDF document', pptx: 'Slides', docx: 'Word document', xlsx: 'Spreadsheet', zip: 'Archive' }[t] || 'File'; };
   UW.thumb = function (l, o) {
     o = o || {}; var p = UW.progress.get(l.id); var pct = p.done ? 100 : Math.min(100, Math.round((p.pos || 0) / l.dur * 100));
-    var label = (M.getCourse(l.course).dayLabel === 'Module' ? 'Module' : 'Day');
-    return '<div class="thumb" role="img" aria-label="' + UW.esc(label + ' ' + l.day + ', part ' + l.part) + '">' +
+    var course = M.getCourse(l.course);
+    var label = (course.dayLabel === 'Module' ? 'Module' : 'Day');
+    // o.photo: the course photo behind the lesson label (used on Home); default is the generated title card.
+    var photo = o.photo && course.photo;
+    return '<div class="thumb' + (photo ? ' thumb--photo thumb--lesson' : '') + '" role="img" aria-label="' + UW.esc(label + ' ' + l.day + ', part ' + l.part) + '">' +
+      (photo ? '<img src="' + UW.base.root + course.photo + '" alt="" decoding="async" style="object-position:' + (course.photoPos || '50% 50%') + '"><span class="thumb__scrim"></span>' : '') +
       '<div class="thumb__day"><small>' + label + '</small>' + l.day + '</div>' +
       '<div class="thumb__sub">' + UW.esc(l.dayTitle) + ' &middot; Part ' + l.part + '</div>' +
       (o.len === false ? '' : '<span class="thumb__len">' + UW.fmt.clock(l.dur) + '</span>') +
