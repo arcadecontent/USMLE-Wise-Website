@@ -107,12 +107,13 @@
     o = o || {}; var p = UW.progress.get(l.id); var pct = p.done ? 100 : Math.min(100, Math.round((p.pos || 0) / l.dur * 100));
     var course = M.getCourse(l.course);
     var label = (course.dayLabel === 'Module' ? 'Module' : 'Day');
-    // o.photo: the course photo behind the lesson label (used on Home); default is the generated title card.
+    // o.photo: the plain course photo with no text on it (used on Home, where the lesson title sits
+    // right beside it); default is the generated title card.
     var photo = o.photo && course.photo;
     return '<div class="thumb' + (photo ? ' thumb--photo thumb--lesson' : '') + '" role="img" aria-label="' + UW.esc(label + ' ' + l.day + ', part ' + l.part) + '">' +
       (photo ? '<img src="' + UW.base.root + course.photo + '" alt="" decoding="async" style="object-position:' + (course.photoPos || '50% 50%') + '"><span class="thumb__scrim"></span>' : '') +
-      '<div class="thumb__day"><small>' + label + '</small>' + l.day + '</div>' +
-      '<div class="thumb__sub">' + UW.esc(l.dayTitle) + ' &middot; Part ' + l.part + '</div>' +
+      (photo ? '' : '<div class="thumb__day"><small>' + label + '</small>' + l.day + '</div>' +
+        '<div class="thumb__sub">' + UW.esc(l.dayTitle) + ' &middot; Part ' + l.part + '</div>') +
       (o.len === false ? '' : '<span class="thumb__len">' + UW.fmt.clock(l.dur) + '</span>') +
       (o.play === false ? '' : '<div class="thumb__play"><span>' + UW.i('play') + '</span></div>') +
       (o.bar === false || !pct ? '' : '<div class="thumb__bar"><span style="width:' + pct + '%"></span></div>') +
