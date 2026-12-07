@@ -13,6 +13,7 @@
     { tag: 'Safety', title: 'Nothing is live until saved', body: 'Edits stay in a local draft. A bar at the bottom shows the unsaved count with Save and Discard. Deleting a lesson is an inline confirm, not a pop-up.' },
     { tag: 'States', title: 'Row states to design for', body: 'Published, Draft, Uploading, Processing, Failed (with Retry) and "Awaiting recording" (a scheduled lesson for a cohort that has not run yet).' },
     { tag: 'Access', title: 'Who can see a cohort', body: 'Anyone enrolled in <b>any</b> cohort of this course can watch <b>every</b> published cohort. The "Visible to students" switch hides a whole cohort while it is being prepared.' },
+    { tag: 'Many cohorts', title: 'Tabs stay one row', body: 'The tab row shows the newest few cohorts plus the one being edited, then <b>All N cohorts</b> (a searchable dropdown of every cohort, with year headings) and <b>New cohort</b>. Pick any cohort from the dropdown and it joins the tab row. A course that runs every month never gets a tab strip that scrolls off the screen.' },
     { tag: 'Website link', title: 'Optional, per course', body: 'The "Website page" field in Course page is optional. When filled in, students see a small "View on usmlewise.com" link on the course\'s overview page (the page they get when they open a course they are not enrolled in). When empty, no link is shown and nothing else changes. Not every course needs a public page.' }
   ];
   U.shell({ role: 'staff', active: 'courses', crumbs: [['Courses', 'courses.php'], [course.short]] });
@@ -163,7 +164,7 @@
     var h = M.getCohort(courseId, cohortId), live = h.status === 'upcoming';
     page.innerHTML =
       '<div class="page-head"><div><div class="eyebrow">' + U.esc(course.exam) + ' &middot; ' + U.esc(course.format) + '</div><h1 class="page-title" style="margin-top:6px">' + U.esc(course.title) + '</h1></div><div class="row"><a class="btn" href="' + U.courseUrl(courseId) + '&h=' + cohortId + '">' + U.i('eye') + 'Preview as student</a></div></div>' +
-      '<div class="tabs" role="tablist" aria-label="Cohorts">' + course.cohorts.map(function (c) { return '<button type="button" class="tab" role="tab" data-h="' + c.id + '" aria-selected="' + (c.id === cohortId) + '">' + U.esc(c.label) + (c.status === 'upcoming' ? ' <span class="badge badge--live" style="height:18px"><span class="badge__dot"></span>Upcoming</span>' : '') + '</button>'; }).join('') + '<button type="button" class="tab" id="newCohort" style="color:var(--accent-text)">' + U.i('plus', 'lucide--sm') + 'New cohort</button></div>' +
+      '<div class="tabs" role="tablist" aria-label="Cohorts">' + U.featuredCohorts(course, [cohortId], 4).map(function (c) { return '<button type="button" class="tab" role="tab" data-h="' + c.id + '" aria-selected="' + (c.id === cohortId) + '">' + U.esc(c.label) + (c.status === 'upcoming' ? ' <span class="badge badge--live" style="height:18px"><span class="badge__dot"></span>Upcoming</span>' : '') + '</button>'; }).join('') + (U.featuredCohorts(course, [cohortId], 4).length < course.cohorts.length ? '<button type="button" class="tab" id="allCohorts" aria-haspopup="true" aria-expanded="false" style="color:var(--accent-text)">All ' + course.cohorts.length + ' cohorts' + U.i('chevron-down', 'lucide--sm') + '</button>' : '') + '<button type="button" class="tab" id="newCohort" style="color:var(--accent-text)">' + U.i('plus', 'lucide--sm') + 'New cohort</button></div>' +
       '<section class="panel cohort-settings" aria-labelledby="csH"><div class="panel__head"><h2 class="section-title" id="csH" style="font-size:var(--fs-4)">Cohort settings</h2><label class="row row--tight" style="cursor:pointer"><span style="font-size:13px">Visible to students</span><input type="checkbox" class="switch" id="vis" checked aria-label="Visible to students"></label></div>' +
         '<div class="panel--pad edit-grid edit-grid--4"><div class="field"><label for="cl">Name</label><input class="input" id="cl" value="' + U.esc(h.label) + '"></div><div class="field"><label for="cs">Starts</label><input class="input" id="cs" type="date" value="' + (h.start || '') + '"></div><div class="field"><label for="ce">Ends</label><input class="input" id="ce" type="date" value="' + (h.end || '') + '"></div><div class="field"><label for="ci">Instructor</label><select class="select" id="ci">' + Object.keys(M.INSTRUCTORS).map(function (k) { var v = M.INSTRUCTORS[k]; return '<option' + (v === h.instructor ? ' selected' : '') + '>' + U.esc(v) + '</option>'; }).join('') + '</select></div></div>' +
         '<div class="panel--pad" style="padding-top:0"><div class="callout">' + U.i('info') + '<div>Students enrolled in any cohort of this course can watch <strong>all</strong> published cohorts. This cohort has <strong>' + (courseId === 'step1-crash' ? (cohortId === 'nov26' ? 186 : cohortId === 'dec26' ? 64 : 142) : 73) + '</strong> enrolled students.</div></div></div></section>' +
@@ -179,7 +180,12 @@
   }
   function bindPage() {
     U.$$('.tab[data-h]').forEach(function (t, i, all) {
-      t.addEventListener('click', function () { if (dirty && !confirmLeave()) return; cohortId = t.dataset.h; var u = new URL(location.href); u.searchParams.set('h', cohortId); u.searchParams.delete('focus'); history.replaceState(null, '', u); load(); renderPage(); });
+      t.addEventListener('click', function () { switchCohort(t.dataset.h); });
+    });
+    var allBtn = document.getElementById('allCohorts');
+    if (allBtn) allBtn.addEventListener('click', function () {
+      if (allBtn.getAttribute('aria-expanded') === 'true') { U.closePop(); return; }
+      U.cohortMenu(allBtn, courseId, { current: cohortId, mode: 'staff', align: 'start', onPick: switchCohort });
     });
     document.getElementById('newCohort').addEventListener('click', function () { U.toast('A "new cohort" form would open here (name, dates, instructor, copy lessons)', { icon: 'calendar-plus', ms: 5200 }); });
     document.getElementById('addLesson').addEventListener('click', function () {
@@ -199,6 +205,12 @@
     var vis = document.getElementById('vis'); vis.addEventListener('change', function () { markDirty(); U.toast(vis.checked ? 'Cohort visible to students (not saved yet)' : 'Cohort hidden from students (not saved yet)', { icon: vis.checked ? 'eye' : 'eye-off' }); });
     ['cl', 'cs', 'ce', 'ci', 'cw'].forEach(function (id) { document.getElementById(id).addEventListener('change', function () { markDirty(); }); });
     renderBar();
+  }
+  function switchCohort(id) {
+    if (id === cohortId) return;
+    if (dirty && !confirmLeave()) return;
+    cohortId = id; var u = new URL(location.href); u.searchParams.set('h', cohortId); u.searchParams.delete('focus'); history.replaceState(null, '', u); load(); renderPage();
+    var t = U.$('.tab[data-h="' + id + '"]'); if (t) t.focus();
   }
   function confirmLeave() { return window.confirm('You have unsaved changes in this cohort. Discard them and switch?'); }
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });

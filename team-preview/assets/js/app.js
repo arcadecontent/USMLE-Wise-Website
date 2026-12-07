@@ -187,7 +187,7 @@
     function onKey(e) {
       if (e.key === 'Escape') { e.stopPropagation(); UW.closePop(); anchor.focus(); }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        var items = UW.$$('.menu-item, [data-pop-item]', node); if (!items.length) return;
+        var items = UW.$('.menu-item, [data-pop-item]', node).filter(function (e) { return !e.hidden; }); if (!items.length) return;
         var i = items.indexOf(document.activeElement); i = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
         items[i].focus(); e.preventDefault();
       }
@@ -223,32 +223,75 @@
         '<span class="cohort-btn__txt"><span class="eyebrow">Cohort</span><span class="cohort-btn__name">' + UW.esc(h.label) + (M.STUDENT.enrolled[courseId] === cid ? ' <span class="badge badge--accent">Yours</span>' : '') + '</span></span>' + UW.i('chevrons-up-down', 'lucide--sm');
     }
     function render() { btn.innerHTML = label(opts.get()); UW.icons(); }
-    function listHTML() {
-      var cur = opts.get();
-      var rows = course.cohorts.map(function (h) {
-        var st = UW.stats(courseId, h.id);
-        var tags = (M.STUDENT.enrolled[courseId] === h.id ? '<span class="badge badge--accent">Your cohort</span>' : '') +
-          (h.status === 'upcoming' ? '<span class="badge badge--live"><span class="badge__dot"></span>Starts ' + UW.fmt.short(h.start) + '</span>' : (course.cohorts.filter(function (x) { return x.status === 'open'; })[0] === h ? '<span class="badge badge--ok">Latest</span>' : ''));
-        return '<button type="button" role="menuitemradio" class="menu-item cohort-opt" data-id="' + h.id + '" aria-checked="' + (h.id === cur) + '">' +
-          '<span class="cohort-opt__main"><span class="cohort-opt__name">' + UW.esc(h.label) + '</span><span class="cohort-opt__meta">' + UW.esc(UW.fmt.range(h.start, h.end)) + ' &middot; ' + UW.esc(h.instructor) + '</span>' +
-          '<span class="cohort-opt__tags">' + tags + (h.status === 'open' ? '<span class="pct">' + st.done + ' of ' + st.total + ' watched</span>' : '') + '</span></span>' +
-          (h.id === cur ? UW.i('check') : '') + '</button>';
-      }).join('');
-      return '<div class="menu-head"><div class="label">Choose a cohort</div><div class="hint">You have access to all ' + course.cohorts.length + ' cohorts. Progress is saved separately for each.</div></div>' + rows;
-    }
     btn.addEventListener('click', function () {
       if (btn.getAttribute('aria-expanded') === 'true') { UW.closePop(); return; }
-      var pop = UW.el('<div class="cohort-pop" role="menu" aria-label="Cohorts">' + listHTML() + '</div>');
-      pop.addEventListener('click', function (e) {
-        var o = e.target.closest('.cohort-opt'); if (!o) return;
-        var id = o.dataset.id; UW.closePop();
-        if (id !== opts.get()) { opts.set(id); render(); if (opts.onChange) opts.onChange(id); }
-      });
-      UW.popover(btn, pop, { align: opts.align || 'start' });
+      UW.cohortMenu(btn, courseId, { current: opts.get(), align: opts.align || 'start', onPick: function (id) { opts.set(id); render(); if (opts.onChange) opts.onChange(id); } });
     });
     render();
     wrap.refresh = render;
     return wrap;
+  };
+
+  /* ---------- many cohorts: which ones get a chip, and the searchable menu for all of them ---------- */
+  // The newest `max` cohorts, plus always the selected one and the student's own. With only a few
+  // cohorts everything is returned and no menu is needed. Original (newest first) order is kept.
+  UW.featuredCohorts = function (course, protect, max) {
+    var all = course.cohorts; protect = protect || [];
+    if (all.length <= max + 1) return all.slice();
+    var keep = all.slice(0, max);
+    protect.forEach(function (id) {
+      if (!id || keep.some(function (h) { return h.id === id; })) return;
+      var add = all.filter(function (h) { return h.id === id; })[0]; if (!add) return;
+      for (var i = keep.length - 1; i >= 0; i--) { if (protect.indexOf(keep[i].id) < 0) { keep.splice(i, 1); break; } }
+      keep.push(add);
+    });
+    return all.filter(function (h) { return keep.indexOf(h) > -1; });
+  };
+
+  // One dropdown for every cohort switcher (course page, lesson page, staff editor).
+  // opts: { current, onPick(id), mode: 'student' | 'staff', align }. Search appears above 8 cohorts,
+  // year headings appear when the cohorts span more than one year.
+  UW.cohortMenu = function (anchor, courseId, opts) {
+    var course = M.getCourse(courseId), cur = opts.current, staff = opts.mode === 'staff';
+    var years = {}; course.cohorts.forEach(function (h) { years[h.start.slice(0, 4)] = 1; });
+    var showYears = Object.keys(years).length > 1, showSearch = course.cohorts.length > 8;
+    var firstOpen = course.cohorts.filter(function (x) { return x.status === 'open'; })[0];
+    function row(h) {
+      var tags = (!staff && M.STUDENT.enrolled[courseId] === h.id ? '<span class="badge badge--accent">Your cohort</span>' : '') +
+        (h.status === 'upcoming' ? '<span class="badge badge--live"><span class="badge__dot"></span>Starts ' + UW.fmt.short(h.start) + '</span>' : (h === firstOpen ? '<span class="badge badge--ok">Latest</span>' : ''));
+      var st = !staff && h.status === 'open' ? UW.stats(courseId, h.id) : null;
+      return '<button type="button" role="menuitemradio" class="menu-item cohort-opt" data-id="' + h.id + '" data-q="' + UW.esc((h.label + ' ' + h.instructor + ' ' + UW.fmt.range(h.start, h.end)).toLowerCase()) + '" aria-checked="' + (h.id === cur) + '">' +
+        '<span class="cohort-opt__main"><span class="cohort-opt__top"><span class="cohort-opt__name">' + UW.esc(h.label) + '</span>' + tags + '</span>' +
+        '<span class="cohort-opt__meta">' + UW.esc(UW.fmt.range(h.start, h.end)) + ' &middot; ' + UW.esc(h.instructor) + '</span></span>' +
+        '<span class="cohort-opt__side">' + (st ? '<span class="pct">' + st.done + '/' + st.total + '</span>' : '') + (h.id === cur ? UW.i('check') : '') + '</span></button>';
+    }
+    var html = '', last = null;
+    course.cohorts.forEach(function (h) {
+      var y = h.start.slice(0, 4);
+      if (showYears && y !== last) { html += '<div class="cohort-pop__year">' + y + '</div>'; last = y; }
+      html += row(h);
+    });
+    var pop = UW.el('<div class="cohort-pop" role="menu" aria-label="Cohorts">' +
+      '<div class="cohort-pop__head"><div class="label">All ' + course.cohorts.length + ' cohorts</div>' +
+      (staff ? '' : '<div class="hint">Progress is saved separately for each.</div>') +
+      (showSearch ? '<div class="cohort-pop__search">' + UW.i('search', 'lucide--sm') + '<input type="search" class="input" placeholder="Search by month, year or instructor" aria-label="Search cohorts" autocomplete="off"></div>' : '') +
+      '</div><div class="cohort-pop__list">' + html + '<div class="cohort-pop__none" hidden>No cohort matches that.</div></div></div>');
+    pop.addEventListener('click', function (e) { var o = e.target.closest('.cohort-opt'); if (!o) return; var id = o.dataset.id; UW.closePop(); if (id !== cur) opts.onPick(id); });
+    var input = UW.$('input', pop);
+    if (input) input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase(), any = false;
+      UW.$$('.cohort-opt', pop).forEach(function (b) { var ok = !q || b.dataset.q.indexOf(q) > -1; b.hidden = !ok; if (ok) any = true; });
+      UW.$$('.cohort-pop__year', pop).forEach(function (yh) {
+        var n = yh.nextElementSibling, vis = false;
+        while (n && !n.classList.contains('cohort-pop__year') && !n.classList.contains('cohort-pop__none')) { if (!n.hidden) vis = true; n = n.nextElementSibling; }
+        yh.hidden = !vis;
+      });
+      UW.$('.cohort-pop__none', pop).hidden = any;
+    });
+    var handle = UW.popover(anchor, pop, { align: opts.align || 'start' });
+    UW.icons();
+    if (input) input.focus();
+    return handle;
   };
 
   /* ---------- shell ---------- */

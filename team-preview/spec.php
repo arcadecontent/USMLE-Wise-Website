@@ -30,7 +30,15 @@ A place for students to watch **recorded courses** and download the **files** th
 - An **upcoming** cohort is selectable, but its lessons are locked ("Opens Dec 8") until staff upload each recording.
 - A course with **one** cohort hides the cohort selector entirely.
 
-Where it appears: course page (large cohort cards, radiogroup), lesson page (compact picker above the lesson list), files library (filter), staff editor (tabs), staff students panel (default cohort).
+Where it appears: course page (a row of chips, see below), lesson page (compact picker above the lesson list), files library (filter), staff editor (tabs), staff students panel (default cohort).
+
+**It has to stay compact however many cohorts there are.** A course can run every month, so the selector never shows one card per cohort and is not a carousel. The pattern, on the course page and the staff editor alike:
+- A short row of chips: the newest few, plus always the cohort being watched and the student's own. About 5 on the course page, 4 tabs in the staff editor.
+- **All N cohorts**, a dropdown listing every cohort: dates, instructor, tags (Your cohort, Latest, Starts ...) and the student's progress in each. A search box appears above 8 cohorts, and year headings appear once the cohorts span more than one year.
+- On the course page, one line under the chips shows the selected cohort's dates, instructor, tag and progress.
+- With 6 or fewer cohorts every cohort is a chip and there is no dropdown. With one cohort the whole selector is hidden.
+- On a phone the chips are replaced by the dropdown alone.
+- Picking a cohort from the dropdown brings it into the chip row, so the selection is never hidden.
 
 ## 3. Data model (what the mockup data implies)
 
@@ -149,11 +157,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=b93f247af1"></script>
+  <script src="assets/js/theme.js?v=b641d07032"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=b93f247af1">
-  <link rel="stylesheet" href="assets/css/components.css?v=b93f247af1">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=b641d07032">
+  <link rel="stylesheet" href="assets/css/components.css?v=b641d07032">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }

@@ -110,7 +110,10 @@
         { id: 'apr26', label: 'April 2026', start: '2026-04-07', end: '2026-04-16', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
         { id: 'mar26', label: 'March 2026', start: '2026-03-10', end: '2026-03-19', instructor: INSTRUCTORS.priya, status: 'open', omit: [] },
         { id: 'feb26', label: 'February 2026', start: '2026-02-10', end: '2026-02-18', instructor: INSTRUCTORS.priya, status: 'open', omit: ['d10p1', 'd10p2'] },
-        { id: 'jan26', label: 'January 2026', start: '2026-01-13', end: '2026-01-22', instructor: INSTRUCTORS.omar, status: 'open', omit: [] }
+        { id: 'jan26', label: 'January 2026', start: '2026-01-13', end: '2026-01-22', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
+        { id: 'dec25', label: 'December 2025', start: '2025-12-09', end: '2025-12-18', instructor: INSTRUCTORS.priya, status: 'open', omit: [] },
+        { id: 'nov25', label: 'November 2025', start: '2025-11-11', end: '2025-11-20', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
+        { id: 'oct25', label: 'October 2025', start: '2025-10-14', end: '2025-10-23', instructor: INSTRUCTORS.priya, status: 'open', omit: [] }
       ],
       files: [
         { id: 'cf1', name: 'Course syllabus and day-by-day plan.pdf', type: 'pdf', size: '640 KB', added: '2026-02-01' },

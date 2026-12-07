@@ -11,7 +11,8 @@
   window.UW_NOTES = [
     { tag: 'Core idea', title: 'Cohorts are recordings, not seats', body: 'A "cohort" is one run of the live course. The student has access to <b>all</b> of them and picks which recording set to watch. Same curriculum, different instructor take, different Q&amp;A. Nobody gets locked out of an older cohort.' },
     { tag: 'State', title: 'Selection is remembered', body: 'The chosen cohort is saved per student, per course, and also lives in the URL (<code>?c=step1-crash&amp;h=aug26</code>) so links and the back button work. Default: the cohort they enrolled in.' },
-    { tag: 'Progress', title: 'Progress is per recording', body: 'Watching Day 3 in August does not mark Day 3 in November as done. Each cohort card shows its own "x of y watched". <i>Open question: do you want a soft hint when the same session was watched in another cohort?</i>' },
+    { tag: 'Scale', title: 'Built for dozens of cohorts', body: 'A course can run every month, so this stays compact however many cohorts there are: a short row of chips (the newest few, plus the one being watched and the student\'s own), then <b>All N cohorts</b>, a dropdown with every cohort, a search box once there are more than 8, and year headings once they span more than one year. A one-line summary under the chips shows dates, instructor and progress for the selected cohort. With 6 or fewer cohorts every cohort is a chip and the dropdown is not needed. On a phone the chips are replaced by the dropdown alone.' },
+    { tag: 'Progress', title: 'Progress is per recording', body: 'Watching Day 3 in August does not mark Day 3 in November as done. The selected cohort shows its own "x of y watched", and so does each row in the "All cohorts" menu. <i>Open question: do you want a soft hint when the same session was watched in another cohort?</i>' },
     { tag: 'Edge case', title: 'Upcoming cohorts', body: 'A cohort that has not started is selectable but its lessons are locked ("Opens Dec 8"). Recordings publish about an hour after each live session, then the lock disappears.' },
     { tag: 'Edge case', title: 'Single-cohort courses', body: 'Self-paced courses (Interview Prep) have exactly one cohort, so this whole selector is hidden. Try it: open Interview Prep Intensive.' },
     { tag: 'Layout', title: 'Lesson list', body: 'Days collapse. The day containing "continue" opens by default. A lesson row shows state (done / in progress / not started / locked), length and how many files it carries.' }
@@ -37,30 +38,39 @@
       '<div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden></div>' +
     '</div><aside class="course-side" id="side"></aside></div>';
 
-  /* ----- cohort cards (radiogroup) ----- */
+  /* ----- cohort bar: a few chips + an "All cohorts" menu + a one-line summary (scales to dozens of cohorts) ----- */
   function renderCohorts() {
     var host = document.getElementById('cohorts');
     if (course.cohorts.length < 2) { host.hidden = true; return; }
+    var enrolled = M.STUDENT.enrolled[courseId];
+    var feat = U.featuredCohorts(course, [cohortId, enrolled], 5), more = feat.length < course.cohorts.length;
+    var cur = M.getCohort(courseId, cohortId), st = U.stats(courseId, cohortId);
     var firstOpen = course.cohorts.filter(function (x) { return x.status === 'open'; })[0];
-    host.innerHTML = '<div class="section-head"><h2 class="section-title" id="cohortsH">Choose a cohort to watch</h2><span class="muted" style="font-size:13px">You have access to all ' + course.cohorts.length + '</span></div>' +
-      '<div class="cohort-cards" role="radiogroup" aria-labelledby="cohortsH">' + course.cohorts.map(function (h) {
-        var st = U.stats(courseId, h.id), on = h.id === cohortId;
-        var tag = M.STUDENT.enrolled[courseId] === h.id ? '<span class="badge badge--accent">Your cohort</span>' : (h.status === 'upcoming' ? '<span class="badge badge--live"><span class="badge__dot"></span>Starts ' + U.fmt.short(h.start) + '</span>' : (h === firstOpen ? '<span class="badge badge--ok">Latest</span>' : ''));
-        return '<button type="button" role="radio" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '" class="ccohort' + (on ? ' is-on' : '') + '" data-id="' + h.id + '">' +
-          '<span class="ccohort__top"><span class="ccohort__name">' + U.esc(h.label) + '</span><span class="ccohort__check">' + (on ? U.i('check-circle-2') : '') + '</span></span>' +
-          '<span class="ccohort__dates">' + U.esc(U.fmt.range(h.start, h.end)) + '</span>' +
-          '<span class="ccohort__who">' + U.esc(h.instructor) + '</span>' +
-          '<span class="ccohort__foot">' + (tag || '<span></span>') + (h.status === 'open' ? '<span class="pct">' + st.done + '/' + st.total + '</span>' : '') + '</span>' +
-          (h.status === 'open' ? '<span class="progress' + (st.pct === 100 ? ' is-done' : '') + '"><span style="width:' + st.pct + '%"></span></span>' : '') + '</button>';
-      }).join('') + '</div>';
+    var chips = feat.map(function (h) {
+      var on = h.id === cohortId;
+      return '<button type="button" role="radio" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '" class="cchip' + (on ? ' is-on' : '') + '" data-id="' + h.id + '">' +
+        (h.status === 'upcoming' ? '<span class="cchip__dot" title="Starts ' + U.esc(U.fmt.short(h.start)) + '"></span>' : '') + U.esc(h.label) + (on ? U.i('check', 'lucide--sm') : '') + '</button>';
+    }).join('');
+    var tag = enrolled === cur.id ? '<span class="badge badge--accent">Your cohort</span>' : (cur.status === 'upcoming' ? '<span class="badge badge--live"><span class="badge__dot"></span>Starts ' + U.fmt.short(cur.start) + '</span>' : (cur === firstOpen ? '<span class="badge badge--ok">Latest</span>' : ''));
+    host.innerHTML =
+      '<div class="section-head"><h2 class="section-title" id="cohortsH">Choose a cohort to watch</h2><span class="muted" style="font-size:13px">You have access to all ' + course.cohorts.length + '</span></div>' +
+      '<div class="cbar' + (more ? ' cbar--more' : '') + '"><div class="cbar__chips" role="radiogroup" aria-labelledby="cohortsH">' + chips + '</div>' +
+        (more ? '<button type="button" class="cchip cchip--all" id="allCohorts" aria-haspopup="true" aria-expanded="false"><span class="cbar__all">All ' + course.cohorts.length + ' cohorts</span><span class="cbar__cur">' + U.esc(cur.label) + ' <span class="muted">&middot; ' + course.cohorts.length + ' cohorts</span></span>' + U.i('chevron-down', 'lucide--sm') + '</button>' : '') + '</div>' +
+      '<div class="cbar__sel"><span>' + U.esc(U.fmt.range(cur.start, cur.end)) + ' &middot; ' + U.esc(cur.instructor) + '</span>' + tag +
+        (cur.status === 'open' ? '<span class="cbar__prog"><span class="progress' + (st.pct === 100 ? ' is-done' : '') + '"><span style="width:' + st.pct + '%"></span></span><span class="pct">' + st.done + ' of ' + st.total + ' watched</span></span>' : '') + '</div>';
     UW.icons();
-    var radios = U.$$('.ccohort', host);
+    var radios = U.$$('.cchip[data-id]', host);
     radios.forEach(function (b, i) {
-      b.addEventListener('click', function () { choose(b.dataset.id); });
+      b.addEventListener('click', function () { choose(b.dataset.id, true); });
       b.addEventListener('keydown', function (e) {
         var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
         if (!d) return; e.preventDefault(); var n = radios[(i + d + radios.length) % radios.length]; n.focus(); choose(n.dataset.id, true);
       });
+    });
+    var all = document.getElementById('allCohorts');
+    if (all) all.addEventListener('click', function () {
+      if (all.getAttribute('aria-expanded') === 'true') { U.closePop(); return; }
+      U.cohortMenu(all, courseId, { current: cohortId, align: 'start', onPick: function (id) { choose(id, true); } });
     });
   }
   function choose(id, keepFocus) {
@@ -68,7 +78,7 @@
     cohortId = id; U.cohortSel.set(courseId, id); openDays = null;
     var u = new URL(location.href); u.searchParams.set('h', id); history.replaceState(null, '', u);
     renderAll();
-    if (keepFocus) { var b = U.$('.ccohort[data-id="' + id + '"]'); if (b) b.focus(); }
+    if (keepFocus) { var b = U.$('.cchip[data-id="' + id + '"]'); if (b) b.focus(); }
   }
 
   /* ----- lesson list ----- */
@@ -194,5 +204,5 @@
     document.getElementById('nLessons').textContent = M.getLessons(courseId, cohortId).length;
   }
   renderAll(); setTab(tab);
-  if (location.hash === '#cohorts') { var c = document.getElementById('cohorts'); if (c && !c.hidden) { c.scrollIntoView(); var on = U.$('.ccohort.is-on'); if (on) on.focus(); } }
+  if (location.hash === '#cohorts') { var c = document.getElementById('cohorts'); if (c && !c.hidden) { c.scrollIntoView(); var on = U.$('.cchip.is-on'); if (on) on.focus(); } }
 })();
