@@ -24,7 +24,16 @@ declare(strict_types=1);
 
 $tpCfg = require __DIR__ . '/gate-config.php';
 
-// Never let a CDN or the Varnish layer store a gated page or the form.
+// Caching. The production Varnish layer ignores Cache-Control and keeps every
+// GET page for a week keyed by URL alone, which served the password form to
+// signed-in people and signed-in pages to strangers. So:
+//   - Vary: Cookie keeps a signed-in copy apart from the signed-out copy (the
+//     signed-in copy is only ever handed to a request carrying that cookie);
+//   - X-Cache-Lifetime shortens Varnish's copy to a minute, so a password
+//     change takes effect quickly (same header the cohort pages use).
+// The Cache-Control lines are for browsers and any other CDN.
+header('Vary: Cookie');
+header('X-Cache-Lifetime: 60');
 header('Cache-Control: private, no-store, max-age=0');
 header('Surrogate-Control: no-store');
 header('Pragma: no-cache');
