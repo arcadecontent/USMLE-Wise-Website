@@ -233,7 +233,7 @@ function uwcc_courses(?DateTimeImmutable $now = null): array
         'step2' => [
             'label'         => 'Step 2',
             'days'          => 8,
-            'hours'         => 61,
+            'hours'         => 64,
             'session_hours' => 8,
             'cohort'        => null,
         ],

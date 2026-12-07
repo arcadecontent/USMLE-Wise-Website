@@ -11,7 +11,7 @@ $ccPlan = uwcc_day_subjects('step2');
 $ccOpen = $ccC['state'] === 'open';
 $ccE = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $ccDays = $ccPlan ? (int) $ccC['days'] : 8;
-$ccHours = $ccPlan ? uwcc_hours_text($ccC['hours']) : '61';
+$ccHours = $ccPlan ? uwcc_hours_text($ccC['hours']) : '64';
 $ccDaily = $ccPlan ? uwcc_hours_text($ccC['session_hours']) : '8';
 $ccStart = $ccC['start'];
 $ccLast = $ccC['lastDay'];
