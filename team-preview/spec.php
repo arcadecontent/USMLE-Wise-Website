@@ -1,0 +1,174 @@
+<?php
+require_once __DIR__ . '/gate.php';
+require_once __DIR__ . '/../lib/Parsedown.php';
+
+// Source: SPEC.md in the mockups folder (build-team-preview.mjs embeds it here
+// so the raw Markdown is never served as a static file).
+$md = <<<'SPEC_MD_END'
+# Mastery platform: developer handoff
+
+Companion to the clickable mockups. Open `index.html` in a browser to start. Every screen also has a **Dev notes** button (top bar) with the behavior for that screen. This document is the same information in one place, plus the data model and the open questions.
+
+All names, emails, dates and numbers in the mockups are invented.
+
+## 1. What the platform is
+
+A place for students to watch **recorded courses** and download the **files** that go with them, and for staff to manage those courses.
+
+- Two kinds of user, one login: **students** and **staff**.
+- Every course is recorded. Each lesson is a video plus attached files (slides, PDFs, Word docs, spreadsheets).
+- Some courses are run several times. Each run is a **cohort** (for example, Step 1 Crash Course: Feb, May, Aug, Nov 2026). Self-paced courses have one cohort.
+
+## 2. The one rule that shapes the design: cohorts
+
+> A student who owns a course can watch **every cohort** of it, and chooses which one to watch.
+
+- "Their cohort" (the one they enrolled in) is only the **default** they land on. It never locks them out of the others.
+- The selected cohort is remembered per student, per course, and lives in the URL (`?c=step1-crash&h=aug26`).
+- **Progress is per recording**, so Day 3 watched in August does not mark Day 3 in November as done. (See open question A.)
+- **Switching cohort keeps your place.** Switching while on Day 4 Part 2 opens Day 4 Part 2 of the new cohort, and a toast says so. If that session does not exist there (older cohorts can differ), land on the nearest earlier day and explain why.
+- An **upcoming** cohort is selectable, but its lessons are locked ("Opens Dec 8") until staff upload each recording.
+- A course with **one** cohort hides the cohort selector entirely.
+
+Where it appears: course page (large cohort cards, radiogroup), lesson page (compact picker above the lesson list), files library (filter), staff editor (tabs), staff students panel (default cohort).
+
+## 3. Data model (what the mockup data implies)
+
+```
+Course   { id, title, exam, format, blurb, dayLabel ("Day" | "Module"), status, files[] }
+Cohort   { id, courseId, label, start, end, instructorId, status: open | upcoming, visible }
+Lesson   { id, cohortId, day, dayTitle, part, slot ("d4p2"), title, description,
+           durationSec, status: published | draft | processing | failed | awaiting,
+           video{ assetId }, chapters[{ t, title }], files[] }
+File     { id, name, type: pdf|pptx|docx|xlsx|zip, sizeBytes, addedAt }
+User     { id, name, email, role: student | staff }
+Enrollment { userId, courseId, defaultCohortId, createdAt, revokedAt? }
+Progress { userId, lessonId, positionSec, completed, updatedAt }
+Note     { userId, lessonId, atSec, text }
+```
+
+Notes:
+- `slot` is the same for the same session in every cohort. It is how "switch cohort, keep my place" is implemented.
+- Access check: a user can open a lesson if they have a non-revoked `Enrollment` for its course and the cohort is `visible`. Cohort membership is not part of the check.
+- Files belong to a lesson (or to the course for syllabus-type files).
+
+## 4. Screens
+
+### Student
+| Screen | File | Key behavior |
+|---|---|---|
+| Home | `student/index.html` | One dominant "continue watching" panel (resumes the last lesson at the saved second). Then courses, new files (last 14 days), team announcements. |
+| My courses | `student/courses.html` | Owned courses with last-watched cohort and progress. Courses not owned are listed quietly with an external link. No modal, no nag. |
+| Course | `student/course.html?c=step1-crash` | Cohort cards (radiogroup, arrow keys), lessons grouped by day (collapsible, current day open), Files tab with search and type filter, About tab, sticky "continue" panel. |
+| Lesson | `student/lesson.html?l=...` | Video + chapters + files (inline preview) + private timestamped notes. Right column: cohort picker and lesson list. Mobile: video sticks to top, list becomes a tab. |
+| Files | `student/files.html` | All files across all owned courses. Search, type, course, cohort (enabled only for multi-cohort courses), sort. Paginated. |
+
+### Staff
+| Screen | File | Key behavior |
+|---|---|---|
+| Overview | `staff/index.html` | "Needs attention" first (failed upload with Retry, stuck processing, stalled students, cohort starting soon). Active cohorts table below. |
+| Courses | `staff/courses.html` | Table with cohort, lesson and student counts, Draft/Published filter. |
+| Course editor | `staff/course.html?c=...&h=...` | Cohort tabs; cohort settings; drag-and-drop video upload that creates draft lessons; reorder by drag or arrow buttons (moving across days re-parents the lesson); per-lesson title, status, description, video, files; inline delete confirm; sticky save bar with unsaved count. |
+| Students | `staff/students.html` | Search and filter; row opens a side panel with enrollments, default-cohort selector, add-to-course, revoke (inline confirm, with Undo), password reset. |
+
+### Shared
+Sign in (`login.html`), global search (`/` or Ctrl/Cmd+K on every screen: lessons, topics, files, courses for students; students and courses for staff).
+
+## 5. Video player
+
+The video in the mockup is **simulated**. Keep this behavior with the real player:
+
+- Opens **paused at the saved position** with "Resuming from 18:20 / Start over".
+- Saves position about every 10 s and on pause/exit.
+- Marks the lesson complete at **92%** watched. Manual toggle also exists, with Undo.
+- Controls: play/pause, back 10 s, forward 10 s, scrub bar with **chapter ticks** and a hover tooltip (time and chapter), captions toggle, speed (0.75x to 2x, remembered), fullscreen.
+- Keys: Space/K play, J and Left back 10 s, L and Right forward 10 s, `<` `>` speed, C captions, F fullscreen.
+- At the end: "Up next in 8" with Play now / Cancel / Replay. After the last lesson of a cohort: "Back to course".
+- Controls auto-hide after about 2.6 s of inactivity while playing.
+- Suggest an HLS-capable host so adaptive quality, captions and signed URLs come for free.
+
+## 6. States every screen must cover
+
+Default, hover, focus-visible, active, disabled, loading (skeleton, not spinner), empty (teaches the next step), error (says what happened and what to do), success (toast with Undo where reversible).
+
+Lesson-level: Published, Draft, Uploading, Processing, Failed (with Retry), Awaiting recording, Locked (cohort not started).
+
+## 7. Design system (see `design-kit.html`)
+
+- **Same brand as usmlewise.com**: identical color scales, Geist, Source Serif 4, JetBrains Mono, Lucide icons. Tokens are in `assets/css/tokens.css` and map 1:1 to CSS variables, so any stack can reuse them.
+- **Roles of color**: blue = action, selection, links, focus. Red = live, error, destructive only, never a default button (this differs from the marketing site, where red is the CTA). Everything else is warm-tinted ink.
+- **Type**: Geist for UI, Source Serif only for page and course titles, mono for tiny labels and times. Fixed sizes (no fluid type in the app).
+- **Light and dark** are both first-class. Dark is chosen from the system setting and can be toggled from the account menu.
+- **Surfaces**: borders do most of the work; shadows only on floating layers (menus, toasts, save bar).
+- **No stock photos.** Lesson thumbnails are generated title cards (day number, subject, pulse line), so they work without any design work per lesson. A real thumbnail can replace them later.
+- **File types** have a quiet color tile (PDF, PPT, DOC, XLS, ZIP).
+
+## 8. Responsive and accessibility
+
+- Breakpoints: 900 px (sidebar becomes a drawer, bottom tab bar appears), 1100 px (lesson list moves under the video), 1000 px (course sidebar stacks).
+- Touch targets 36 px and up; bottom nav 56 px.
+- Cohort cards are a `radiogroup` with arrow-key navigation. Tabs are real tabs. Menus close on Escape and return focus. Toasts use `role="status"`. All motion respects `prefers-reduced-motion`.
+- Contrast: muted text meets 4.5:1 in both themes.
+
+## 9. Suggested build approach
+
+The mockups are plain HTML, CSS and JS so they work anywhere. For the real build, port the tokens and the component vocabulary rather than copying markup. Whatever stack is used, keep: the token names, the class/component names in `components.css` as a naming guide, the Lucide icon set, and the behaviors above.
+
+## 10. Open questions (decisions for the owner)
+
+**A. Progress across cohorts.** Currently per recording. Alternative: treat the same session as watched in every cohort. Per-recording is simpler and truthful; shared is friendlier. A soft hint ("You watched this in the August cohort") is a middle path.
+
+**B. Do older cohorts stay forever?** The mockups assume yes. If cohorts expire, the student UI needs an "archived" state.
+
+**C. Who is "stalled"?** Proposed: under 25% complete and idle 5+ days. Needs a number from you.
+
+**D. Staff roles.** One "staff" role is mocked. Real life likely needs at least instructor (own courses) vs admin (everything, students, billing).
+
+**E. Downloads.** "Download all" is mocked as a zip. Confirm whether files may be downloaded at all or only previewed (piracy concern), and whether a watermark with the student's email is wanted.
+
+**F. Not mocked yet:** account and password settings, billing and receipts, notifications and email, announcements editor, quizzes or Qbank links, live-session schedule and join links, certificates, Q&A or comments on lessons, offline viewing, analytics beyond the overview.
+SPEC_MD_END;
+
+$html = (new Parsedown())->text($md);
+?><!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <base href="/team-preview/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Developer handoff | Mastery mockups</title>
+  <link rel="icon" href="assets/emblem.svg">
+  <script src="assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <style>
+    body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
+    .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }
+    .spec__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .spec__top a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .spec__top a:hover { text-decoration: underline; }
+    .spec h1 { font-family: var(--font-serif, "Source Serif 4", Georgia, serif); font-size: 34px; line-height: 1.15; margin: 0 0 12px; font-weight: 500; }
+    .spec h2 { font-size: 22px; line-height: 1.25; margin: 44px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .spec h3 { font-size: 17px; margin: 28px 0 8px; }
+    .spec p, .spec li { font-size: 15.5px; line-height: 1.65; max-width: 72ch; }
+    .spec blockquote { margin: 16px 0; padding: 12px 16px; background: var(--surface-2, var(--surface)); border: 1px solid var(--line); border-radius: 8px; }
+    .spec blockquote p { margin: 0; }
+    .spec code { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace); font-size: 13px; background: var(--surface-2, var(--surface)); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+    .spec pre { overflow-x: auto; background: var(--surface-2, var(--surface)); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+    .spec pre code { background: none; border: 0; padding: 0; font-size: 12.5px; line-height: 1.6; }
+    .spec .tw { overflow-x: auto; margin: 16px 0; }
+    .spec table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    .spec th, .spec td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+    .spec th { font-weight: 600; background: var(--surface-2, var(--surface)); }
+  </style>
+</head>
+<body>
+  <main class="spec">
+    <div class="spec__top"><a href="index.php">&larr; All mockups</a><span class="muted" style="font-size:13px">All names, emails and numbers are invented</span></div>
+    <?= str_replace(['<table>', '</table>'], ['<div class="tw"><table>', '</table></div>'], $html) ?>
+  </main>
+</body>
+</html>

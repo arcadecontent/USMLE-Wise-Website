@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Mock data. ALL people, emails, dates and numbers here are invented.
+   Course titles match what usmlewise.com sells; lesson topics are generic.
+
+   Shape (this is also a sketch of the API the real platform needs):
+
+   course   { id, title, short, exam, format, blurb, dayLabel, cohorts[], files[] }
+   cohort   { id, label, start, end, instructor, status: 'open' | 'upcoming', omit[] }
+   lesson   { id, course, cohort, day, part, slot, title, dayTitle, dur, instructor,
+              status: 'published' | 'processing' | 'draft' | 'upcoming',
+              availableOn, topics[], chapters[], files[] }
+   file     { id, name, type: 'pdf'|'pptx'|'docx'|'xlsx'|'zip', size, added }
+
+   Progress is tracked per lesson (= per recording). `slot` ("d4p2") is the same
+   for the same session in every cohort; it is what lets "switch cohort" keep you
+   on Day 4 Part 2.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  // deterministic pseudo-random so every reload shows the same numbers
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rnd(seed, min, max) { return min + (hash(seed) % (max - min + 1)); }
+  function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+
+  /* "Today" for the mockup. Real app uses the server clock. */
+  var TODAY = '2026-12-07';
+
+  /* ---------- Curriculum ---------- */
+  // each lesson: [title, 'topic|topic|topic']
+  var CURRICULUM = {
+    'step1-crash': [
+      { t: 'Biochemistry & Genetics', l: [
+        ['Metabolism and enzyme deficiencies', 'Glycolysis and TCA regulation|Glycogen and lysosomal storage diseases|Urea cycle and amino acid disorders'],
+        ['Genetics and inheritance patterns', 'Mendelian patterns|Trinucleotide repeat disorders|Population genetics and Hardy-Weinberg']] },
+      { t: 'Immunology & Microbiology', l: [
+        ['Immune system and hypersensitivity', 'Innate vs adaptive immunity|Hypersensitivity types I to IV|Immunodeficiencies'],
+        ['Bacteria: the high-yield list', 'Gram-positive cocci|Gram-negative rods|Atypicals and spirochetes'],
+        ['Viruses, fungi and parasites', 'DNA vs RNA viruses|Opportunistic fungi|Protozoa and helminths']] },
+      { t: 'Cardiology', l: [
+        ['Cardiac physiology and pressure-volume loops', 'The cardiac cycle|Pressure-volume loops|Starling curves, preload and afterload'],
+        ['Murmurs, valves and congenital disease', 'Murmur maneuvers|Valvular disease|Cyanotic vs acyanotic lesions'],
+        ['Ischemia, heart failure and cardiac drugs', 'Myocardial infarction timeline|Heart failure|Antiarrhythmics']] },
+      { t: 'Pulmonology & Renal', l: [
+        ['Respiratory physiology', 'Ventilation-perfusion|Oxygen dissociation curve|Pulmonary function tests'],
+        ['Lung pathology', 'Obstructive vs restrictive disease|Pneumonia and tuberculosis|Lung cancer and pleural disease'],
+        ['Renal physiology and acid-base', 'Nephron transport|Acid-base disorders|Diuretics and electrolytes']] },
+      { t: 'Gastrointestinal & Endocrine', l: [
+        ['GI pathology', 'Esophagus and stomach|Liver and biliary disease|IBD and malabsorption'],
+        ['Endocrine physiology and pathology', 'Hypothalamic-pituitary axes|Thyroid and adrenal|Diabetes mellitus']] },
+      { t: 'Neurology', l: [
+        ['Neuroanatomy and lesion localization', 'Cranial nerves|Spinal cord tracts|Brainstem syndromes'],
+        ['Stroke, tumors and neurodegeneration', 'Vascular territories|CNS tumors|Dementias and movement disorders']] },
+      { t: 'Behavioral Science & Biostatistics', l: [
+        ['Psychiatry and psychopharmacology', 'Mood and psychotic disorders|Personality and substance use|Psychiatric drugs and side effects'],
+        ['Biostatistics and epidemiology', 'Sensitivity and specificity|Study designs|Bias and confounding'],
+        ['Ethics and communication', 'Informed consent|Capacity and confidentiality|Breaking bad news']] },
+      { t: 'Pharmacology', l: [
+        ['Pharmacokinetics and autonomic drugs', 'Half-life and clearance|Autonomic receptors|Cholinergic and adrenergic agents'],
+        ['Toxicities and drug interactions', 'Cytochrome P450|Antidotes|Teratogens and boxed warnings']] },
+      { t: 'Pathology Systems', l: [
+        ['Hematology and oncology', 'Anemias|Leukemias and lymphomas|Tumor markers'],
+        ['Musculoskeletal and dermatology', 'Bone and joint disease|Autoimmune rheumatology|Skin lesions'],
+        ['Reproductive and embryology', 'Embryologic derivatives|Female reproductive pathology|Male reproductive pathology']] },
+      { t: 'Review & Test Strategy', l: [
+        ['Rapid-fire high-yield review', 'Buzzword associations|Classic vignettes|Mnemonics that work'],
+        ['Test-day strategy and Q&A', 'Pacing and breaks|Reading the stem|Open questions from the cohort']] }
+    ],
+    'step2-crash': [
+      { t: 'Cardiology & Pulmonology', l: [['Chest pain, ACS and arrhythmias', 'Chest pain triage|ACS management|Arrhythmia algorithms'], ['Asthma, COPD and pulmonary embolism', 'Obstructive disease management|PE workup|Pleural effusions']] },
+      { t: 'GI & Nephrology', l: [['GI bleeding, liver disease and pancreatitis', 'Upper vs lower bleeds|Cirrhosis complications|Pancreatitis'], ['AKI, CKD and electrolyte emergencies', 'AKI workup|CKD staging|Hyper- and hyponatremia']] },
+      { t: 'Endocrine & Heme/Onc', l: [['Diabetes emergencies and thyroid disease', 'DKA and HHS|Thyroid storm|Adrenal insufficiency'], ['Anemias, clotting disorders and oncologic emergencies', 'Anemia workup|DVT and anticoagulation|Tumor lysis and cord compression']] },
+      { t: 'Neurology & Psychiatry', l: [['Stroke, seizures and headache', 'Acute stroke management|Seizure types|Headache red flags'], ['Mood, psychotic and substance disorders', 'Depression and bipolar|Psychosis|Withdrawal syndromes']] },
+      { t: 'OB/GYN', l: [['Prenatal care and obstetric complications', 'Prenatal screening|Hypertension in pregnancy|Third-trimester bleeding'], ['Gynecologic disorders and contraception', 'Abnormal uterine bleeding|Cervical screening|Contraception counseling']] },
+      { t: 'Pediatrics', l: [['Newborn, growth and development', 'Newborn exam|Developmental milestones|Vaccination schedule'], ['Pediatric infections and genetic syndromes', 'Fever in children|Congenital infections|Genetic syndromes']] },
+      { t: 'Surgery & Emergency Medicine', l: [['Trauma, acute abdomen and burns', 'ATLS primary survey|Acute abdomen|Burn management'], ['Perioperative care and critical care', 'Preoperative risk|Postoperative fever|Shock and ventilation']] },
+      { t: 'Ethics, Statistics & Review', l: [['Patient safety, ethics and statistics', 'Error disclosure|Consent edge cases|Study design review'], ['Mixed-case review and test strategy', 'Mixed vignettes|Time management|Final Q&A']] }
+    ],
+    'interview-prep': [
+      { t: 'Foundations', l: [['How residency interviews are scored', 'What programs actually rank|Common red flags|Signal vs noise'], ['Preparing your story', 'Your three-sentence story|Evidence bank|Specialty-specific themes']] },
+      { t: 'Core Questions', l: [['Behavioral questions with the STAR method', 'STAR structure|Conflict and failure questions|Teamwork questions'], ['Tell me about yourself', 'The 90-second answer|Common mistakes|Live rewrite']] },
+      { t: 'IMG-Specific Questions', l: [['Visa, gaps and USCE questions', 'Explaining a gap|Visa status answers|Why this program']] },
+      { t: 'Mock Interview Breakdowns', l: [['Mock interview: a strong example', 'Opening|Handling a curveball|Closing questions'], ['Mock interview: a weak example', 'Where it lost points|Rewriting the answers|Body language on video']] },
+      { t: 'Logistics', l: [['Virtual interview setup and day-of checklist', 'Camera, light and sound|Platform checks|Day-of routine'], ['Thank-you notes and rank list timing', 'Thank-you notes|Program communication rules|Timeline to rank list']] }
+    ]
+  };
+
+  var INSTRUCTORS = {
+    omar: 'Dr. Omar Siddiqui',
+    priya: 'Dr. Priya Raman',
+    nadia: 'Dr. Nadia Karimi'
+  };
+
+  /* ---------- Courses ---------- */
+  var COURSES = [
+    {
+      id: 'step1-crash', title: 'Step 1 High-Yield Crash Course', short: 'Step 1 Crash Course', exam: 'Step 1',
+      format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
+      blurb: 'Ten days through every high-yield system, taught live and recorded. Watch any cohort, in any order.',
+      cohorts: [
+        { id: 'dec26', label: 'December 2026', start: '2026-12-08', end: '2026-12-17', instructor: INSTRUCTORS.omar, status: 'upcoming', omit: [] },
+        { id: 'nov26', label: 'November 2026', start: '2026-11-24', end: '2026-12-03', instructor: INSTRUCTORS.omar, status: 'open', omit: [] },
+        { id: 'aug26', label: 'August 2026', start: '2026-08-11', end: '2026-08-20', instructor: INSTRUCTORS.priya, status: 'open', omit: [] },
+        { id: 'may26', label: 'May 2026', start: '2026-05-05', end: '2026-05-14', instructor: INSTRUCTORS.omar, status: 'open', omit: ['d8p2'] },
+        { id: 'feb26', label: 'February 2026', start: '2026-02-10', end: '2026-02-18', instructor: INSTRUCTORS.priya, status: 'open', omit: ['d10p1', 'd10p2'] }
+      ],
+      files: [
+        { id: 'cf1', name: 'Course syllabus and day-by-day plan.pdf', type: 'pdf', size: '640 KB', added: '2026-02-01' },
+        { id: 'cf2', name: 'Ten-day study planner.xlsx', type: 'xlsx', size: '88 KB', added: '2026-02-01' }
+      ]
+    },
+    {
+      id: 'step2-crash', title: 'Step 2 CK Crash Course', short: 'Step 2 CK Crash Course', exam: 'Step 2 CK',
+      format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
+      blurb: 'Eight days of clinical-science review built around the way CK asks questions.',
+      cohorts: [
+        { id: 'nov26', label: 'November 2026', start: '2026-11-30', end: '2026-12-09', instructor: INSTRUCTORS.nadia, status: 'open', omit: [] },
+        { id: 'sep26', label: 'September 2026', start: '2026-09-08', end: '2026-09-17', instructor: INSTRUCTORS.nadia, status: 'open', omit: [] }
+      ],
+      files: [
+        { id: 'cf3', name: 'Step 2 CK syllabus.pdf', type: 'pdf', size: '520 KB', added: '2026-08-20' }
+      ]
+    },
+    {
+      id: 'interview-prep', title: 'Interview Prep Intensive', short: 'Interview Prep Intensive', exam: 'Match',
+      format: 'Self-paced', category: 'match', dayLabel: 'Module',
+      blurb: 'How interviews are scored, how to answer, and what strong and weak mock interviews look like.',
+      cohorts: [
+        { id: 'on-demand', label: 'On demand', start: null, end: null, instructor: INSTRUCTORS.priya, status: 'open', omit: [] }
+      ],
+      files: [
+        { id: 'cf4', name: 'Interview question bank (400 questions).pdf', type: 'pdf', size: '2.1 MB', added: '2026-06-02' },
+        { id: 'cf5', name: 'Answer worksheet.docx', type: 'docx', size: '120 KB', added: '2026-06-02' },
+        { id: 'cf6', name: 'Mock interview scorecard.xlsx', type: 'xlsx', size: '64 KB', added: '2026-06-02' }
+      ]
+    }
+  ];
+
+  // courses the student can see in the catalog but has not purchased
+  var CATALOG_LOCKED = [
+    { id: 'nbme', title: 'NBME Style Coaching', exam: 'Step 1 and Step 2', format: 'Live coaching', blurb: 'Weekly NBME-style question review with a mentor.', url: 'https://usmlewise.com/coaching' },
+    { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', format: 'Self-paced', blurb: 'Build an ERAS CV that survives a 30-second read.', url: 'https://usmlewise.com/mastery' },
+    { id: 'research', title: 'Research Cohort Access', exam: 'Research', format: 'Cohort', blurb: 'Join a mentored research cohort and finish a paper.', url: 'https://usmlewise.com/mastery' }
+  ];
+
+  /* ---------- Lesson builder ---------- */
+  var FILE_EXTRAS = [
+    ['Practice questions', 'pdf', 600, 2400],
+    ['Cheat sheet', 'pdf', 200, 900],
+    ['Pathway table', 'xlsx', 40, 180],
+    ['Annotated notes', 'docx', 80, 400]
+  ];
+  function sizeStr(kb) { return kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB'; }
+
+  function buildLessons(course, cohort) {
+    var curr = CURRICULUM[course.id] || [];
+    var out = [];
+    curr.forEach(function (day, di) {
+      var dayN = di + 1;
+      day.l.forEach(function (ls, li) {
+        var part = li + 1;
+        var slot = 'd' + dayN + 'p' + part;
+        if (cohort.omit.indexOf(slot) !== -1) return;
+        var id = course.id + '.' + cohort.id + '.' + slot;
+        var seed = id;
+        var dur = rnd(seed + 'dur', 2400, 3900);
+        var topics = ls[1].split('|');
+        var chapters = [{ t: 0, title: 'Overview and goals' }];
+        topics.forEach(function (tp, k) { chapters.push({ t: Math.round(dur * (k + 1) / (topics.length + 1) / 5) * 5, title: tp }); });
+        chapters.push({ t: Math.round(dur * 0.92 / 5) * 5, title: 'Summary and what to do next' });
+        var baseAdded = cohort.start ? addDays(cohort.start, di + 1) : '2026-06-02';
+        var files = [{ id: id + '.f1', name: ls[0] + ' (slides).pptx', type: 'pptx', size: sizeStr(rnd(seed + 's1', 4200, 26000)), added: baseAdded }];
+        if (rnd(seed + 'pdf', 0, 9) < 8) files.push({ id: id + '.f2', name: ls[0] + ' (handout).pdf', type: 'pdf', size: sizeStr(rnd(seed + 's2', 300, 5200)), added: baseAdded });
+        if (rnd(seed + 'ex', 0, 9) < 4) {
+          var ex = FILE_EXTRAS[rnd(seed + 'exk', 0, FILE_EXTRAS.length - 1)];
+          files.push({ id: id + '.f3', name: ls[0].split(' and ')[0] + ' ' + ex[0].toLowerCase() + '.' + ex[1], type: ex[1], size: sizeStr(rnd(seed + 's3', ex[2], ex[3])), added: baseAdded });
+        }
+        var upcoming = cohort.status === 'upcoming';
+        out.push({
+          id: id, course: course.id, cohort: cohort.id, day: dayN, part: part, slot: slot,
+          title: ls[0], dayTitle: day.t, dur: dur, instructor: cohort.instructor,
+          status: upcoming ? 'upcoming' : 'published',
+          availableOn: upcoming ? addDays(cohort.start, di) : null,
+          topics: topics, chapters: chapters, files: upcoming ? [] : files,
+          desc: 'In this session: ' + topics.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'
+        });
+      });
+    });
+    return out;
+  }
+
+  /* ---------- Student + seeded progress ---------- */
+  var STUDENT = {
+    id: 'stu-001', name: 'Layla Haddad', first: 'Layla', initials: 'LH', email: 'layla.haddad@example.com',
+    enrolled: { 'step1-crash': 'nov26', 'step2-crash': 'nov26', 'interview-prep': 'on-demand' }
+  };
+  var STAFF = { id: 'stf-001', name: 'Dr. Omar Siddiqui', first: 'Omar', initials: 'OS', email: 'omar@example.com', role: 'Instructor' };
+
+  function seedProgress() {
+    var p = {};
+    function done(id) { p[id] = { pos: 0, done: true }; }
+    // Step 1, Nov 2026 cohort: Days 1-3 finished, Day 4 Part 1 finished, Day 4 Part 2 at 18:20
+    ['d1p1', 'd1p2', 'd2p1', 'd2p2', 'd2p3', 'd3p1', 'd3p2', 'd3p3', 'd4p1'].forEach(function (s) { done('step1-crash.nov26.' + s); });
+    p['step1-crash.nov26.d4p2'] = { pos: 1100, done: false };
+    // Step 1, Aug 2026 cohort: watched Day 1 Part 1 and started Day 5
+    done('step1-crash.aug26.d1p1');
+    p['step1-crash.aug26.d5p1'] = { pos: 250, done: false };
+    // Step 2: one lesson done, one started
+    done('step2-crash.nov26.d1p1');
+    p['step2-crash.nov26.d1p2'] = { pos: 640, done: false };
+    // Interview prep: two modules done
+    ['d1p1', 'd1p2', 'd2p1'].forEach(function (s) { done('interview-prep.on-demand.' + s); });
+    return p;
+  }
+
+  /* ---------- Staff-side data ---------- */
+  var STUDENTS = [
+    { id: 'stu-001', name: 'Layla Haddad', email: 'layla.haddad@example.com', last: '12 min ago', status: 'active', joined: '2026-11-19',
+      enr: [{ c: 'step1-crash', h: 'nov26', pct: 36 }, { c: 'step2-crash', h: 'nov26', pct: 6 }, { c: 'interview-prep', h: 'on-demand', pct: 27 }] },
+    { id: 'stu-002', name: 'Arjun Nair', email: 'arjun.nair@example.com', last: '2 hours ago', status: 'active', joined: '2026-11-21',
+      enr: [{ c: 'step1-crash', h: 'nov26', pct: 72 }] },
+    { id: 'stu-003', name: 'Chioma Okafor', email: 'chioma.okafor@example.com', last: 'Yesterday', status: 'active', joined: '2026-11-22',
+      enr: [{ c: 'step1-crash', h: 'nov26', pct: 100 }, { c: 'step1-crash', h: 'aug26', pct: 40 }] },
+    { id: 'stu-004', name: 'Mateo Alvarez', email: 'mateo.alvarez@example.com', last: '9 days ago', status: 'stalled', joined: '2026-11-20',
+      enr: [{ c: 'step1-crash', h: 'nov26', pct: 8 }] },
+    { id: 'stu-005', name: 'Sana Qureshi', email: 'sana.qureshi@example.com', last: '3 hours ago', status: 'active', joined: '2026-11-28',
+      enr: [{ c: 'step2-crash', h: 'nov26', pct: 44 }] },
+    { id: 'stu-006', name: 'Ivan Petrov', email: 'ivan.petrov@example.com', last: '5 days ago', status: 'stalled', joined: '2026-11-23',
+      enr: [{ c: 'step1-crash', h: 'nov26', pct: 20 }] },
+    { id: 'stu-007', name: 'Hana Kobayashi', email: 'hana.kobayashi@example.com', last: '1 hour ago', status: 'active', joined: '2026-11-29',
+      enr: [{ c: 'step2-crash', h: 'nov26', pct: 62 }, { c: 'interview-prep', h: 'on-demand', pct: 80 }] },
+    { id: 'stu-008', name: 'Tariq Aziz', email: 'tariq.aziz@example.com', last: 'Today', status: 'new', joined: '2026-12-06',
+      enr: [{ c: 'step1-crash', h: 'dec26', pct: 0 }] },
+    { id: 'stu-009', name: 'Fatima Zahra', email: 'fatima.zahra@example.com', last: 'Today', status: 'new', joined: '2026-12-07',
+      enr: [{ c: 'step1-crash', h: 'dec26', pct: 0 }] },
+    { id: 'stu-010', name: 'Daniel Mensah', email: 'daniel.mensah@example.com', last: '2 days ago', status: 'active', joined: '2026-08-09',
+      enr: [{ c: 'step1-crash', h: 'aug26', pct: 100 }, { c: 'step1-crash', h: 'nov26', pct: 55 }] },
+    { id: 'stu-011', name: 'Priyanka Desai', email: 'priyanka.desai@example.com', last: '4 days ago', status: 'active', joined: '2026-09-06',
+      enr: [{ c: 'step2-crash', h: 'sep26', pct: 88 }] },
+    { id: 'stu-012', name: 'Omar Farouk', email: 'omar.farouk@example.com', last: '3 weeks ago', status: 'inactive', joined: '2026-05-04',
+      enr: [{ c: 'step1-crash', h: 'may26', pct: 31 }] },
+    { id: 'stu-013', name: 'Elena Rossi', email: 'elena.rossi@example.com', last: 'Yesterday', status: 'active', joined: '2026-06-01',
+      enr: [{ c: 'interview-prep', h: 'on-demand', pct: 52 }] },
+    { id: 'stu-014', name: 'Noor Ali', email: 'noor.ali@example.com', last: '6 hours ago', status: 'active', joined: '2026-11-24',
+      enr: [{ c: 'step1-crash', h: 'nov26', pct: 64 }] },
+    { id: 'stu-015', name: 'Kwame Boateng', email: 'kwame.boateng@example.com', last: '11 days ago', status: 'stalled', joined: '2026-11-25',
+      enr: [{ c: 'step1-crash', h: 'nov26', pct: 12 }] }
+  ];
+
+  var ANNOUNCEMENTS = [
+    { id: 'a1', title: 'December cohort starts tomorrow', body: 'Live sessions begin Tuesday, Dec 8. Recordings appear in the December cohort about an hour after each session ends.', date: '2026-12-07', by: 'Dr. Omar Siddiqui' },
+    { id: 'a2', title: 'Day 4 slides updated', body: 'We fixed two labeled diagrams in the respiratory physiology deck. Re-download if you saved it before Dec 3.', date: '2026-12-04', by: 'Course team' }
+  ];
+
+  var ACTIVITY = [
+    { who: 'Fatima Zahra', what: 'enrolled in Step 1 Crash Course, December 2026', when: '8 min ago', icon: 'user-plus' },
+    { who: 'Chioma Okafor', what: 'finished Step 1 Crash Course, November 2026', when: '1 hour ago', icon: 'check-circle-2' },
+    { who: 'You', what: 'published Day 4 Part 2 in November 2026', when: '3 days ago', icon: 'upload' },
+    { who: 'Hana Kobayashi', what: 'downloaded 6 files from Step 2 CK, November 2026', when: 'Yesterday', icon: 'download' },
+    { who: 'Tariq Aziz', what: 'enrolled in Step 1 Crash Course, December 2026', when: 'Yesterday', icon: 'user-plus' }
+  ];
+
+  /* ---------- Expose ---------- */
+  var cache = {};
+  function getCourse(id) { return COURSES.filter(function (c) { return c.id === id; })[0] || null; }
+  function getCohort(courseId, cohortId) { var c = getCourse(courseId); return c ? (c.cohorts.filter(function (h) { return h.id === cohortId; })[0] || null) : null; }
+  function getLessons(courseId, cohortId) {
+    var key = courseId + '/' + cohortId;
+    if (!cache[key]) cache[key] = buildLessons(getCourse(courseId), getCohort(courseId, cohortId));
+    return cache[key];
+  }
+  function getLesson(id) {
+    var p = id.split('.');
+    return getLessons(p[0], p[1]).filter(function (l) { return l.id === id; })[0] || null;
+  }
+
+  window.MOCK = {
+    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG_LOCKED: CATALOG_LOCKED,
+    STUDENTS: STUDENTS, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
+    seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
+    hash: hash, rnd: rnd, addDays: addDays
+  };
+})();
