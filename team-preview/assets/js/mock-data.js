@@ -95,6 +95,7 @@
   var COURSES = [
     {
       id: 'step1-crash', title: 'Step 1 High-Yield Crash Course', short: 'Step 1 Crash Course', exam: 'Step 1',
+      photo: 'assets/img/courses/step1-crash.webp', photoPos: '50% 55%',
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Ten days through every high-yield system, taught live and recorded. Watch any cohort, in any order.',
       cohorts: [
@@ -111,6 +112,7 @@
     },
     {
       id: 'step2-crash', title: 'Step 2 CK Crash Course', short: 'Step 2 CK Crash Course', exam: 'Step 2 CK',
+      photo: 'assets/img/courses/step2-crash.webp', photoPos: '50% 50%',
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Eight days of clinical-science review built around the way CK asks questions.',
       cohorts: [
@@ -123,6 +125,7 @@
     },
     {
       id: 'interview-prep', title: 'Interview Prep Intensive', short: 'Interview Prep Intensive', exam: 'Match',
+      photo: 'assets/img/courses/interview-prep.webp', photoPos: '50% 40%',
       format: 'Self-paced', category: 'match', dayLabel: 'Module',
       blurb: 'How interviews are scored, how to answer, and what strong and weak mock interviews look like.',
       cohorts: [

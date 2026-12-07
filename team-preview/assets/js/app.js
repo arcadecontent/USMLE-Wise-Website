@@ -115,7 +115,9 @@
       '</div>';
   };
   UW.courseThumb = function (c, cohortId) {
-    var ls = M.getLessons(c.id, cohortId); var l = ls[0];
+    // A real photo when the course has one (decorative: the card prints the title as text);
+    // otherwise the generated title card.
+    if (c.photo) return '<div class="thumb thumb--photo"><img src="' + UW.base.root + c.photo + '" alt="" loading="lazy" decoding="async" style="object-position:' + (c.photoPos || '50% 50%') + '"></div>';
     return '<div class="thumb" role="img" aria-label="' + UW.esc(c.title) + '">' +
       '<div class="thumb__day thumb__day--course">' + UW.esc(c.short) + '</div>' +
       '<div class="thumb__sub thumb__sub--course">' + UW.esc(c.exam) + ' &middot; ' + UW.esc(c.format) + '</div></div>';
