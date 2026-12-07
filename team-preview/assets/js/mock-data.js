@@ -95,7 +95,7 @@
   var COURSES = [
     {
       id: 'step1-crash', title: 'Step 1 High-Yield Crash Course', short: 'Step 1 Crash Course', exam: 'Step 1',
-      photo: 'assets/img/courses/step1-crash.webp', photoPos: '50% 55%',
+      photo: 'assets/img/courses/step1-crash.webp', photoPos: '50% 55%', url: 'https://usmlewise.com/step-1-high-yield-crash-course',
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Ten days through every high-yield system, taught live and recorded. Watch any cohort, in any order.',
       cohorts: [
@@ -112,7 +112,7 @@
     },
     {
       id: 'step2-crash', title: 'Step 2 CK Crash Course', short: 'Step 2 CK Crash Course', exam: 'Step 2 CK',
-      photo: 'assets/img/courses/step2-crash.webp', photoPos: '50% 50%',
+      photo: 'assets/img/courses/step2-crash.webp', photoPos: '50% 50%', url: 'https://usmlewise.com/step-2-high-yield-crash-course',
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Eight days of clinical-science review built around the way CK asks questions.',
       cohorts: [
@@ -139,23 +139,47 @@
     }
   ];
 
-  // Recorded courses the student can buy but does not own yet (shown in All courses with a price).
-  // Prices, hours and lesson counts are invented placeholders. `url` is the public course page; until
-  // the in-platform course preview exists, "View course" opens it.
+  // Recorded courses the student can buy but does not own yet. All courses lists them with a price and
+  // opens an in-platform overview page. Prices, hours, lesson counts and every descriptive line are invented
+  // placeholders. `url` is the OPTIONAL public website page: a course without one simply shows no website link.
   var CATALOG = [
     { id: 'step3-crash', title: 'Step 3 High-Yield Crash Course', exam: 'Step 3', format: 'Recorded sessions',
       blurb: 'CCS cases, biostatistics and management questions, taught as short recorded sessions.',
+      about: 'Step 3 tests whether you can manage a patient from the first visit to follow-up. This course walks through the exam in the order it is usually tested: how the exam works, outpatient care, inpatient and emergency care, then the computer-based case simulations (CCS), with practice cases at the end.',
+      learn: ['How Step 3 is structured, scored and paced', 'Biostatistics, study design and ethics questions', 'A reliable approach to outpatient and inpatient management questions', 'How to work through CCS cases efficiently, step by step'],
+      outline: [
+        { t: 'Foundations', lessons: ['How Step 3 is structured and scored', 'Biostatistics and study design', 'Ethics and patient safety', 'Preventive care and screening'] },
+        { t: 'Ambulatory care', lessons: ['Hypertension, diabetes and lipids in clinic', 'Pregnancy and prenatal care', 'Pediatric well visits and vaccines', 'Common outpatient complaints'] },
+        { t: 'Inpatient and emergency care', lessons: ['Sepsis and shock', 'Chest pain and dyspnea in the ED', 'Acute abdomen and trauma', 'Fluids and electrolytes'] },
+        { t: 'CCS cases', lessons: ['The CCS software, step by step', 'Ordering and sequencing', 'Practice case: chest pain', 'Practice case: abdominal pain'] }
+      ],
+      instructor: INSTRUCTORS.nadia, files: 32,
       photo: 'assets/img/courses/step3-crash.webp', photoPos: '50% 35%', price: 199, hours: 14, lessons: 16,
       url: 'https://usmlewise.com/step-3-high-yield-crash-course' },
     { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', format: 'Self-paced',
       blurb: 'Build an ERAS CV that survives a 30-second read.',
+      about: 'A program director often decides in seconds whether your CV is worth reading. This masterclass shows how ERAS CVs are read, what to include and what to cut, and walks through before-and-after rewrites.',
+      learn: ['What programs look at first', 'How to write experience entries that show impact', 'How to present research, publications and leadership', 'The common mistakes that make a CV easy to skip'],
+      outline: [
+        { t: 'How CVs are read', lessons: ['What programs read first', 'Choosing what to include'] },
+        { t: 'Writing it', lessons: ['Writing strong experience entries', 'Research, publications and leadership', 'Fixing common mistakes'] },
+        { t: 'Finishing', lessons: ['Formatting and proofreading', 'CV review: before and after, part 1', 'CV review: before and after, part 2'] }
+      ],
+      instructor: INSTRUCTORS.priya, files: 6,
       photo: 'assets/img/courses/eras-cv.webp', photoPos: '50% 50%', price: 149, hours: 3.5, lessons: 8,
       url: 'https://usmlewise.com/match-eras-cv' },
+    // No `url` on purpose: shows a course that has no public website page.
     { id: 'research-wise', title: 'Research Wise', exam: 'Research', format: 'Recorded sessions',
       blurb: 'Case reports, original studies and systematic reviews, from first idea to submission.',
-      photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3,
-      url: 'https://usmlewise.com/research-wise' }
+      about: 'Three recorded sessions on turning an idea into a paper: case reports and case series, original studies, and systematic reviews and meta-analyses. Each session comes with notes.',
+      learn: ['Choosing the right type of paper for your situation', 'How a case report or case series is structured', 'How to plan an original study', 'What a systematic review and meta-analysis involve'],
+      outline: [
+        { t: 'Sessions', lessons: ['Case reports and case series', 'Original studies', 'Systematic reviews and meta-analyses'] }
+      ],
+      instructor: INSTRUCTORS.omar, files: 6,
+      photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3 }
   ];
+  function getCatalog(id) { return CATALOG.filter(function (c) { return c.id === id; })[0] || null; }
 
   // Coaching and services are not recorded courses: no price in the app, they link out.
   var SERVICES = [
@@ -295,7 +319,7 @@
   }
 
   window.MOCK = {
-    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, SERVICES: SERVICES,
+    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, getCatalog: getCatalog, SERVICES: SERVICES,
     STUDENTS: STUDENTS, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
     seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
     hash: hash, rnd: rnd, addDays: addDays

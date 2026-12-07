@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in | USMLE Wise Mastery</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=bff9eacb51"></script>
+  <script src="assets/js/theme.js?v=032185a94b"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=bff9eacb51">
-  <link rel="stylesheet" href="assets/css/components.css?v=bff9eacb51">
-  <link rel="stylesheet" href="assets/css/pages.css?v=bff9eacb51">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=032185a94b">
+  <link rel="stylesheet" href="assets/css/components.css?v=032185a94b">
+  <link rel="stylesheet" href="assets/css/pages.css?v=032185a94b">
 </head>
 <body class="plain">
   <div class="login">
@@ -40,7 +40,7 @@
       <blockquote>Pick up exactly where you stopped.</blockquote>
     </aside>
   </div>
-  <script src="assets/vendor/lucide.min.js?v=bff9eacb51"></script>
+  <script src="assets/vendor/lucide.min.js?v=032185a94b"></script>
   <script>
     lucide.createIcons();
     var $ = function (id) { return document.getElementById(id); };

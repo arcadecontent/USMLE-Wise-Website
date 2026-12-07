@@ -80,6 +80,37 @@ li.frow--full:hover { background: var(--surface-2); }
   .crow__go { grid-column: 2; justify-self: start; }
 }
 
+/* ---------- Course overview (a course the student is not enrolled in) ---------- */
+.cprev__main { min-width: 0; }
+.cprev__hero .thumb { aspect-ratio: 21 / 9; border-radius: var(--r-lg); }
+.cprev__lede { font-size: var(--fs-5); color: var(--text-2); max-width: 60ch; margin-top: var(--s-3); line-height: 1.5; }
+.cprev__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin-top: var(--s-5); color: var(--text-2); font-size: var(--fs-3); }
+.cprev__facts li { display: inline-flex; align-items: center; gap: 6px; }
+.cprev__sec { margin-top: var(--s-10); }
+.cprev__sec .section-title { margin-bottom: var(--s-3); }
+.cprev__sec > p { max-width: 66ch; color: var(--text-2); line-height: 1.65; }
+.checks { display: grid; gap: var(--s-3); max-width: 66ch; }
+.checks li { display: flex; align-items: flex-start; gap: 10px; color: var(--text-2); line-height: 1.5; }
+.checks .lucide { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--ok); }
+.outline { border-top: 1px solid var(--line); }
+.outline__mod { border-bottom: 1px solid var(--line); }
+.outline__mod > summary { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) 0; cursor: pointer; list-style: none; }
+.outline__mod > summary::-webkit-details-marker { display: none; }
+.outline__t { font-weight: 600; flex: 1; }
+.outline__n { font-size: var(--fs-2); }
+.outline__chev { color: var(--text-3); transition: transform var(--dur-1) var(--ease); }
+.outline__mod[open] .outline__chev { transform: rotate(180deg); }
+.outline__list { padding: 0 0 var(--s-3); }
+.outline__row { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: var(--text-2); font-size: var(--fs-3); }
+.outline__row .lucide { flex: none; color: var(--text-3); }
+.cprev__buy { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-5); }
+.cprev__price { font-size: var(--fs-8); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.cprev__buy .btn { width: 100%; justify-content: center; }
+.cprev__incl { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: var(--fs-3); color: var(--text-2); }
+.cprev__incl li { display: flex; align-items: center; gap: 10px; }
+.cprev__incl .lucide { flex: none; color: var(--text-3); }
+.cprev__site { align-self: flex-start; padding-top: var(--s-4); border-top: 1px solid var(--line); width: 100%; }
+
 /* ---------- My courses ---------- */
 .ccards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: var(--s-6); }
 .ccard { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; transition: border-color var(--dur-1) var(--ease); }

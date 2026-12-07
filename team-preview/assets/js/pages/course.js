@@ -3,6 +3,8 @@
   'use strict';
   var M = MOCK, U = UW;
   var courseId = U.qs('c') || 'step1-crash';
+  // A course the student has not enrolled in has no lessons to open: send them to its overview instead.
+  if (!M.getCourse(courseId) && M.getCatalog(courseId)) { location.replace(U.previewUrl(courseId)); return; }
   var course = M.getCourse(courseId) || M.COURSES[0];
   courseId = course.id;
 

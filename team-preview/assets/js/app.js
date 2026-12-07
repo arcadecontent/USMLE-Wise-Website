@@ -99,6 +99,7 @@
   };
   UW.lessonUrl = function (id, extra) { return UW.base.student + 'lesson.php?l=' + encodeURIComponent(id) + (extra || ''); };
   UW.courseUrl = function (id) { return UW.base.student + 'course.php?c=' + encodeURIComponent(id); };
+  UW.previewUrl = function (id) { return UW.base.student + 'course-preview.php?c=' + encodeURIComponent(id); };
 
   /* ---------- UI builders ---------- */
   UW.fileTile = function (t, sm) { return '<span class="ft' + (sm ? ' ft--sm' : '') + '" data-t="' + t + '" aria-hidden="true">' + (t === 'pptx' ? 'PPT' : t === 'docx' ? 'DOC' : t === 'xlsx' ? 'XLS' : t.toUpperCase()) + '</span>'; };
@@ -147,9 +148,9 @@
           : '<a class="btn" href="' + UW.courseUrl(c.id) + '">Open course</a>') + '</div>' +
       '</div></article>';
   };
-  // Card for a course the student can buy (All courses). Until the in-platform preview exists it opens the public page.
+  // Card for a course the student can buy (All courses). It opens the in-platform overview page, never the website.
   UW.availCard = function (c) {
-    var ext = ' href="' + UW.esc(c.url) + '" target="_blank" rel="noopener"';
+    var ext = ' href="' + UW.previewUrl(c.id) + '"';
     return '<article class="ccard">' +
       '<a class="ccard__thumb"' + ext + ' aria-hidden="true" tabindex="-1">' + UW.courseThumb(c) + '</a>' +
       '<div class="ccard__body">' +
@@ -157,7 +158,7 @@
         '<h2 class="ccard__title"><a' + ext + '>' + UW.esc(c.title) + '</a></h2>' +
         '<p class="muted ccard__blurb">' + UW.esc(c.blurb) + '</p>' +
         '<div class="ccard__price" style="margin-top:auto"><strong>$' + c.price + '</strong></div>' +
-        '<div class="ccard__acts"><a class="btn"' + ext + '>View course' + UW.i('arrow-up-right', 'lucide--sm') + '</a></div>' +
+        '<div class="ccard__acts"><a class="btn"' + ext + '>View course</a></div>' +
       '</div></article>';
   };
   UW.statusBadge = function (l) {

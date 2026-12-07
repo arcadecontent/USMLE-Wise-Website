@@ -5,8 +5,8 @@
   window.UW_NOTES = [
     { tag: 'Rule', title: 'One list of everything', body: 'Every course USMLE Wise sells, in one place. Courses the student is enrolled in carry an "Enrolled" tag, their progress and a Resume button. The rest show a price. My courses stays a clean list of only what they own.' },
     { tag: 'Filter', title: 'By exam', body: 'Chips filter by exam (Step 1, Step 2 CK, Step 3, Match, Research). Counts include enrolled courses. The selection is not remembered, it is a quick filter, not a setting.' },
-    { tag: 'Buying', title: 'What "View course" should do', body: 'Open an in-platform course preview: the same page the student knows, with every lesson visible but locked and an Enroll panel instead of Resume. Then a one-page checkout that reuses the Mastery card payment, with name and email already filled in. Not mocked yet: for now the button opens the public course page in a new tab.' },
-    { tag: 'Services', title: 'Coaching is not a course', body: 'Live coaching and cohort programs have no price here because they are booked, not bought off the shelf. They sit below the courses and link to the website.' },
+    { tag: 'Buying', title: 'Clicking a course you are not enrolled in', body: 'Opens that course\'s overview page inside the platform (what it is, what they will learn, the outline, the price). Never the website. The website page, if the course has one, is a separate optional link on the overview page. The checkout behind the Enroll button is not mocked yet.' },
+    { tag: 'Services', title: 'Coaching is not a course', body: 'Live coaching and cohort programs have no price here because they are booked, not bought off the shelf. They sit below the courses. Their "Learn more" link goes to the website and, like a course\'s website link, is optional: leave the address empty and the button is not shown.' },
     { tag: 'Data', title: 'Placeholders', body: 'Prices, hours and lesson counts are invented. In the real build they come from the same product records that checkout uses, so the price shown here can never differ from the price charged.' }
   ];
   U.shell({ role: 'student', active: 'catalog', crumbs: [['All courses']] });
@@ -29,7 +29,7 @@
     return '<section style="margin-top:var(--s-12)" aria-labelledby="svH"><div class="section-head"><h2 class="section-title" id="svH">Coaching and services</h2></div><ul class="lockrows">' +
       M.SERVICES.map(function (s) {
         return '<li class="lockrow"><span class="lockrow__ico">' + U.i(s.icon) + '</span><div class="grow"><div class="lockrow__t">' + U.esc(s.title) + '</div><div class="muted" style="font-size:13px">' + U.esc(s.exam) + ' &middot; ' + U.esc(s.format) + ' &middot; ' + U.esc(s.blurb) + '</div></div>' +
-          '<a class="btn btn--sm" href="' + s.url + '" target="_blank" rel="noopener">Learn more' + U.i('arrow-up-right', 'lucide--sm') + '</a></li>';
+          (s.url ? '<a class="btn btn--sm" href="' + U.esc(s.url) + '" target="_blank" rel="noopener">Learn more' + U.i('arrow-up-right', 'lucide--sm') + '</a>' : '') + '</li>';
       }).join('') + '</ul></section>';
   }
 

@@ -35,7 +35,8 @@ Where it appears: course page (large cohort cards, radiogroup), lesson page (com
 ## 3. Data model (what the mockup data implies)
 
 ```
-Course   { id, title, exam, format, blurb, dayLabel ("Day" | "Module"), status, files[] }
+Course   { id, title, exam, format, blurb, dayLabel ("Day" | "Module"), status, files[],
+           about, learn[], outline[{ title, lessons[] }], price, websiteUrl? }   // websiteUrl is OPTIONAL; no value = no website link shown
 Cohort   { id, courseId, label, start, end, instructorId, status: open | upcoming, visible }
 Lesson   { id, cohortId, day, dayTitle, part, slot ("d4p2"), title, description,
            durationSec, status: published | draft | processing | failed | awaiting,
@@ -59,7 +60,8 @@ Notes:
 |---|---|---|
 | Home | `student/index.html` | One dominant "continue watching" panel (resumes the last lesson at the saved second). Then courses, new files (last 14 days), team announcements. |
 | My courses | `student/courses.html` | Only courses the student owns, with last-watched cohort and progress. One quiet link to All courses at the bottom. No modal, no nag. |
-| All courses | `student/catalog.html` | Every course USMLE Wise sells, filterable by exam. Enrolled courses carry an "Enrolled" tag, progress and Resume; the rest show a price and "View course". Coaching and services sit below with no price and link out. The in-platform course preview (locked lessons, Enroll panel) and the checkout are not mocked yet; for now "View course" opens the public page. |
+| All courses | `student/catalog.html` | Every course USMLE Wise sells, filterable by exam. Enrolled courses carry an "Enrolled" tag, progress and Resume; the rest show a price and "View course". Coaching and services sit below with no price and link out. Clicking a course the student is not enrolled in opens its overview page inside the platform, never the website. |
+| Course overview | `student/course-preview.html?c=step3-crash` | What the course is: photo, description, what you will learn, locked outline, instructor, price and Enroll button. A small "View on usmlewise.com" link under the price appears only if the course has a website page (optional, set by staff). A course the student already owns redirects to its real course page. The checkout behind Enroll is not mocked yet. |
 | Course | `student/course.html?c=step1-crash` | Cohort cards (radiogroup, arrow keys), lessons grouped by day (collapsible, current day open), Files tab with search and type filter, About tab, sticky "continue" panel. |
 | Lesson | `student/lesson.html?l=...` | Video + chapters + files (inline preview) + private timestamped notes. Right column: cohort picker and lesson list. Mobile: video sticks to top, list becomes a tab. |
 | Files | `student/files.html` | All files across all owned courses. Search, type, course, cohort (enabled only for multi-cohort courses), sort. Paginated. |
@@ -129,10 +131,11 @@ The mockups are plain HTML, CSS and JS so they work anywhere. For the real build
 
 **F. Not mocked yet:** account and password settings, billing and receipts, notifications and email, announcements editor, quizzes or Qbank links, live-session schedule and join links, certificates, Q&A or comments on lessons, offline viewing, analytics beyond the overview.
 
-**G. Buying inside the platform.** Proposed: browse in All courses, open a course preview (same course page, every lesson visible but locked, Enroll panel), pay on one page that reuses the Mastery card checkout with name and email filled in, land back in My courses. Decisions needed:
+**G. Buying inside the platform.** Proposed: browse in All courses, open the course overview (built: locked outline, price, Enroll), pay on one page that reuses the Mastery card checkout with name and email filled in, land back in My courses. Decisions needed:
 - What does a purchase unlock? The website checkout today sells "this month's live cohort plus the recorded course". The platform rule says an owned course opens every cohort. Confirm buying a course unlocks all its cohorts, and whether a live seat is a separate purchase.
 - Loyalty pricing: an automatic discount for existing students on a second course (for example Step 2 after Step 1), or only with a promo code.
 - A student who bought on the website with a different email than their login: add a "claim your purchase" step.
+- Website link: optional per course (`Course.websiteUrl`). Staff set it in the course editor (Course page panel). If it is empty, students simply see no website link. Services (coaching) follow the same rule for their "Learn more" link.
 - Prices, hours and lesson counts in the mockups are invented placeholders. Real prices must come from the same product records checkout uses.
 SPEC_MD_END;
 
@@ -146,11 +149,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=bff9eacb51"></script>
+  <script src="assets/js/theme.js?v=032185a94b"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=bff9eacb51">
-  <link rel="stylesheet" href="assets/css/components.css?v=bff9eacb51">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=032185a94b">
+  <link rel="stylesheet" href="assets/css/components.css?v=032185a94b">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }
