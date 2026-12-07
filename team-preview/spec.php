@@ -61,7 +61,7 @@ Notes:
 | Home | `student/index.html` | One dominant "continue watching" panel (resumes the last lesson at the saved second). Then courses, new files (last 14 days), team announcements. |
 | My courses | `student/courses.html` | Only courses the student owns, with last-watched cohort and progress. One quiet link to All courses at the bottom. No modal, no nag. |
 | All courses | `student/catalog.html` | Every course USMLE Wise sells, filterable by exam. Enrolled courses carry an "Enrolled" tag, progress and Resume; the rest show a price and "View course". Coaching and services sit below with no price and link out. Clicking a course the student is not enrolled in opens its overview page inside the platform, never the website. |
-| Course overview | `student/course-preview.html?c=step3-crash` | What the course is: photo, description, what you will learn, locked outline, instructor, price and Enroll button. A small "View on usmlewise.com" link under the price appears only if the course has a website page (optional, set by staff). A course the student already owns redirects to its real course page. The checkout behind Enroll is not mocked yet. |
+| Course overview | `student/course-preview.html?c=step3-crash` | One compact card at the top holds the photo (a thumbnail, not a banner) and everything needed to decide: title, short description, hours, lessons, files, instructor, price and Enroll. A small "View on usmlewise.com" link next to the price appears only if the course has a website page (optional, set by staff). Below the card: about, what you will learn, and the locked outline in two columns. A course the student already owns redirects to its real course page. The checkout behind Enroll is not mocked yet. |
 | Course | `student/course.html?c=step1-crash` | Cohort cards (radiogroup, arrow keys), lessons grouped by day (collapsible, current day open), Files tab with search and type filter, About tab, sticky "continue" panel. |
 | Lesson | `student/lesson.html?l=...` | Video + chapters + files (inline preview) + private timestamped notes. Right column: cohort picker and lesson list. Mobile: video sticks to top, list becomes a tab. |
 | Files | `student/files.html` | All files across all owned courses. Search, type, course, cohort (enabled only for multi-cohort courses), sort. Paginated. |
@@ -149,11 +149,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=032185a94b"></script>
+  <script src="assets/js/theme.js?v=7f4871e8eb"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=032185a94b">
-  <link rel="stylesheet" href="assets/css/components.css?v=032185a94b">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=7f4871e8eb">
+  <link rel="stylesheet" href="assets/css/components.css?v=7f4871e8eb">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }

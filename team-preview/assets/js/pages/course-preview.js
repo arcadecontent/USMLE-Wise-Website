@@ -8,8 +8,9 @@
   var c = M.getCatalog(id);
 
   window.UW_NOTES = [
-    { tag: 'Rule', title: 'An overview, not a sales page', body: 'Clicking a course the student is not enrolled in opens this page inside the platform. It explains the course in general: what it is, what they will learn, the outline, who teaches it, the price. They never get sent to the website to find out what a course is.' },
-    { tag: 'Website', title: 'The website link is optional', body: 'The small "View on usmlewise.com" link under the price only appears when the course has a website page. Staff set it per course (Course page panel in the staff course editor) and can leave it empty. "Research Wise" in this demo has none, so it shows no link at all.' },
+    { tag: 'Rule', title: 'An overview, not a sales page', body: 'Clicking a course the student is not enrolled in opens this page inside the platform. It explains the course in general. They never get sent to the website to find out what a course is.' },
+    { tag: 'Layout', title: 'Everything to decide, in one card', body: 'The card at the top holds the photo and everything needed to decide: title, short description, key facts, instructor, price, the Enroll button and the optional website link. The photo is a thumbnail, not a banner, so the information starts at the top of the screen. The longer detail (about, what they will learn, the outline) sits below.' },
+    { tag: 'Website', title: 'The website link is optional', body: 'The small "View on usmlewise.com" link next to the price only appears when the course has a website page. Staff set it per course (Course page panel in the staff course editor) and can leave it empty. "Research Wise" in this demo has none, so it shows no link at all.' },
     { tag: 'Outline', title: 'Locked, not hidden', body: 'The lesson list is visible so the student can judge the course, but every lesson is locked. No video, no files, until they enroll.' },
     { tag: 'Enroll', title: 'Checkout comes next', body: 'The Enroll button is not wired up yet. It will open a one-page checkout with name and email already filled in, then land the student back in My courses.' },
     { tag: 'Data', title: 'Placeholders', body: 'Prices, hours, lesson counts, descriptions and instructor names are invented for this mockup.' }
@@ -22,7 +23,6 @@
     U.icons(); return;
   }
 
-  var initials = c.instructor.replace(/^Dr\.\s*/, '').split(' ').map(function (w) { return w.charAt(0); }).join('');
   var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
 
   var outline = c.outline.map(function (m, i) {
@@ -32,35 +32,32 @@
 
   var learn = c.learn.map(function (t) { return '<li>' + U.i('check') + '<span>' + U.esc(t) + '</span></li>'; }).join('');
 
-  var includes = [
-    [plural(c.lessons, 'recorded lesson'), 'play-circle'],
-    [U.fmt.hours(c.hours * 3600) + ' of video', 'clock'],
-    [c.files + ' slide decks and handouts', 'paperclip'],
-    ['Watch whenever you like', 'infinity']
-  ].map(function (x) { return '<li>' + U.i(x[1], 'lucide--sm') + '<span>' + x[0] + '</span></li>'; }).join('');
-
   page.innerHTML =
-    '<div class="course-grid cprev">' +
-      '<div class="cprev__main">' +
-        '<div class="cprev__hero">' + U.courseThumb(c) + '</div>' +
-        '<div class="eyebrow" style="margin-top:var(--s-6)">' + U.esc(c.exam) + ' &middot; ' + U.esc(c.format) + '</div>' +
-        '<h1 class="page-title" style="margin-top:6px">' + U.esc(c.title) + '</h1>' +
+    '<section class="panel cprev__card" aria-labelledby="cprevH">' +
+      '<div class="cprev__img">' + U.courseThumb(c) + '</div>' +
+      '<div class="cprev__info">' +
+        '<div class="eyebrow">' + U.esc(c.exam) + ' &middot; ' + U.esc(c.format) + '</div>' +
+        '<h1 class="page-title" id="cprevH" style="margin-top:6px">' + U.esc(c.title) + '</h1>' +
         '<p class="cprev__lede">' + U.esc(c.blurb) + '</p>' +
-        '<ul class="cprev__facts"><li>' + U.i('clock', 'lucide--sm') + U.fmt.hours(c.hours * 3600) + ' of video</li><li>' + U.i('play-circle', 'lucide--sm') + plural(c.lessons, 'lesson') + '</li><li>' + U.i('paperclip', 'lucide--sm') + 'Slides and handouts</li></ul>' +
-        '<section class="cprev__sec" aria-labelledby="aboutH"><h2 class="section-title" id="aboutH">About this course</h2><p>' + U.esc(c.about) + '</p></section>' +
-        '<section class="cprev__sec" aria-labelledby="learnH"><h2 class="section-title" id="learnH">What you will learn</h2><ul class="checks">' + learn + '</ul></section>' +
-        '<section class="cprev__sec" aria-labelledby="outH"><h2 class="section-title" id="outH">Course outline</h2><div class="outline">' + outline + '</div></section>' +
-        '<section class="cprev__sec" aria-labelledby="byH"><h2 class="section-title" id="byH">Taught by</h2><div class="row"><span class="avatar" aria-hidden="true">' + U.esc(initials) + '</span><div><div style="font-weight:600">' + U.esc(c.instructor) + '</div><div class="muted" style="font-size:13px">USMLE Wise instructor</div></div></div></section>' +
-      '</div>' +
-      '<aside class="course-side" aria-label="Enroll">' +
-        '<div class="panel side-card cprev__buy">' +
+        '<ul class="cprev__facts">' +
+          '<li>' + U.i('clock', 'lucide--sm') + U.fmt.hours(c.hours * 3600) + ' of video</li>' +
+          '<li>' + U.i('play-circle', 'lucide--sm') + plural(c.lessons, 'lesson') + '</li>' +
+          '<li>' + U.i('paperclip', 'lucide--sm') + c.files + ' slide decks and handouts</li>' +
+          '<li>' + U.i('user-round', 'lucide--sm') + 'Taught by ' + U.esc(c.instructor) + '</li>' +
+        '</ul>' +
+        '<div class="cprev__buy">' +
           '<div class="cprev__price">$' + c.price + '</div>' +
           '<button type="button" class="btn btn--primary btn--lg" id="enroll">Enroll</button>' +
-          '<ul class="cprev__incl">' + includes + '</ul>' +
           (c.url ? '<a class="small-link cprev__site" href="' + U.esc(c.url) + '" target="_blank" rel="noopener">View on usmlewise.com' + U.i('arrow-up-right', 'lucide--sm') + '</a>' : '') +
         '</div>' +
-        '<a class="small-link" href="catalog.php" style="align-self:flex-start">' + U.i('arrow-left', 'lucide--sm') + 'All courses</a>' +
-      '</aside>' +
+      '</div>' +
+    '</section>' +
+    '<div class="cprev__cols">' +
+      '<div>' +
+        '<section class="cprev__sec" aria-labelledby="aboutH"><h2 class="section-title" id="aboutH">About this course</h2><p>' + U.esc(c.about) + '</p></section>' +
+        '<section class="cprev__sec" aria-labelledby="learnH"><h2 class="section-title" id="learnH">What you will learn</h2><ul class="checks">' + learn + '</ul></section>' +
+      '</div>' +
+      '<section class="cprev__sec" aria-labelledby="outH"><h2 class="section-title" id="outH">Course outline</h2><div class="outline">' + outline + '</div></section>' +
     '</div>';
 
   document.getElementById('enroll').addEventListener('click', function () {
