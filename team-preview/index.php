@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mastery platform mockups | USMLE Wise</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=86fd3c8ad4"></script>
+  <script src="assets/js/theme.js?v=a790e2064f"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=86fd3c8ad4">
-  <link rel="stylesheet" href="assets/css/components.css?v=86fd3c8ad4">
-  <link rel="stylesheet" href="assets/css/pages.css?v=86fd3c8ad4">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=a790e2064f">
+  <link rel="stylesheet" href="assets/css/components.css?v=a790e2064f">
+  <link rel="stylesheet" href="assets/css/pages.css?v=a790e2064f">
 </head>
 <body class="plain">
   <main class="front">
@@ -34,7 +34,7 @@
       </a>
     </nav>
   </main>
-  <script src="assets/vendor/lucide.min.js?v=86fd3c8ad4"></script>
+  <script src="assets/vendor/lucide.min.js?v=a790e2064f"></script>
   <script>
     lucide.createIcons();
     document.getElementById('themeBtn').addEventListener('click', function () {

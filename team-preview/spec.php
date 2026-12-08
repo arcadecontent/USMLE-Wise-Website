@@ -130,6 +130,7 @@ Lesson-level: Published, Draft, Uploading, Processing, Failed (with Retry), Awai
 
 ## 8. Responsive and accessibility
 
+- **Menu button (top left of every screen).** On a wide screen it collapses and reopens the side panel; the choice is remembered (per browser) and applies on every page. On a phone or narrow tablet (900 px and below) the same button opens and closes the menu drawer; a tap outside it, or Escape, also closes it. Its label and `aria-expanded` state change with what it will do.
 - Breakpoints: 900 px (sidebar becomes a drawer, bottom tab bar appears), 1100 px (lesson list moves under the video), 1000 px (course sidebar stacks).
 - Touch targets 36 px and up; bottom nav 56 px.
 - Cohort cards are a `radiogroup` with arrow-key navigation. Tabs are real tabs. Menus close on Escape and return focus. Toasts use `role="status"`. All motion respects `prefers-reduced-motion`.
@@ -177,11 +178,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=86fd3c8ad4"></script>
+  <script src="assets/js/theme.js?v=a790e2064f"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=86fd3c8ad4">
-  <link rel="stylesheet" href="assets/css/components.css?v=86fd3c8ad4">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=a790e2064f">
+  <link rel="stylesheet" href="assets/css/components.css?v=a790e2064f">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }

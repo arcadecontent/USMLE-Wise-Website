@@ -105,7 +105,7 @@ img, svg { display: block; max-width: 100%; }
   height: var(--topbar-h); padding: 0 var(--s-6);
   background: var(--bg); border-bottom: 1px solid var(--line);
 }
-.topbar__menu { display: none; }
+.topbar__menu { display: inline-flex; flex: none; margin-left: -6px; }
 .crumbs { display: flex; align-items: center; gap: 6px; font-size: var(--fs-2); color: var(--text-3); min-width: 0; }
 .crumbs a { color: var(--text-3); }
 .crumbs a:hover { color: var(--text); text-decoration: none; }
@@ -135,6 +135,11 @@ img, svg { display: block; max-width: 100%; }
 
 .sb-scrim { display: none; }
 .bottomnav { display: none; }
+/* wide screens: the menu button collapses the side panel and the content takes the full width */
+@media (min-width: 901px) {
+  body.nav-collapsed .app { grid-template-columns: minmax(0, 1fr); }
+  body.nav-collapsed .sidebar { display: none; }
+}
 
 @media (max-width: 900px) {
   .app { grid-template-columns: minmax(0, 1fr); }

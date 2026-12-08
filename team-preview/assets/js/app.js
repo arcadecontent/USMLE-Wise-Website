@@ -363,8 +363,22 @@
     document.body.appendChild(bottom);
     main.classList.add('main');
 
-    function setNav(v) { document.body.classList.toggle('nav-open', v); }
-    UW.$('#menuBtn').addEventListener('click', function () { setNav(true); });
+    // The menu button: on a phone it opens and closes the menu drawer; on a wide screen it collapses and
+    // reopens the side panel, and remembers the choice for next time.
+    var narrow = window.matchMedia('(max-width: 900px)'), menuBtn = UW.$('#menuBtn');
+    function paintMenu() {
+      var on = narrow.matches ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-collapsed');
+      var label = narrow.matches ? (on ? 'Close menu' : 'Open menu') : (on ? 'Collapse side panel' : 'Open side panel');
+      menuBtn.setAttribute('aria-expanded', String(on)); menuBtn.setAttribute('aria-label', label); menuBtn.title = label;
+    }
+    function setNav(v) { document.body.classList.toggle('nav-open', v); paintMenu(); }
+    function applyPref() { document.body.classList.toggle('nav-collapsed', !narrow.matches && UW.store.get('nav', 'open') === 'collapsed'); paintMenu(); }
+    applyPref();
+    if (narrow.addEventListener) narrow.addEventListener('change', function () { document.body.classList.remove('nav-open'); applyPref(); });
+    menuBtn.addEventListener('click', function () {
+      if (narrow.matches) { setNav(!document.body.classList.contains('nav-open')); return; }
+      var c = document.body.classList.toggle('nav-collapsed'); UW.store.set('nav', c ? 'collapsed' : 'open'); paintMenu();
+    });
     UW.$('#sbScrim').addEventListener('click', function () { setNav(false); });
     UW.$('#userBtn').addEventListener('click', function (e) { if (e.currentTarget.getAttribute('aria-expanded') === 'true') UW.closePop(); else userMenu(e.currentTarget, role); });
     UW.$('#moreBtn').addEventListener('click', function (e) { e.preventDefault(); userMenu(e.currentTarget, role); });
@@ -372,6 +386,7 @@
     document.addEventListener('keydown', function (e) {
       var tag = (document.activeElement && document.activeElement.tagName) || '';
       var typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); return; }
       if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); UW.search.open(role); }
     });
     if (window.UW_NOTES) UW.notesPanel(topbar.querySelector('.topbar__actions'));
