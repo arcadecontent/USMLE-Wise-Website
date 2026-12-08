@@ -163,7 +163,7 @@
         { t: 'Inpatient and emergency care', lessons: ['Sepsis and shock', 'Chest pain and dyspnea in the ED', 'Acute abdomen and trauma', 'Fluids and electrolytes'] },
         { t: 'CCS cases', lessons: ['The CCS software, step by step', 'Ordering and sequencing', 'Practice case: chest pain', 'Practice case: abdominal pain'] }
       ],
-      instructor: INSTRUCTORS.nadia, files: 32,
+      instructor: INSTRUCTORS.nadia, mentors: [INSTRUCTORS.nadia, INSTRUCTORS.omar], files: 32,
       cohorts: [
         { label: 'December 2026', start: '2026-12-14', end: '2026-12-23', status: 'upcoming' },
         { label: 'November 2026', start: '2026-11-09', end: '2026-11-18', status: 'open' },
@@ -181,7 +181,7 @@
         { t: 'Writing it', lessons: ['Writing strong experience entries', 'Research, publications and leadership', 'Fixing common mistakes'] },
         { t: 'Finishing', lessons: ['Formatting and proofreading', 'CV review: before and after, part 1', 'CV review: before and after, part 2'] }
       ],
-      instructor: INSTRUCTORS.priya, files: 6,
+      instructor: INSTRUCTORS.priya, mentors: [INSTRUCTORS.priya, INSTRUCTORS.nadia], files: 6,
       photo: 'assets/img/courses/eras-cv.webp', photoPos: '50% 50%', price: 149, hours: 3.5, lessons: 8, preview: [0, 1],
       url: 'https://usmlewise.com/match-eras-cv' },
     // No `url` on purpose: shows a course that has no public website page.
@@ -192,7 +192,7 @@
       outline: [
         { t: 'Sessions', lessons: ['Case reports and case series', 'Original studies', 'Systematic reviews and meta-analyses'] }
       ],
-      instructor: INSTRUCTORS.omar, files: 6,
+      instructor: INSTRUCTORS.omar, mentors: [INSTRUCTORS.omar, INSTRUCTORS.priya, INSTRUCTORS.nadia], files: 6,
       photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3, preview: [0] },
     // A completely free course: price 0 means every lesson can be watched right away and adding it to My courses takes one click.
     { id: 'step1-plan', title: 'Step 1 Study Plan Workshop', exam: 'Step 1', format: 'Recorded sessions',
@@ -202,7 +202,7 @@
       outline: [
         { t: 'Workshop', lessons: ['How Step 1 works and what to aim for', 'Building a realistic study schedule', 'Choosing resources and avoiding burnout'] }
       ],
-      instructor: INSTRUCTORS.priya, files: 3,
+      instructor: INSTRUCTORS.priya, mentors: [INSTRUCTORS.priya, INSTRUCTORS.omar], files: 3,
       photo: 'assets/img/courses/step1-plan.webp', photoPos: '50% 45%', price: 0, hours: 2.5, lessons: 3 }
   ];
   function getCatalog(id) { return CATALOG.filter(function (c) { return c.id === id; })[0] || null; }

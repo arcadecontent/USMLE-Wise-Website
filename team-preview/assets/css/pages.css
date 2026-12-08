@@ -124,7 +124,7 @@ li.frow--full:hover { background: var(--surface-2); }
 .checks .lucide { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--ok); }
 /* free previews and free courses */
 .cprev__price--free, .ccard__price--free { color: var(--ok); }
-.cprev__fact--free, .cprev__fact--free .lucide { color: var(--ok); }
+.mentors { display: grid; gap: var(--s-4); }
 .cprev .ls-state.is-free { color: var(--ok); }
 .cprev a.lrow { cursor: pointer; }
 .cprev a.lrow:hover { background: var(--surface-2); }

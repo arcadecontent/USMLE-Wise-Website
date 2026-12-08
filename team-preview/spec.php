@@ -48,8 +48,8 @@ Two ways to let people in without paying. Both are set by staff.
 - **Completely free course.** A course with price 0 shows "Free" instead of a price. Every lesson can be watched, and the button is "Start free course": one click adds it to My courses (no checkout), where files and progress tracking work like any other course.
 
 Where it shows:
-- **All courses:** a free course shows a green "Free"; a paid course with previews shows its price and "1 free preview lesson".
-- **Course overview:** preview lessons have a green play icon, a "Free preview" badge and are clickable; the module header says "1 free". Everything else is locked. The top card says "1 free preview lesson". Free course: every lesson is open and the price reads Free.
+- **All courses:** a free course shows a green "Free"; a paid course shows its price.
+- **Course overview:** preview lessons have a green play icon, a "Free preview" badge and are clickable; the module header says "1 free". Everything else is locked. Free course: every lesson is open and the price reads Free.
 - **Lesson page for someone not enrolled:** a lean view with the player, a banner ("Free preview. Enroll to unlock the other 15 lessons, the files and your progress" with the Enroll button), the whole course on the right with locked lessons visible but closed, and Overview and Lessons tabs only. At the end of the video the next free lesson plays if there is one, otherwise the video area invites them to enroll. Typing the address of a locked lesson shows the same locked state.
 - **Staff course editor:** a "Free preview" switch inside each lesson (and a badge on the row, plus a count next to the Lessons heading), and a Paid / Free control with a price in the Course page panel.
 
@@ -57,7 +57,7 @@ Where it shows:
 
 ```
 Course   { id, title, exam, format, blurb, dayLabel ("Day" | "Module"), status, files[],
-           about, learn[], outline[{ title, lessons[] }], price (0 = a completely free course), websiteUrl? }   // websiteUrl is OPTIONAL; no value = no website link shown
+           about, learn[], outline[{ title, lessons[] }], price (0 = a completely free course), mentors[], websiteUrl? }   // websiteUrl is OPTIONAL; no value = no website link shown
 Cohort   { id, courseId, label, start, end, instructorId, status: open | upcoming, visible }
 Lesson   { id, cohortId, day, dayTitle, part, slot ("d4p2"), title, description,
            durationSec, status: published | draft | processing | failed | awaiting,
@@ -83,7 +83,7 @@ Notes:
 | Home | `student/index.html` | One dominant "continue watching" panel (resumes the last lesson at the saved second). Then courses, new files (last 14 days), team announcements. |
 | My courses | `student/courses.html` | Only courses the student owns, with last-watched cohort and progress. One quiet link to All courses at the bottom. No modal, no nag. |
 | All courses | `student/catalog.html` | Every course USMLE Wise sells, filterable by exam. Enrolled courses carry an "Enrolled" tag, progress and Resume; the rest show a price and "View course". Coaching and services sit below with no price and link out. Clicking a course the student is not enrolled in opens its overview page inside the platform, never the website. |
-| Course overview | `student/course-preview.html?c=step3-crash` | One compact card at the top holds the photo (a thumbnail, not a banner) and everything needed to decide: title, short description, hours, lessons, files, instructor, price and Enroll. A small "View on usmlewise.com" link next to the price appears only if the course has a website page (optional, set by staff). Below the card is the same structure as the real course page (Lessons, Files and About tabs), with everything visible but locked: every module open, each lesson showing its length and file count, every file listed by name, and a course that runs in cohorts showing them as locked chips ("Includes all 4 cohorts"). Nothing can be opened or downloaded until the student enrolls, except free preview lessons (see 2b). A course the student already owns redirects to its real course page. The checkout behind Enroll is not mocked yet. |
+| Course overview | `student/course-preview.html?c=step3-crash` | One compact card at the top holds the photo (a thumbnail, not a banner) and everything needed to decide: title, short description, hours, lessons, files, price and Enroll. Mentors are not named in the card (most courses have more than one): they are listed in the About tab. A small "View on usmlewise.com" link next to the price appears only if the course has a website page (optional, set by staff). Below the card is the same structure as the real course page (Lessons, Files and About tabs), with everything visible but locked: every module open, each lesson showing its length and file count, every file listed by name, and a course that runs in cohorts showing them as locked chips ("Includes all 4 cohorts"). Nothing can be opened or downloaded until the student enrolls, except free preview lessons (see 2b). A course the student already owns redirects to its real course page. The checkout behind Enroll is not mocked yet. |
 | Course | `student/course.html?c=step1-crash` | Cohort cards (radiogroup, arrow keys), lessons grouped by day (collapsible, current day open), Files tab with search and type filter, About tab, sticky "continue" panel. |
 | Lesson | `student/lesson.html?l=...` | Video + chapters + files (inline preview) + private timestamped notes. Right column: cohort picker and lesson list. Mobile: video sticks to top, list becomes a tab. |
 | Files | `student/files.html` | All files across all owned courses. Search, type, course, cohort (enabled only for multi-cohort courses), sort. Paginated. |
@@ -177,11 +177,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=d1c29f873d"></script>
+  <script src="assets/js/theme.js?v=86fd3c8ad4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=d1c29f873d">
-  <link rel="stylesheet" href="assets/css/components.css?v=d1c29f873d">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=86fd3c8ad4">
+  <link rel="stylesheet" href="assets/css/components.css?v=86fd3c8ad4">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }

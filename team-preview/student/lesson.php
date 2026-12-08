@@ -6,20 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lesson | USMLE Wise Mastery</title>
   <link rel="icon" href="../assets/emblem.svg">
-  <script src="../assets/js/theme.js?v=d1c29f873d"></script>
+  <script src="../assets/js/theme.js?v=86fd3c8ad4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=d1c29f873d">
-  <link rel="stylesheet" href="../assets/css/components.css?v=d1c29f873d">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=d1c29f873d">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=86fd3c8ad4">
+  <link rel="stylesheet" href="../assets/css/components.css?v=86fd3c8ad4">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=86fd3c8ad4">
 </head>
 <body>
   <main id="main"><div class="page" id="page"></div></main>
-  <script src="../assets/vendor/lucide.min.js?v=d1c29f873d"></script>
-  <script src="../assets/js/mock-data.js?v=d1c29f873d"></script>
-  <script src="../assets/js/app.js?v=d1c29f873d"></script>
-  <script src="../assets/js/player.js?v=d1c29f873d"></script>
-  <script src="../assets/js/pages/lesson.js?v=d1c29f873d"></script>
-  <script src="../assets/js/pages/lesson-preview.js?v=d1c29f873d"></script>
+  <script src="../assets/vendor/lucide.min.js?v=86fd3c8ad4"></script>
+  <script src="../assets/js/mock-data.js?v=86fd3c8ad4"></script>
+  <script src="../assets/js/app.js?v=86fd3c8ad4"></script>
+  <script src="../assets/js/player.js?v=86fd3c8ad4"></script>
+  <script src="../assets/js/pages/lesson.js?v=86fd3c8ad4"></script>
+  <script src="../assets/js/pages/lesson-preview.js?v=86fd3c8ad4"></script>
 </body>
 </html>

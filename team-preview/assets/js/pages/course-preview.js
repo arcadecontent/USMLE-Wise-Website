@@ -15,7 +15,7 @@
     { tag: 'Free previews', title: 'Some lessons can be free', body: 'Staff can mark individual lessons of a paid course as free previews. They show a green "Free preview" badge and open in the player; every other lesson stays locked. Only the video is free: files, notes and progress unlock when the student enrolls.' },
     { tag: 'Free courses', title: 'Some courses can be completely free', body: 'A course priced at zero shows "Free" instead of a price, every lesson is open to watch, and the button reads "Start free course". One click adds it to My courses (no checkout), where the files and progress tracking are available. Try "Step 1 Study Plan Workshop".' },
     { tag: 'Structure', title: 'The full course, just locked', body: 'Below the card is the same structure as the real course page: Lessons, Files and About tabs. Every module is open, every lesson shows its length and how many files it carries, and the Files tab lists every file by name. A course with several cohorts shows them as locked chips ("Includes all 4 cohorts").' },
-    { tag: 'Layout', title: 'Everything to decide, in one card', body: 'The card at the top holds the photo and everything needed to decide: title, short description, key facts, instructor, price, the Enroll button and the optional website link. The photo is a thumbnail, not a banner, so the information starts at the top of the screen.' },
+    { tag: 'Layout', title: 'Everything to decide, in one card', body: 'The card at the top holds the photo and everything needed to decide: title, short description, key facts, price, the Enroll button and the optional website link. The photo is a thumbnail, not a banner, so the information starts at the top of the screen. Mentors are not named in the card, because most courses have more than one: they are listed in the About tab.' },
     { tag: 'Website', title: 'The website link is optional', body: 'The small "View on usmlewise.com" link next to the price only appears when the course has a website page. Staff set it per course and can leave it empty. "Research Wise" in this demo has none.' },
     { tag: 'Enroll', title: 'Paid checkout comes next', body: 'For a paid course the Enroll button is not wired up yet. It will open a one-page checkout with name and email already filled in, then land the student back in My courses.' },
     { tag: 'Data', title: 'Placeholders', body: 'Prices, lesson lengths, file names, descriptions and instructor names are invented for this mockup.' }
@@ -30,7 +30,6 @@
 
   var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
   var free = c.price === 0;
-  var previewN = c.outline.reduce(function (a, m) { return a + m.lessons.filter(function (l) { return l.free; }).length; }, 0);
   // the real lessons (same ids the player uses), from the newest cohort that is open
   var course = M.getCourse(c.id), openCohort = course.cohorts.filter(function (h) { return h.status === 'open'; })[0] || course.cohorts[0];
   var real = M.getLessons(course.id, openCohort.id);
@@ -40,8 +39,7 @@
   /* ----- Lessons: the same day/lesson list as the real course page; locked unless free ----- */
   function renderLessons() {
     var allOpen = c.outline.every(function (m, i) { return openMod[i]; }), n = 0;
-    var intro = free ? 'Free course &middot; watch any lesson now, add it to My courses to keep your progress'
-      : (previewN ? plural(previewN, 'free preview lesson') + ' open &middot; the rest unlocks when you enroll' : 'unlocks when you enroll');
+    var intro = free ? 'Free course &middot; watch any lesson now, add it to My courses to keep your progress' : 'unlocks when you enroll';
     var html = '<div class="row row--between" style="margin:var(--s-4) 0 var(--s-2)"><span class="muted" style="font-size:13px">' + plural(c.outline.length, 'module') + ' &middot; ' + plural(c.lessons, 'lesson') + ' &middot; ' + U.fmt.hours(c.hours * 3600) + ' &middot; ' + intro + '</span><button type="button" class="btn btn--ghost btn--sm" id="toggleAll">' + (allOpen ? 'Collapse all' : 'Expand all') + '</button></div><div class="days">';
     c.outline.forEach(function (m, i) {
       var sec = m.lessons.reduce(function (a, l) { return a + l.min * 60; }, 0), open = !!openMod[i];
@@ -90,7 +88,9 @@
     document.getElementById('panel-about').innerHTML =
       '<section class="cprev__sec"><h2 class="section-title">About this course</h2><p>' + U.esc(c.about) + '</p></section>' +
       '<section class="cprev__sec"><h2 class="section-title">What you will learn</h2><ul class="checks">' + c.learn.map(function (t) { return '<li>' + U.i('check') + '<span>' + U.esc(t) + '</span></li>'; }).join('') + '</ul></section>' +
-      '<section class="cprev__sec"><h2 class="section-title">Taught by</h2><div class="row"><span class="avatar" aria-hidden="true">' + U.esc(c.instructor.replace(/^Dr\.\s*/, '').split(' ').map(function (w) { return w.charAt(0); }).join('')) + '</span><div><div style="font-weight:600">' + U.esc(c.instructor) + '</div><div class="muted" style="font-size:13px">USMLE Wise instructor</div></div></div></section>';
+      '<section class="cprev__sec"><h2 class="section-title">Mentors</h2><ul class="mentors">' + (c.mentors && c.mentors.length ? c.mentors : [c.instructor]).map(function (m) {
+        return '<li class="row"><span class="avatar" aria-hidden="true">' + U.esc(m.replace(/^Dr\.\s*/, '').split(' ').map(function (w) { return w.charAt(0); }).join('')) + '</span><div><div style="font-weight:600">' + U.esc(m) + '</div><div class="muted" style="font-size:13px">USMLE Wise mentor</div></div></li>';
+      }).join('') + '</ul></section>';
   }
 
   /* ----- the page ----- */
@@ -108,8 +108,6 @@
           '<li>' + U.i('clock', 'lucide--sm') + U.fmt.hours(c.hours * 3600) + ' of video</li>' +
           '<li>' + U.i('play-circle', 'lucide--sm') + plural(c.lessons, 'lesson') + '</li>' +
           '<li>' + U.i('paperclip', 'lucide--sm') + c.files + ' slide decks and handouts</li>' +
-          '<li>' + U.i('user-round', 'lucide--sm') + 'Taught by ' + U.esc(c.instructor) + '</li>' +
-          (previewN && !free ? '<li class="cprev__fact--free">' + U.i('circle-play', 'lucide--sm') + plural(previewN, 'free preview lesson') + '</li>' : '') +
         '</ul>' +
         '<div class="cprev__buy">' +
           '<div class="cprev__price' + (free ? ' cprev__price--free' : '') + '">' + (free ? 'Free' : '$' + c.price) + '</div>' +

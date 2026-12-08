@@ -164,7 +164,7 @@
         '<div class="row row--tight"><span class="badge badge--outline">' + UW.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + UW.fmt.hours(c.hours * 3600) + ' &middot; ' + c.lessons + ' lessons</span></div>' +
         '<h2 class="ccard__title"><a' + ext + '>' + UW.esc(c.title) + '</a></h2>' +
         '<p class="muted ccard__blurb">' + UW.esc(c.blurb) + '</p>' +
-        '<div class="ccard__price" style="margin-top:auto">' + (c.price === 0 ? '<strong class="ccard__price--free">Free</strong><span class="muted">Watch any lesson now</span>' : '<strong>$' + c.price + '</strong>' + (c.preview && c.preview.length ? '<span class="muted">&middot; ' + c.preview.length + ' free preview lesson' + (c.preview.length > 1 ? 's' : '') + '</span>' : '')) + '</div>' +
+        '<div class="ccard__price" style="margin-top:auto">' + (c.price === 0 ? '<strong class="ccard__price--free">Free</strong><span class="muted">Watch any lesson now</span>' : '<strong>$' + c.price + '</strong>') + '</div>' +
         '<div class="ccard__acts"><a class="btn"' + ext + '>View course</a></div>' +
       '</div></article>';
   };
@@ -342,7 +342,7 @@
     }
 
     var sidebar = UW.el('<aside class="sidebar" id="sidebar" aria-label="Main">' +
-      '<a class="sb-brand" href="' + base + 'index.php" style="text-decoration:none"><img class="is-light" src="' + UW.base.root + 'assets/logo-horizontal.svg" alt="USMLE Wise"><img class="is-dark" src="' + UW.base.root + 'assets/logo-horizontal-dark.svg" alt="USMLE Wise"><span class="sb-brand__role">' + (role === 'staff' ? 'Staff' : 'Mastery') + '</span></a>' +
+      '<a class="sb-brand" href="' + base + 'index.php" style="text-decoration:none"><img class="is-light" src="' + UW.base.root + 'assets/logo-horizontal.svg" alt="USMLE Wise"><img class="is-dark" src="' + UW.base.root + 'assets/logo-horizontal-dark.svg" alt="USMLE Wise">' + (role === 'staff' ? '<span class="sb-brand__role">Staff</span>' : '') + '</a>' +
       '<nav class="sb-nav" aria-label="Primary">' + nav.map(function (n) { return '<a class="sb-link' + (o.active === n[0] ? ' is-active' : '') + '" href="' + base + n[3] + '"' + (o.active === n[0] ? ' aria-current="page"' : '') + '>' + UW.i(n[2]) + n[1] + '</a>'; }).join('') + '</nav>' +
       courseLinks + '<div class="sb-spacer"></div>' +
       '<button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false" data-up="1"><span class="avatar">' + user.initials + '</span><span class="grow" style="min-width:0"><span class="user-btn__name truncate" style="display:block">' + UW.esc(user.name) + '</span><span class="user-btn__sub">' + (role === 'staff' ? user.role : 'Student') + '</span></span>' + UW.i('chevrons-up-down', 'lucide--sm') + '</button></aside>');
