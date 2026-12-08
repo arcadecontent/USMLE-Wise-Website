@@ -88,6 +88,7 @@
     document.getElementById('panel-about').innerHTML =
       '<section class="cprev__sec"><h2 class="section-title">About this course</h2><p>' + U.esc(c.about) + '</p></section>' +
       '<section class="cprev__sec"><h2 class="section-title">What you will learn</h2><ul class="checks">' + c.learn.map(function (t) { return '<li>' + U.i('check') + '<span>' + U.esc(t) + '</span></li>'; }).join('') + '</ul></section>' +
+      '<section class="cprev__sec"><h2 class="section-title">Categories</h2><div class="row row--tight row--wrap">' + M.categoriesOf(c).map(function (k, i) { return '<span class="badge ' + (i === 0 ? 'badge--accent' : 'badge--outline') + '">' + U.esc(k) + (i === 0 ? ' &middot; main' : '') + '</span>'; }).join('') + '</div></section>' +
       '<section class="cprev__sec"><h2 class="section-title">Mentors</h2><ul class="mentors">' + (c.mentors && c.mentors.length ? c.mentors : [c.instructor]).map(function (m) {
         return '<li class="row"><span class="avatar" aria-hidden="true">' + U.esc(m.replace(/^Dr\.\s*/, '').split(' ').map(function (w) { return w.charAt(0); }).join('')) + '</span><div><div style="font-weight:600">' + U.esc(m) + '</div><div class="muted" style="font-size:13px">USMLE Wise mentor</div></div></li>';
       }).join('') + '</ul></section>';

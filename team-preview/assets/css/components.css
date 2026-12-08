@@ -440,3 +440,22 @@ a:hover > .thumb .thumb__play, .thumb:hover .thumb__play { opacity: 1; }
 .mock-notes h3 { font-size: var(--fs-3); font-weight: 600; margin: 18px 0 4px; }
 .mock-notes p { color: var(--text-2); font-size: var(--fs-3); }
 .mock-notes .tag { display: inline-block; margin-right: 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent-text); border-radius: 4px; padding: 1px 6px; vertical-align: 1px; }
+
+/* ---------- Notifications: the bell in the top bar and its panel ---------- */
+.notif-btn { position: relative; }
+.notif-btn__n {
+  position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px;
+  background: var(--accent); color: var(--on-accent); font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  line-height: 16px; text-align: center; pointer-events: none; box-shadow: 0 0 0 2px var(--bg);
+}
+.notif-pop { width: min(380px, 92vw); max-height: min(70vh, 520px); overflow-y: auto; padding: 0; }
+.notif-pop__head { position: sticky; top: 0; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.notif-pop__head .label { font-weight: 600; }
+.notif__list { margin: 0; padding: 0; list-style: none; }
+.notif__item { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.notif__item:last-child { border-bottom: 0; }
+.notif__item.is-unread { background: var(--accent-soft); }
+.notif__dot { display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+.notif__t { margin: 4px 0; font-weight: 600; }
+.notif__item p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.notif__empty { padding: 24px 16px; color: var(--text-3); font-size: var(--fs-3); }

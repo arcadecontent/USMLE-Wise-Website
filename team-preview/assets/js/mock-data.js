@@ -94,7 +94,7 @@
   /* ---------- Courses ---------- */
   var COURSES = [
     {
-      id: 'step1-crash', title: 'Step 1 High-Yield Crash Course', short: 'Step 1 Crash Course', exam: 'Step 1',
+      id: 'step1-crash', title: 'Step 1 High-Yield Crash Course', short: 'Step 1 Crash Course', exam: 'Step 1', categories: ['Step 1'],
       photo: 'assets/img/courses/step1-crash.webp', photoPos: '50% 55%', url: 'https://usmlewise.com/step-1-high-yield-crash-course', price: 199,
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Ten days through every high-yield system, taught live and recorded. Watch any cohort, in any order.',
@@ -121,7 +121,7 @@
       ]
     },
     {
-      id: 'step2-crash', title: 'Step 2 CK Crash Course', short: 'Step 2 CK Crash Course', exam: 'Step 2 CK',
+      id: 'step2-crash', title: 'Step 2 CK Crash Course', short: 'Step 2 CK Crash Course', exam: 'Step 2 CK', categories: ['Step 2 CK', 'Step 3'],
       photo: 'assets/img/courses/step2-crash.webp', photoPos: '50% 50%', url: 'https://usmlewise.com/step-2-high-yield-crash-course', price: 199,
       format: 'Recorded live sessions', category: 'exam', dayLabel: 'Day',
       blurb: 'Eight days of clinical-science review built around the way CK asks questions.',
@@ -134,7 +134,7 @@
       ]
     },
     {
-      id: 'interview-prep', title: 'Interview Prep Intensive', short: 'Interview Prep Intensive', exam: 'Match',
+      id: 'interview-prep', title: 'Interview Prep Intensive', short: 'Interview Prep Intensive', exam: 'Match', categories: ['Match'],
       photo: 'assets/img/courses/interview-prep.webp', photoPos: '50% 40%', price: 149,
       format: 'Self-paced', category: 'match', dayLabel: 'Module',
       blurb: 'How interviews are scored, how to answer, and what strong and weak mock interviews look like.',
@@ -153,7 +153,7 @@
   // opens an in-platform overview page. Prices, hours, lesson counts and every descriptive line are invented
   // placeholders. `url` is the OPTIONAL public website page: a course without one simply shows no website link.
   var CATALOG = [
-    { id: 'step3-crash', title: 'Step 3 High-Yield Crash Course', exam: 'Step 3', format: 'Recorded live sessions',
+    { id: 'step3-crash', title: 'Step 3 High-Yield Crash Course', exam: 'Step 3', categories: ['Step 3'], format: 'Recorded live sessions',
       blurb: 'CCS cases, biostatistics and management questions, taught as short recorded sessions.',
       about: 'Step 3 tests whether you can manage a patient from the first visit to follow-up. This course walks through the exam in the order it is usually tested: how the exam works, outpatient care, inpatient and emergency care, then the computer-based case simulations (CCS), with practice cases at the end.',
       learn: ['How Step 3 is structured, scored and paced', 'Biostatistics, study design and ethics questions', 'A reliable approach to outpatient and inpatient management questions', 'How to work through CCS cases efficiently, step by step'],
@@ -172,7 +172,7 @@
       ],
       photo: 'assets/img/courses/step3-crash.webp', photoPos: '50% 35%', price: 199, hours: 14, lessons: 16, preview: [0],
       url: 'https://usmlewise.com/step-3-high-yield-crash-course' },
-    { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', format: 'Self-paced',
+    { id: 'eras-cv', title: 'CV & ERAS Writing Masterclass', exam: 'Match', categories: ['Match', 'Research'], format: 'Self-paced',
       blurb: 'Build an ERAS CV that survives a 30-second read.',
       about: 'A program director often decides in seconds whether your CV is worth reading. This masterclass shows how ERAS CVs are read, what to include and what to cut, and walks through before-and-after rewrites.',
       learn: ['What programs look at first', 'How to write experience entries that show impact', 'How to present research, publications and leadership', 'The common mistakes that make a CV easy to skip'],
@@ -185,7 +185,7 @@
       photo: 'assets/img/courses/eras-cv.webp', photoPos: '50% 50%', price: 149, hours: 3.5, lessons: 8, preview: [0, 1],
       url: 'https://usmlewise.com/match-eras-cv' },
     // No `url` on purpose: shows a course that has no public website page.
-    { id: 'research-wise', title: 'Research Wise', exam: 'Research', format: 'Recorded sessions',
+    { id: 'research-wise', title: 'Research Wise', exam: 'Research', categories: ['Research', 'Match'], format: 'Recorded sessions',
       blurb: 'Case reports, original studies and systematic reviews, from first idea to submission.',
       about: 'Three recorded sessions on turning an idea into a paper: case reports and case series, original studies, and systematic reviews and meta-analyses. Each session comes with notes.',
       learn: ['Choosing the right type of paper for your situation', 'How a case report or case series is structured', 'How to plan an original study', 'What a systematic review and meta-analysis involve'],
@@ -195,7 +195,7 @@
       instructor: INSTRUCTORS.omar, mentors: [INSTRUCTORS.omar, INSTRUCTORS.priya, INSTRUCTORS.nadia], files: 6,
       photo: 'assets/img/courses/research-wise.webp', photoPos: '50% 45%', price: 60, hours: 6.5, lessons: 3, preview: [0] },
     // A completely free course: price 0 means every lesson can be watched right away and adding it to My courses takes one click.
-    { id: 'step1-plan', title: 'Step 1 Study Plan Workshop', exam: 'Step 1', format: 'Recorded sessions',
+    { id: 'step1-plan', title: 'Step 1 Study Plan Workshop', exam: 'Step 1', categories: ['Step 1'], format: 'Recorded sessions',
       blurb: 'A free three-part workshop on setting a target, building a schedule you can keep, and choosing resources.',
       about: 'A short, free introduction to Step 1 preparation. It covers how the exam works and what to aim for, how to turn the time you have into a realistic weekly schedule, and how to choose resources without burning out.',
       learn: ['How the exam works and what to aim for', 'How to build a weekly schedule you can actually keep', 'How to choose resources and avoid common study traps'],
@@ -206,6 +206,11 @@
       photo: 'assets/img/courses/step1-plan.webp', photoPos: '50% 45%', price: 0, hours: 2.5, lessons: 3 }
   ];
   function getCatalog(id) { return CATALOG.filter(function (c) { return c.id === id; })[0] || null; }
+
+  // Categories. A course has one MAIN category (its `exam`: shown on its card and heading) and can also be listed
+  // under others, so it appears under each of them when students filter All courses.
+  var CATEGORIES = ['Step 1', 'Step 2 CK', 'Step 3', 'Match', 'Research'];
+  function categoriesOf(c) { var l = (c.categories || []).filter(function (k) { return k !== c.exam; }); l.unshift(c.exam); return l; }
 
   // Give every outline lesson a length (min) and a file count, and build the file list, so the locked preview of a
   // course the student has not bought shows the same detail as a real course page. Deterministic, invented.
@@ -236,7 +241,7 @@
     var cohorts = c.cohorts ? c.cohorts.map(function (h) { return { id: monthShort(h.label), label: h.label, start: h.start, end: h.end, instructor: c.instructor, status: h.status, omit: [] }; })
       : [{ id: 'on-demand', label: 'On demand', start: null, end: null, instructor: c.instructor, status: 'open', omit: [] }];
     CURRICULUM[c.id] = c.outline.map(function (m) { return { t: m.t, l: m.lessons.map(function (l) { return [l.t, l.t, l.min, l.files, l.free ? 1 : 0]; }) }; });
-    c._course = { id: c.id, title: c.title, short: c.short || c.title, exam: c.exam, format: c.format, category: c.exam === 'Match' ? 'match' : 'exam', dayLabel: 'Module',
+    c._course = { id: c.id, title: c.title, short: c.short || c.title, exam: c.exam, categories: categoriesOf(c), format: c.format, category: c.exam === 'Match' ? 'match' : 'exam', dayLabel: 'Module',
       blurb: c.blurb, photo: c.photo, photoPos: c.photoPos, url: c.url, price: c.price, cohorts: cohorts, files: [] };
     return c._course;
   }
@@ -359,6 +364,20 @@
       enr: [{ c: 'step1-crash', h: 'nov26', pct: 12 }] }
   ];
 
+  // Separate courses that were set up per run and really belong to a bigger course as a cohort. Staff can merge
+  // them (staff/merge-courses.html). Every number and name here is an invented placeholder.
+  var STANDALONE = [
+    { id: 'step1-jan27', title: 'Step 1 High-Yield Crash Course: January 2027', short: 'Step 1 Crash Course (Jan 2027)', exam: 'Step 1', format: 'Recorded live sessions', price: 199,
+      url: 'https://usmlewise.com/step-1-crash-course-january-2027', suggest: 'step1-crash',
+      cohort: { id: 'jan27', label: 'January 2027', start: '2027-01-12', end: '2027-01-21', instructor: INSTRUCTORS.omar },
+      lessons: 24, files: 49, students: 41, updated: '2 days ago' },
+    { id: 'step2-dec26', title: 'Step 2 CK Crash Course: December 2026 Run', short: 'Step 2 CK Crash Course (Dec run)', exam: 'Step 2 CK', format: 'Recorded live sessions', price: 199,
+      url: null, suggest: 'step2-crash',
+      cohort: { id: 'dec26', label: 'December 2026', start: '2026-12-21', end: '2026-12-30', instructor: INSTRUCTORS.nadia },
+      lessons: 16, files: 34, students: 18, updated: '5 days ago' }
+  ];
+  var MERGED = [];
+
   var ANNOUNCEMENTS = [
     { id: 'a1', title: 'December cohort starts tomorrow', body: 'Live sessions begin Tuesday, Dec 8. Recordings appear in the December cohort about an hour after each session ends.', date: '2026-12-07', by: 'Dr. Omar Siddiqui' },
     { id: 'a2', title: 'Day 4 slides updated', body: 'We fixed two labeled diagrams in the respiratory physiology deck. Re-download if you saved it before Dec 3.', date: '2026-12-04', by: 'Course team' }
@@ -404,9 +423,32 @@
     });
   })();
 
+  // Staff-side demo state that lives in the browser: imported students, bulk course assignments, merged courses.
+  function saved(k) { try { return JSON.parse(localStorage.getItem('uw.' + k) || '[]') || []; } catch (e) { return []; } }
+  saved('imported').forEach(function (s) { if (!STUDENTS.some(function (x) { return x.id === s.id; })) STUDENTS.push(s); });
+  saved('assigns').forEach(function (a) {
+    var s = STUDENTS.filter(function (x) { return x.id === a.sid; })[0];
+    if (s && !s.enr.some(function (e) { return e.c === a.c; })) s.enr.push({ c: a.c, h: a.h, pct: 0 });
+  });
+  saved('merges').forEach(function (m) {
+    var src = STANDALONE.filter(function (x) { return x.id === m.src; })[0], into = COURSES.filter(function (x) { return x.id === m.into; })[0];
+    if (!src || !into) return;
+    STANDALONE.splice(STANDALONE.indexOf(src), 1);
+    var slots = []; (CURRICULUM[into.id] || []).forEach(function (d, di) { d.l.forEach(function (l, li) { slots.push('d' + (di + 1) + 'p' + (li + 1)); }); });
+    var h = { id: src.cohort.id, label: m.label || src.cohort.label, start: m.start || src.cohort.start, end: m.end || src.cohort.end, instructor: src.cohort.instructor,
+      status: (m.start || src.cohort.start) > TODAY ? 'upcoming' : 'open', omit: src.lessons < slots.length ? slots.slice(src.lessons) : [],
+      merged: { from: src.title, fromId: src.id, on: m.on, students: src.students, lessons: src.lessons, files: src.files } };
+    var at = 0; while (at < into.cohorts.length && into.cohorts[at].start && into.cohorts[at].start > h.start) at++;
+    into.cohorts.splice(at, 0, h);
+    MERGED.push({ src: src, into: into, cohort: h, on: m.on });
+  });
+
+  // Every course staff can assign: the ones the demo student owns plus the ones on sale.
+  function allCourses() { return COURSES.concat(CATALOG.map(courseFromCatalog)); }
+
   window.MOCK = {
-    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, getCatalog: getCatalog, isOwned: isOwned, SERVICES: SERVICES,
-    STUDENTS: STUDENTS, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
+    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, getCatalog: getCatalog, isOwned: isOwned, CATEGORIES: CATEGORIES, categoriesOf: categoriesOf, SERVICES: SERVICES,
+    STUDENTS: STUDENTS, STANDALONE: STANDALONE, MERGED: MERGED, allCourses: allCourses, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
     seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
     hash: hash, rnd: rnd, addDays: addDays
   };

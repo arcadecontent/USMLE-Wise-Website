@@ -14,12 +14,15 @@
     { tag: 'States', title: 'Row states to design for', body: 'Published, Draft, Uploading, Processing, Failed (with Retry) and "Awaiting recording" (a scheduled lesson for a cohort that has not run yet).' },
     { tag: 'Access', title: 'Who can see a cohort', body: 'Anyone enrolled in <b>any</b> cohort of this course can watch <b>every</b> published cohort. The "Visible to students" switch hides a whole cohort while it is being prepared.' },
     { tag: 'Many cohorts', title: 'Tabs stay one row', body: 'The tab row shows the newest few cohorts plus the one being edited, then <b>All N cohorts</b> (a searchable dropdown of every cohort, with year headings) and <b>New cohort</b>. Pick any cohort from the dropdown and it joins the tab row. A course that runs every month never gets a tab strip that scrolls off the screen.' },
+    { tag: 'Merge', title: 'Bring a separate course in as a cohort', body: 'The <b>Merge a course</b> tab at the end of the cohort row opens the merge page with this course already chosen as the target. A cohort that came from a merge says so in its settings, with the date.' },
+    { tag: 'Categories', title: 'Several categories, one main', body: 'In Course page, <b>Categories</b> lists every category the course belongs to (Step 1, Step 2 CK, Step 3, Match, Research), and <b>Main category</b> picks the one that is printed on its card and heading. Students see the course under every category chip in All courses; the card always shows the main one. A course needs at least one. Removing the main category promotes the next one.' },
     { tag: 'Free previews', title: 'Let people try a paid course', body: 'Open any lesson and turn on <b>Free preview</b>. People who have not enrolled can watch just that lesson (video only; files and notes stay locked) and see an Enroll button beside it. The Lessons heading shows how many previews a cohort has.' },
     { tag: 'Pricing', title: 'Paid or completely free', body: 'In Course page, <b>Price</b> is Paid (with an amount) or Free. A free course shows "Free" instead of a price, every lesson can be watched, and students add it to My courses in one click with no checkout. Not wired to real payments yet.' },
     { tag: 'Website link', title: 'Optional, per course', body: 'The "Website page" field in Course page is optional. When filled in, students see a small "View on usmlewise.com" link on the course\'s overview page (the page they get when they open a course they are not enrolled in). When empty, no link is shown and nothing else changes. Not every course needs a public page.' }
   ];
   U.shell({ role: 'staff', active: 'courses', crumbs: [['Courses', 'courses.php'], [course.short]] });
 
+  var cats = null, mainCat = null;
   var work = null, dirty = 0, expanded = {}, dragId = null, uploadSeq = 0, uploads = {};
   var page = document.getElementById('page');
 
@@ -38,6 +41,7 @@
       }
       return c;
     });
+    cats = M.categoriesOf(course).slice(); mainCat = course.exam;
     dirty = 0; expanded = {};
     var f = U.qs('focus'); if (f) { var t = work.filter(function (l) { return l.slot === f; })[0]; if (t) expanded[t.id] = true; }
   }
@@ -175,12 +179,13 @@
     var h = M.getCohort(courseId, cohortId), live = h.status === 'upcoming';
     page.innerHTML =
       '<div class="page-head"><div><div class="eyebrow">' + U.esc(course.exam) + ' &middot; ' + U.esc(course.format) + '</div><h1 class="page-title" style="margin-top:6px">' + U.esc(course.title) + '</h1></div><div class="row"><a class="btn" href="' + U.courseUrl(courseId) + '&h=' + cohortId + '">' + U.i('eye') + 'Preview as student</a></div></div>' +
-      '<div class="tabs" role="tablist" aria-label="Cohorts">' + U.featuredCohorts(course, [cohortId], 4).map(function (c) { return '<button type="button" class="tab" role="tab" data-h="' + c.id + '" aria-selected="' + (c.id === cohortId) + '">' + U.esc(c.label) + (c.status === 'upcoming' ? ' <span class="badge badge--live" style="height:18px"><span class="badge__dot"></span>Upcoming</span>' : '') + '</button>'; }).join('') + (U.featuredCohorts(course, [cohortId], 4).length < course.cohorts.length ? '<button type="button" class="tab" id="allCohorts" aria-haspopup="true" aria-expanded="false" style="color:var(--accent-text)">All ' + course.cohorts.length + ' cohorts' + U.i('chevron-down', 'lucide--sm') + '</button>' : '') + '<button type="button" class="tab" id="newCohort" style="color:var(--accent-text)">' + U.i('plus', 'lucide--sm') + 'New cohort</button></div>' +
+      '<div class="tabs" role="tablist" aria-label="Cohorts">' + U.featuredCohorts(course, [cohortId], 4).map(function (c) { return '<button type="button" class="tab" role="tab" data-h="' + c.id + '" aria-selected="' + (c.id === cohortId) + '">' + U.esc(c.label) + (c.status === 'upcoming' ? ' <span class="badge badge--live" style="height:18px"><span class="badge__dot"></span>Upcoming</span>' : '') + '</button>'; }).join('') + (U.featuredCohorts(course, [cohortId], 4).length < course.cohorts.length ? '<button type="button" class="tab" id="allCohorts" aria-haspopup="true" aria-expanded="false" style="color:var(--accent-text)">All ' + course.cohorts.length + ' cohorts' + U.i('chevron-down', 'lucide--sm') + '</button>' : '') + '<button type="button" class="tab" id="newCohort" style="color:var(--accent-text)">' + U.i('plus', 'lucide--sm') + 'New cohort</button><a class="tab" href="merge-courses.php?into=' + courseId + '" style="color:var(--accent-text)">' + U.i('git-merge', 'lucide--sm') + 'Merge a course</a></div>' +
       '<section class="panel cohort-settings" aria-labelledby="csH"><div class="panel__head"><h2 class="section-title" id="csH" style="font-size:var(--fs-4)">Cohort settings</h2><label class="row row--tight" style="cursor:pointer"><span style="font-size:13px">Visible to students</span><input type="checkbox" class="switch" id="vis" checked aria-label="Visible to students"></label></div>' +
         '<div class="panel--pad edit-grid edit-grid--4"><div class="field"><label for="cl">Name</label><input class="input" id="cl" value="' + U.esc(h.label) + '"></div><div class="field"><label for="cs">Starts</label><input class="input" id="cs" type="date" value="' + (h.start || '') + '"></div><div class="field"><label for="ce">Ends</label><input class="input" id="ce" type="date" value="' + (h.end || '') + '"></div><div class="field"><label for="ci">Instructor</label><select class="select" id="ci">' + Object.keys(M.INSTRUCTORS).map(function (k) { var v = M.INSTRUCTORS[k]; return '<option' + (v === h.instructor ? ' selected' : '') + '>' + U.esc(v) + '</option>'; }).join('') + '</select></div></div>' +
-        '<div class="panel--pad" style="padding-top:0"><div class="callout">' + U.i('info') + '<div>Students enrolled in any cohort of this course can watch <strong>all</strong> published cohorts. This cohort has <strong>' + (courseId === 'step1-crash' ? (cohortId === 'nov26' ? 186 : cohortId === 'dec26' ? 64 : 142) : 73) + '</strong> enrolled students.</div></div></div></section>' +
+        '<div class="panel--pad" style="padding-top:0"><div class="callout">' + U.i('info') + '<div>Students enrolled in any cohort of this course can watch <strong>all</strong> published cohorts. This cohort has <strong>' + (h.merged ? h.merged.students : courseId === 'step1-crash' ? (cohortId === 'nov26' ? 186 : cohortId === 'dec26' ? 64 : 142) : 73) + '</strong> enrolled students.</div></div>' + (h.merged ? '<div class="callout" style="margin-top:var(--s-3)">' + U.i('git-merge') + '<div>Merged in from <strong>' + U.esc(h.merged.from) + '</strong> on ' + U.fmt.date(h.merged.on) + '. Its students and their progress came with it. <a href="merge-courses.php">See recent merges</a> (you can undo from there).</div></div>' : '') + '</div></section>' +
       '<section class="panel" style="margin-top:var(--s-4)" aria-labelledby="cpH"><div class="panel__head"><h2 class="section-title" id="cpH" style="font-size:var(--fs-4)">Course page</h2></div>' +
-        '<div class="panel--pad"><div class="field" style="max-width:640px"><span class="label">Price</span><div class="row row--wrap"><div class="seg" role="group" aria-label="Pricing"><button type="button" data-pr="paid" aria-pressed="' + (course.price !== 0) + '">Paid</button><button type="button" data-pr="free" aria-pressed="' + (course.price === 0) + '">Free</button></div><input class="input" id="cprice" type="number" min="1" step="1" inputmode="numeric" value="' + (course.price ? course.price : '') + '" placeholder="Price in USD" aria-label="Price in US dollars" style="width:150px"' + (course.price === 0 ? ' disabled' : '') + '></div><div class="hint" id="priceHint" style="margin-top:6px">' + priceHint(course.price === 0) + '</div></div>' +
+        '<div class="panel--pad"><div class="field" style="max-width:640px"><span class="label">Categories</span><div class="row row--tight row--wrap" id="catChips" role="group" aria-label="Categories">' + catChipsHtml() + '</div><div class="row row--tight" style="margin-top:var(--s-3)"><label for="catMain" style="font-size:13px">Main category</label><select class="select" id="catMain" style="width:auto">' + catMainHtml() + '</select></div><div class="hint" style="margin-top:6px">A course can be listed under several categories. The main one shows on the course card and heading; the course also appears under the others when students filter All courses.</div></div>' +
+        '<div class="field" style="max-width:640px;margin-top:var(--s-5)"><span class="label">Price</span><div class="row row--wrap"><div class="seg" role="group" aria-label="Pricing"><button type="button" data-pr="paid" aria-pressed="' + (course.price !== 0) + '">Paid</button><button type="button" data-pr="free" aria-pressed="' + (course.price === 0) + '">Free</button></div><input class="input" id="cprice" type="number" min="1" step="1" inputmode="numeric" value="' + (course.price ? course.price : '') + '" placeholder="Price in USD" aria-label="Price in US dollars" style="width:150px"' + (course.price === 0 ? ' disabled' : '') + '></div><div class="hint" id="priceHint" style="margin-top:6px">' + priceHint(course.price === 0) + '</div></div>' +
         '<div class="field" style="max-width:640px;margin-top:var(--s-5)"><label for="cw">Website page <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="cw" type="url" inputmode="url" placeholder="https://usmlewise.com/..." value="' + U.esc(course.url || '') + '"><div class="hint" style="margin-top:6px">Students see a small &ldquo;View on usmlewise.com&rdquo; link on this course\'s overview page. Leave it empty if the course has no public page and no link is shown.</div></div></div></section>' +
       (live ? '<div class="callout callout--live" style="margin-top:var(--s-4)">' + U.i('radio') + '<div><strong>This cohort has not started.</strong> Lessons are scheduled placeholders. Upload each recording after its live session and it unlocks for students automatically.</div></div>' : '') +
       '<section id="uploads" style="margin-top:var(--s-8)"><div class="section-head"><h2 class="section-title">Lessons <span class="pct" id="lcount"></span> <span class="badge badge--ok" id="fcount" hidden></span></h2><div class="row row--tight"><button type="button" class="btn btn--sm" id="copyBtn">' + U.i('copy', 'lucide--sm') + 'Copy from cohort</button><button type="button" class="btn btn--sm" id="addLesson">' + U.i('plus', 'lucide--sm') + 'Add lesson</button></div></div>' +
@@ -215,6 +220,11 @@
     document.getElementById('save').addEventListener('click', function (e) { var b = e.currentTarget; b.classList.add('is-loading'); setTimeout(function () { b.classList.remove('is-loading'); dirty = 0; renderBar(); U.toast('Saved. Students see the changes now.', { icon: 'check-circle-2' }); }, 900); });
     document.getElementById('discard').addEventListener('click', function () { load(); renderPage(); U.toast('Changes discarded', { icon: 'undo-2' }); });
     var vis = document.getElementById('vis'); vis.addEventListener('change', function () { markDirty(); U.toast(vis.checked ? 'Cohort visible to students (not saved yet)' : 'Cohort hidden from students (not saved yet)', { icon: vis.checked ? 'eye' : 'eye-off' }); });
+    document.getElementById('catChips').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) toggleCat(b.dataset.cat); });
+    document.getElementById('catMain').addEventListener('change', function (e) {
+      mainCat = e.target.value; paintCats(); document.getElementById('catMain').focus(); markDirty();
+      U.toast(mainCat + ' is now the main category (not saved yet)', { icon: 'tag' });
+    });
     U.$$('[data-pr]').forEach(function (b) {
       b.addEventListener('click', function () {
         var f = b.dataset.pr === 'free';
@@ -227,6 +237,26 @@
     document.getElementById('cprice').addEventListener('change', function () { markDirty(); });
     ['cl', 'cs', 'ce', 'ci', 'cw'].forEach(function (id) { document.getElementById(id).addEventListener('change', function () { markDirty(); }); });
     renderBar();
+  }
+  function catChipsHtml() {
+    return M.CATEGORIES.map(function (k) { return '<button type="button" class="chip" data-cat="' + U.esc(k) + '" aria-pressed="' + (cats.indexOf(k) > -1) + '">' + U.esc(k) + '</button>'; }).join('');
+  }
+  function catMainHtml() {
+    return cats.map(function (k) { return '<option' + (k === mainCat ? ' selected' : '') + '>' + U.esc(k) + '</option>'; }).join('');
+  }
+  function paintCats() {
+    document.getElementById('catChips').innerHTML = catChipsHtml();
+    document.getElementById('catMain').innerHTML = catMainHtml();
+    var eb = document.querySelector('.page-head .eyebrow'); if (eb) eb.textContent = mainCat + ' · ' + course.format;
+  }
+  function toggleCat(k) {
+    var i = cats.indexOf(k);
+    if (i > -1) {
+      if (cats.length === 1) { U.toast('A course needs at least one category', { icon: 'info' }); return; }
+      cats.splice(i, 1); if (mainCat === k) mainCat = cats[0];
+    } else cats.push(k);
+    paintCats(); markDirty();
+    U.toast(i > -1 ? 'No longer listed under ' + k + ' (not saved yet)' : 'Also listed under ' + k + ' (not saved yet)', { icon: 'tags' });
   }
   function priceHint(free) {
     return free ? 'Free: every lesson can be watched without paying, and adding the course to My courses takes one click. No checkout.'

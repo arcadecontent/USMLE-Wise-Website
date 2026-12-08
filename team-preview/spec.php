@@ -53,10 +53,22 @@ Where it shows:
 - **Lesson page for someone not enrolled:** a lean view with the player, a banner ("Free preview. Enroll to unlock the other 15 lessons, the files and your progress" with the Enroll button), the whole course on the right with locked lessons visible but closed, and Overview and Lessons tabs only. At the end of the video the next free lesson plays if there is one, otherwise the video area invites them to enroll. Typing the address of a locked lesson shows the same locked state.
 - **Staff course editor:** a "Free preview" switch inside each lesson (and a badge on the row, plus a count next to the Lessons heading), and a Paid / Free control with a price in the Course page panel.
 
+## 2c. Categories
+
+Categories are Step 1, Step 2 CK, Step 3, Match and Research. A course has **one main category** and can also be listed under others. The main one is printed on the course card and the page heading; the course shows up under every category chip in All courses. Staff set this in the course editor (Course page panel: Categories, plus Main category). A course needs at least one category; removing the main one promotes the next. The course overview lists them in the About tab, main first.
+
+## 2d. Staff bulk tools and merging courses
+
+**Import students** (`staff/import-students.html`, reached from Students). Upload a CSV (or paste cells from a spreadsheet), review every row, then import. Only `name` and `email` are required; `course` and `cohort` are optional per row (blank cohort means the latest open one). Columns can be in any order when the first row has headings; `first name` and `last name` columns also work; commas, semicolons and tabs are all accepted. Rows are checked and labeled: Ready, Already a student, Duplicate (same email twice in the file), and Needs fixing (missing or invalid email, missing name, unknown course or cohort). Problem rows can be fixed in place or removed; rows still needing attention are left out. Options: a default course (and cohort) for rows that name none, whether people who already have an account are skipped or get the course added, and whether to send invitation emails. The result screen counts created / updated / skipped, offers the skipped rows as a CSV with the reason for each, and has an Undo. New students show as **Invited** in Students until they first sign in. Excel files are refused with a "Save as CSV" instruction. Limit shown: 5,000 rows.
+
+**Bulk assign** (Students). A checkbox column (the header box selects everyone in the current view) opens a bar with **Assign to a course**; the **Bulk assign** header button does the same from a pasted list of emails. The side panel shows who will get the course and who already has it (skipped), the starting cohort when the course has several, an email switch, and one button, then a toast with Undo. Assigned courses are recorded as granted by staff, no payment taken.
+
+**Merge courses** (`staff/merge-courses.html`, from the Courses header, the Merge button on a separate course's row, or the Merge a course tab in the editor). Turns a separate course into a cohort of another: choose the course to merge, the course it joins (a likely match is suggested), the new cohort's name and dates; a plain-language list shows what will happen (recordings matched to the target's Day/Part slots, files, students and their progress move across, **access widens both ways**, price, old website page redirected or removed, email) before an inline confirm. Afterwards the cohort shows "merged in from ..." in its settings, and a Recent merges list offers Undo. A cohort cannot reuse an existing cohort's name.
+
 ## 3. Data model (what the mockup data implies)
 
 ```
-Course   { id, title, exam, format, blurb, dayLabel ("Day" | "Module"), status, files[],
+Course   { id, title, exam (the MAIN category), categories[] (all of them, main included), format, blurb, dayLabel ("Day" | "Module"), status, files[],
            about, learn[], outline[{ title, lessons[] }], price (0 = a completely free course), mentors[], websiteUrl? }   // websiteUrl is OPTIONAL; no value = no website link shown
 Cohort   { id, courseId, label, start, end, instructorId, status: open | upcoming, visible }
 Lesson   { id, cohortId, day, dayTitle, part, slot ("d4p2"), title, description,
@@ -65,7 +77,9 @@ Lesson   { id, cohortId, day, dayTitle, part, slot ("d4p2"), title, description,
            free? }   // free preview: watchable without enrolling (video only)
 File     { id, name, type: pdf|pptx|docx|xlsx|zip, sizeBytes, addedAt }
 User     { id, name, email, role: student | staff }
-Enrollment { userId, courseId, defaultCohortId, createdAt, revokedAt? }
+Enrollment { userId, courseId, defaultCohortId, createdAt, revokedAt?, source: purchase | staff | import | free }
+User.status adds: invited   // account created by import or invite, has not signed in yet
+CourseMerge { sourceCourseId, targetCourseId, newCohortId, mergedAt, undoneAt? }   // the source course is archived, not deleted, so a merge can be undone
 Progress { userId, lessonId, positionSec, completed, updatedAt }
 Note     { userId, lessonId, atSec, text }
 ```
@@ -80,23 +94,27 @@ Notes:
 ### Student
 | Screen | File | Key behavior |
 |---|---|---|
-| Home | `student/index.html` | One dominant "continue watching" panel (resumes the last lesson at the saved second). Then courses, new files (last 14 days), team announcements. |
+| Home | `student/index.html` | One dominant "continue watching" panel (resumes the last lesson at the saved second). Then your courses. Team announcements are not on this page: they live under the bell in the top bar. |
 | My courses | `student/courses.html` | Only courses the student owns, with last-watched cohort and progress. One quiet link to All courses at the bottom. No modal, no nag. |
-| All courses | `student/catalog.html` | Every course USMLE Wise sells, filterable by exam. Enrolled courses carry an "Enrolled" tag, progress and Resume; the rest show a price and "View course". Coaching and services sit below with no price and link out. Clicking a course the student is not enrolled in opens its overview page inside the platform, never the website. |
+| All courses | `student/catalog.html` | Every course USMLE Wise sells, filterable by category. A course can be under several categories with one main one: it appears under each chip (counted once in "All") and its card always shows the main category. Enrolled courses carry an "Enrolled" tag, progress and Resume; the rest show a price and "View course". Coaching and services sit below with no price and link out. Clicking a course the student is not enrolled in opens its overview page inside the platform, never the website. |
 | Course overview | `student/course-preview.html?c=step3-crash` | One compact card at the top holds the photo (a thumbnail, not a banner) and everything needed to decide: title, short description, hours, lessons, files, price and Enroll. Mentors are not named in the card (most courses have more than one): they are listed in the About tab. A small "View on usmlewise.com" link next to the price appears only if the course has a website page (optional, set by staff). Below the card is the same structure as the real course page (Lessons, Files and About tabs), with everything visible but locked: every module open, each lesson showing its length and file count, every file listed by name, and a course that runs in cohorts showing them as locked chips ("Includes all 4 cohorts"). Nothing can be opened or downloaded until the student enrolls, except free preview lessons (see 2b). A course the student already owns redirects to its real course page. The checkout behind Enroll is not mocked yet. |
 | Course | `student/course.html?c=step1-crash` | Cohort cards (radiogroup, arrow keys), lessons grouped by day (collapsible, current day open), Files tab with search and type filter, About tab, sticky "continue" panel. |
 | Lesson | `student/lesson.html?l=...` | Video + chapters + files (inline preview) + private timestamped notes. Right column: cohort picker and lesson list. Mobile: video sticks to top, list becomes a tab. |
-| Files | `student/files.html` | All files across all owned courses. Search, type, course, cohort (enabled only for multi-cohort courses), sort. Paginated. |
+| Files | `student/files.html` | All files across all owned courses. Each row names the course and, for a course with several cohorts, which cohort it came from, then the day, size and date. Search, type, course, cohort (enabled only for multi-cohort courses), sort. Paginated. |
 
 ### Staff
 | Screen | File | Key behavior |
 |---|---|---|
 | Overview | `staff/index.html` | "Needs attention" first (failed upload with Retry, stuck processing, stalled students, cohort starting soon). Active cohorts table below. |
-| Courses | `staff/courses.html` | Table with cohort, lesson and student counts, Draft/Published filter. |
+| Courses | `staff/courses.html` | Table with cohort, lesson and student counts, Draft/Published filter. "Merge courses" button, a hint when separate courses look like cohorts of a bigger one, and a Merge button on those rows. |
+| Merge courses | `staff/merge-courses.html` | Four short sections (course to merge, course it joins, the new cohort, options) beside a live "What will happen" list and an inline-confirmed Merge button. Recent merges with Undo below. See 2d. |
 | Course editor | `staff/course.html?c=...&h=...` | Cohort tabs; cohort settings; drag-and-drop video upload that creates draft lessons; reorder by drag or arrow buttons (moving across days re-parents the lesson); per-lesson title, status, description, video, files; inline delete confirm; sticky save bar with unsaved count. |
-| Students | `staff/students.html` | Search and filter; row opens a side panel with enrollments, default-cohort selector, add-to-course, revoke (inline confirm, with Undo), password reset. |
+| Students | `staff/students.html` | Search and filter; row opens a side panel with enrollments, default-cohort selector, add-to-course, revoke (inline confirm, with Undo), password reset. Checkbox column with a bulk bar for Assign to a course, Bulk assign by pasted emails, and an Import students button. Invited status for people who have not signed in. See 2d. |
+| Import students | `staff/import-students.html` | Upload or paste, review every row with problems flagged and fixable in place, options, import, result with skipped-rows download and Undo. See 2d. |
 
 ### Shared
+Notifications: students have a bell in the top bar on every screen (next to the search). It opens "From the team", the announcements, with an unread count on the bell that clears once they open it. Staff announcements are not mocked yet (see F).
+
 Sign in (`login.html`), global search (`/` or Ctrl/Cmd+K on every screen: lessons, topics, files, courses for students; students and courses for staff).
 
 ## 5. Video player
@@ -166,6 +184,20 @@ The mockups are plain HTML, CSS and JS so they work anywhere. For the real build
 - Only logged-in students see these today. Should previews and free courses also be watchable by people who are not logged in (for example from the website, as a way to attract sign-ups)?
 - A free course is added with one click so progress and files work. Is that right, or should it be open to everyone with nothing to add?
 - If a free course later becomes paid (or a paid one is made free): what happens to the people who already joined? Proposed: whoever enrolled keeps access.
+
+**I. Bulk import and assign.** Built as above. Decisions needed:
+- Should an imported person who already exists be able to get the course added in the same file (built as an option), or is that a separate step?
+- Invitation emails: one email per student with a set-password link (assumed), and what should it say? Should it send immediately or after staff approve the import?
+- Which fields beyond name, email, course and cohort do partners send (phone, country, exam date, referral source, notes)?
+- Is "granted by staff" a visible state for students (for example no receipt in their billing), and do bulk-assigned courses ever expire?
+- A real import needs a log (who imported, when, how many) and a way to roll back the whole batch. Mocked only as Undo right after.
+
+**J. Merging courses.** Built as above. Decisions needed:
+- Merging widens access for both sides (the merged course's students gain every cohort of the target; the target's students see the new cohort). Is that always intended, or should staff be able to limit it?
+- If the merged course has fewer or more recordings than the target has lesson slots: the mock leaves out the last slots, or would add extras at the end. Should staff get a mapping screen to pair lessons by hand?
+- How long can a merge be undone? Proposed: 30 days, and not after students have started watching the merged cohort.
+- Price: new buyers pay the target's price and existing buyers keep access (assumed). Confirm, including any discount codes tied to the old course.
+- Any course should be mergeable in the real build (including one with several cohorts). The mock only offers the two stand-alone courses.
 SPEC_MD_END;
 
 $html = (new Parsedown())->text($md);
@@ -178,11 +210,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=a790e2064f"></script>
+  <script src="assets/js/theme.js?v=ade93ba556"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=a790e2064f">
-  <link rel="stylesheet" href="assets/css/components.css?v=a790e2064f">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=ade93ba556">
+  <link rel="stylesheet" href="assets/css/components.css?v=ade93ba556">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }

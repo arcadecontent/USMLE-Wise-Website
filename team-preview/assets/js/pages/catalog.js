@@ -4,22 +4,23 @@
   var M = MOCK, U = UW;
   window.UW_NOTES = [
     { tag: 'Rule', title: 'One list of everything', body: 'Every course USMLE Wise sells, in one place. Courses the student is enrolled in carry an "Enrolled" tag, their progress and a Resume button. The rest show a price. My courses stays a clean list of only what they own.' },
-    { tag: 'Filter', title: 'By exam', body: 'Chips filter by exam (Step 1, Step 2 CK, Step 3, Match, Research). Counts include enrolled courses. The selection is not remembered, it is a quick filter, not a setting.' },
+    { tag: 'Filter', title: 'By category', body: 'Chips filter by category (Step 1, Step 2 CK, Step 3, Match, Research). A course can be under several categories, with one main one: it shows up under every chip it belongs to (the count on each chip includes it), but its card always shows its main category, and "All" counts it once. Example: Research Wise is mainly Research and also under Match. The selection is not remembered, it is a quick filter, not a setting.' },
     { tag: 'Buying', title: 'Clicking a course you are not enrolled in', body: 'Opens that course\'s overview page inside the platform (what it is, what they will learn, the outline, the price). Never the website. The website page, if the course has one, is a separate optional link on the overview page. The checkout behind the Enroll button is not mocked yet.' },
     { tag: 'Services', title: 'Coaching is not a course', body: 'Live coaching and cohort programs have no price here because they are booked, not bought off the shelf. They sit below the courses. Their "Learn more" link goes to the website and, like a course\'s website link, is optional: leave the address empty and the button is not shown.' },
     { tag: 'Data', title: 'Placeholders', body: 'Prices, hours and lesson counts are invented. In the real build they come from the same product records that checkout uses, so the price shown here can never differ from the price charged.' }
   ];
   U.shell({ role: 'student', active: 'catalog', crumbs: [['All courses']] });
 
-  var ORDER = ['Step 1', 'Step 2 CK', 'Step 3', 'Match', 'Research'];
+  var ORDER = M.CATEGORIES;
+  var inCat = function (c, e) { return M.categoriesOf(c).indexOf(e) > -1; };   // a course is listed under every category it belongs to
   var items = M.COURSES.map(function (c) { return { c: c, owned: true }; })
     .concat(M.CATALOG.map(function (c) { return { c: c, owned: false }; }))
     .sort(function (a, b) { return ORDER.indexOf(a.c.exam) - ORDER.indexOf(b.c.exam); });
-  var exams = ORDER.filter(function (e) { return items.some(function (i) { return i.c.exam === e; }); });
+  var exams = ORDER.filter(function (e) { return items.some(function (i) { return inCat(i.c, e); }); });
   var state = { exam: 'all' };
 
   function chips() {
-    var n = function (e) { return items.filter(function (i) { return e === 'all' || i.c.exam === e; }).length; };
+    var n = function (e) { return items.filter(function (i) { return e === 'all' || inCat(i.c, e); }).length; };
     return ['all'].concat(exams).map(function (e) {
       return '<button type="button" class="chip" data-e="' + U.esc(e) + '" aria-pressed="' + (state.exam === e) + '">' + (e === 'all' ? 'All' : U.esc(e)) + ' <span class="n">' + n(e) + '</span></button>';
     }).join('');
@@ -35,7 +36,7 @@
 
   function render() {
     document.getElementById('chips').innerHTML = chips();
-    var shown = items.filter(function (i) { return state.exam === 'all' || i.c.exam === state.exam; });
+    var shown = items.filter(function (i) { return state.exam === 'all' || inCat(i.c, state.exam); });
     document.getElementById('grid').innerHTML =
       '<div class="ccards">' + shown.map(function (i) { return i.owned ? U.courseCard(i.c, { flag: true }) : U.availCard(i.c); }).join('') + '</div>' +
       (state.exam === 'all' ? services() : '');

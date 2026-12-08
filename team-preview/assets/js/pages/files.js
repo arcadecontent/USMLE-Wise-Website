@@ -41,8 +41,10 @@
     if (!list.length) { host.innerHTML = '<div class="empty">' + U.i('file-search') + '<h3>No files match</h3><p>Try fewer filters, or search by a word from the title like &ldquo;handout&rdquo; or &ldquo;cheat sheet&rdquo;.</p><button class="btn" id="clr" type="button">Clear filters</button></div>'; U.icons(); document.getElementById('clr').addEventListener('click', reset); return; }
     var shown = list.slice(0, state.limit);
     host.innerHTML = '<div class="muted" style="font-size:13px;margin-bottom:var(--s-2)">' + list.length + ' file' + (list.length > 1 ? 's' : '') + '</div><ul class="flist flist--full">' + shown.map(function (x) {
-      var where = x.l ? x.c.short + ' &middot; ' + x.c.dayLabel + ' ' + x.l.day + (x.c.cohorts.length > 1 ? ' &middot; ' + x.h.label : '') : x.c.short + ' &middot; Course file';
-      return '<li class="frow frow--full">' + U.fileTile(x.f.type) + '<span class="grow"><span class="frow__name truncate" style="display:block">' + U.esc(x.f.name) + '</span><span class="frow__meta truncate" style="display:block">' + where + ' &middot; ' + x.f.size + ' &middot; Added ' + U.fmt.short(x.f.added) + '</span></span>' +
+      // line 1: which course AND which cohort it belongs to; line 2: where in the cohort, size, date
+      var line1 = U.esc(x.c.short) + (x.l && x.c.cohorts.length > 1 ? ' &middot; ' + U.esc(x.h.label) : '');
+      var line2 = (x.l ? x.c.dayLabel + ' ' + x.l.day : 'Course file') + ' &middot; ' + x.f.size + ' &middot; Added ' + U.fmt.short(x.f.added);
+      return '<li class="frow frow--full">' + U.fileTile(x.f.type) + '<span class="grow"><span class="frow__name truncate" style="display:block">' + U.esc(x.f.name) + '</span><span class="frow__where truncate">' + line1 + '</span><span class="frow__meta truncate" style="display:block">' + line2 + '</span></span>' +
         (x.l ? '<a class="btn btn--sm btn--ghost" href="' + U.lessonUrl(x.l.id, '&tab=files&file=' + x.f.id) + '">' + U.i('eye', 'lucide--sm') + 'Open</a>' : '') +
         '<button type="button" class="btn btn--sm btn--icon btn--ghost" data-dl="' + U.esc(x.f.name) + '" aria-label="Download ' + U.esc(x.f.name) + '">' + U.i('download', 'lucide--sm') + '</button></li>';
     }).join('') + '</ul>' + (list.length > shown.length ? '<div style="text-align:center;margin-top:var(--s-5)"><button type="button" class="btn" id="more">Show ' + Math.min(30, list.length - shown.length) + ' more</button></div>' : '');

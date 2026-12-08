@@ -349,7 +349,7 @@
 
     var crumbs = (o.crumbs || []).map(function (c, i, a) { return (i === a.length - 1 ? '<span aria-current="page" class="truncate">' + UW.esc(c[0]) + '</span>' : '<a href="' + c[1] + '">' + UW.esc(c[0]) + '</a>' + UW.i('chevron-right')); }).join('');
     var topbar = UW.el('<header class="topbar"><button type="button" class="btn btn--ghost btn--icon topbar__menu" id="menuBtn" aria-label="Open menu">' + UW.i('menu') + '</button><nav class="crumbs" aria-label="Breadcrumb">' + crumbs + '</nav>' +
-      '<div class="topbar__actions"><button type="button" class="search-trigger" id="searchBtn" aria-label="Search">' + UW.i('search') + '<span>' + (role === 'staff' ? 'Search students and courses' : 'Search lessons and files') + '</span><kbd class="kbd">/</kbd></button></div></header>');
+      '<div class="topbar__actions">' + (role === 'student' ? '<button type="button" class="btn btn--ghost btn--icon notif-btn" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">' + UW.i('bell') + '<span class="notif-btn__n" id="notifN" hidden></span></button>' : '') + '<button type="button" class="search-trigger" id="searchBtn" aria-label="Search">' + UW.i('search') + '<span>' + (role === 'staff' ? 'Search students and courses' : 'Search lessons and files') + '</span><kbd class="kbd">/</kbd></button></div></header>');
 
     var bottom = UW.el('<nav class="bottomnav" aria-label="Mobile">' + nav.map(function (n) { return '<a href="' + base + n[3] + '" class="' + (o.active === n[0] ? 'is-active' : '') + '">' + UW.i(n[2]) + n[1] + '</a>'; }).join('') +
       '<a href="#" id="moreBtn" data-up="1">' + UW.i('circle-user-round') + 'Account</a></nav>');
@@ -389,8 +389,34 @@
       if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); return; }
       if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); UW.search.open(role); }
     });
+    if (role === 'student') UW.notifications(UW.$('#notifBtn'));
     if (window.UW_NOTES) UW.notesPanel(topbar.querySelector('.topbar__actions'));
     UW.icons();
+  };
+
+  /* ---------- notifications: the bell in the top bar. "From the team" lives here, not on Home. ---------- */
+  UW.notifications = function (btn) {
+    var items = M.ANNOUNCEMENTS;
+    function seen() { return UW.store.get('annSeen', []); }
+    function unread() { var s = seen(); return items.filter(function (a) { return s.indexOf(a.id) < 0; }).length; }
+    function paint() {
+      var n = unread(), badge = UW.$('#notifN');
+      badge.hidden = !n; badge.textContent = n;
+      btn.setAttribute('aria-label', n ? 'Notifications, ' + n + ' unread' : 'Notifications');
+    }
+    paint();
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-expanded') === 'true') { UW.closePop(); return; }
+      var s = seen();
+      var rows = items.map(function (a) {
+        var isNew = s.indexOf(a.id) < 0;
+        return '<li class="notif__item' + (isNew ? ' is-unread' : '') + '"><div class="eyebrow">' + UW.fmt.short(a.date) + ' &middot; ' + UW.esc(a.by) + (isNew ? '<span class="notif__dot" title="New"></span>' : '') + '</div><div class="notif__t">' + UW.esc(a.title) + '</div><p class="muted">' + UW.esc(a.body) + '</p></li>';
+      }).join('');
+      var pop = UW.el('<div class="notif-pop" role="dialog" aria-label="From the team"><div class="notif-pop__head"><div class="label">From the team</div></div>' +
+        (rows ? '<ul class="notif__list">' + rows + '</ul>' : '<div class="notif__empty">Nothing new right now.</div>') + '</div>');
+      UW.popover(btn, pop, { align: 'end' });
+      UW.store.set('annSeen', items.map(function (a) { return a.id; })); paint();   // opening it marks everything as read
+    });
   };
 
   /* ---------- notes panel (mockup chrome, not product UI) ---------- */
@@ -422,7 +448,7 @@
         M.getLessons(c.id, h.id).forEach(function (l) {
           var lab = c.cohorts.length > 1 ? h.label + ' cohort' : c.short;
           out.push({ g: 'Lessons', t: l.title, s: c.short + ' &middot; ' + (c.dayLabel) + ' ' + l.day + ' Part ' + l.part + (c.cohorts.length > 1 ? ' &middot; ' + h.label : ''), href: UW.lessonUrl(l.id), icon: 'play-circle', k: l.topics.join(' ') });
-          l.files.forEach(function (f) { out.push({ g: 'Files', t: f.name, s: c.short + ' &middot; ' + (c.dayLabel) + ' ' + l.day + (c.cohorts.length > 1 ? ' &middot; ' + h.label : ''), href: UW.lessonUrl(l.id, '&tab=files&file=' + f.id), ft: f.type }); });
+          l.files.forEach(function (f) { out.push({ g: 'Files', t: f.name, s: c.short + (c.cohorts.length > 1 ? ' &middot; ' + h.label : '') + ' &middot; ' + (c.dayLabel) + ' ' + l.day, href: UW.lessonUrl(l.id, '&tab=files&file=' + f.id), ft: f.type }); });
         });
       });
       c.files.forEach(function (f) { out.push({ g: 'Files', t: f.name, s: c.short + ' &middot; Course file', href: UW.courseUrl(c.id) + '&tab=files', ft: f.type }); });
