@@ -17,9 +17,11 @@
   --seq-1: #e5eafd; --seq-2: #c6cff3; --seq-3: #a3b1eb; --seq-4: #8192e2; --seq-5: #5f70d2; --seq-6: #4450b6; --seq-7: #2e368b;
 }
 :root[data-theme="dark"] {
-  --viz-s1: #6b78e0; --viz-s2: #d95926; --viz-s3: #199e70;
-  --viz-mute: #55565c;
-  --seq-1: #262c47; --seq-2: #333c6a; --seq-3: #434f92; --seq-4: #5362bc; --seq-5: #6b7cdf; --seq-6: #899dfc; --seq-7: #adbfff;
+  /* dark: softer blue / rose / sand to sit with the pastel UI; re-validated on #1c1d20, all pairs: every check passes
+     (worst colour-blind difference 8.5, normal vision 18.5) */
+  --viz-s1: #578ed4; --viz-s2: #d06b9e; --viz-s3: #b48f3c;
+  --viz-mute: #4c4d50;
+  --seq-1: #272e38; --seq-2: #3c4653; --seq-3: #525f70; --seq-4: #69798e; --seq-5: #8094ad; --seq-6: #99b0ce; --seq-7: #b3cdef;
 }
 
 /* ---------- filter row (one row above everything it scopes) ---------- */
@@ -112,6 +114,16 @@
 .vz-seg__p.is-done, .vz-sw.is-done { background: var(--seq-7); }
 .vz-seg__p.is-prog, .vz-sw.is-prog { background: var(--seq-5); }
 .vz-seg__p.is-none, .vz-sw.is-none { background: var(--seq-3); }
+/* how students paid: the more it was discounted, the lighter (labelled in the list beside it, never by color alone) */
+.vz-seg__p.is-full, .vz-sw.is-full { background: var(--seq-7); }
+.vz-seg__p.is-coupon, .vz-sw.is-coupon { background: var(--seq-5); }
+.vz-seg__p.is-sale, .vz-sw.is-sale { background: var(--seq-3); }
+.an-paid .vz-seg { height: 14px; }
+.an-paid__list { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-3); }
+.an-paid__list li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.an-paid__list .vz-sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.an-paid__list .num { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+.an-paid__list .num:last-child { min-width: 7em; }
 .vz-meter { height: 8px; border-radius: 99px; background: var(--seq-2); overflow: hidden; }
 :root[data-theme="dark"] .vz-meter { background: var(--surface-3); }
 .vz-meter > i { display: block; height: 100%; background: var(--viz-s1); border-radius: 99px; }

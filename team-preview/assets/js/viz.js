@@ -191,7 +191,7 @@
     var mx = o.max || Math.max.apply(null, o.items.map(function (x) { return x.value; })) * 1.18 || 1;
     host.innerHTML = '<div class="vz-hbars">' + o.items.map(function (it, i) {
       return '<div class="vz-hrow" tabindex="0" data-i="' + i + '"><div class="vz-hlabel"><span class="truncate">' + esc(it.label) + '</span>' + (it.sub ? '<small class="truncate">' + esc(it.sub) + '</small>' : '') + '</div>' +
-        '<div class="vz-htrack"><i class="vz-hbar" style="width:' + (it.value / mx * 100).toFixed(2) + '%"></i><span class="vz-hval" style="left:calc(' + (it.value / mx * 100).toFixed(2) + '% + 8px)">' + esc(it.text) + '</span></div></div>';
+        '<div class="vz-htrack"><i class="vz-hbar" style="width:' + (it.value / mx * 100).toFixed(2) + '%' + (it.color ? ';background:' + it.color : '') + '"></i><span class="vz-hval" style="left:calc(' + (it.value / mx * 100).toFixed(2) + '% + 8px)">' + esc(it.text) + '</span></div></div>';
     }).join('') + '</div>';
     var rows = host.querySelectorAll('.vz-hrow');
     function show(i) { var b = rows[i].querySelector('.vz-hbar').getBoundingClientRect(); VZ.showTip(o.items[i].tip, b.right, b.top + b.height / 2 - 4); }

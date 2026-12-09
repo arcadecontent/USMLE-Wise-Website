@@ -1,7 +1,9 @@
 /* Checkout popup used only by the Christmas tutoring page (markup and styles:
-   partials/bft-pay.php). Derived from js/course-pay.js and trimmed to one product,
-   "bf-tutoring". The price and the payment run on Mastery; this file only displays
-   what Mastery returns and sends the buyer's details and intake answers with the payment. */
+   partials/bft-pay.php). Derived from js/course-pay.js and trimmed to the page's two
+   products (PLANS below: the $99 three-session plan, "bf-tutoring", and the $27
+   assessment, "bf-tutoring-assessment"). The price and the payment run on Mastery; this
+   file only displays what Mastery returns and sends the buyer's details and intake
+   answers with the payment. */
 (function () {
   'use strict';
   var dlg = document.getElementById('bftPay');
@@ -10,7 +12,23 @@
   var API = 'https://mastery.usmlewise.com/api/course-pay';
   // Publishable keys are public by design; this one belongs to the Stripe account Mastery charges.
   var STRIPE_KEY = 'pk_live_51QP4cwJDyWnuZEnfkf8zIUSEIgSpPgUPMyrg4m8UIeinhWBSeM0Do5lwYvffKwsjVj7DGUeJwLNUPKRiCD5yUd5P00yYL7zDFz';
-  var CONTENT_NAME = 'Christmas tutoring (3 sessions)';
+  // The two things sold. "product" is Mastery's id (it sets the real price); "fallback" is only
+  // what the popup shows if Mastery's quote does not answer, and must match the page's price.
+  var PLANS = {
+    plan: {
+      product: 'bf-tutoring', fallback: 9900, was: '$300', title: 'Book your 3 sessions',
+      item: '3 one-on-one tutoring sessions', sub: '3 × 1-hour sessions · a team member contacts you within 24 hours',
+      content: 'Christmas tutoring (3 sessions)',
+      done: 'to match your mentor and book session 1.'
+    },
+    assessment: {
+      product: 'bf-tutoring-assessment', fallback: 2700, was: '$100', title: 'Book your assessment',
+      item: '1 one-on-one assessment session', sub: '1 × 1-hour session · a team member contacts you within 24 hours',
+      content: 'Christmas tutoring assessment (1 session)',
+      done: 'to match your mentor and book your session.'
+    }
+  };
+  var plan = PLANS.plan;
   // [ISO code, dial code, name]. The first block is the countries most of our students call from.
   var COUNTRIES = 'US 1 United States|CA 1 Canada|PK 92 Pakistan|IN 91 India|GB 44 United Kingdom|AE 971 United Arab Emirates|SA 966 Saudi Arabia|EG 20 Egypt|NG 234 Nigeria|BD 880 Bangladesh|NP 977 Nepal|LK 94 Sri Lanka|AF 93 Afghanistan|AL 355 Albania|DZ 213 Algeria|AR 54 Argentina|AM 374 Armenia|AU 61 Australia|AT 43 Austria|AZ 994 Azerbaijan|BH 973 Bahrain|BY 375 Belarus|BE 32 Belgium|BZ 501 Belize|BO 591 Bolivia|BA 387 Bosnia and Herzegovina|BR 55 Brazil|BG 359 Bulgaria|KH 855 Cambodia|CM 237 Cameroon|CL 56 Chile|CN 86 China|CO 57 Colombia|CR 506 Costa Rica|HR 385 Croatia|CU 53 Cuba|CY 357 Cyprus|CZ 420 Czechia|DK 45 Denmark|DO 1 Dominican Republic|EC 593 Ecuador|SV 503 El Salvador|EE 372 Estonia|ET 251 Ethiopia|FI 358 Finland|FR 33 France|GE 995 Georgia|DE 49 Germany|GH 233 Ghana|GR 30 Greece|GT 502 Guatemala|GY 592 Guyana|HT 509 Haiti|HN 504 Honduras|HK 852 Hong Kong|HU 36 Hungary|IS 354 Iceland|ID 62 Indonesia|IR 98 Iran|IQ 964 Iraq|IE 353 Ireland|IL 972 Israel|IT 39 Italy|JM 1 Jamaica|JP 81 Japan|JO 962 Jordan|KZ 7 Kazakhstan|KE 254 Kenya|KW 965 Kuwait|KG 996 Kyrgyzstan|LV 371 Latvia|LB 961 Lebanon|LY 218 Libya|LT 370 Lithuania|LU 352 Luxembourg|MY 60 Malaysia|MV 960 Maldives|MT 356 Malta|MU 230 Mauritius|MX 52 Mexico|MD 373 Moldova|MN 976 Mongolia|MA 212 Morocco|MM 95 Myanmar|NL 31 Netherlands|NZ 64 New Zealand|NI 505 Nicaragua|MK 389 North Macedonia|NO 47 Norway|OM 968 Oman|PS 970 Palestine|PA 507 Panama|PY 595 Paraguay|PE 51 Peru|PH 63 Philippines|PL 48 Poland|PT 351 Portugal|PR 1 Puerto Rico|QA 974 Qatar|RO 40 Romania|RU 7 Russia|RW 250 Rwanda|RS 381 Serbia|SG 65 Singapore|SK 421 Slovakia|SI 386 Slovenia|SO 252 Somalia|ZA 27 South Africa|KR 82 South Korea|ES 34 Spain|SD 249 Sudan|SE 46 Sweden|CH 41 Switzerland|SY 963 Syria|TW 886 Taiwan|TJ 992 Tajikistan|TZ 255 Tanzania|TH 66 Thailand|TT 1 Trinidad and Tobago|TN 216 Tunisia|TR 90 Turkey|TM 993 Turkmenistan|UG 256 Uganda|UA 380 Ukraine|UY 598 Uruguay|UZ 998 Uzbekistan|VE 58 Venezuela|VN 84 Vietnam|YE 967 Yemen|ZM 260 Zambia|ZW 263 Zimbabwe'.split('|').map(function (c) { var p = c.split(' '); return [p[0], p[1], p.slice(2).join(' ')]; });
   var CARD_STYLE = {
@@ -106,11 +124,9 @@
     if (raw.charAt(0) === '+') return '+' + raw.replace(/\D/g, '');
     return '+' + dialCode() + ' ' + raw.replace(/\D/g, '').replace(/^0+/, '');
   }
-  var PRODUCT = 'bf-tutoring';
-  var FALLBACK_CENTS = 12000;
   var form = $('bftForm'), done = $('bftDone'), errorEl = $('bftError'), submitBtn = $('bftSubmit');
   var stripe = null, cardNumber = null, ready = null, lastFocus = null, cardErrors = {};
-  var amount = FALLBACK_CENTS, busy = false;
+  var amount = plan.fallback, busy = false;
 
   function money(cents) {
     var n = cents / 100;
@@ -167,20 +183,31 @@
   }
 
   // The intake questions live on the sales page (form #bftIntake). Every named field is sent:
-  // checkboxes as true/false, everything else as a trimmed string.
+  // checkboxes as true/false, everything else as a trimmed string. The option choice ("plan"
+  // radios) is skipped: the product id sent with the payment already says which one was bought.
   function readIntake() {
     var out = {};
     var f = document.getElementById('bftIntake');
     if (!f) return out;
     Array.prototype.forEach.call(f.elements, function (el) {
-      if (!el.name) return;
+      if (!el.name || el.name === 'plan') return;
       out[el.name] = el.type === 'checkbox' ? !!el.checked : String(el.value || '').trim();
     });
     return out;
   }
 
-  function openDialog() {
-    amount = FALLBACK_CENTS;
+  // Which option the popup is for. Anything unknown falls back to the full plan.
+  function choosePlan(key) {
+    plan = PLANS[key] || PLANS.plan;
+    amount = plan.fallback;
+    $('bftTitle').textContent = plan.title;
+    $('bftItem').textContent = plan.item;
+    $('bftSub').textContent = plan.sub;
+    $('bftWas').textContent = plan.was;
+  }
+
+  function openDialog(key) {
+    choosePlan(key);
     form.hidden = false;
     done.hidden = true;
     showError('');
@@ -189,9 +216,10 @@
     dlg.hidden = false;
     document.body.classList.add('bft-open');
     $('bftName').focus();
-    track('InitiateCheckout', { content_name: CONTENT_NAME, currency: 'USD', value: amount / 100 });
-    post('/quote', { courseId: PRODUCT }).then(function (q) {
-      if (q && q.amount > 0 && !busy) { amount = q.amount; renderPrice(); }
+    track('InitiateCheckout', { content_name: plan.content, currency: 'USD', value: amount / 100 });
+    var asked = plan;
+    post('/quote', { courseId: plan.product }).then(function (q) {
+      if (q && q.amount > 0 && !busy && plan === asked) { amount = q.amount; renderPrice(); }
     }).catch(function () { /* keep the fallback price; the server prices the real charge */ });
     prepare().catch(function (err) { showError(err.message + ' You can also message us on WhatsApp at +1 919 201 5700.'); });
   }
@@ -221,8 +249,8 @@
     var email = $('bftEmail').value.trim();
     form.hidden = true;
     done.hidden = false;
-    $('bftDoneText').textContent = 'Payment received. A member of our team will contact you on WhatsApp within 24 hours to match your mentor and book session 1. Your receipt is on its way to ' + email + '.';
-    track('Purchase', { content_name: CONTENT_NAME, currency: 'USD', value: paidCents / 100 });
+    $('bftDoneText').textContent = 'Payment received. A member of our team will contact you on WhatsApp within 24 hours ' + plan.done + ' Your receipt is on its way to ' + email + '.';
+    track('Purchase', { content_name: plan.content, currency: 'USD', value: paidCents / 100 });
     // Fire and forget: Mastery records the sale; the text above does not depend on the answer.
     post('/confirm', { paymentIntentId: intentId }).catch(function () { /* ignore */ });
   }
@@ -238,7 +266,7 @@
     var paid = 0;
     prepare()
       .then(function () {
-        return post('/intent', { courseId: PRODUCT, promo: '', name: billing.name, email: billing.email, phone: billing.phone, intake: readIntake() });
+        return post('/intent', { courseId: plan.product, promo: '', name: billing.name, email: billing.email, phone: billing.phone, intake: readIntake() });
       })
       .then(function (d) {
         if (d.error) throw new Error(d.error);

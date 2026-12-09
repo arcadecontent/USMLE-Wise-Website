@@ -67,7 +67,7 @@ Categories are Step 1, Step 2 CK, Step 3, Match and Research. A course has **one
 
 ## 2e. Analytics
 
-Staff screen `staff/analytics.html` (sidebar item **Analytics**, also reached from the Overview cohorts table). It answers three questions, one tab each, under one row of filters.
+Staff screen `staff/analytics.html` (sidebar item **Analytics**, also reached from the Overview cohorts table). It answers four questions, one tab each (Overview, Sales, Content, Cohorts), under one row of filters.
 
 **Filters (one row above the tabs; they scope every number, chart and table below).** Date range (7 days, 30 days, 90 days, all time), course, and cohort (enabled once a course is picked, and listing only cohorts that have enrolled students). The choice is remembered in the browser and can be set from the URL (`?c=step1-crash&h=nov26&r=7`). Underneath, one line states the exact dates, the comparison period, the scope and when the data was last updated. While figures reload the page dims slightly instead of flashing.
 
@@ -81,6 +81,13 @@ Staff screen `staff/analytics.html` (sidebar item **Analytics**, also reached fr
 **Content: which lessons lose people, and which files get used?**
 - Where students drop off: for one course, the share of students who finished each lesson, grouped by day. The three biggest drops are highlighted. Beside it, the five biggest drop-offs with the change in points, the path ("from 66% to 55%") and a link that opens that lesson in the course editor. With "All courses" it shows the largest course and says so. Cumulative, so the date range does not change it.
 - Most rewatched lessons (a high rate often means a hard topic or an unclear explanation) and most downloaded files, both as ranked bars.
+
+**Sales: how much did we make, and what did offers do?**
+- Five headline numbers with the change against the previous period: **net revenue**, **orders**, **average order**, **discounts given** (its arrow is grey on purpose: more discounting is a choice, not good or bad) and **refunds** (up is shown as a warning).
+- Three highlights: revenue change and where it came from, the share of orders that used an offer and which one earned the most, and the next scheduled sale. Offer highlights link to Promotions (2g).
+- Revenue (stacked columns, per day or per week, one fixed color per course); revenue by course (or, with one course picked, by cohort: the cohort a student joined through); how students paid (full price, with a coupon, on sale: orders, share and discount given).
+- An **Offers** table: every coupon and sale used in the period and ones running now, with discount, orders, revenue, discount given, share of orders and status. A row opens that offer on the Promotions page.
+- Net revenue is what students paid after coupons and sales, minus refunds, counted on the day of the order. Orders are paid enrollments (free seats added by staff are not orders). A coupon and a sale never add up: the student gets whichever price is lower. Revenue is in US dollars. Export CSV on this tab gives one row per day: orders, gross sales, discounts, refunds, net revenue.
 
 **Cohorts: how far has each cohort got, and who has gone quiet?**
 - A table of every cohort with students: dates, students, a thin bar splitting them into finished / in progress / not started, finished %, average progress, students watching this week and status. A row opens the cohort in the course editor.
@@ -112,6 +119,33 @@ Staff screen `staff/new-course.html`, opened from **New course** on the Courses 
 **No recordings yet.** Until videos are uploaded, the student-facing pages never show invented lengths or files: the card says "Starts Jan 11 · 17 lessons" or "recordings coming", lessons show "Opens Jan 11" (dated cohort) or "Coming soon", and empty About sections are left out.
 
 **Saved as you go.** The form is kept in the browser while it is filled in and offered back ("Picking up the course you started earlier", with Start over). The real build should keep it on the server per staff member.
+
+## 2g. Promotions: coupons and sales
+
+Staff screen `staff/promotions.html` (sidebar item **Promotions**). Two kinds of offer, one tab each:
+- **Coupon codes**: a code the student types at checkout. Table columns: code (with a copy button) and internal name, discount, which courses, valid dates, used (a thin bar when there is a total limit), discount given, status.
+- **Sales**: automatic. For the dates chosen, the course costs less for everyone, no code needed. Table: name, discount, courses, dates, orders, discount given, status.
+
+A line above the tabs says how many are running and scheduled and how much has been given in discounts since January, with a link to the Sales tab in Analytics. Chips filter by status (Active, Scheduled, Paused, Used up, Ended) and a search box finds a code or name.
+
+**Status** is worked out, never typed: *Active* (running now), *Scheduled* (starts later), *Ended* (past its end date or ended by hand), *Paused* (switched off, can be resumed), *Used up* (a coupon that reached its total limit).
+
+**Side panel (create and edit).** Opens from a row, from **New coupon** or **New sale**, or from a link in analytics (`?open=`). Fields: code (coupons; 3 to 20 letters, numbers or dashes, unique, Generate button), name (internal for coupons; shown to students on a sale), discount (percent 1 to 100, or whole dollars 1 to 999), applies to (all courses or chosen ones; only courses sold for money, drafts left out), start and end dates (a sale needs both; a coupon's end is optional), total uses and "first purchase only" (coupons). A box shows what students pay for each course before saving (old price crossed out), warns when a discount makes a course free, and warns when two sales overlap.
+- Once something has been used, the code, discount, courses and start date are **locked** so past orders still add up. Name, end date, limit and pause can still change. To change the discount, duplicate it.
+- Row actions: Pause or Resume, Duplicate, End now (inline confirm), Delete (only when nothing has used it; inline confirm). Closing with unsaved changes asks to keep or discard. A limit cannot be set below what is already used.
+
+**Rules for the build.** A coupon and a sale never add up: the student pays whichever price is lower, and says so when a code is not used. Codes are checked on the server at checkout and uses are counted atomically so a limit cannot be passed. Log who created or changed each one.
+
+**What students see.** An active sale shows on the course card and the course page with the old price crossed out and "Name, ends Dec 21". On the course page, **Have a promo code?** opens a field; a valid code shows the new price ("WELCOME10 takes $14.90 off", with Remove), an invalid one says why: not recognized, expired on a date, starts on a date, not valid right now (paused), limit reached, does not apply to this course (and which courses it works for), first purchase only, or a sale that is already cheaper. Checkout itself is not designed yet.
+
+## 2h. Announcements
+
+Staff screen `staff/announcements.html` (sidebar item **Announcements**): a one-way message to students. It appears in the bell at the top of every student page ("From the team") with an unread dot, and optionally goes by email.
+
+- **List.** Scheduled first, then drafts, then sent (newest first); chips for All, Sent, Scheduled, Drafts. Each row: title, audience and how many students, when, bell/email icons, status. Opening a row shows the full text; sent ones show students reached, share who saw it in the bell and share who opened the email, and **Send again as new**; scheduled and draft ones can be edited, and scheduled ones can be cancelled (back to a draft). Deleting asks inline.
+- **Composer** (beside a preview). Title (80), message (600, plain text), sent from (Course team or a staff member). **Who is it for**: Everyone (each person once, even with several courses), One course (optionally only some of its cohorts; a student counts in the cohort they joined through), or Students who have gone quiet (the same list as Students and Analytics). It always says how many people it reaches. **How it reaches them**: the bell is always on; email is a switch that says how many inboxes and that email cannot be recalled. **When**: send now, or schedule a date and time (US Eastern, must be in the future).
+- **Preview.** The bell entry exactly as students see it, and the email (subject and the start of the message) when email is on.
+- **Sending** asks once more inline ("Send to 812 students now? It cannot be unsent."), then shows a confirmation with a link to view it as a student. Save draft keeps the text and audience.
 
 ## 3. Data model (what the mockup data implies)
 
@@ -156,6 +190,8 @@ Notes:
 | Overview | `staff/index.html` | "Needs attention" first (failed upload with Retry, stuck processing, stalled students, cohort starting soon). Active cohorts table below. |
 | Courses | `staff/courses.html` | Table with cohort, lesson and student counts, Draft/Published filter. "Merge courses" button, a hint when separate courses look like cohorts of a bigger one, and a Merge button on those rows. |
 | Analytics | `staff/analytics.html` | Filters (range, course, cohort), then Overview / Content / Cohorts tabs: headline numbers, daily activity, when students watch, enrollments, lesson drop-off, rewatches, downloads, cohort progress and quiet students. Table view and CSV export. See 2e. |
+| Promotions | `staff/promotions.html` | Coupon codes and automatic sales: list with status chips and search, side panel to create, edit, pause, end, duplicate or delete, with a live "what students pay" preview. See 2g. |
+| Announcements | `staff/announcements.html` | List of sent, scheduled and draft messages; composer with audience, email switch, schedule and a live preview of the bell and email. See 2h. |
 | New course | `staff/new-course.html` | Four steps (basics, lessons, price and page, review) beside a live course-card preview. Saves a draft that opens in the course editor, with Publish and Delete draft there. See 2f. |
 | Merge courses | `staff/merge-courses.html` | Four short sections (course to merge, course it joins, the new cohort, options) beside a live "What will happen" list and an inline-confirmed Merge button. Recent merges with Undo below. See 2d. |
 | Course editor | `staff/course.html?c=...&h=...` | Cohort tabs; cohort settings; drag-and-drop video upload that creates draft lessons; reorder by drag or arrow buttons (moving across days re-parents the lesson); per-lesson title, status, description, video, files; inline delete confirm; sticky save bar with unsaved count. |
@@ -192,7 +228,7 @@ Lesson-level: Published, Draft, Uploading, Processing, Failed (with Retry), Awai
 - **Roles of color**: blue = action, selection, links, focus. Red = live, error, destructive only, never a default button (this differs from the marketing site, where red is the CTA). Everything else is warm-tinted ink.
 - **Type**: Geist for UI, Source Serif only for page and course titles, mono for tiny labels and times. Fixed sizes (no fluid type in the app).
 - **Light and dark** are both first-class. Dark is chosen from the system setting and can be toggled from the account menu.
-- **Dark is charcoal, not navy** (changed 2026-12-08 after feedback that navy-on-navy was hard to read). Neutral greys with a clear brightness step between layers: page #0c0d0f, side panel #19191b, cards #1d1e20, table heads and hovers #28282b. Near-white text (#f4f5f7). The brand blue is the only blue on screen: primary buttons are a bright brand blue (#96a5f3) with dark text, links and icons #acb9fb. The current menu item and the chosen option in a segmented control are a light pill with dark text. Status colors (green, amber, red) are brighter than in light mode. All values are in the dark block of tokens.css.
+- **Dark mode copies a reference dashboard the owner chose** (2026-12-09; colors sampled from its video). Near-black page #111013, side panel #16171a, cards, tables and inputs #1c1d20, hover and selected rows #232429, the current menu item a grey pill #292a2f, the chosen option in a segmented control #37383b. Text #f6f7fa / #a5a4a9 / #8f9095 (all at least 4.5:1). Primary buttons are white with dark text. Colour comes only as muted pastels: powder blue #bfcfe7 for links, progress, highlighted badges and the "Continue watching" card (dark text on it), blush pink for the notification dot, and soft pastel versions of green, amber and red for status. Charts use a softer blue, rose and sand that pass the colour-blind checks. Light mode is unchanged. All values are in the dark block of tokens.css.
 - **Surfaces**: borders do most of the work; shadows only on floating layers (menus, toasts, save bar).
 - **No stock photos.** Lesson thumbnails are generated title cards (day number, subject, pulse line), so they work without any design work per lesson. A real thumbnail can replace them later.
 - **File types** have a quiet color tile (PDF, PPT, DOC, XLS, ZIP).
@@ -251,7 +287,7 @@ The mockups are plain HTML, CSS and JS so they work anywhere. For the real build
 - Any course should be mergeable in the real build (including one with several cohorts). The mock only offers the two stand-alone courses.
 
 **K. Analytics.** Built as above. Decisions needed:
-- Which numbers does the team actually look at each week? The mock leads with students watching, hours, lessons finished, enrollments and progress. Revenue is deliberately not here (it lives in the payment system); should it be added, and from where?
+- Which numbers does the team actually look at each week? The mock leads with students watching, hours, lessons finished, enrollments and progress. Revenue now has its own Sales tab (2e), built on invented order data; in the real build it must come from the payment provider. Is anything else needed there (by country, by payment method, by partner)?
 - "Finished a lesson": 90% of the video (proposed), or reaching the end, or a manual tick? This changes every progress number.
 - Which time zone should "when students watch" use, given students are in many countries? Or should it be shown in each staff member's own zone?
 - Who may see analytics: all staff, or only some roles? Should instructors see only their own cohorts?
@@ -267,6 +303,25 @@ The mockups are plain HTML, CSS and JS so they work anywhere. For the real build
 - Where do course photos come from in real life: a shared library the team maintains, or uploaded per course? Who checks image rights?
 - When the title looks like a new run of an existing course, should the system only suggest adding a cohort (as now), or require a reason to continue?
 - The course editor needs fields for everything set here (title, description, cover, About, learning points, mentors). The mock only has categories, price and website link there today.
+
+**M. Promotions.** Built as above. Decisions needed:
+- Should a coupon ever stack with a sale (the mock gives the student the lower price, never both)?
+- Who may create a coupon or sale, and does a big discount (for example over 30%, or a free code) need a second person to approve?
+- "First purchase only": which account counts as a first purchase (same email, same card), and what about students added by staff or partners?
+- Per-student limits: the mock has only a total limit and a first-purchase switch. Is "one use per student" needed for every code?
+- Partner and affiliate codes: should a code belong to a partner, with its own results page and a commission report?
+- Should an ended coupon give a friendly message (as now: "expired on Aug 31") or just "not valid", so old codes do not reveal past offers?
+- Minimum order amount, applying to a single cohort only, and fixed-price offers (not a percent or dollars off) are not built.
+- Does a sale change the price shown on the website too? It must come from the same price records as checkout.
+
+**N. Announcements.** Built as above. Decisions needed:
+- Who may send to everyone (about 800 people and their inboxes)? Suggest any staff for a cohort, a second approval for everyone.
+- Email: sent from which address and domain, with an unsubscribe link? Required announcements (schedule changes) versus optional ones (offers).
+- Should offers and sales be announced this way at all, or kept to the website and email marketing? The mock allows it.
+- Can students switch announcements off, or choose how they get them (bell only, email only)?
+- Do students need a page that keeps the history of announcements, or is the bell enough? The bell shows all of them today.
+- Should an announcement be able to link to a course or lesson, and pin to the top of Home until a date?
+- Reach for "gone quiet": the mock uses the 4 named demo students. Define the real rule and who may message them.
 SPEC_MD_END;
 
 $html = (new Parsedown())->text($md);
@@ -279,11 +334,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=2e37794ce4"></script>
+  <script src="assets/js/theme.js?v=d4420011ce"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=2e37794ce4">
-  <link rel="stylesheet" href="assets/css/components.css?v=2e37794ce4">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=d4420011ce">
+  <link rel="stylesheet" href="assets/css/components.css?v=d4420011ce">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }

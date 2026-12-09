@@ -133,7 +133,7 @@
     // A real photo when the course has one (decorative: the card prints the title as text);
     // otherwise the generated title card.
     if (c.photo) return '<div class="thumb thumb--photo"><img src="' + UW.photoSrc(c.photo) + '" alt="" loading="lazy" decoding="async" style="object-position:' + (c.photoPos || '50% 50%') + '"></div>';
-    var name = c.short || c.title, size = name.length > 34 ? ' thumb__day--xlong' : name.length > 22 ? ' thumb__day--long' : '';   // long names step down so they never run into the subtitle
+    var name = c.short || c.title, size = name.length > 34 ? ' thumb__day--xlong' : name.length > 14 ? ' thumb__day--long' : '';   // long names step down so they never run into the subtitle
     return '<div class="thumb" role="img" aria-label="' + UW.esc(c.title) + '">' +
       '<div class="thumb__day thumb__day--course' + size + '">' + UW.esc(name) + '</div>' +
       '<div class="thumb__sub thumb__sub--course">' + UW.esc(c.exam) + ' &middot; ' + UW.esc(c.format) + '</div></div>';
@@ -167,7 +167,7 @@
         '<div class="row row--tight"><span class="badge badge--outline">' + UW.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + (c.hours ? UW.fmt.hours(c.hours * 3600) + ' &middot; ' + c.lessons + ' lessons' : UW.newCourseLine(c)) + '</span></div>' +
         '<h2 class="ccard__title"><a' + ext + '>' + UW.esc(c.title) + '</a></h2>' +
         '<p class="muted ccard__blurb">' + UW.esc(c.blurb) + '</p>' +
-        '<div class="ccard__price" style="margin-top:auto">' + (c.price === 0 ? '<strong class="ccard__price--free">Free</strong><span class="muted">Watch any lesson now</span>' : '<strong>$' + c.price + '</strong>') + '</div>' +
+        '<div class="ccard__price" style="margin-top:auto">' + UW.priceHtml(c) + '</div>' +
         '<div class="ccard__acts"><a class="btn"' + ext + '>View course</a></div>' +
       '</div></article>';
   };
@@ -179,6 +179,22 @@
   };
   // a locked lesson: 'Opens Dec 8' on a cohort that has not run yet, 'Coming soon' when there is simply no recording yet
   UW.opens = function (l, long) { return l.availableOn ? 'Opens ' + (long ? UW.fmt.date(l.availableOn) : UW.fmt.short(l.availableOn)) : 'Coming soon'; };
+  // a coupon or sale's state, as a badge (Promotions and the Sales tab)
+  UW.promoBadge = function (st) {
+    var m = { active: ['badge badge--ok', 'Active'], scheduled: ['badge badge--outline', 'Scheduled'], ended: ['badge', 'Ended'], paused: ['badge badge--warn', 'Paused'], 'used up': ['badge badge--warn', 'Used up'] }[st] || ['badge', st];
+    return '<span class="' + m[0] + '">' + m[1] + '</span>';
+  };
+  // prices for the student pages: $199, $169.15 (cents only when there are some)
+  UW.money = function (n) { return '$' + (n % 1 ? n.toFixed(2) : n); };
+  // the price line of a course card: Free, the plain price, or a running sale with the old price crossed out
+  UW.priceHtml = function (c) {
+    if (c.price === 0) return '<strong class="ccard__price--free">Free</strong><span class="muted">Watch any lesson now</span>';
+    var sale = M.saleFor(c.id);
+    if (!sale) return '<strong>' + UW.money(c.price) + '</strong>';
+    return '<strong>' + UW.money(sale.price) + '</strong><s class="price-was">' + UW.money(c.price) + '</s><span class="sale-tag">' + UW.esc(sale.promo.name) + ', ends ' + UW.fmt.short(sale.promo.end) + '</span>';
+  };
+  UW.offerText = function (p) { return p.type === 'percent' ? p.value + '% off' : UW.money(p.value) + ' off'; };
+  UW.offerWhere = function (p) { if (p.courses === 'all') return 'every course'; var n = p.courses.map(function (id) { var c = M.getCourse(id); return c ? c.short : id; }); return n.length > 2 ? n.length + ' courses' : n.join(' and '); };
   UW.statusBadge = function (l) {
     if (l.status === 'processing') return '<span class="badge badge--warn">' + UW.i('loader') + 'Processing</span>';
     if (l.status === 'draft') return '<span class="badge">Draft</span>';
@@ -321,6 +337,7 @@
     var node = UW.el('<div role="menu">' +
       '<div class="menu-head"><div style="font-weight:600">' + UW.esc(u.name) + '</div><div class="hint">' + UW.esc(u.email) + '</div></div>' +
       '<div class="menu-sep"></div>' +
+      (role === 'staff' ? '<div class="menu-mobile-only"><a class="menu-item" href="' + UW.base.staff + 'promotions.php">' + UW.i('ticket-percent') + 'Promotions</a><a class="menu-item" href="' + UW.base.staff + 'announcements.php">' + UW.i('megaphone') + 'Announcements</a><div class="menu-sep"></div></div>' : '') +
       '<div class="menu-head"><div class="label" style="margin-bottom:6px">Theme</div><div class="seg" id="themeSeg"><button type="button" data-th="light" aria-pressed="' + (theme === 'light') + '">' + UW.i('sun', 'lucide--sm') + 'Light</button><button type="button" data-th="dark" aria-pressed="' + (theme === 'dark') + '">' + UW.i('moon', 'lucide--sm') + 'Dark</button></div></div>' +
       '<div class="menu-sep"></div>' +
       '<a class="menu-item" href="' + other.href + '">' + UW.i(other.icon) + other.label + '<span class="badge badge--outline" style="margin-left:auto">demo</span></a>' +
@@ -340,7 +357,7 @@
     var role = o.role, main = document.getElementById('main');
     var user = role === 'staff' ? M.STAFF : M.STUDENT;
     var nav = role === 'staff'
-      ? [['overview', 'Overview', 'layout-dashboard', 'index.php'], ['courses', 'Courses', 'library', 'courses.php'], ['students', 'Students', 'users', 'students.php'], ['analytics', 'Analytics', 'chart-column', 'analytics.php']]
+      ? [['overview', 'Overview', 'layout-dashboard', 'index.php'], ['courses', 'Courses', 'library', 'courses.php'], ['students', 'Students', 'users', 'students.php'], ['analytics', 'Analytics', 'chart-column', 'analytics.php'], ['promotions', 'Promotions', 'ticket-percent', 'promotions.php'], ['announcements', 'Announcements', 'megaphone', 'announcements.php']]
       : [['home', 'Home', 'house', 'index.php'], ['courses', 'My courses', 'book-open', 'courses.php'], ['catalog', 'All courses', 'layout-grid', 'catalog.php'], ['files', 'Files', 'folder-open', 'files.php']];
     var base = role === 'staff' ? UW.base.staff : UW.base.student;
 
@@ -362,8 +379,10 @@
     var topbar = UW.el('<header class="topbar"><button type="button" class="btn btn--ghost btn--icon topbar__menu" id="menuBtn" aria-label="Open menu">' + UW.i('menu') + '</button><nav class="crumbs" aria-label="Breadcrumb">' + crumbs + '</nav>' +
       '<div class="topbar__actions">' + (role === 'student' ? '<button type="button" class="btn btn--ghost btn--icon notif-btn" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">' + UW.i('bell') + '<span class="notif-btn__n" id="notifN" hidden></span></button>' : '') + '<button type="button" class="search-trigger" id="searchBtn" aria-label="Search">' + UW.i('search') + '<span>' + (role === 'staff' ? 'Search students and courses' : 'Search lessons and files') + '</span><kbd class="kbd">/</kbd></button></div></header>');
 
-    var bottom = UW.el('<nav class="bottomnav" aria-label="Mobile">' + nav.map(function (n) { return '<a href="' + base + n[3] + '" class="' + (o.active === n[0] ? 'is-active' : '') + '">' + UW.i(n[2]) + n[1] + '</a>'; }).join('') +
-      '<a href="#" id="moreBtn" data-up="1">' + UW.i('circle-user-round') + 'Account</a></nav>');
+    // phones: five slots. Staff have more pages than fit, so the last slot is More (account menu plus the extra pages)
+    var bottomNav = role === 'staff' ? nav.slice(0, 4) : nav, moreActive = role === 'staff' && nav.slice(4).some(function (n) { return o.active === n[0]; });
+    var bottom = UW.el('<nav class="bottomnav" aria-label="Mobile">' + bottomNav.map(function (n) { return '<a href="' + base + n[3] + '" class="' + (o.active === n[0] ? 'is-active' : '') + '">' + UW.i(n[2]) + n[1] + '</a>'; }).join('') +
+      '<a href="#" id="moreBtn" data-up="1" class="' + (moreActive ? 'is-active' : '') + '">' + UW.i(role === 'staff' ? 'ellipsis' : 'circle-user-round') + (role === 'staff' ? 'More' : 'Account') + '</a></nav>');
 
     var app = document.createElement('div'); app.className = 'app';
     var content = document.createElement('div'); content.className = 'content';
@@ -407,7 +426,7 @@
 
   /* ---------- notifications: the bell in the top bar. "From the team" lives here, not on Home. ---------- */
   UW.notifications = function (btn) {
-    var items = M.ANNOUNCEMENTS;
+    var items = M.announcementsFor(M.STUDENT);   // sent announcements that reach this student, newest first (staff write them in Announcements)
     function seen() { return UW.store.get('annSeen', []); }
     function unread() { var s = seen(); return items.filter(function (a) { return s.indexOf(a.id) < 0; }).length; }
     function paint() {
@@ -451,6 +470,8 @@
       M.COURSES.forEach(function (c) { out.push({ g: 'Courses', t: c.title, s: c.cohorts.length + ' cohort' + (c.cohorts.length > 1 ? 's' : ''), href: UW.base.staff + 'course.php?c=' + c.id, icon: 'library' }); });
       M.STUDENTS.forEach(function (s) { out.push({ g: 'Students', t: s.name, s: s.email, href: UW.base.staff + 'students.php?s=' + s.id, icon: 'user' }); });
       M.CREATED.forEach(function (c) { out.push({ g: 'Courses', t: c.title, s: c.draft ? 'Draft' : 'New course', href: UW.base.staff + 'course.php?c=' + c.id, icon: 'library' }); });
+      M.PROMOS.forEach(function (p) { out.push({ g: 'Promotions', t: p.kind === 'coupon' ? p.code : p.name, s: UW.offerText(p) + ' · ' + (p.kind === 'coupon' ? 'Coupon' : 'Sale'), href: UW.base.staff + 'promotions.php?open=' + p.id, icon: p.kind === 'coupon' ? 'ticket-percent' : 'badge-percent', k: 'promo coupon code discount sale' }); });
+      out.push({ g: 'Pages', t: 'Announcements', s: 'Write a message to students', href: UW.base.staff + 'announcements.php', icon: 'megaphone', k: 'announce message email notify send news' });
       out.push({ g: 'Pages', t: 'New course', s: 'Set up a course: basics, lessons, price', href: UW.base.staff + 'new-course.php', icon: 'plus', k: 'create add course' });
       out.push({ g: 'Pages', t: 'Analytics', s: 'Activity, lesson drop-off and cohort progress', href: UW.base.staff + 'analytics.php', icon: 'chart-column', k: 'statistics stats reports engagement watch time' });
       return out;

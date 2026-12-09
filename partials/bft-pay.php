@@ -3,8 +3,10 @@
  * Checkout popup used only by the Christmas (formerly Black Friday) tutoring sales page. A copy of
  * partials/course-pay.php with every id and class prefixed "bft" so the two can
  * never clash, and with the promo code, recording days and learning-platform
- * parts removed. Price and payment run on Mastery (courseId "bft-tutoring" is
- * sent as "bf-tutoring"); the page never decides a price. Script: js/bft-pay.js.
+ * parts removed. It sells two products, picked on the page (window.bftPay.open(plan)):
+ * "plan" ($99, Mastery id "bf-tutoring") and "assessment" ($27, "bf-tutoring-assessment").
+ * The title, summary and price below are placeholders that js/bft-pay.js overwrites.
+ * Price and payment run on Mastery; the page never decides a price. Script: js/bft-pay.js.
  */
 ?>
 <div class="bft" id="bftPay" role="dialog" aria-modal="true" aria-labelledby="bftTitle" hidden>
@@ -19,8 +21,8 @@
 
     <form id="bftForm" novalidate>
       <div class="bft__summary">
-        <div><strong>3 one-on-one tutoring sessions</strong><span>3 &times; 1-hour sessions &middot; a team member contacts you within 24 hours</span></div>
-        <div class="bft__price"><s>$300</s><b id="bftPrice">$99</b></div>
+        <div><strong id="bftItem">3 one-on-one tutoring sessions</strong><span id="bftSub">3 &times; 1-hour sessions &middot; a team member contacts you within 24 hours</span></div>
+        <div class="bft__price"><s id="bftWas">$300</s><b id="bftPrice">$99</b></div>
       </div>
 
       <div class="bft-field">

@@ -1,12 +1,16 @@
-/* Christmas tutoring sales page (black-friday-tutoring/index.php).
-   A 3-day countdown runs per visitor. Seats and the on/off switch come from Mastery's quote endpoint; when that fails
+/* Christmas tutoring sales page (christmas-tutoring/index.php).
+   Two options, picked with the "plan" radios in #bftIntake ("plan" = $99, 3 sessions; "assessment" = $27, 1 session);
+   the hero and comparison buttons carry data-bfp-plan to preselect one. The price text in the recap, submit button and
+   mobile bar follows the choice (it is read from the radio's data-* attributes).
+   A 3-day countdown runs per visitor. Seats and the on/off switch come from Mastery's quote endpoint, per option; when that fails
    (for example CORS on localhost) the page keeps its static text. No end date. The intake form #bftIntake is validated here, then the checkout popup
-   (partials/bft-pay.php + js/bft-pay.js) opens and reads the answers itself.
+   (partials/bft-pay.php + js/bft-pay.js) opens for the chosen option and reads the answers itself.
    Plain ES5 on purpose. */
 (function () {
   'use strict';
 
   var QUOTE_URL = 'https://mastery.usmlewise.com/api/course-pay/quote';
+  var QUOTE_PRODUCTS = { plan: 'bf-tutoring', assessment: 'bf-tutoring-assessment' }; // Mastery product ids
   var WA_FALLBACK = 'Checkout could not load. Please message us on WhatsApp at +1 919 201 5700.';
 
   var form = document.getElementById('bftIntake');
@@ -25,6 +29,55 @@
 
   function setText(selector, text) {
     each(selector, function (el) { el.textContent = text; });
+  }
+
+  /* ---------- Which option is chosen ---------- */
+  var planClosed = { plan: false, assessment: false };
+
+  function planRadio(key) {
+    return form ? form.querySelector('input[name="plan"][value="' + key + '"]') : null;
+  }
+
+  function selectedPlan() {
+    var r = form ? form.querySelector('input[name="plan"]:checked') : null;
+    return r ? r.value : 'plan';
+  }
+
+  // Copies the chosen option's name, price and wording into the recap, the submit button and the mobile bar.
+  function applyPlan() {
+    var r = form ? form.querySelector('input[name="plan"]:checked') : null;
+    if (!r) return;
+    var key = r.value;
+    setText('[data-bfp-name]', r.getAttribute('data-name'));
+    setText('[data-bfp-price]', r.getAttribute('data-price'));
+    setText('[data-bfp-was]', r.getAttribute('data-was'));
+    setText('[data-bfp-what]', r.getAttribute('data-what'));
+    each('[data-bfp-only]', function (el) { el.hidden = el.getAttribute('data-bfp-only') !== key; });
+  }
+
+  each('[data-bfp-plan]', function (el) {
+    el.addEventListener('click', function () {
+      var r = planRadio(el.getAttribute('data-bfp-plan'));
+      if (r && !r.disabled) { r.checked = true; applyPlan(); }
+    });
+  });
+  each('input[name="plan"]', function (el) { el.addEventListener('change', applyPlan); });
+
+  // One option is sold out or switched off. The other stays bookable; when both are closed the whole form closes.
+  function closePlan(key, message) {
+    if (planClosed[key]) return;
+    planClosed[key] = true;
+    var other = key === 'plan' ? 'assessment' : 'plan';
+    var r = planRadio(key);
+    if (r) { r.disabled = true; r.checked = false; }
+    var label = form ? form.querySelector('[data-bfp-opt="' + key + '"]') : null;
+    if (label) label.className += ' is-closed';
+    each('[data-bfp-note="' + key + '"]', function (el) { el.textContent = message; el.hidden = false; });
+    each('[data-bfp-plan="' + key + '"]', function (el) { el.setAttribute('aria-disabled', 'true'); });
+    if (planClosed[other]) { setClosed(message); return; }
+    var o = planRadio(other);
+    if (o) o.checked = true;
+    applyPlan();
   }
 
   /* ---------- Closed state (sold out or switched off) ---------- */
@@ -135,26 +188,37 @@
     go();
   }
 
-  /* ---------- Seats and the on/off switch from Mastery ---------- */
-  function fetchQuote() {
+  /* ---------- Seats and the on/off switch from Mastery ----------
+     Each option is its own Mastery product, so each is asked separately. The seat line on the page belongs to the
+     $99 plan (the 20 seats); the $27 assessment only uses its quote to learn it is switched off or full. */
+  function quote(product, then) {
     if (!window.fetch) return;
     window.fetch(QUOTE_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ courseId: 'bf-tutoring' })
+      body: JSON.stringify({ courseId: product })
     }).then(function (r) {
       if (!r.ok) throw new Error('quote ' + r.status);
       return r.json();
     }).then(function (q) {
-      if (!q) return;
+      if (q) then(q);
+    })['catch'](function () {
+      /* Keep the static text; Mastery still refuses payment if the sale is off. */
+    });
+  }
+
+  function fetchQuote() {
+    quote(QUOTE_PRODUCTS.plan, function (q) {
       var total = typeof q.seatsTotal === 'number' ? q.seatsTotal : 20;
       if (typeof q.seatsLeft === 'number') {
         setText('[data-bft-seats]', q.seatsLeft + ' of ' + total + ' seats left');
       }
-      if (q.open === false && !closed) setClosed('This Christmas offer has ended.');
-      else if (q.seatsLeft === 0 && !closed) setClosed('All ' + total + ' seats are taken.');
-    })['catch'](function () {
-      /* Keep the static seat text; Mastery still refuses payment if the sale is off. */
+      if (q.open === false) closePlan('plan', 'This Christmas offer has ended.');
+      else if (q.seatsLeft === 0) closePlan('plan', 'All ' + total + ' seats are taken.');
+    });
+    quote(QUOTE_PRODUCTS.assessment, function (q) {
+      if (q.open === false) closePlan('assessment', 'This Christmas offer has ended.');
+      else if (q.seatsLeft === 0) closePlan('assessment', 'All seats are taken.');
     });
   }
 
@@ -222,7 +286,7 @@
       }
 
       if (window.bftPay && typeof window.bftPay.open === 'function') {
-        window.bftPay.open();
+        window.bftPay.open(selectedPlan());
       } else {
         errorEl.textContent = WA_FALLBACK;
       }
@@ -263,8 +327,9 @@
     }, { rootMargin: '0px 0px -30% 0px' }).observe(start);
   })();
 
-  window.bfTutoring = { setClosed: setClosed, fetchQuote: fetchQuote };
+  window.bfTutoring = { setClosed: setClosed, closePlan: closePlan, fetchQuote: fetchQuote };
 
+  applyPlan();
   tickCountdown();
   setInterval(tickCountdown, 30000);
   each('.bfp-hero, .bfp-start', startSnow);

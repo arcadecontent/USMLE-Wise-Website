@@ -1,19 +1,22 @@
 /* Staff: analytics. Three questions: is anyone watching, where do they stop, which cohort needs help. */
 (function () {
   'use strict';
-  var M = MOCK, U = UW, A = AN, V = VZ;
+  var M = MOCK, U = UW, A = AN, V = VZ, SL = window.SL;
   window.UW_NOTES = [
-    { tag: 'Goal', title: 'Three questions, three tabs', body: '<b>Overview:</b> is anyone watching, and when? <b>Content:</b> which lessons lose people, and which files get used? <b>Cohorts:</b> how far has each cohort got, and who has gone quiet? Every number links to something staff can do about it (open the lesson, open the student).' },
+    { tag: 'Goal', title: 'Four questions, four tabs', body: '<b>Overview:</b> is anyone watching, and when? <b>Sales:</b> how much did we make, and what did offers do? <b>Content:</b> which lessons lose people, and which files get used? <b>Cohorts:</b> how far has each cohort got, and who has gone quiet? Every number links to something staff can do about it (open the lesson, open the student).' },
     { tag: 'Filters', title: 'One row of filters scopes everything', body: 'Date range, course and cohort sit in one row above the tabs and change every chart, number and table below, so the numbers always agree. Cohort only appears once a course is picked. Lesson completion and cohort progress are cumulative, so the date range does not change them (each says so). With "All courses" the Content tab shows the largest course and says which.' },
     { tag: 'Definitions', title: 'What each number means', body: '<b>Students watching:</b> distinct students with at least a minute of playback in the period. <b>Hours watched:</b> playback time, not time the page was open. <b>Lessons finished:</b> a lesson counts when the student reaches the end (proposed: 90% of the video). <b>New enrollments:</b> a student\'s first enrollment in a course. <b>Average progress:</b> finished lessons divided by lessons in the cohort, averaged over students, started cohorts only. Each tile compares with the previous period of the same length.' },
     { tag: 'Data', title: 'What the real build has to record', body: 'A playback heartbeat every 15 to 30 seconds (student, lesson, position, time), a "lesson finished" event, a "file downloaded" event, and enrollment records. Pre-aggregate nightly per cohort per day so the page stays fast; show "Updated at" so staff know how fresh it is. Times are shown in US Eastern in this demo; the real build needs one agreed time zone.' },
     { tag: 'Privacy', title: 'Staff only, and aggregate by default', body: 'These pages show groups, not people. The one list of named students is "gone quiet", the same people the Students page already shows. Individual watch history belongs in the student\'s record, not here.' },
     { tag: 'Accessibility', title: 'Every chart has a table twin', body: '"Table view" on each chart shows the same numbers as a table. Charts can be read with the keyboard: Tab to a chart, then the arrow keys move through it and show the same detail as hovering. Color is never the only signal: legends, labels and tooltips repeat it.' },
+    { tag: 'Sales', title: 'Revenue, orders and offers', body: '<b>Net revenue:</b> what students paid after coupons and sales, minus refunds, counted on the day of the order. <b>Orders:</b> paid enrollments (free seats added by staff are not orders). <b>Average order:</b> what a student paid per order, before refunds. <b>Discounts given:</b> list price minus price paid, on orders that used a coupon or sale. The change arrow for discounts is grey on purpose: more discounting is a choice, not good or bad. The same date range, course and cohort filters apply (a cohort here means the cohort a student joined through).' },
+    { tag: 'Offers', title: 'Where the numbers come from', body: 'The Offers table lists every coupon and sale used in the period, and ones running now, with the orders they produced and what they cost. A row opens that offer on the Promotions page. Coupons and sales never add up: a student gets whichever price is lower, so a coupon used during a sale only counts if it beat the sale. Refunds are subtracted on the day of the original order; the latest days look better than they will because refunds take a week or two to arrive.' },
+    { tag: 'Real build', title: 'Sales need the payment records', body: 'The real figures come from the payment provider (orders, amounts, discounts applied, refunds), not from enrollments. Keep a record per order of the price list, the offer used and the amount paid, so these pages never have to guess. Revenue is shown in one currency (US dollars); decide how other currencies are handled before launch.' },
     { tag: 'Demo', title: 'All numbers are invented', body: 'Generated from a few rules so the charts look like a real business (cohort launches spike, evenings are busy, lessons late in a course lose people). Only cohorts that have students appear. The date range is real: it ends today (Dec 7, 2026).' }
   ];
   U.shell({ role: 'staff', active: 'analytics', crumbs: [['Analytics']] });
 
-  var TABS = [['overview', 'Overview'], ['content', 'Content'], ['cohorts', 'Cohorts']];
+  var TABS = [['overview', 'Overview'], ['sales', 'Sales'], ['content', 'Content'], ['cohorts', 'Cohorts']];
   var saved = U.store.get('an.f', {}) || {};
   function validCourse(id) { return id === 'all' || A.cohorts.some(function (s) { return s.c === id; }); }
   var st = { range: U.qs('r') || saved.range || '30', course: U.qs('c') || saved.course || 'all', cohort: U.qs('h') || saved.cohort || 'all', tab: (location.hash || '').slice(1) };
@@ -47,7 +50,7 @@
   /* ---------- page frame ---------- */
   var page = document.getElementById('page');
   page.innerHTML =
-    '<div class="page-head"><div><h1 class="page-title">Analytics</h1><p class="page-sub">How students are using the courses: who is watching, where they stop, and which cohorts need help.</p></div>' +
+    '<div class="page-head"><div><h1 class="page-title">Analytics</h1><p class="page-sub">How students are using the courses and how sales are going: who is watching, where they stop, which cohorts need help, and what offers earned.</p></div>' +
       '<div class="row row--tight"><button type="button" class="btn" id="exportBtn">' + U.i('download') + 'Export CSV</button></div></div>' +
     '<div class="an-filters" role="group" aria-label="Filters"><div class="seg" id="rangeSeg" role="group" aria-label="Date range">' + A.RANGES.map(function (r) { return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (st.range === r[0]) + '">' + (r[0] === 'all' ? 'All time' : r[2] + ' days') + '</button>'; }).join('') + '</div>' +
       '<select class="select" id="course" aria-label="Course"><option value="all">All courses</option>' + A.COURSE_ORDER.filter(validCourse).concat(Object.keys(A.cohorts.reduce(function (o, s) { if (A.COURSE_ORDER.indexOf(s.c) < 0) o[s.c] = 1; return o; }, {}))).map(function (id) { return '<option value="' + id + '">' + U.esc(courseShort(id)) + '</option>'; }).join('') + '</select>' +
@@ -98,10 +101,10 @@
     var vs = '<small>vs previous ' + r.days + ' days</small>';
     if (!r.hasPrev) return '<span class="vz-delta vz-delta--flat"><small>Since Jan 1</small></span>';
     if (!prev) return '<span class="vz-delta vz-delta--flat"><span class="vz-delta__v">' + U.i('minus') + 'New</span>' + vs + '</span>';
-    var d = (cur - prev) / prev, p = Math.round(Math.abs(d) * 100);
+    var d = (cur - prev) / prev, p = Math.round(Math.abs(d) * 100);   // upGood: true = up is good, false = up is bad, null = neither (grey)
     if (p === 0) return '<span class="vz-delta vz-delta--flat"><span class="vz-delta__v">' + U.i('minus') + 'No change</span>' + vs + '</span>';
-    var up = d > 0, good = up === upGood;
-    return '<span class="vz-delta ' + (good ? 'vz-delta--up' : 'vz-delta--down') + '"><span class="vz-delta__v">' + U.i(up ? 'arrow-up-right' : 'arrow-down-right') + (up ? 'Up ' : 'Down ') + V.n(p) + '%</span>' + vs + '</span>';
+    var up = d > 0, good = upGood === null ? null : up === upGood;
+    return '<span class="vz-delta ' + (good === null ? 'vz-delta--flat' : good ? 'vz-delta--up' : 'vz-delta--down') + '"><span class="vz-delta__v">' + U.i(up ? 'arrow-up-right' : 'arrow-down-right') + (up ? 'Up ' : 'Down ') + V.n(p) + '%</span>' + vs + '</span>';
   }
   function tile(label, valueHtml, foot) { return '<div class="vz-kpi"><div class="vz-kpi__label">' + label + '</div><div class="vz-kpi__value">' + valueHtml + '</div><div class="vz-kpi__foot">' + foot + '</div></div>'; }
   function kpiStrip(K, r) {
@@ -142,7 +145,7 @@
       card('c-act', 'Students watching each day', 'Students who watched at least a minute. Triangles mark the day a cohort started.',
         key('var(--viz-s1)', 'Students watching', 'vz-sw--line') + (starts.length ? key(null, 'Cohort start', 'vz-sw--tri') : '')) +
       '<div class="an-grid2">' +
-        card('c-heat', 'When students watch', 'Hours watched by day and time of day (US Eastern). Darker means more.', '') +
+        card('c-heat', 'When students watch', 'Hours watched by day and time of day (US Eastern). Busier times stand out more.', '') +
         card('c-enr', 'New enrollments', r.days <= 31 ? 'Per day.' : 'Per week, the last week ending today.', E.courses.length > 1 ? E.courses.map(function (c) { return key(courseColor(c), courseShort(c)); }).join('') : '') +
       '</div></div>';
     var peak = 0, pi = 0; act.forEach(function (v, i) { if (v > peak) { peak = v; pi = i; } });
@@ -232,8 +235,80 @@
     U.$$('tr[data-href]', host).forEach(function (tr) { tr.addEventListener('click', function () { location.href = tr.dataset.href; }); tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') location.href = tr.dataset.href; }); });
   }
 
+  /* ---------- sales ---------- */
+  function usd(v) { return '$' + V.n(v); }
+  function usd2(v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function usdAxis(v) { return '$' + V.k(v); }
+  function offerText(p) { return p.type === 'percent' ? p.value + '% off' : '$' + p.value + ' off'; }
+  function offerWhere(p) { if (p.courses === 'all') return 'every course'; var n = p.courses.map(function (id) { var c = M.getCourse(id); return c ? c.short : id; }); return n.length > 2 ? n.length + ' courses' : n.join(' and '); }
+  function add(a, b) { return a + b; }
+
+  function salesStrip(K, r) {
+    function t(label, k, fmt, upGood) { return tile(label, fmt(k.value), delta(k.value, k.prev, r, upGood) + V.spark(k.spark)); }
+    return '<div class="vz-kpis">' + t('Net revenue', K.net, usd, true) + t('Orders', K.orders, V.n, true) + t('Average order', K.aov, usd2, true) + t('Discounts given', K.disc, usd, null) + t('Refunds', K.refund, usd, false) + '</div>';
+  }
+  function salesHighlights(sc, r, K, split, offers, bd) {
+    var rows = [], top = bd.rows[0], many = bd.rows.length > 1;
+    if (r.hasPrev && K.net.prev) {
+      var d = Math.round((K.net.value - K.net.prev) / K.net.prev * 100);
+      rows.push(['trending-' + (d >= 0 ? 'up' : 'down'), d >= 0 ? '' : 'warn', '<b>Revenue is ' + (d >= 0 ? 'up ' : 'down ') + V.n(Math.abs(d)) + '%</b> on the previous ' + r.days + ' days, from ' + usd(K.net.prev) + ' to ' + usd(K.net.value) + (many && top ? ', and most of it comes from ' + U.esc(top.label) + '.' : '.')]);
+    } else rows.push(['wallet', '', '<b>' + usd(K.net.value) + ' net revenue</b> from ' + V.n(K.orders.value) + ' orders in this period' + (many && top ? ', most of it from ' + U.esc(top.label) + '.' : '.')]);
+    var onOffer = split.coupon + split.sale, pc = split.orders ? Math.round(onOffer / split.orders * 100) : 0, best = offers[0];
+    rows.push(['ticket-percent', '', '<b>' + pc + '% of orders used an offer</b>, taking ' + usd(K.disc.value) + ' off list prices.' + (best && best.uses ? ' ' + U.esc(best.p.code || best.p.name) + ' brought in the most: ' + usd(best.net) + ' from ' + V.n(best.uses) + ' orders.' : ''), 'promotions.php', 'Manage offers']);
+    var next = M.PROMOS.filter(function (p) { return M.promoStatus(p) === 'scheduled' && (sc.course === 'all' || M.promoApplies(p, sc.course)); }).sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
+    if (next) rows.push(['calendar-clock', '', '<b>' + U.esc(next.name) + ' starts ' + U.fmt.short(next.start) + '</b>: ' + offerText(next) + ' ' + U.esc(offerWhere(next)) + '.', 'promotions.php?open=' + next.id, 'Open']);
+    else if (K.refundN.value) rows.push(['undo-2', '', '<b>' + V.n(K.refundN.value) + ' refund' + (K.refundN.value === 1 ? '' : 's') + '</b> (' + usd(K.refund.value) + ') in this period, ' + (K.refundN.value / K.orders.value * 100).toFixed(1) + '% of orders.']);
+    return '<ul class="attn panel" aria-label="Highlights">' + rows.map(function (x) {
+      return '<li class="attn__row"><span class="attn__ico' + (x[1] ? ' attn__ico--' + x[1] : '') + '">' + U.i(x[0]) + '</span><div class="grow">' + x[2] + '</div>' + (x[3] ? '<a class="btn btn--sm" href="' + x[3] + '">' + x[4] + '</a>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function renderSales() {
+    var host = document.getElementById('p-sales'), sc = scope(), r = A.range(st.range), K = SL.kpis(sc, r);
+    if (!K.orders.value) {
+      host.innerHTML = '<div class="panel an-empty">' + U.i('wallet') + '<h3>No orders to show</h3><p>Nobody bought ' + (st.course === 'all' ? 'a course' : U.esc(courseShort(st.course))) + ' in this period. Try a longer date range' + (st.cohort !== 'all' ? ' or all cohorts' : '') + '.</p>' + (st.range !== 'all' ? '<button type="button" class="btn" id="salesAll">Show all time</button>' : '') + '</div>';
+      U.icons(); var ba = document.getElementById('salesAll'); if (ba) ba.addEventListener('click', function () { st.range = 'all'; U.$$('#rangeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.r === 'all')); }); changed(); });
+      return;
+    }
+    var split = SL.paidSplit(sc, r), offers = SL.offers(sc, r), bd = SL.breakdown(sc, r), R = SL.revSeries(sc, r), many = R.courses.length > 1;
+    var tot = R.buckets.map(function (b) { return b.values.reduce(add, 0); }), grand = tot.reduce(add, 0);
+    function bLabel(b) { return R.step === 1 ? dayStr(b.a, true) : 'Week of ' + dayStr(b.a) + ' to ' + dayStr(b.b); }
+    var offerRows = offers.map(function (o) {
+      var p = o.p;
+      return '<tr tabindex="0" data-href="promotions.php?open=' + p.id + '"><td><div style="font-weight:550">' + U.esc(p.name) + '</div><div class="muted" style="font-size:12.5px">' + (p.kind === 'coupon' ? '<span class="mono">' + U.esc(p.code) + '</span>' : 'Automatic sale') + '</div></td>' +
+        '<td data-label="Discount">' + U.esc(offerText(p)) + '<div class="muted" style="font-size:12.5px">' + U.esc(offerWhere(p)) + '</div></td><td class="num" data-label="Orders">' + V.n(o.uses) + '</td><td class="num" data-label="Revenue">' + usd(o.net) + '</td><td class="num" data-label="Discount given">' + usd(o.disc) + '</td><td class="num" data-label="Share of orders">' + pct(o.share) + '</td><td data-label="Status">' + U.promoBadge(o.status) + '</td></tr>';
+    }).join('');
+    var byCard = bd.rows.length > 1 ? card('c-by', bd.byCohort ? 'Revenue by cohort' : 'Revenue by course', 'Net revenue in this period' + (bd.byCohort ? ', by the cohort a student joined.' : '.'), '') : '';
+    host.innerHTML = '<div class="an-stack">' + salesStrip(K, r) + salesHighlights(sc, r, K, split, offers, bd) +
+      card('c-rev', 'Revenue', (r.days <= 31 ? 'Per day' : 'Per week, the last week ending today') + '. After discounts and refunds, counted on the day of the order.', many ? R.courses.map(function (c) { return key(courseColor(c), courseShort(c)); }).join('') : '') +
+      (byCard ? '<div class="an-grid2">' + byCard + card('c-paid', 'How students paid', 'Share of orders by the price paid. Coupons and sales do not combine: a student gets whichever price is lower.', '') + '</div>' : card('c-paid', 'How students paid', 'Share of orders by the price paid. Coupons and sales do not combine: a student gets whichever price is lower.', '')) +
+      '<section class="panel vz-card" aria-labelledby="ofH"><div class="vz-card__head"><div><h2 class="vz-card__title" id="ofH">Offers <span class="pct" style="margin-left:6px">' + offers.length + '</span></h2><p class="vz-card__sub">Coupons and sales that were used in this period, and ones running now. Revenue is what students paid on those orders, before refunds.</p></div><a class="small-link" href="promotions.php">Manage offers</a></div>' +
+        (offers.length ? '<div class="table-wrap"><table class="table vz-stack"><thead><tr><th>Offer</th><th>Discount</th><th class="num">Orders</th><th class="num">Revenue</th><th class="num">Discount given</th><th class="num">Share of orders</th><th>Status</th></tr></thead><tbody>' + offerRows + '</tbody></table></div>' : '<p class="muted">No coupon or sale was used in this period.</p>') + '</section></div>';
+    fill('c-rev', function (h) {
+      var n = R.buckets.length, xl = V.tickIdx(n, Math.max(2, Math.min(6, Math.floor((h.clientWidth - 48) / 84)))).map(function (k) { return { i: k, text: dayStr(R.buckets[k].a), anchor: k === n - 1 && n > 3 ? 'end' : 'middle' }; });
+      V.columns(h, { cats: R.buckets.map(function (b) { return { values: b.values, group: 0 }; }), colorOf: function (c, si) { return courseColor(R.courses[si]); }, height: 250, xLabels: xl, fmtY: usdAxis,
+        aria: 'Stacked column chart of net revenue ' + (R.step === 1 ? 'per day' : 'per week') + ' by course. Total in this period: ' + usd(grand) + '.',
+        tip: function (i) { var b = R.buckets[i], rows = R.courses.map(function (c, si) { return { key: courseColor(c), name: courseShort(c), value: usd(b.values[si]) }; }); if (R.courses.length > 1) rows.push({ key: null, name: 'total', value: usd(tot[i]) }); return { head: bLabel(b), rows: rows }; } });
+    }, V.table('Net revenue', [R.step === 1 ? 'Day' : 'Week'].concat(R.courses.map(courseShort)).concat(many ? ['Total'] : []), R.buckets.map(function (b, i) { return [bLabel(b)].concat(b.values.map(usd)).concat(many ? [usd(tot[i])] : []); }), 1));
+    if (byCard) fill('c-by', function (h) {
+      V.hbars(h, { items: bd.rows.map(function (x) { return { label: x.label, sub: V.n(x.orders) + ' orders, average ' + usd2(x.aov), value: x.net, text: usd(x.net), color: courseColor(x.course), tip: { head: x.label, rows: [{ key: courseColor(x.course), name: 'net revenue', value: usd(x.net) }, { key: null, name: 'orders', value: V.n(x.orders) }, { key: null, name: 'average order', value: usd2(x.aov) }] } }; }) });
+    }, V.table(bd.byCohort ? 'Revenue by cohort' : 'Revenue by course', [bd.byCohort ? 'Cohort' : 'Course', 'Orders', 'Net revenue', 'Average order'], bd.rows.map(function (x) { return [x.label, V.n(x.orders), usd(x.net), usd2(x.aov)]; }), 1));
+    fill('c-paid', function (h) {
+      var o = split.orders || 1, L = [['is-full', 'Full price', split.full, 0], ['is-coupon', 'Coupon code', split.coupon, split.couponDisc], ['is-sale', 'Sale price', split.sale, split.saleDisc]];
+      h.innerHTML = '<div class="an-paid">' + V.seg([{ v: split.full, cls: 'is-full', label: 'full price' }, { v: split.coupon, cls: 'is-coupon', label: 'with a coupon' }, { v: split.sale, cls: 'is-sale', label: 'on sale' }]) +
+        '<ul class="an-paid__list">' + L.map(function (x) { return '<li><span class="vz-sw ' + x[0] + '"></span><span class="grow">' + x[1] + '</span><span class="num">' + V.n(x[2]) + ' orders</span><span class="num muted">' + pct(x[2] / o) + '</span><span class="num muted">' + (x[3] ? usd(x[3]) + ' off' : 'no discount') + '</span></li>'; }).join('') + '</ul></div>';
+    }, V.table('How students paid', ['Price paid', 'Orders', 'Share of orders', 'Discount given'], [['Full price', V.n(split.full), pct(split.full / o()), '$0'], ['Coupon code', V.n(split.coupon), pct(split.coupon / o()), usd(split.couponDisc)], ['Sale price', V.n(split.sale), pct(split.sale / o()), usd(split.saleDisc)]], 1));
+    function o() { return split.orders || 1; }
+    U.$$('tr[data-href]', host).forEach(function (tr) { tr.addEventListener('click', function () { location.href = tr.dataset.href; }); tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') location.href = tr.dataset.href; }); });
+  }
+  function exportSales() {
+    var sc = scope(), r = A.range(st.range), O = SL.daily(sc, 'orders', r.from, r.to), G = SL.daily(sc, 'gross', r.from, r.to), D = SL.daily(sc, 'disc', r.from, r.to), RF = SL.daily(sc, 'refund', r.from, r.to), NT = SL.daily(sc, 'net', r.from, r.to);
+    var csv = 'Date,Orders,Gross sales (USD),Discounts (USD),Refunds (USD),Net revenue (USD)\n' + O.map(function (v, i) { return [A.iso(A.F + r.from + i), v, G[i].toFixed(2), D[i].toFixed(2), RF[i].toFixed(2), NT[i].toFixed(2)].join(','); }).join('\n') + '\n';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'sales-' + st.range + '-days.csv'; document.body.appendChild(a); a.click(); a.remove();
+    U.toast('Exported ' + O.length + ' days of sales for ' + scopeLabel(), { icon: 'download' });
+  }
+
   /* ---------- wiring ---------- */
-  var renderers = { overview: renderOverview, content: renderContent, cohorts: renderCohorts };
+  var renderers = { overview: renderOverview, sales: renderSales, content: renderContent, cohorts: renderCohorts };
   function paintTab(t) { renderers[t](); U.icons(); dirty[t] = false; }
   function changed() {
     U.store.set('an.f', { range: st.range, course: st.course, cohort: st.cohort });
@@ -259,6 +334,7 @@
     var n = TABS[(i + d + TABS.length) % TABS.length][0]; setTab(n); document.getElementById('tab-' + n).focus();
   });
   document.getElementById('exportBtn').addEventListener('click', function () {
+    if (st.tab === 'sales') { exportSales(); return; }
     var sc = scope(), r = A.range(st.range), act = A.daily(sc, 'active', r.from, r.to), hrs = A.daily(sc, 'hours', r.from, r.to), dn = A.daily(sc, 'done', r.from, r.to), en = A.daily(sc, 'enr', r.from, r.to);
     var csv = 'Date,Students watching,Hours watched,Lessons finished,New enrollments\n' + act.map(function (v, i) { return [A.iso(A.F + r.from + i), v, hrs[i].toFixed(1), dn[i], en[i]].join(','); }).join('\n') + '\n';
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'analytics-' + st.range + '-days.csv'; document.body.appendChild(a); a.click(); a.remove();

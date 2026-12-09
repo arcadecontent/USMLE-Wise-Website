@@ -119,10 +119,11 @@
           (c.files ? '<li>' + U.i('paperclip', 'lucide--sm') + c.files + ' slide decks and handouts</li>' : '') +
         '</ul>' +
         '<div class="cprev__buy">' +
-          '<div class="cprev__price' + (free ? ' cprev__price--free' : '') + '">' + (free ? 'Free' : '$' + c.price) + '</div>' +
+          '<div class="cprev__pricebox" id="priceBox"></div>' +
           '<button type="button" class="btn btn--primary btn--lg" id="enroll">' + (free ? 'Start free course' : 'Enroll') + '</button>' +
           (c.url ? '<a class="small-link cprev__site" href="' + U.esc(c.url) + '" target="_blank" rel="noopener">View on usmlewise.com' + U.i('arrow-up-right', 'lucide--sm') + '</a>' : '') +
         '</div>' +
+        (free ? '' : '<div class="cprev__code" id="codeBox"></div>') +
       '</div>' +
     '</section>' + cohorts +
     '<div class="cprev cprev__tabs">' +
@@ -145,10 +146,53 @@
     b.addEventListener('click', function () { setTab(b.id.replace('tab-', '')); });
     b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); setTab(all[(i + d + all.length) % all.length].id.replace('tab-', ''), true); });
   });
+  /* ----- price: normal, on sale, or with a promo code ----- */
+  var sale = free ? null : M.saleFor(c.id), applied = null, codeOpen = false, lastMsg = null;
+  function due() { return applied ? applied.price : sale ? sale.price : c.price; }
+  function paintPrice() {
+    var host = document.getElementById('priceBox'), cur = due(), was = applied || sale ? c.price : null;
+    host.innerHTML = '<div class="cprev__price' + (free ? ' cprev__price--free' : '') + '">' + (free ? 'Free' : U.money(cur)) + '</div>' +
+      (was != null ? '<s class="cprev__was" aria-label="Regular price ' + U.money(was) + '">' + U.money(was) + '</s>' : '') +
+      (sale && !applied ? '<span class="sale-tag">' + U.esc(sale.promo.name) + ', ends ' + U.esc(U.fmt.short(sale.promo.end)) + '</span>' : '') +
+      (applied ? '<span class="sale-tag">' + U.esc(applied.promo.code) + ' applied</span>' : '');
+  }
+  var MSG = {
+    empty: function () { return 'Enter a promo code.'; },
+    unknown: function () { return 'We do not recognize that code. Check the spelling and try again.'; },
+    ended: function (r) { return 'This code expired on ' + U.fmt.date(r.promo.end) + '.'; },
+    scheduled: function (r) { return 'This code is not active yet. It starts ' + U.fmt.date(r.promo.start) + '.'; },
+    paused: function () { return 'This code is not valid right now.'; },
+    'used up': function () { return 'This code has reached its limit and cannot be used any more.'; },
+    course: function (r) { return 'This code does not apply to ' + c.title + '. It works for ' + U.offerWhere(r.promo) + '.'; },
+    first: function () { return 'This code is for first purchases only, and you have already bought a course.'; },
+    sale: function (r) { return r.sale.promo.name + ' is already a lower price (' + U.money(r.sale.price) + ') than this code would give, so the code was not used.'; }
+  };
+  function paintCode() {
+    var host = document.getElementById('codeBox'); if (!host) return;
+    if (applied) {
+      host.innerHTML = '<div class="cprev__ok" role="status">' + U.i('circle-check', 'lucide--sm') + '<span><b>' + U.esc(applied.promo.code) + '</b> takes ' + U.money(applied.saved) + ' off.</span><button type="button" class="small-link" id="codeRemove">Remove</button></div>'; U.icons(); return;
+    }
+    host.innerHTML = '<button type="button" class="small-link cprev__codebtn" id="codeToggle" aria-expanded="' + codeOpen + '" aria-controls="codeForm">' + U.i('ticket-percent', 'lucide--sm') + 'Have a promo code?</button>' +
+      '<form id="codeForm" class="cprev__codeform" novalidate' + (codeOpen ? '' : ' hidden') + '><label for="codeIn" class="sr-only">Promo code</label><input class="input" id="codeIn" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Enter code" aria-describedby="codeMsg"' + (lastMsg ? ' aria-invalid="true"' : '') + '><button type="submit" class="btn">Apply</button></form>' +
+      '<div class="cprev__codemsg" id="codeMsg" role="status" aria-live="polite">' + (lastMsg ? U.esc(lastMsg) : '') + '</div>'; U.icons();
+  }
+  function applyCode(raw) {
+    var r = SL.check(raw, c.id, { hasPurchases: Object.keys(M.STUDENT.enrolled).length > 0 });
+    if (r.ok) { applied = r; lastMsg = null; paintPrice(); paintCode(); document.getElementById('codeRemove').focus(); return; }
+    lastMsg = MSG[r.reason](r); paintCode(); var inp = document.getElementById('codeIn'); inp.value = String(raw || '').trim().toUpperCase(); inp.focus(); inp.select();
+  }
+  if (!free) {
+    paintPrice(); paintCode();
+    document.getElementById('codeBox').addEventListener('click', function (e) {
+      if (e.target.closest('#codeToggle')) { codeOpen = !codeOpen; paintCode(); if (codeOpen) document.getElementById('codeIn').focus(); }
+      else if (e.target.closest('#codeRemove')) { applied = null; lastMsg = null; codeOpen = true; paintPrice(); paintCode(); document.getElementById('codeIn').focus(); }
+    });
+    document.getElementById('codeBox').addEventListener('submit', function (e) { e.preventDefault(); applyCode(document.getElementById('codeIn').value); });
+  } else paintPrice();
   document.getElementById('enroll').addEventListener('click', function () {
     if (c.draft) { U.toast('This is a draft preview. Students can enroll once the course is published.', { icon: 'eye-off', ms: 5000 }); return; }
     if (free) { U.enroll(c.id); return; }
-    U.toast('Checkout is the next screen to design. It will open here with your name and email already filled in.', { icon: 'credit-card', ms: 5600 });
+    U.toast('Checkout is the next screen to design. It will open here with your name and email already filled in, and charge ' + U.money(due()) + (applied ? ' with ' + applied.promo.code : sale ? ' (' + sale.promo.name + ')' : '') + '.', { icon: 'credit-card', ms: 6200 });
   });
   renderLessons(); renderFiles(); renderAbout(); setTab(U.qs('tab') === 'files' ? 'files' : U.qs('tab') === 'about' ? 'about' : 'lessons');
   U.icons();

@@ -89,11 +89,43 @@
   .bfp-offer__status dt { margin: 0; }
 }
 .bfp-live { width: 8px; height: 8px; border-radius: 50%; background: var(--uw-success-500); flex: none; box-shadow: 0 1px 2px rgba(20, 21, 28, .2); }
+.bfp-offer__what strong { color: var(--uw-ink-900); font-weight: 600; }
+
+/* Second option inside the offer panel: the $27 assessment, quieter than the $99 plan above it */
+.bfp-offer__alt { display: grid; gap: 4px; padding: var(--space-4); border: 1px dashed var(--uw-border-strong); border-radius: var(--r-md); background: var(--uw-surface-sunk); }
+.bfp-offer__alt-title { margin: 0; font-size: var(--fs-14-5); font-weight: 600; color: var(--uw-ink-900); }
+.bfp-offer__alt-what { margin: 0; font-size: var(--fs-14-5); line-height: 1.5; color: var(--uw-ink-600); }
+.bfp-offer__alt-what b { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--uw-ink-900); }
+.bfp-offer__alt-what s { color: var(--uw-ink-400); text-decoration-color: var(--uw-red-500); text-decoration-thickness: 2px; }
+.bfp-offer__alt-cta { margin-top: 8px; width: 100%; min-height: 48px; justify-content: center; font-weight: 600; background: #fff; color: var(--uw-ink-900); border-color: var(--uw-border-strong); box-shadow: var(--shadow-xs); }
+.bfp-offer__alt-cta:hover { border-color: var(--uw-ink-300); }
+.bfp [aria-disabled="true"][data-bfp-plan] { opacity: .45; cursor: not-allowed; box-shadow: none; }
 
 /* ---------- Sections ---------- */
 .bfp-sec { padding: clamp(56px, 9vw, 120px) 0; }
 .bfp-sec--sunk { background: var(--uw-surface-sunk); border-block: 1px solid var(--uw-border); }
 .bfp-split { display: grid; gap: var(--space-8); }
+
+/* Two options side by side: the $27 assessment and the $99 plan (what each includes) */
+.bfp-compare { display: grid; gap: var(--space-8); margin-bottom: clamp(48px, 7vw, 88px); }
+.bfp-card { position: relative; display: flex; flex-direction: column; gap: var(--space-2); background: #fff; border: 1px solid var(--uw-border); border-top: 3px solid var(--uw-border-strong); border-radius: var(--r-lg); padding: var(--space-6) var(--space-5) var(--space-5); box-shadow: var(--shadow-sm); }
+.bfp-card--feat { border-top-color: var(--uw-blue-500); box-shadow: 0 24px 48px -28px rgba(44, 51, 134, .3), var(--shadow-sm); }
+.bfp-card__badge { position: absolute; top: -15px; left: var(--space-5); margin: 0; padding: 5px 12px; border-radius: var(--r-pill); background: var(--uw-red-500); color: #fff; font-size: var(--fs-sm); font-weight: 600; line-height: 1.2; }
+.bfp-card__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 4.6vw, 30px); line-height: 1.15; letter-spacing: -0.015em; color: var(--uw-ink-900); margin: 0; }
+.bfp-card__price { margin: var(--space-2) 0 0; display: flex; align-items: baseline; gap: var(--space-3); }
+.bfp-card__price b { font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -0.03em; color: var(--uw-ink-900); }
+.bfp-card__price s { font-size: 21px; color: var(--uw-ink-400); text-decoration-color: var(--uw-red-500); text-decoration-thickness: 2px; }
+.bfp-card__what { margin: 0; color: var(--uw-ink-600); font-size: var(--fs-15-5); }
+.bfp-card__list { list-style: none; flex: 1; margin: var(--space-4) 0 var(--space-5); padding: var(--space-4) 0 0; border-top: 1px solid var(--uw-border); display: grid; align-content: start; gap: var(--space-3); }
+.bfp-card__list li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: var(--fs-16-5); line-height: 1.5; color: var(--uw-ink-800); }
+.bfp-card__list .bfp-ico { margin-top: 3px; }
+.bfp-card__list li.is-off { color: var(--uw-ink-500); }
+.bfp .bfp-card__list .bfp-ico--off { color: var(--uw-ink-300); }
+.bfp-card__cta { width: 100%; min-height: 52px; justify-content: center; font-weight: 600; }
+.bfp-card__cta.btn--outline { background: #fff; color: var(--uw-ink-900); border-color: var(--uw-border-strong); box-shadow: var(--shadow-xs); }
+.bfp-card__cta.btn--primary { color: #fff; box-shadow: var(--shadow-red); }
+.bfp-head--sub { margin-bottom: var(--space-5); }
+.bfp-head--sub .bfp-h3 { margin: 0; }
 
 /* Sessions: one navy-topped panel, three columns (like the site's schedule panels) */
 .bfp-sessions { list-style: none; margin: 0; padding: 0; display: grid; background: #fff; border: 1px solid var(--uw-border); border-top: 3px solid var(--uw-blue-500); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
@@ -153,6 +185,8 @@
 .bfp-recap__price strong { font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--uw-ink-900); letter-spacing: -0.02em; }
 .bfp-recap__price s { font-size: 19px; color: var(--uw-ink-400); text-decoration-color: var(--uw-red-500); text-decoration-thickness: 2px; }
 .bfp-recap > p { margin: 6px 0 0; font-size: var(--fs-15-5); color: var(--uw-ink-600); }
+.bfp-recap > .bfp-recap__name { margin: 0 0 8px; font-size: var(--fs-14); font-weight: 600; color: var(--uw-ink-900); }
+.bfp-recap__meta li[hidden], .bfp-plan__note[hidden] { display: none; }
 .bfp-recap__meta { list-style: none; margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--uw-border); display: grid; gap: 8px; font-size: var(--fs-14); }
 .bfp-recap__meta li { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--uw-ink-900); }
 .bfp-recap__meta li.bfp-mono { font-weight: 500; font-size: 13px; color: var(--uw-red-700); }
@@ -172,6 +206,26 @@
 .bfp-req { color: var(--uw-red-500); }
 .bfp-opt { font-weight: 400; color: var(--uw-ink-500); }
 .bfp-form [aria-invalid="true"] { border-color: var(--uw-danger-500); box-shadow: 0 0 0 3px var(--uw-danger-50); }
+
+/* Option picker: two radio cards at the top of the form */
+.bfp-plans { border: 0; padding: 0; min-width: 0; }
+.bfp-plans legend { padding: 0; margin-bottom: 8px; }
+.bfp-plans__grid { display: grid; gap: 10px; }
+.bfp-plan { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; padding: 14px 14px 14px 48px; border: 1px solid var(--uw-border-strong); border-radius: var(--r-md); background: #fff; cursor: pointer; transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast); }
+.bfp-plan input { position: absolute; left: 15px; top: 16px; width: 20px; height: 20px; margin: 0; accent-color: var(--uw-blue-500); cursor: pointer; }
+.bfp-plan:hover { border-color: var(--uw-ink-300); }
+.bfp-plan:has(input:checked) { border-color: var(--uw-blue-500); background: var(--uw-blue-50); box-shadow: 0 0 0 3px var(--uw-blue-100); }
+.bfp-plan:has(input:focus-visible) { outline: 2px solid var(--uw-blue-400); outline-offset: 3px; }
+.bfp-plan__body { display: grid; gap: 3px; min-width: 0; }
+.bfp-plan__name { font-weight: 600; font-size: var(--fs-15-5); line-height: 1.3; color: var(--uw-ink-900); }
+.bfp-plan__desc { font-size: var(--fs-sm); line-height: 1.45; color: var(--uw-ink-600); }
+.bfp-plan__note { font-size: var(--fs-sm); font-weight: 600; color: var(--uw-warning-700); }
+.bfp-plan__price { display: grid; justify-items: end; line-height: 1.1; }
+.bfp-plan__price b { font-family: var(--font-display); font-weight: 400; font-size: 30px; letter-spacing: -0.02em; color: var(--uw-ink-900); }
+.bfp-plan__price s { font-size: 14px; color: var(--uw-ink-400); text-decoration-color: var(--uw-red-500); text-decoration-thickness: 2px; }
+.bfp-plan.is-closed { cursor: not-allowed; background: var(--uw-surface-sunk); }
+.bfp-plan.is-closed input, .bfp-plan.is-closed .bfp-plan__name, .bfp-plan.is-closed .bfp-plan__desc, .bfp-plan.is-closed .bfp-plan__price { opacity: .55; }
+.bfp-plan.is-closed input { cursor: not-allowed; }
 
 /* Exam date: Month + Year selects */
 .bfp-date { border: 0; padding: 0; min-width: 0; }
@@ -227,8 +281,15 @@
   .bfp-offer { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: var(--space-8); row-gap: var(--space-4); align-items: start; padding: var(--space-8); }
   .bfp-offer__tag { grid-column: 1 / -1; justify-self: start; }
   .bfp-offer__price, .bfp-offer__what { grid-column: 1; }
-  .bfp-offer__status, .bfp-offer .bfp-cta, .bfp-offer .bfp-wa-btn { grid-column: 2; }
-  .bfp-offer__status { grid-row: 2 / span 2; }
+  .bfp-offer__status { grid-column: 2; grid-row: 2 / span 2; }
+  .bfp-offer .bfp-cta, .bfp-offer__alt, .bfp-offer .bfp-wa-btn { grid-column: 1 / -1; }
+  .bfp-offer__alt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: var(--space-8); align-items: center; }
+  .bfp-offer__alt-title, .bfp-offer__alt-what { grid-column: 1; }
+  .bfp-offer__alt-cta { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .bfp-compare { grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: stretch; }
+  .bfp-card { padding: var(--space-8) var(--space-6) var(--space-6); }
+  .bfp-card__badge { left: var(--space-6); }
+  .bfp-plan { padding-right: var(--space-5); }
   .bfp-sessions { grid-template-columns: repeat(3, 1fr); }
   .bfp-sessions li { padding: var(--space-8) var(--space-6); }
   .bfp-sessions li + li { border-top: 0; border-left: 1px solid var(--uw-border); }
@@ -243,7 +304,7 @@
   .bfp-recap { max-width: none; display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-6); align-items: center; }
   .bfp-recap > p { grid-column: 1; }
   .bfp-recap__price { grid-column: 1; }
-  .bfp-recap__meta { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0 0 0 var(--space-6); border-top: 0; border-left: 1px solid var(--uw-border); }
+  .bfp-recap__meta { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding: 0 0 0 var(--space-6); border-top: 0; border-left: 1px solid var(--uw-border); }
   .bfp-form { padding: var(--space-8); max-width: 680px; }
 }
 @media (min-width: 1024px) {
@@ -251,6 +312,8 @@
   .bfp-h1 { font-size: clamp(44px, 5vw, 64px); }
   .bfp-offer { display: flex; align-items: stretch; padding: var(--space-8) var(--space-6) var(--space-6); }
   .bfp-offer__status { grid-row: auto; }
+  .bfp-offer__alt { display: grid; grid-template-columns: 1fr; }
+  .bfp-offer__alt-cta { grid-column: 1; grid-row: auto; margin-top: 8px; }
   .bfp-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 88px); align-items: start; }
   .bfp-who, .bfp-terms { max-width: none; }
   .bfp-steps { grid-template-columns: repeat(4, 1fr); column-gap: var(--space-6); }
@@ -310,6 +373,11 @@
 /* Offer card on the night sky */
 .bfp--xmas .bfp-offer { border-top-color: var(--uw-red-500); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
 .bfp--xmas .bfp-offer__tag { background: var(--x-pine-50); color: var(--x-pine); }
+.bfp--xmas .bfp-card--feat { border-top-color: var(--x-pine); }
+.bfp--xmas .bfp-plan input { accent-color: var(--x-pine); }
+.bfp--xmas .bfp-plan:has(input:checked) { border-color: var(--x-pine); background: var(--x-pine-50); box-shadow: 0 0 0 3px #d4eadc; }
+.bfp--xmas .bfp-plan:has(input:focus-visible) { outline-color: var(--x-pine-600); }
+.bfp--xmas .bfp-recap__name { color: var(--x-pine); }
 .bfp-flake { flex: none; }
 
 /* Pine accents through the page */

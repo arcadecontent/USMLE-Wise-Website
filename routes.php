@@ -122,6 +122,7 @@
         'match/eras-cv'                 => '/match-eras-cv',
         'match-2'                        => '/match',
         'heart-lab'                      => '/murmur', // the Heart Lab's preview address
+        'black-friday-tutoring'          => '/christmas-tutoring', // the tutoring sale page was renamed; links already shared keep working
         'research/catalyst'             => '/research-catalyst',
         'research/original-research'    => '/research-original',
         'research-original-research'    => '/research-original',

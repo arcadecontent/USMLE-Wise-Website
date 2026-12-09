@@ -399,10 +399,94 @@
   ];
   var MERGED = [];
 
-  var ANNOUNCEMENTS = [
-    { id: 'a1', title: 'December cohort starts tomorrow', body: 'Live sessions begin Tuesday, Dec 8. Recordings appear in the December cohort about an hour after each session ends.', date: '2026-12-07', by: 'Dr. Omar Siddiqui' },
-    { id: 'a2', title: 'Day 4 slides updated', body: 'We fixed two labeled diagrams in the respiratory physiology deck. Re-download if you saved it before Dec 3.', date: '2026-12-04', by: 'Course team' }
+  /* ---------- Promotions: coupon codes and automatic sales ----------
+     coupon  { id, kind:'coupon', code, name, type:'percent'|'amount', value, courses:'all'|[courseId], start, end|null,
+               limit|null (total uses), firstOnly, paused, pausedOn }
+     sale    { id, kind:'sale', name, type, value, courses:'all'|[courseId], start, end, paused }
+     A coupon is typed at checkout. A sale needs no code: it lowers the course's price for everyone while it runs.
+     A coupon and a sale never add up: the student gets whichever price is lower.
+     Staff create and edit these in staff/promotions.html; those changes live in this browser only. How often each seeded
+     one was used comes from sales-data.js. Every code, price and date here is invented. */
+  var PROMOS = [
+    { id: 'p-welcome10', kind: 'coupon', code: 'WELCOME10', name: 'Welcome offer', type: 'percent', value: 10, courses: 'all', start: '2026-01-01', end: null, limit: null, firstOnly: false },
+    { id: 'p-friend25', kind: 'coupon', code: 'FRIEND25', name: 'Refer a friend', type: 'amount', value: 25, courses: 'all', start: '2026-03-01', end: null, limit: 500, firstOnly: false },
+    { id: 'p-newstudent20', kind: 'coupon', code: 'NEWSTUDENT20', name: 'New students, fall', type: 'percent', value: 20, courses: 'all', start: '2026-10-01', end: '2026-12-31', limit: null, firstOnly: true },
+    { id: 'p-partner15', kind: 'coupon', code: 'PARTNER15', name: 'Partner mailing list', type: 'percent', value: 15, courses: ['step1-crash', 'step2-crash'], start: '2026-09-01', end: null, limit: 20, firstOnly: false },
+    { id: 'p-summer20', kind: 'coupon', code: 'SUMMER20', name: 'Summer Step 1 offer', type: 'percent', value: 20, courses: ['step1-crash'], start: '2026-06-15', end: '2026-08-31', limit: null, firstOnly: false },
+    { id: 'p-webinar30', kind: 'coupon', code: 'WEBINAR30', name: 'October webinar guests', type: 'percent', value: 30, courses: ['interview-prep'], start: '2026-10-05', end: null, limit: 100, firstOnly: false, paused: true, pausedOn: '2026-11-03' },
+    { id: 'p-jan2027', kind: 'coupon', code: 'JAN2027', name: 'January cohort early bird', type: 'percent', value: 15, courses: ['step1-crash'], start: '2026-12-28', end: '2027-01-15', limit: null, firstOnly: false },
+    { id: 's-step3', kind: 'sale', name: 'Step 3 cohort offer', type: 'percent', value: 15, courses: ['step3-crash'], start: '2026-12-07', end: '2026-12-21' },
+    { id: 's-dec', kind: 'sale', name: 'December cohort offer', type: 'percent', value: 10, courses: ['step1-crash'], start: '2026-12-02', end: '2026-12-10' },
+    { id: 's-yearend', kind: 'sale', name: 'Year-end sale', type: 'percent', value: 15, courses: ['step1-crash', 'step2-crash'], start: '2026-12-14', end: '2026-12-31' },
+    { id: 's-blackfriday', kind: 'sale', name: 'Black Friday week', type: 'percent', value: 25, courses: ['step1-crash', 'step2-crash'], start: '2026-11-23', end: '2026-12-01' },
+    { id: 's-interview', kind: 'sale', name: 'Interview season sale', type: 'percent', value: 20, courses: ['interview-prep'], start: '2026-09-01', end: '2026-09-30' }
   ];
+  function savedObj(k) { try { return JSON.parse(localStorage.getItem('uw.' + k) || '{}') || {}; } catch (e) { return {}; } }
+  (function () {
+    var made = []; try { made = JSON.parse(localStorage.getItem('uw.promos') || '[]') || []; } catch (e) {}
+    made.forEach(function (p) { p.created = true; PROMOS.push(p); });
+    var edits = savedObj('promoEdits');
+    PROMOS.forEach(function (p) { var e = edits[p.id]; if (e) Object.keys(e).forEach(function (k) { p[k] = e[k]; }); });
+    for (var i = PROMOS.length - 1; i >= 0; i--) if (PROMOS[i].deleted) PROMOS.splice(i, 1);   // deleted in Promotions
+  })();
+  // how many times a coupon or sale has been used: replaced by sales-data.js on pages that load it
+  var promoUses = function () { return 0; };
+  function promoStatus(p) {
+    if (p.end && p.end < TODAY) return 'ended';
+    if (p.paused) return 'paused';
+    if (p.start > TODAY) return 'scheduled';
+    if (p.limit && M_.promoUses(p.id) >= p.limit) return 'used up';
+    return 'active';
+  }
+  // what a student pays after the offer, in dollars (cents kept)
+  function promoPrice(p, price) {
+    if (p.type === 'percent') return Math.round(price * 100 * (100 - p.value) / 100) / 100;
+    return Math.max(0, Math.round((price - p.value) * 100) / 100);
+  }
+  function promoApplies(p, courseId) { return p.courses === 'all' || p.courses.indexOf(courseId) > -1; }
+  // courses a promotion can apply to: everything sold for money, drafts left out
+  function sellable() { var seen = {}; return COURSES.concat(CATALOG).filter(function (c) { return c.price > 0 && !seen[c.id] && (seen[c.id] = 1); }); }
+  // the automatic sale running today for a course (the lowest price wins), or null
+  function saleFor(courseId) {
+    var c = getCourse(courseId), best = null; if (!c || !c.price) return null;
+    PROMOS.forEach(function (p) {
+      if (p.kind !== 'sale' || promoStatus(p) !== 'active' || !promoApplies(p, courseId)) return;
+      var price = promoPrice(p, c.price); if (!best || price < best.price) best = { promo: p, price: price, was: c.price };
+    });
+    return best;
+  }
+
+  /* ---------- Announcements ----------
+     { id, title, body, by, ts:'YYYY-MM-DDTHH:MM', date, email, status:'sent'|'scheduled'|'draft',
+       audience:{ kind:'all' } | { kind:'course', course, cohorts:[ids]|null } | { kind:'quiet' } }
+     A sent one shows in the bell of every student it reaches (student pages); email is optional. */
+  var ANN_SEED = [
+    { id: 'a-hol', title: 'Live sessions pause for the holidays', body: 'Live sessions pause from Dec 24 to Jan 1. Every recording stays available, and the January cohorts start on their usual dates.', by: 'Course team', ts: '2026-12-14T09:00', email: true, status: 'scheduled', audience: { kind: 'all' } },
+    { id: 'a1', title: 'December cohort starts tomorrow', body: 'Live sessions begin Tuesday, Dec 8. Recordings appear in the December cohort about an hour after each session ends.', by: 'Dr. Omar Siddiqui', ts: '2026-12-07T09:00', email: true, status: 'sent', audience: { kind: 'course', course: 'step1-crash', cohorts: null } },
+    { id: 'a2', title: 'Day 4 slides updated', body: 'We fixed two labeled diagrams in the respiratory physiology deck. Re-download if you saved it before Dec 3.', by: 'Course team', ts: '2026-12-04T14:30', email: false, status: 'sent', audience: { kind: 'course', course: 'step1-crash', cohorts: ['nov26'] } },
+    { id: 'a3', title: 'Two September recordings were re-uploaded', body: 'Day 3 Part 2 and Day 6 Part 1 had audio problems. Both are fixed. If you finished them already, they do not need to be watched again.', by: 'Course team', ts: '2026-11-18T11:00', email: true, status: 'sent', audience: { kind: 'course', course: 'step2-crash', cohorts: ['sep26'] } },
+    { id: 'a4', title: 'Welcome to the August cohort', body: 'Your Step 1 recordings are ready. Start with the syllabus in Course files, then watch Day 1. The study planner spreadsheet is in the same place.', by: 'Dr. Priya Raman', ts: '2026-08-10T10:00', email: true, status: 'sent', audience: { kind: 'course', course: 'step1-crash', cohorts: ['aug26'] } },
+    { id: 'a-draft', title: 'Step 3: 15% off until Dec 21', body: 'The Step 3 High-Yield Crash Course is 15% off until Dec 21, and the December cohort starts Dec 14. Find it in All courses.', by: 'Course team', ts: null, email: true, status: 'draft', audience: { kind: 'all' } }
+  ];
+  var ANNOUNCEMENTS = [];
+  function loadAnnouncements() {
+    var mods = savedObj('annMod'), made = []; try { made = JSON.parse(localStorage.getItem('uw.annNew') || '[]') || []; } catch (e) {}
+    ANNOUNCEMENTS.length = 0;
+    ANN_SEED.concat(made).forEach(function (a) { var m = mods[a.id]; if (m && m.deleted) return; var r = {}; Object.keys(a).forEach(function (k) { r[k] = a[k]; }); if (m) Object.keys(m).forEach(function (k) { r[k] = m[k]; }); r.date = r.ts ? r.ts.slice(0, 10) : null; r.isNew = made.some(function (x) { return x.id === a.id; }); ANNOUNCEMENTS.push(r); });
+  }
+  loadAnnouncements();
+  // does this announcement reach this student? (the student's enrolled cohort counts for cohort audiences)
+  function annReaches(a, st) {
+    var au = a.audience || { kind: 'all' };
+    if (au.kind === 'all') return true;
+    if (au.kind === 'quiet') return false;
+    if (!(au.course in st.enrolled)) return false;
+    return !au.cohorts || !au.cohorts.length || au.cohorts.indexOf(st.enrolled[au.course]) > -1;
+  }
+  // what a student sees in the bell: sent announcements that reach them, newest first
+  function announcementsFor(st) {
+    return ANNOUNCEMENTS.filter(function (a) { return a.status === 'sent' && annReaches(a, st); }).sort(function (a, b) { return (b.ts || '') < (a.ts || '') ? -1 : (b.ts || '') > (a.ts || '') ? 1 : 0; });
+  }
 
   var ACTIVITY = [
     { who: 'Fatima Zahra', what: 'enrolled in Step 1 Crash Course, December 2026', when: '8 min ago', icon: 'user-plus' },
@@ -467,10 +551,12 @@
   // Every course staff can assign: the ones the demo student owns plus the ones on sale.
   function allCourses() { return COURSES.concat(CATALOG.concat(DRAFTS).map(courseFromCatalog)); }
 
-  window.MOCK = {
+  var M_ = window.MOCK = {
     TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, CREATED: CREATED, DRAFTS: DRAFTS, CURRICULUM: CURRICULUM, getCatalog: getCatalog, isOwned: isOwned, CATEGORIES: CATEGORIES, categoriesOf: categoriesOf, SERVICES: SERVICES,
     STUDENTS: STUDENTS, STANDALONE: STANDALONE, MERGED: MERGED, allCourses: allCourses, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
     seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
-    hash: hash, rnd: rnd, addDays: addDays
+    hash: hash, rnd: rnd, addDays: addDays,
+    PROMOS: PROMOS, promoStatus: promoStatus, promoPrice: promoPrice, promoApplies: promoApplies, promoUses: promoUses, sellable: sellable, saleFor: saleFor,
+    announcementsFor: announcementsFor, annReaches: annReaches, reloadAnnouncements: loadAnnouncements
   };
 })();

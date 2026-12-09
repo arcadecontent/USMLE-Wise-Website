@@ -122,62 +122,68 @@
 }
 
 /* ---- DARK ----
-   Charcoal, not navy. Neutral greys (a hint of the brand hue, chroma 0.004 in OKLCH)
-   so the brand blue is the only blue on screen and reads as "this is clickable".
-   Each layer is a visible step lighter than the one under it:
-     page #0c0d0f  <  side panel #19191b  <  cards #1d1e20  <  rows/hover #28282b  <  pressed #333437
-   Text: near-white 15:1 on cards, secondary grey 10:1, faintest grey 5.5:1 even on rows.
-   Selected things are LIGHT: the current menu item and segmented choice are a light pill
-   with dark text, primary buttons are a bright brand blue with dark text.            */
+   Taken from the reference dashboard the owner picked (sampled from its video, 2026-12-09):
+   near-black page, a slightly lighter side panel, soft grey cards, and colour only as muted
+   pastels. Nothing on screen is saturated.
+     page #111013 < side panel #16171a < cards, tables, inputs #1c1d20 < hover, selected row #232429
+     < menu pill, badges #292a2f < chosen segment #37383b
+   Text: #f6f7fa (16:1 on cards), #a5a4a9 (7.5:1), #8f9095 (5.3:1).
+   Primary buttons are WHITE with dark text. Powder blue #bfcfe7 is the one accent: links,
+   progress, highlighted badges, the "Continue watching" card. Blush pink is for alerts. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:          #0c0d0f;
-  --surface:     #1d1e20;
-  --surface-2:   #28282b;
-  --surface-3:   #333437;
-  --sidebar:     #19191b;
-  --sidebar-line:#232426;
-  --line:        #2e2f32;
-  --line-strong: #444548;
+  --bg:          #111013;
+  --surface:     #1c1d20;
+  --surface-2:   #232429;
+  --surface-3:   #292a2f;
+  --sidebar:     #16171a;
+  --sidebar-line:#1f2023;
+  --line:        #26272a;
+  --line-strong: #36373c;
 
-  --text:        #f4f5f7;
-  --text-2:      #c9cace;
-  --text-3:      #9d9ea3;
+  --text:        #f6f7fa;
+  --text-2:      #a5a4a9;
+  --text-3:      #8f9095;
 
-  --accent:        #96a5f3; /* bright brand blue: fills take DARK text */
-  --accent-hover:  #acb9fb;
-  --accent-active: #8291e5;
-  --accent-text:   #acb9fb;
-  --accent-soft:   rgba(150,165,243,.16);
-  --accent-line:   rgba(150,165,243,.45);
-  --on-accent:     #131736;
+  --accent:        #f4f4f4; /* white fills: primary buttons, ticked boxes; they take DARK text */
+  --accent-hover:  #ffffff;
+  --accent-active: #dcdcdf;
+  --accent-text:   #bfcfe7; /* powder blue: links, icons, progress, focus */
+  --accent-soft:   rgba(191,207,231,.13);
+  --accent-line:   rgba(191,207,231,.38);
+  --on-accent:     #111013;
 
-  --selected:      #eceef7; /* the light pill: current menu item, chosen segment */
-  --on-selected:   #161929;
+  --selected:      #292a2f; /* current menu item: a quiet grey pill */
+  --on-selected:   #f6f7fa;
+  --seg-on:        #37383b; /* chosen option in a segmented control */
+  --pastel-blue:   #bfcfe7;
+  --pastel-pink:   #e4bcdd;
+  --pastel-sand:   #cabab9;
+  --on-pastel:     #111013;
 
-  --live:        #ff7275;
-  --live-soft:   rgba(255,114,117,.16);
-  --live-line:   rgba(255,114,117,.42);
+  /* status as soft pastels with dark tinted fills (like the reference's "5 expire soon") */
+  --live:        #f2aaa9;
+  --live-soft:   rgba(242,170,169,.15);
+  --live-line:   rgba(242,170,169,.4);
+  --ok:          #b4dcc3;
+  --ok-soft:     rgba(180,220,195,.13);
+  --warn:        #ead2a2;
+  --warn-soft:   rgba(234,210,162,.13);
+  --warn-line:   rgba(234,210,162,.36);
+  --info:        #bfcfe7;
+  --info-soft:   rgba(191,207,231,.12);
 
-  --ok:          #74dba6;
-  --ok-soft:     rgba(116,219,166,.15);
-  --warn:        #f0c66e;
-  --warn-soft:   rgba(240,198,110,.15);
-  --warn-line:   rgba(240,198,110,.42);
-  --info:        #9bb8f5;
-  --info-soft:   rgba(155,184,245,.14);
+  /* the player stays true black */
+  --stage:       #0e0f12;
+  --stage-2:     #16171a;
+  --stage-text:  #f6f7fa;
+  --stage-text-2:#a5a4a9;
 
-  /* the player stays true black; title cards sit on neutral black, not navy */
-  --stage:       #0a0a0c;
-  --stage-2:     #151618;
-  --stage-text:  #eeeff2;
-  --stage-text-2:#a9aaaf;
-
-  --ft-pdf:  #ff9d94; --ft-pdf-bg:  rgba(255,120,110,.14);
-  --ft-ppt:  #ffb877; --ft-ppt-bg:  rgba(255,160,80,.14);
-  --ft-doc:  #9dbcf7; --ft-doc-bg:  rgba(120,160,240,.14);
-  --ft-xls:  #7fdcab; --ft-xls-bg:  rgba(100,210,150,.14);
-  --ft-zip:  #c9cace; --ft-zip-bg:  rgba(255,255,255,.08);
+  --ft-pdf:  #f2aaa9; --ft-pdf-bg:  rgba(242,170,169,.13);
+  --ft-ppt:  #ead2a2; --ft-ppt-bg:  rgba(234,210,162,.13);
+  --ft-doc:  #bfcfe7; --ft-doc-bg:  rgba(191,207,231,.13);
+  --ft-xls:  #b4dcc3; --ft-xls-bg:  rgba(180,220,195,.13);
+  --ft-zip:  #a5a4a9; --ft-zip-bg:  rgba(255,255,255,.07);
 
   --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
   --shadow-pop: 0 8px 20px rgba(0,0,0,.5), 0 22px 48px rgba(0,0,0,.6);
