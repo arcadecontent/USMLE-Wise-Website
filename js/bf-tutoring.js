@@ -211,7 +211,7 @@
     quote(QUOTE_PRODUCTS.plan, function (q) {
       var total = typeof q.seatsTotal === 'number' ? q.seatsTotal : 20;
       if (typeof q.seatsLeft === 'number') {
-        setText('[data-bft-seats]', q.seatsLeft + ' of ' + total + ' seats left');
+        setText('[data-bft-seats]', q.seatsLeft + ' out of ' + total + ' seats left');
       }
       if (q.open === false) closePlan('plan', 'This Christmas offer has ended.');
       else if (q.seatsLeft === 0) closePlan('plan', 'All ' + total + ' seats are taken.');
