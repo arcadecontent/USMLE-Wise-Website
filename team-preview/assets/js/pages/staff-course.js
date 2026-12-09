@@ -8,6 +8,7 @@
 
   window.UW_NOTES = [
     { tag: 'Model', title: 'Cohort tabs', body: 'Each cohort is its own set of recordings. Staff edit one cohort at a time. The tab row is also how a new cohort is created (copying lessons from an earlier one saves hours).' },
+    { tag: 'New courses', title: 'Draft until published', body: 'A course made with <b>New course</b> opens here with a Draft bar. <b>Publish course</b> puts it in All courses (an inline confirm says at what price, and warns when nothing is recorded yet); <b>Unpublish</b> takes it back out; a draft can be deleted. Planned lessons show as Awaiting recording until their video is uploaded.' },
     { tag: 'Uploads', title: 'Upload then fill in', body: 'Drop videos anywhere in the dashed area. Each file becomes a draft lesson immediately, uploads in the background with a progress bar, then moves to "Processing" while the video is prepared. Staff can type the title while it uploads.' },
     { tag: 'Reorder', title: 'Drag or use the arrows', body: 'Drag the grip to reorder, including into another day. The up/down buttons do the same for keyboard users. Part numbers renumber automatically.' },
     { tag: 'Safety', title: 'Nothing is live until saved', body: 'Edits stay in a local draft. A bar at the bottom shows the unsaved count with Save and Discard. Deleting a lesson is an inline confirm, not a pop-up.' },
@@ -30,7 +31,8 @@
     var h = M.getCohort(courseId, cohortId);
     work = M.getLessons(courseId, cohortId).map(function (l) {
       var c = JSON.parse(JSON.stringify(l));
-      if (h.status === 'upcoming') c.status = 'awaiting';
+      // a cohort that has not run yet, or a course just made with New course: every lesson waits for its video
+      if (h.status === 'upcoming' || course.fresh) { c.status = 'awaiting'; c.files = []; }
       // demo: the first lesson of Step 1 is a free preview
       if (courseId === 'step1-crash' && c.slot === 'd1p1') c.free = true;
       // staff-only demo states on the November Step 1 cohort
@@ -93,7 +95,14 @@
     var lc = document.getElementById('lcount'); if (lc) lc.textContent = work.length;
     var fc = document.getElementById('fcount'), fn = work.filter(function (l) { return l.free; }).length;
     if (fc) { fc.hidden = !fn; fc.textContent = fn + ' free preview' + (fn === 1 ? '' : 's'); }
-    if (!work.length) { host.innerHTML = '<div class="empty">' + U.i('film') + '<h3>No lessons in this cohort yet</h3><p>Drop videos above, or copy the lesson plan from an earlier cohort and upload recordings as each session finishes.</p><button type="button" class="btn" data-copy>' + U.i('copy') + 'Copy lessons from another cohort</button></div>'; U.icons(); return; }
+    if (!work.length) {
+      host.innerHTML = course.cohorts.length > 1
+        ? '<div class="empty">' + U.i('film') + '<h3>No lessons in this cohort yet</h3><p>Drop videos above, or copy the lesson plan from an earlier cohort and upload recordings as each session finishes.</p><button type="button" class="btn" data-copy>' + U.i('copy') + 'Copy lessons from another cohort</button></div>'
+        : '<div class="empty">' + U.i('film') + '<h3>No lessons yet</h3><p>Drop recordings above and each one becomes a lesson, or add lessons one by one and upload their videos later.</p><button type="button" class="btn" data-first>' + U.i('plus') + 'Add the first lesson</button></div>';
+      U.icons(); var cp0 = U.$('[data-copy]', host); if (cp0) cp0.addEventListener('click', copyFrom);
+      var fl = U.$('[data-first]', host); if (fl) fl.addEventListener('click', function () { document.getElementById('addLesson').click(); });
+      return;
+    }
     var groups = []; work.forEach(function (l, i) { var g = groups[groups.length - 1]; if (!g || g.n !== l.day) { g = { n: l.day, title: l.dayTitle, ls: [] }; groups.push(g); } g.ls.push({ l: l, i: i }); });
     host.innerHTML = groups.map(function (g) {
       return '<section class="egroup" data-day="' + g.n + '"><div class="egroup__h"><span class="mono eyebrow" style="color:var(--text-3)">' + course.dayLabel + ' ' + g.n + '</span><span class="egroup__t">' + U.esc(g.title) + '</span><span class="muted" style="font-size:12.5px">' + g.ls.length + ' lesson' + (g.ls.length > 1 ? 's' : '') + '</span></div><ul class="erows">' + g.ls.map(function (x) { return lessonRow(x.l, x.i); }).join('') + '</ul></section>';
@@ -179,10 +188,11 @@
     var h = M.getCohort(courseId, cohortId), live = h.status === 'upcoming';
     page.innerHTML =
       '<div class="page-head"><div><div class="eyebrow">' + U.esc(course.exam) + ' &middot; ' + U.esc(course.format) + '</div><h1 class="page-title" style="margin-top:6px">' + U.esc(course.title) + '</h1></div><div class="row"><a class="btn" href="' + U.courseUrl(courseId) + '&h=' + cohortId + '">' + U.i('eye') + 'Preview as student</a></div></div>' +
+      (course.created ? '<div id="draftbar"></div>' : '') +
       '<div class="tabs" role="tablist" aria-label="Cohorts">' + U.featuredCohorts(course, [cohortId], 4).map(function (c) { return '<button type="button" class="tab" role="tab" data-h="' + c.id + '" aria-selected="' + (c.id === cohortId) + '">' + U.esc(c.label) + (c.status === 'upcoming' ? ' <span class="badge badge--live" style="height:18px"><span class="badge__dot"></span>Upcoming</span>' : '') + '</button>'; }).join('') + (U.featuredCohorts(course, [cohortId], 4).length < course.cohorts.length ? '<button type="button" class="tab" id="allCohorts" aria-haspopup="true" aria-expanded="false" style="color:var(--accent-text)">All ' + course.cohorts.length + ' cohorts' + U.i('chevron-down', 'lucide--sm') + '</button>' : '') + '<button type="button" class="tab" id="newCohort" style="color:var(--accent-text)">' + U.i('plus', 'lucide--sm') + 'New cohort</button><a class="tab" href="merge-courses.php?into=' + courseId + '" style="color:var(--accent-text)">' + U.i('git-merge', 'lucide--sm') + 'Merge a course</a></div>' +
       '<section class="panel cohort-settings" aria-labelledby="csH"><div class="panel__head"><h2 class="section-title" id="csH" style="font-size:var(--fs-4)">Cohort settings</h2><label class="row row--tight" style="cursor:pointer"><span style="font-size:13px">Visible to students</span><input type="checkbox" class="switch" id="vis" checked aria-label="Visible to students"></label></div>' +
         '<div class="panel--pad edit-grid edit-grid--4"><div class="field"><label for="cl">Name</label><input class="input" id="cl" value="' + U.esc(h.label) + '"></div><div class="field"><label for="cs">Starts</label><input class="input" id="cs" type="date" value="' + (h.start || '') + '"></div><div class="field"><label for="ce">Ends</label><input class="input" id="ce" type="date" value="' + (h.end || '') + '"></div><div class="field"><label for="ci">Instructor</label><select class="select" id="ci">' + Object.keys(M.INSTRUCTORS).map(function (k) { var v = M.INSTRUCTORS[k]; return '<option' + (v === h.instructor ? ' selected' : '') + '>' + U.esc(v) + '</option>'; }).join('') + '</select></div></div>' +
-        '<div class="panel--pad" style="padding-top:0"><div class="callout">' + U.i('info') + '<div>Students enrolled in any cohort of this course can watch <strong>all</strong> published cohorts. This cohort has <strong>' + (h.merged ? h.merged.students : courseId === 'step1-crash' ? (cohortId === 'nov26' ? 186 : cohortId === 'dec26' ? 64 : 142) : 73) + '</strong> enrolled students.</div></div>' + (h.merged ? '<div class="callout" style="margin-top:var(--s-3)">' + U.i('git-merge') + '<div>Merged in from <strong>' + U.esc(h.merged.from) + '</strong> on ' + U.fmt.date(h.merged.on) + '. Its students and their progress came with it. <a href="merge-courses.php">See recent merges</a> (you can undo from there).</div></div>' : '') + '</div></section>' +
+        '<div class="panel--pad" style="padding-top:0"><div class="callout">' + U.i('info') + '<div>Students enrolled in any cohort of this course can watch <strong>all</strong> published cohorts. This cohort has <strong>' + (course.created ? 0 : h.merged ? h.merged.students : courseId === 'step1-crash' ? (cohortId === 'nov26' ? 186 : cohortId === 'dec26' ? 64 : 142) : 73) + '</strong> enrolled students.</div></div>' + (h.merged ? '<div class="callout" style="margin-top:var(--s-3)">' + U.i('git-merge') + '<div>Merged in from <strong>' + U.esc(h.merged.from) + '</strong> on ' + U.fmt.date(h.merged.on) + '. Its students and their progress came with it. <a href="merge-courses.php">See recent merges</a> (you can undo from there).</div></div>' : '') + '</div></section>' +
       '<section class="panel" style="margin-top:var(--s-4)" aria-labelledby="cpH"><div class="panel__head"><h2 class="section-title" id="cpH" style="font-size:var(--fs-4)">Course page</h2></div>' +
         '<div class="panel--pad"><div class="field" style="max-width:640px"><span class="label">Categories</span><div class="row row--tight row--wrap" id="catChips" role="group" aria-label="Categories">' + catChipsHtml() + '</div><div class="row row--tight" style="margin-top:var(--s-3)"><label for="catMain" style="font-size:13px">Main category</label><select class="select" id="catMain" style="width:auto">' + catMainHtml() + '</select></div><div class="hint" style="margin-top:6px">A course can be listed under several categories. The main one shows on the course card and heading; the course also appears under the others when students filter All courses.</div></div>' +
         '<div class="field" style="max-width:640px;margin-top:var(--s-5)"><span class="label">Price</span><div class="row row--wrap"><div class="seg" role="group" aria-label="Pricing"><button type="button" data-pr="paid" aria-pressed="' + (course.price !== 0) + '">Paid</button><button type="button" data-pr="free" aria-pressed="' + (course.price === 0) + '">Free</button></div><input class="input" id="cprice" type="number" min="1" step="1" inputmode="numeric" value="' + (course.price ? course.price : '') + '" placeholder="Price in USD" aria-label="Price in US dollars" style="width:150px"' + (course.price === 0 ? ' disabled' : '') + '></div><div class="hint" id="priceHint" style="margin-top:6px">' + priceHint(course.price === 0) + '</div></div>' +
@@ -193,7 +203,34 @@
         '<div id="lessons"></div></section>' +
       '<div class="savebar" id="savebar" hidden role="region" aria-label="Unsaved changes"><span class="savebar__n"></span><span class="grow"></span><button type="button" class="btn btn--ghost" id="discard">Discard</button><button type="button" class="btn btn--primary" id="save">Save changes</button></div>';
     renderLessons(); document.getElementById('lcount').textContent = work.length;
+    renderDraftBar();
     bindPage();
+  }
+
+  /* ---------- a course made with New course: Draft / Publish / Delete ---------- */
+  function setCreated(fn) { var list = U.store.get('created', []); list.forEach(function (r) { if (r.id === courseId) fn(r); }); U.store.set('created', list); }
+  function renderDraftBar(mode) {
+    var host = document.getElementById('draftbar'); if (!host) return;
+    var price = course.price === 0 ? 'as a free course' : 'at $' + course.price, h = '';
+    if (mode === 'pub') {
+      var none = !work.length ? ' It has no lessons yet, so the course page will be empty.' : work.every(function (l) { return l.status === 'awaiting'; }) ? ' None of its lessons has a recording yet, so students see them as coming soon.' : '';
+      h = '<div class="draftbar" role="group" aria-label="Confirm publishing">' + U.i('globe') + '<div class="grow"><strong>Publish ' + U.esc(course.title) + '?</strong> It appears in All courses for every student ' + price + '.' + none + '</div><div class="draftbar__acts"><button type="button" class="btn btn--sm btn--ghost" id="pubNo">Cancel</button><button type="button" class="btn btn--sm btn--primary" id="pubYes">Publish</button></div></div>';
+    } else if (mode === 'del') {
+      h = '<div class="draftbar" role="group" aria-label="Confirm deleting">' + U.i('trash-2') + '<div class="grow"><strong>Delete this draft?</strong> The course and its lesson plan are removed. This cannot be undone.</div><div class="draftbar__acts"><button type="button" class="btn btn--sm btn--ghost" id="delNo">Cancel</button><button type="button" class="btn btn--sm btn--danger" id="delYes">Delete draft</button></div></div>';
+    } else if (course.draft) {
+      h = '<div class="draftbar">' + U.i('eye-off') + '<div class="grow"><strong>Draft.</strong> Students cannot see this course. Upload the recordings, check it with Preview as student, then publish it.</div><div class="draftbar__acts"><button type="button" class="btn btn--sm btn--ghost" id="delDraft">Delete draft</button><button type="button" class="btn btn--sm btn--primary" id="pub">' + U.i('globe', 'lucide--sm') + 'Publish course</button></div></div>';
+    } else {
+      h = '<div class="draftbar draftbar--live">' + U.i('circle-check') + '<div class="grow"><strong>Published.</strong> Students find it in All courses ' + price + '.</div><div class="draftbar__acts"><button type="button" class="btn btn--sm btn--ghost" id="unpub">Unpublish</button></div></div>';
+    }
+    host.innerHTML = h; U.icons();
+    function on(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener('click', fn); }
+    on('pub', function () { renderDraftBar('pub'); document.getElementById('pubYes').focus(); });
+    on('pubNo', function () { renderDraftBar(); document.getElementById('pub').focus(); });
+    on('pubYes', function () { setCreated(function (r) { r.draft = false; }); course.draft = false; renderDraftBar(); document.getElementById('unpub').focus(); U.toast('Published. It now shows in All courses.', { icon: 'globe' }); });
+    on('unpub', function () { setCreated(function (r) { r.draft = true; }); course.draft = true; renderDraftBar(); document.getElementById('pub').focus(); U.toast('Unpublished. Students no longer see it in All courses; anyone already enrolled keeps access.', { icon: 'eye-off', ms: 5600 }); });
+    on('delDraft', function () { renderDraftBar('del'); document.getElementById('delNo').focus(); });
+    on('delNo', function () { renderDraftBar(); document.getElementById('delDraft').focus(); });
+    on('delYes', function () { U.store.set('created', U.store.get('created', []).filter(function (r) { return r.id !== courseId; })); dirty = 0; location.href = 'courses.php?deleted=' + encodeURIComponent(course.title); });
   }
   function bindPage() {
     U.$$('.tab[data-h]').forEach(function (t, i, all) {

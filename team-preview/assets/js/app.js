@@ -119,7 +119,7 @@
     // right beside it); default is the generated title card.
     var photo = o.photo && course.photo;
     return '<div class="thumb' + (photo ? ' thumb--photo thumb--lesson' : '') + '" role="img" aria-label="' + UW.esc(label + ' ' + l.day + ', part ' + l.part) + '">' +
-      (photo ? '<img src="' + UW.base.root + course.photo + '" alt="" decoding="async" style="object-position:' + (course.photoPos || '50% 50%') + '"><span class="thumb__scrim"></span>' : '') +
+      (photo ? '<img src="' + UW.photoSrc(course.photo) + '" alt="" decoding="async" style="object-position:' + (course.photoPos || '50% 50%') + '"><span class="thumb__scrim"></span>' : '') +
       (photo ? '' : '<div class="thumb__day"><small>' + label + '</small>' + l.day + '</div>' +
         '<div class="thumb__sub">' + UW.esc(l.dayTitle) + ' &middot; Part ' + l.part + '</div>') +
       (o.len === false ? '' : '<span class="thumb__len">' + UW.fmt.clock(l.dur) + '</span>') +
@@ -127,12 +127,15 @@
       (o.bar === false || !pct ? '' : '<div class="thumb__bar"><span style="width:' + pct + '%"></span></div>') +
       '</div>';
   };
+  // a course photo is a path in assets/, or (a cover uploaded in New course) a data: URL kept in the browser
+  UW.photoSrc = function (p) { return /^data:/.test(p) ? p : UW.base.root + p; };
   UW.courseThumb = function (c, cohortId) {
     // A real photo when the course has one (decorative: the card prints the title as text);
     // otherwise the generated title card.
-    if (c.photo) return '<div class="thumb thumb--photo"><img src="' + UW.base.root + c.photo + '" alt="" loading="lazy" decoding="async" style="object-position:' + (c.photoPos || '50% 50%') + '"></div>';
+    if (c.photo) return '<div class="thumb thumb--photo"><img src="' + UW.photoSrc(c.photo) + '" alt="" loading="lazy" decoding="async" style="object-position:' + (c.photoPos || '50% 50%') + '"></div>';
+    var name = c.short || c.title, size = name.length > 34 ? ' thumb__day--xlong' : name.length > 22 ? ' thumb__day--long' : '';   // long names step down so they never run into the subtitle
     return '<div class="thumb" role="img" aria-label="' + UW.esc(c.title) + '">' +
-      '<div class="thumb__day thumb__day--course">' + UW.esc(c.short) + '</div>' +
+      '<div class="thumb__day thumb__day--course' + size + '">' + UW.esc(name) + '</div>' +
       '<div class="thumb__sub thumb__sub--course">' + UW.esc(c.exam) + ' &middot; ' + UW.esc(c.format) + '</div></div>';
   };
   // Card for a course the student is enrolled in. Used by My courses and All courses.
@@ -161,17 +164,25 @@
     return '<article class="ccard">' +
       '<a class="ccard__thumb"' + ext + ' aria-hidden="true" tabindex="-1">' + UW.courseThumb(c) + '</a>' +
       '<div class="ccard__body">' +
-        '<div class="row row--tight"><span class="badge badge--outline">' + UW.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + UW.fmt.hours(c.hours * 3600) + ' &middot; ' + c.lessons + ' lessons</span></div>' +
+        '<div class="row row--tight"><span class="badge badge--outline">' + UW.esc(c.exam) + '</span><span class="muted" style="font-size:12.5px">' + (c.hours ? UW.fmt.hours(c.hours * 3600) + ' &middot; ' + c.lessons + ' lessons' : UW.newCourseLine(c)) + '</span></div>' +
         '<h2 class="ccard__title"><a' + ext + '>' + UW.esc(c.title) + '</a></h2>' +
         '<p class="muted ccard__blurb">' + UW.esc(c.blurb) + '</p>' +
         '<div class="ccard__price" style="margin-top:auto">' + (c.price === 0 ? '<strong class="ccard__price--free">Free</strong><span class="muted">Watch any lesson now</span>' : '<strong>$' + c.price + '</strong>') + '</div>' +
         '<div class="ccard__acts"><a class="btn"' + ext + '>View course</a></div>' +
       '</div></article>';
   };
+  // what a course with no recordings yet says instead of its length
+  UW.newCourseLine = function (c) {
+    var h = c.cohorts && c.cohorts[0];
+    if (h && h.start > M.TODAY) return 'Starts ' + UW.fmt.short(h.start) + (c.lessons ? ' &middot; ' + c.lessons + ' lessons' : '');
+    return c.lessons ? c.lessons + ' lessons &middot; recordings coming' : 'New course';
+  };
+  // a locked lesson: 'Opens Dec 8' on a cohort that has not run yet, 'Coming soon' when there is simply no recording yet
+  UW.opens = function (l, long) { return l.availableOn ? 'Opens ' + (long ? UW.fmt.date(l.availableOn) : UW.fmt.short(l.availableOn)) : 'Coming soon'; };
   UW.statusBadge = function (l) {
     if (l.status === 'processing') return '<span class="badge badge--warn">' + UW.i('loader') + 'Processing</span>';
     if (l.status === 'draft') return '<span class="badge">Draft</span>';
-    if (l.status === 'upcoming') return '<span class="badge badge--outline">' + UW.i('lock') + 'Opens ' + UW.fmt.short(l.availableOn) + '</span>';
+    if (l.status === 'upcoming') return '<span class="badge badge--outline">' + UW.i('lock') + UW.opens(l) + '</span>';
     return '';
   };
 
@@ -329,7 +340,7 @@
     var role = o.role, main = document.getElementById('main');
     var user = role === 'staff' ? M.STAFF : M.STUDENT;
     var nav = role === 'staff'
-      ? [['overview', 'Overview', 'layout-dashboard', 'index.php'], ['courses', 'Courses', 'library', 'courses.php'], ['students', 'Students', 'users', 'students.php']]
+      ? [['overview', 'Overview', 'layout-dashboard', 'index.php'], ['courses', 'Courses', 'library', 'courses.php'], ['students', 'Students', 'users', 'students.php'], ['analytics', 'Analytics', 'chart-column', 'analytics.php']]
       : [['home', 'Home', 'house', 'index.php'], ['courses', 'My courses', 'book-open', 'courses.php'], ['catalog', 'All courses', 'layout-grid', 'catalog.php'], ['files', 'Files', 'folder-open', 'files.php']];
     var base = role === 'staff' ? UW.base.staff : UW.base.student;
 
@@ -439,6 +450,9 @@
     if (role === 'staff') {
       M.COURSES.forEach(function (c) { out.push({ g: 'Courses', t: c.title, s: c.cohorts.length + ' cohort' + (c.cohorts.length > 1 ? 's' : ''), href: UW.base.staff + 'course.php?c=' + c.id, icon: 'library' }); });
       M.STUDENTS.forEach(function (s) { out.push({ g: 'Students', t: s.name, s: s.email, href: UW.base.staff + 'students.php?s=' + s.id, icon: 'user' }); });
+      M.CREATED.forEach(function (c) { out.push({ g: 'Courses', t: c.title, s: c.draft ? 'Draft' : 'New course', href: UW.base.staff + 'course.php?c=' + c.id, icon: 'library' }); });
+      out.push({ g: 'Pages', t: 'New course', s: 'Set up a course: basics, lessons, price', href: UW.base.staff + 'new-course.php', icon: 'plus', k: 'create add course' });
+      out.push({ g: 'Pages', t: 'Analytics', s: 'Activity, lesson drop-off and cohort progress', href: UW.base.staff + 'analytics.php', icon: 'chart-column', k: 'statistics stats reports engagement watch time' });
       return out;
     }
     M.COURSES.forEach(function (c) {

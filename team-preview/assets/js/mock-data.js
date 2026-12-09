@@ -205,7 +205,7 @@
       instructor: INSTRUCTORS.priya, mentors: [INSTRUCTORS.priya, INSTRUCTORS.omar], files: 3,
       photo: 'assets/img/courses/step1-plan.webp', photoPos: '50% 45%', price: 0, hours: 2.5, lessons: 3 }
   ];
-  function getCatalog(id) { return CATALOG.filter(function (c) { return c.id === id; })[0] || null; }
+  function getCatalog(id) { return CATALOG.filter(function (c) { return c.id === id; })[0] || DRAFTS.filter(function (c) { return c.id === id; })[0] || null; }
 
   // Categories. A course has one MAIN category (its `exam`: shown on its card and heading) and can also be listed
   // under others, so it appears under each of them when students filter All courses.
@@ -214,15 +214,17 @@
 
   // Give every outline lesson a length (min) and a file count, and build the file list, so the locked preview of a
   // course the student has not bought shows the same detail as a real course page. Deterministic, invented.
-  CATALOG.forEach(function (c) {
+  function enrich(c) {
     var ls = [];
     c.outline.forEach(function (m, mi) { m.lessons = m.lessons.map(function (t) { var o = { t: t, m: mi }; ls.push(o); return o; }); });
+    c.fileList = [];
+    // A course made with "New course" has no recordings yet: no lengths and no files, never invented ones.
+    if (c.fresh) { ls.forEach(function (o, i) { o.min = 0; o.files = 0; o.free = c.price === 0 || (c.preview || []).indexOf(i) > -1; }); return; }
     var total = Math.round(c.hours * 60), used = 0;
     var w = ls.map(function (o) { return 0.75 + (hash(o.t) % 50) / 100; });
     var ws = w.reduce(function (a, b) { return a + b; }, 0);
     ls.forEach(function (o, i) { o.min = i === ls.length - 1 ? Math.max(10, total - used) : Math.max(10, Math.round(total * w[i] / ws)); used += o.min; });
     var base = Math.floor(c.files / ls.length), extra = c.files - base * ls.length;
-    c.fileList = [];
     ls.forEach(function (o, i) {
       o.files = base + (i < extra ? 1 : 0);
       o.free = c.price === 0 || (c.preview || []).indexOf(i) > -1;
@@ -231,7 +233,25 @@
         c.fileList.push({ name: o.t + (slides ? ' (slides).pptx' : ' (handout).pdf'), type: slides ? 'pptx' : 'pdf', size: (0.4 + (hash(o.t + k) % 55) / 10).toFixed(1) + ' MB', lesson: o.t, module: c.outline[o.m].t });
       }
     });
-  });
+  }
+  CATALOG.forEach(enrich);
+
+  // Courses staff made with "New course" (staff/new-course.html), saved in this browser only. A draft is
+  // invisible to students (it lives in DRAFTS, which only staff screens read); a published one joins CATALOG,
+  // so students find it in All courses like any other course they can buy.
+  var CREATED = [], DRAFTS = [];
+  function fromCreated(r) {
+    var c = { id: r.id, title: r.title, short: r.title, exam: r.exam, categories: r.categories, format: r.format, blurb: r.blurb, about: r.about || '', learn: r.learn || [],
+      outline: (r.outline || []).map(function (g) { return { t: g.t, lessons: g.lessons.slice() }; }), instructor: r.instructor, mentors: r.mentors || [r.instructor], files: 0,
+      photo: r.photo || null, photoPos: '50% 50%', price: r.price, hours: 0, lessons: (r.outline || []).reduce(function (n, g) { return n + g.lessons.length; }, 0), preview: r.preview || [],
+      url: r.url || undefined, dayLabel: r.dayLabel || 'Module', created: r.created, fresh: true, draft: !!r.draft };
+    if (r.cohort) c.cohorts = [{ label: r.cohort.label, start: r.cohort.start, end: r.cohort.end, status: r.cohort.start > TODAY ? 'upcoming' : 'open' }];
+    enrich(c); return c;
+  }
+  (function () {
+    var list = []; try { list = JSON.parse(localStorage.getItem('uw.created') || '[]') || []; } catch (e) {}
+    list.forEach(function (r) { var c = fromCreated(r); CREATED.push(c); (c.draft ? DRAFTS : CATALOG).push(c); });
+  })();
 
   // A catalog course (not owned yet) as a full course object: its free lessons can be watched, and once the student
   // enrolls it behaves exactly like any other course. Lessons come from CURRICULUM: [title, topics, minutes, files, free].
@@ -241,8 +261,8 @@
     var cohorts = c.cohorts ? c.cohorts.map(function (h) { return { id: monthShort(h.label), label: h.label, start: h.start, end: h.end, instructor: c.instructor, status: h.status, omit: [] }; })
       : [{ id: 'on-demand', label: 'On demand', start: null, end: null, instructor: c.instructor, status: 'open', omit: [] }];
     CURRICULUM[c.id] = c.outline.map(function (m) { return { t: m.t, l: m.lessons.map(function (l) { return [l.t, l.t, l.min, l.files, l.free ? 1 : 0]; }) }; });
-    c._course = { id: c.id, title: c.title, short: c.short || c.title, exam: c.exam, categories: categoriesOf(c), format: c.format, category: c.exam === 'Match' ? 'match' : 'exam', dayLabel: 'Module',
-      blurb: c.blurb, photo: c.photo, photoPos: c.photoPos, url: c.url, price: c.price, cohorts: cohorts, files: [] };
+    c._course = { id: c.id, title: c.title, short: c.short || c.title, exam: c.exam, categories: categoriesOf(c), format: c.format, category: c.exam === 'Match' ? 'match' : 'exam', dayLabel: c.dayLabel || 'Module',
+      blurb: c.blurb, photo: c.photo, photoPos: c.photoPos, url: c.url, price: c.price, cohorts: cohorts, files: [], created: c.created, fresh: c.fresh, draft: c.draft };
     return c._course;
   }
 
@@ -288,12 +308,13 @@
           while (files.length < ls[3]) files.push({ id: id + '.fx' + files.length, name: ls[0] + ' (notes).pdf', type: 'pdf', size: sizeStr(rnd(seed + 'sx' + files.length, 300, 3000)), added: baseAdded });
           files = files.slice(0, ls[3]);
         }
-        var upcoming = cohort.status === 'upcoming';
+        // a new course with no recordings yet: every lesson waits ("Opens Jan 12" on a dated cohort, "Coming soon" otherwise)
+        var upcoming = cohort.status === 'upcoming' || !!course.fresh;
         out.push({
           id: id, course: course.id, cohort: cohort.id, day: dayN, part: part, slot: slot, free: !!ls[4],
           title: ls[0], dayTitle: day.t, dur: dur, instructor: cohort.instructor,
           status: upcoming ? 'upcoming' : 'published',
-          availableOn: upcoming ? addDays(cohort.start, di) : null,
+          availableOn: cohort.status === 'upcoming' ? addDays(cohort.start, di) : null,
           topics: topics, chapters: chapters, files: upcoming ? [] : files,
           desc: 'In this session: ' + topics.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'
         });
@@ -415,7 +436,7 @@
     var ids = [];
     try { ids = JSON.parse(localStorage.getItem('uw.enrolled') || '[]'); } catch (e) {}
     ids.forEach(function (id) {
-      var c = getCatalog(id); if (!c) return;
+      var c = getCatalog(id); if (!c || CATALOG.indexOf(c) < 0) return;   // drafts cannot be enrolled in
       var course = courseFromCatalog(c);
       CATALOG.splice(CATALOG.indexOf(c), 1);
       COURSES.push(course);
@@ -444,10 +465,10 @@
   });
 
   // Every course staff can assign: the ones the demo student owns plus the ones on sale.
-  function allCourses() { return COURSES.concat(CATALOG.map(courseFromCatalog)); }
+  function allCourses() { return COURSES.concat(CATALOG.concat(DRAFTS).map(courseFromCatalog)); }
 
   window.MOCK = {
-    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, getCatalog: getCatalog, isOwned: isOwned, CATEGORIES: CATEGORIES, categoriesOf: categoriesOf, SERVICES: SERVICES,
+    TODAY: TODAY, STUDENT: STUDENT, STAFF: STAFF, COURSES: COURSES, CATALOG: CATALOG, CREATED: CREATED, DRAFTS: DRAFTS, CURRICULUM: CURRICULUM, getCatalog: getCatalog, isOwned: isOwned, CATEGORIES: CATEGORIES, categoriesOf: categoriesOf, SERVICES: SERVICES,
     STUDENTS: STUDENTS, STANDALONE: STANDALONE, MERGED: MERGED, allCourses: allCourses, ANNOUNCEMENTS: ANNOUNCEMENTS, ACTIVITY: ACTIVITY, INSTRUCTORS: INSTRUCTORS,
     seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
     hash: hash, rnd: rnd, addDays: addDays

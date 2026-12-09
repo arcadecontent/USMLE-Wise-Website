@@ -65,6 +65,54 @@ Categories are Step 1, Step 2 CK, Step 3, Match and Research. A course has **one
 
 **Merge courses** (`staff/merge-courses.html`, from the Courses header, the Merge button on a separate course's row, or the Merge a course tab in the editor). Turns a separate course into a cohort of another: choose the course to merge, the course it joins (a likely match is suggested), the new cohort's name and dates; a plain-language list shows what will happen (recordings matched to the target's Day/Part slots, files, students and their progress move across, **access widens both ways**, price, old website page redirected or removed, email) before an inline confirm. Afterwards the cohort shows "merged in from ..." in its settings, and a Recent merges list offers Undo. A cohort cannot reuse an existing cohort's name.
 
+## 2e. Analytics
+
+Staff screen `staff/analytics.html` (sidebar item **Analytics**, also reached from the Overview cohorts table). It answers three questions, one tab each, under one row of filters.
+
+**Filters (one row above the tabs; they scope every number, chart and table below).** Date range (7 days, 30 days, 90 days, all time), course, and cohort (enabled once a course is picked, and listing only cohorts that have enrolled students). The choice is remembered in the browser and can be set from the URL (`?c=step1-crash&h=nov26&r=7`). Underneath, one line states the exact dates, the comparison period, the scope and when the data was last updated. While figures reload the page dims slightly instead of flashing.
+
+**Overview: is anyone watching, and when?**
+- A strip of five headline numbers: students watching, hours watched, lessons finished, new enrollments (each with the change against the previous period of the same length, and a 12-point trend line) and average progress (a bar).
+- Three plain-language highlights that point at something to do (watch time up or down and which cohort drives it; the lesson that loses the most students, with a button to the Content tab; the busiest time of day).
+- Students watching each day (line chart; triangles mark cohort start dates; labels for the peak and the latest value).
+- When students watch (heat map, weekday by two-hour block, in one stated time zone).
+- New enrollments (stacked columns per day or week, one fixed color per course).
+
+**Content: which lessons lose people, and which files get used?**
+- Where students drop off: for one course, the share of students who finished each lesson, grouped by day. The three biggest drops are highlighted. Beside it, the five biggest drop-offs with the change in points, the path ("from 66% to 55%") and a link that opens that lesson in the course editor. With "All courses" it shows the largest course and says so. Cumulative, so the date range does not change it.
+- Most rewatched lessons (a high rate often means a hard topic or an unclear explanation) and most downloaded files, both as ranked bars.
+
+**Cohorts: how far has each cohort got, and who has gone quiet?**
+- A table of every cohort with students: dates, students, a thin bar splitting them into finished / in progress / not started, finished %, average progress, students watching this week and status. A row opens the cohort in the course editor.
+- Students who have gone quiet: the same stalled and inactive people as on the Students page, each with a View link.
+
+**Every chart:** a "Table view" button swaps it for the same numbers as a table; hovering shows one tooltip with every value at that point; Tab to a chart and the arrow keys move through it and show the same tooltip; colors are never the only signal (legends, direct labels, tooltips). **Export CSV** downloads the daily series for the current filters. On a phone the tables become one card per row.
+
+**Definitions (proposed).** Students watching: distinct students with at least a minute of playback in the period. Hours watched: playback time, not time the page was open. Lessons finished: the student reaches the end (suggest 90% of the video). New enrollments: a student's first enrollment in a course. Average progress: finished lessons divided by lessons in the cohort, averaged over students, only for cohorts that have started. Each headline number is compared with the previous period of the same length (not shown for "all time").
+
+**What the real build has to record.** A playback heartbeat every 15 to 30 seconds (student, lesson, position, time), a lesson-finished event, a file-downloaded event and enrollment records. Roll up per cohort per day overnight so the page stays fast, and show an "Updated at" time. Pick one time zone for "when students watch".
+
+All numbers in the mockup are invented and generated from a few rules (cohort launches spike, evenings are busy, late lessons lose people).
+
+## 2f. New course
+
+Staff screen `staff/new-course.html`, opened from **New course** on the Courses page (also in staff search). Four short steps beside a live preview of the course card as students will see it in All courses.
+
+1. **Basics.** Title, a one-line description (160 characters, shown on the card and at the top of the course page), categories with a main one, and a cover: a photo already used on the site, an upload (resized in the browser in the mock), or the generated title card.
+2. **Lessons.** How students take it: **in cohorts** (dated runs; the first cohort's name, dates and instructor are set here, and the name fills in from the start month) or **on demand** (one set of lessons, no dates). Then an optional **lesson plan**: groups called Day, Module, Week or Session, each with lesson titles. It can be typed (Enter adds the next lesson, Backspace on an empty one removes it), copied from another course, or skipped.
+3. **Price and page.** Paid (amount) or Free; which planned lessons are free previews; the About text; up to six "what you will learn" points; mentors; the optional website link.
+4. **Review.** Every answer grouped by step with an Edit link back to it, and a plain list of what creating it does.
+
+**Checks.** Each step is checked when moving on: title (at least 3 characters, not the name of an existing course), description, at least one category, the first cohort's name and dates (end not before start), a title for every group that has lessons, a price of at least $1 when paid, and a full web address if one is given. Problems show under the field and focus moves to the first one.
+
+**Not a new run.** If the title looks like an existing course with a date added ("Step 1 Crash Course January 2027"), step 1 asks whether it is a new run and offers to add a cohort to that course instead. This prevents the duplicates that later need Merge courses (2d). It never blocks.
+
+**Draft, then publish.** Create course saves a **draft** and opens it in the course editor: planned lessons show as "Awaiting recording", the cohort has 0 students, and a Draft bar offers **Publish course** (inline confirm stating the price, and warning when nothing is recorded yet) and **Delete draft** (inline confirm). A published course appears in All courses for students and can be unpublished; people who already enrolled keep access. Preview as student shows a draft with a "Draft preview" bar, and enrolling is disabled there.
+
+**No recordings yet.** Until videos are uploaded, the student-facing pages never show invented lengths or files: the card says "Starts Jan 11 · 17 lessons" or "recordings coming", lessons show "Opens Jan 11" (dated cohort) or "Coming soon", and empty About sections are left out.
+
+**Saved as you go.** The form is kept in the browser while it is filled in and offered back ("Picking up the course you started earlier", with Start over). The real build should keep it on the server per staff member.
+
 ## 3. Data model (what the mockup data implies)
 
 ```
@@ -107,6 +155,8 @@ Notes:
 |---|---|---|
 | Overview | `staff/index.html` | "Needs attention" first (failed upload with Retry, stuck processing, stalled students, cohort starting soon). Active cohorts table below. |
 | Courses | `staff/courses.html` | Table with cohort, lesson and student counts, Draft/Published filter. "Merge courses" button, a hint when separate courses look like cohorts of a bigger one, and a Merge button on those rows. |
+| Analytics | `staff/analytics.html` | Filters (range, course, cohort), then Overview / Content / Cohorts tabs: headline numbers, daily activity, when students watch, enrollments, lesson drop-off, rewatches, downloads, cohort progress and quiet students. Table view and CSV export. See 2e. |
+| New course | `staff/new-course.html` | Four steps (basics, lessons, price and page, review) beside a live course-card preview. Saves a draft that opens in the course editor, with Publish and Delete draft there. See 2f. |
 | Merge courses | `staff/merge-courses.html` | Four short sections (course to merge, course it joins, the new cohort, options) beside a live "What will happen" list and an inline-confirmed Merge button. Recent merges with Undo below. See 2d. |
 | Course editor | `staff/course.html?c=...&h=...` | Cohort tabs; cohort settings; drag-and-drop video upload that creates draft lessons; reorder by drag or arrow buttons (moving across days re-parents the lesson); per-lesson title, status, description, video, files; inline delete confirm; sticky save bar with unsaved count. |
 | Students | `staff/students.html` | Search and filter; row opens a side panel with enrollments, default-cohort selector, add-to-course, revoke (inline confirm, with Undo), password reset. Checkbox column with a bulk bar for Assign to a course, Bulk assign by pasted emails, and an Import students button. Invited status for people who have not signed in. See 2d. |
@@ -142,6 +192,7 @@ Lesson-level: Published, Draft, Uploading, Processing, Failed (with Retry), Awai
 - **Roles of color**: blue = action, selection, links, focus. Red = live, error, destructive only, never a default button (this differs from the marketing site, where red is the CTA). Everything else is warm-tinted ink.
 - **Type**: Geist for UI, Source Serif only for page and course titles, mono for tiny labels and times. Fixed sizes (no fluid type in the app).
 - **Light and dark** are both first-class. Dark is chosen from the system setting and can be toggled from the account menu.
+- **Dark is charcoal, not navy** (changed 2026-12-08 after feedback that navy-on-navy was hard to read). Neutral greys with a clear brightness step between layers: page #0c0d0f, side panel #19191b, cards #1d1e20, table heads and hovers #28282b. Near-white text (#f4f5f7). The brand blue is the only blue on screen: primary buttons are a bright brand blue (#96a5f3) with dark text, links and icons #acb9fb. The current menu item and the chosen option in a segmented control are a light pill with dark text. Status colors (green, amber, red) are brighter than in light mode. All values are in the dark block of tokens.css.
 - **Surfaces**: borders do most of the work; shadows only on floating layers (menus, toasts, save bar).
 - **No stock photos.** Lesson thumbnails are generated title cards (day number, subject, pulse line), so they work without any design work per lesson. A real thumbnail can replace them later.
 - **File types** have a quiet color tile (PDF, PPT, DOC, XLS, ZIP).
@@ -198,6 +249,24 @@ The mockups are plain HTML, CSS and JS so they work anywhere. For the real build
 - How long can a merge be undone? Proposed: 30 days, and not after students have started watching the merged cohort.
 - Price: new buyers pay the target's price and existing buyers keep access (assumed). Confirm, including any discount codes tied to the old course.
 - Any course should be mergeable in the real build (including one with several cohorts). The mock only offers the two stand-alone courses.
+
+**K. Analytics.** Built as above. Decisions needed:
+- Which numbers does the team actually look at each week? The mock leads with students watching, hours, lessons finished, enrollments and progress. Revenue is deliberately not here (it lives in the payment system); should it be added, and from where?
+- "Finished a lesson": 90% of the video (proposed), or reaching the end, or a manual tick? This changes every progress number.
+- Which time zone should "when students watch" use, given students are in many countries? Or should it be shown in each staff member's own zone?
+- Who may see analytics: all staff, or only some roles? Should instructors see only their own cohorts?
+- Is a named list of quiet students acceptable here, or should that stay only on the Students page (the mock shows it in both places)?
+- How fresh must it be? The mock says "updated today, 6:40 pm"; the proposal is an overnight roll-up plus a live count of students watching right now.
+- Should the numbers be shareable (a scheduled weekly email to the team, or a read-only link), beyond the CSV export?
+
+**L. New course.** Built as above. Decisions needed:
+- Who may create and publish courses: any staff member, or only admins? Should publishing need a second person to approve?
+- Should a course be publishable before any lesson has a recording (to sell an upcoming cohort early), as the mock allows, or only once something is watchable?
+- Is the cohort name always the month ("January 2027"), or do some runs have their own names?
+- Are Day, Module, Week and Session the right group names, or is one enough?
+- Where do course photos come from in real life: a shared library the team maintains, or uploaded per course? Who checks image rights?
+- When the title looks like a new run of an existing course, should the system only suggest adding a cohort (as now), or require a reason to continue?
+- The course editor needs fields for everything set here (title, description, cover, About, learning points, mentors). The mock only has categories, price and website link there today.
 SPEC_MD_END;
 
 $html = (new Parsedown())->text($md);
@@ -210,11 +279,11 @@ $html = (new Parsedown())->text($md);
   <meta name="robots" content="noindex, nofollow">
   <title>Developer handoff | Mastery mockups</title>
   <link rel="icon" href="assets/emblem.svg">
-  <script src="assets/js/theme.js?v=ade93ba556"></script>
+  <script src="assets/js/theme.js?v=2e37794ce4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=ade93ba556">
-  <link rel="stylesheet" href="assets/css/components.css?v=ade93ba556">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=2e37794ce4">
+  <link rel="stylesheet" href="assets/css/components.css?v=2e37794ce4">
   <style>
     body { background: var(--bg); color: var(--text); font-family: var(--font-ui, "Geist", system-ui, sans-serif); }
     .spec { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }

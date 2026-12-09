@@ -113,7 +113,7 @@
           var p = U.progress.get(l.id), locked = l.status === 'upcoming', cur = r && r.lesson.id === l.id;
           return '<li><a class="lrow' + (cur ? ' is-current' : '') + (locked ? ' is-locked' : '') + '" href="' + U.lessonUrl(l.id) + '">' + stateIcon(l) +
             '<span class="grow"><span class="lrow__t">' + U.esc(l.title) + '</span><span class="lrow__m"><span>Part ' + l.part + '</span><span>' + U.fmt.dur(l.dur) + '</span>' + (l.files.length ? '<span>' + U.i('paperclip', 'lucide--sm') + l.files.length + '</span>' : '') + '</span></span>' +
-            (locked ? '<span class="badge badge--outline">Opens ' + U.fmt.short(l.availableOn) + '</span>' : (cur && !p.done ? '<span class="badge badge--accent">' + (p.pos > 0 ? 'Resume ' + U.fmt.clock(p.pos) : 'Up next') + '</span>' : '')) + '</a></li>';
+            (locked ? '<span class="badge badge--outline">' + U.opens(l) + '</span>' : (cur && !p.done ? '<span class="badge badge--accent">' + (p.pos > 0 ? 'Resume ' + U.fmt.clock(p.pos) : 'Up next') + '</span>' : '')) + '</a></li>';
         }).join('') + '</ul>';
       }
       html += '</section>';

@@ -53,7 +53,7 @@
   /* ---------- player ---------- */
   var player = null, stage = document.getElementById('stage');
   if (lesson.status === 'upcoming') {
-    U.PlayerBlocked(stage, lesson, 'upcoming', { title: 'Opens ' + U.fmt.date(lesson.availableOn), body: 'This recording unlocks about an hour after the live session ends. You can watch any earlier cohort in the meantime.' });
+    U.PlayerBlocked(stage, lesson, 'upcoming', { title: U.opens(lesson, true), body: 'This recording unlocks about an hour after the live session ends. You can watch any earlier cohort in the meantime.' });
   } else if (lesson.status === 'processing') {
     U.PlayerBlocked(stage, lesson, 'processing', { title: 'This video is still processing', body: 'It usually takes a few minutes. Refresh this page shortly.' });
   } else {

@@ -40,16 +40,20 @@
   function renderLessons() {
     var allOpen = c.outline.every(function (m, i) { return openMod[i]; }), n = 0;
     var intro = free ? 'Free course &middot; watch any lesson now, add it to My courses to keep your progress' : 'unlocks when you enroll';
-    var html = '<div class="row row--between" style="margin:var(--s-4) 0 var(--s-2)"><span class="muted" style="font-size:13px">' + plural(c.outline.length, 'module') + ' &middot; ' + plural(c.lessons, 'lesson') + ' &middot; ' + U.fmt.hours(c.hours * 3600) + ' &middot; ' + intro + '</span><button type="button" class="btn btn--ghost btn--sm" id="toggleAll">' + (allOpen ? 'Collapse all' : 'Expand all') + '</button></div><div class="days">';
+    if (!c.outline.length) { document.getElementById('panel-lessons').innerHTML = '<div class="empty">' + U.i('film') + '<h3>Lessons are on the way</h3><p>This course is new. Its lessons appear here as they are recorded.</p></div>'; U.icons(); return; }
+    var unit = c.dayLabel || 'Module';
+    var html = '<div class="row row--between" style="margin:var(--s-4) 0 var(--s-2)"><span class="muted" style="font-size:13px">' + plural(c.outline.length, unit.toLowerCase()) + ' &middot; ' + plural(c.lessons, 'lesson') + (c.hours ? ' &middot; ' + U.fmt.hours(c.hours * 3600) : '') + ' &middot; ' + (c.fresh ? 'recordings are added as each lesson is taught' : intro) + '</span><button type="button" class="btn btn--ghost btn--sm" id="toggleAll">' + (allOpen ? 'Collapse all' : 'Expand all') + '</button></div><div class="days">';
     c.outline.forEach(function (m, i) {
       var sec = m.lessons.reduce(function (a, l) { return a + l.min * 60; }, 0), open = !!openMod[i];
       var freeIn = m.lessons.filter(function (l) { return l.free; }).length;
       html += '<section class="day' + (open ? ' is-open' : '') + '"><h3 class="day__h"><button type="button" class="day__btn" aria-expanded="' + open + '" data-m="' + i + '">' +
-        '<span class="day__num mono">Module ' + (i + 1) + '</span><span class="day__title">' + U.esc(m.t) + '</span><span class="day__meta">' + plural(m.lessons.length, 'lesson') + ' &middot; ' + U.fmt.dur(sec) + '</span>' +
+        '<span class="day__num mono">' + U.esc(unit) + ' ' + (i + 1) + '</span><span class="day__title">' + U.esc(m.t) + '</span><span class="day__meta">' + plural(m.lessons.length, 'lesson') + (sec ? ' &middot; ' + U.fmt.dur(sec) : '') + '</span>' +
         (freeIn && !free ? '<span class="badge badge--ok">' + freeIn + ' free</span>' : '<span class="day__done" title="' + (free ? 'Free' : 'Locked') + '">' + U.i(free ? 'lock-open' : 'lock', 'lucide--sm') + '</span>') + U.i('chevron-down', 'day__chev') + '</button></h3>';
       var rows = m.lessons.map(function (l, j) {
         var rl = real[n + j];
-        var meta = '<span class="lrow__m"><span>Part ' + (j + 1) + '</span><span>' + U.fmt.dur(l.min * 60) + '</span>' + (l.files ? '<span>' + U.i('paperclip', 'lucide--sm') + l.files + '</span>' : '') + '</span>';
+        var meta = '<span class="lrow__m"><span>Part ' + (j + 1) + '</span>' + (l.min ? '<span>' + U.fmt.dur(l.min * 60) + '</span>' : '') + (l.files ? '<span>' + U.i('paperclip', 'lucide--sm') + l.files + '</span>' : '') + (c.fresh ? '<span>' + U.opens(rl || {}) + '</span>' : '') + '</span>';
+        // not recorded yet: nothing to play, even if it will be a free preview
+        if (c.fresh) return '<li><div class="lrow is-locked"><span class="ls-state is-locked" title="Not recorded yet">' + U.i('clock') + '</span><span class="grow"><span class="lrow__t">' + U.esc(l.t) + '</span>' + meta + '</span>' + (l.free ? '<span class="badge badge--ok">' + (free ? 'Free' : 'Free preview') + '</span>' : '') + '</div></li>';
         if (l.free) return '<li><a class="lrow" href="' + U.lessonUrl(rl.id) + '"><span class="ls-state is-free" title="Free to watch">' + U.i('circle-play') + '</span><span class="grow"><span class="lrow__t">' + U.esc(l.t) + '</span>' + meta + '</span><span class="badge badge--ok">' + (free ? 'Free' : 'Free preview') + '</span></a></li>';
         return '<li><div class="lrow is-locked"><span class="ls-state is-locked" title="Locked">' + U.i('lock') + '</span><span class="grow"><span class="lrow__t">' + U.esc(l.t) + '</span>' + meta + '</span></div></li>';
       });
@@ -69,6 +73,7 @@
     var q = fileQ.toLowerCase(), typeNames = { pdf: 'PDF', pptx: 'Slides' };
     var vis = files.filter(function (f) { return (fileFilter === 'all' || f.type === fileFilter) && (!q || f.name.toLowerCase().indexOf(q) !== -1); });
     var host = document.getElementById('panel-files');
+    if (!files.length) { host.innerHTML = '<div class="empty">' + U.i('paperclip') + '<h3>No files yet</h3><p>Slides and handouts are added with each recording.</p></div>'; U.icons(); return; }
     var html = '<div class="files-bar"><div class="input-icon" style="flex:1;min-width:200px">' + U.i('search') + '<input class="input" id="fileQ" type="search" placeholder="Search files in this course" value="' + U.esc(fileQ) + '" aria-label="Search files"></div></div>' +
       '<div class="row row--tight row--wrap" style="margin:var(--s-3) 0 var(--s-4)"><button type="button" class="chip" aria-pressed="' + (fileFilter === 'all') + '" data-f="all">All <span class="n">' + files.length + '</span></button>' +
       Object.keys(types).map(function (t) { return '<button type="button" class="chip" aria-pressed="' + (fileFilter === t) + '" data-f="' + t + '">' + (typeNames[t] || t) + ' <span class="n">' + types[t] + '</span></button>'; }).join('') +
@@ -86,8 +91,8 @@
   /* ----- About ----- */
   function renderAbout() {
     document.getElementById('panel-about').innerHTML =
-      '<section class="cprev__sec"><h2 class="section-title">About this course</h2><p>' + U.esc(c.about) + '</p></section>' +
-      '<section class="cprev__sec"><h2 class="section-title">What you will learn</h2><ul class="checks">' + c.learn.map(function (t) { return '<li>' + U.i('check') + '<span>' + U.esc(t) + '</span></li>'; }).join('') + '</ul></section>' +
+      (c.about ? '<section class="cprev__sec"><h2 class="section-title">About this course</h2><p>' + U.esc(c.about) + '</p></section>' : '') +
+      (c.learn.length ? '<section class="cprev__sec"><h2 class="section-title">What you will learn</h2><ul class="checks">' + c.learn.map(function (t) { return '<li>' + U.i('check') + '<span>' + U.esc(t) + '</span></li>'; }).join('') + '</ul></section>' : '') +
       '<section class="cprev__sec"><h2 class="section-title">Categories</h2><div class="row row--tight row--wrap">' + M.categoriesOf(c).map(function (k, i) { return '<span class="badge ' + (i === 0 ? 'badge--accent' : 'badge--outline') + '">' + U.esc(k) + (i === 0 ? ' &middot; main' : '') + '</span>'; }).join('') + '</div></section>' +
       '<section class="cprev__sec"><h2 class="section-title">Mentors</h2><ul class="mentors">' + (c.mentors && c.mentors.length ? c.mentors : [c.instructor]).map(function (m) {
         return '<li class="row"><span class="avatar" aria-hidden="true">' + U.esc(m.replace(/^Dr\.\s*/, '').split(' ').map(function (w) { return w.charAt(0); }).join('')) + '</span><div><div style="font-weight:600">' + U.esc(m) + '</div><div class="muted" style="font-size:13px">USMLE Wise mentor</div></div></li>';
@@ -95,10 +100,11 @@
   }
 
   /* ----- the page ----- */
-  var cohorts = c.cohorts ? '<section class="cprev__cohorts" aria-label="Cohorts included"><span class="cprev__cohorts-lbl">' + U.i('calendar-days', 'lucide--sm') + 'Includes all ' + c.cohorts.length + ' cohorts</span><div class="cbar__chips">' +
+  var cohorts = c.cohorts ? '<section class="cprev__cohorts" aria-label="Cohorts included"><span class="cprev__cohorts-lbl">' + U.i('calendar-days', 'lucide--sm') + (c.cohorts.length > 1 ? 'Includes all ' + c.cohorts.length + ' cohorts' : 'Cohort') + '</span><div class="cbar__chips">' +
     c.cohorts.map(function (h) { return '<span class="cchip cchip--locked">' + (h.status === 'upcoming' ? '<span class="cchip__dot" title="Starts ' + U.esc(U.fmt.short(h.start)) + '"></span>' : '') + U.esc(h.label) + U.i('lock', 'lucide--sm') + '</span>'; }).join('') + '</div></section>' : '';
 
   page.innerHTML =
+    (c.draft ? '<div class="draftbar">' + U.i('eye-off') + '<div class="grow"><strong>Draft preview.</strong> This is what students will see once the course is published. Right now they cannot find it.</div><div class="draftbar__acts"><a class="btn btn--sm" href="' + U.base.staff + 'course.php?c=' + encodeURIComponent(c.id) + '">' + U.i('arrow-left', 'lucide--sm') + 'Back to the editor</a></div></div>' : '') +
     '<section class="panel cprev__card" aria-labelledby="cprevH">' +
       '<div class="cprev__img">' + U.courseThumb(c) + '</div>' +
       '<div class="cprev__info">' +
@@ -106,9 +112,11 @@
         '<h1 class="page-title" id="cprevH" style="margin-top:6px">' + U.esc(c.title) + '</h1>' +
         '<p class="cprev__lede">' + U.esc(c.blurb) + '</p>' +
         '<ul class="cprev__facts">' +
-          '<li>' + U.i('clock', 'lucide--sm') + U.fmt.hours(c.hours * 3600) + ' of video</li>' +
-          '<li>' + U.i('play-circle', 'lucide--sm') + plural(c.lessons, 'lesson') + '</li>' +
-          '<li>' + U.i('paperclip', 'lucide--sm') + c.files + ' slide decks and handouts</li>' +
+          (c.hours ? '<li>' + U.i('clock', 'lucide--sm') + U.fmt.hours(c.hours * 3600) + ' of video</li>'
+            : c.cohorts && c.cohorts[0].start > M.TODAY ? '<li>' + U.i('calendar-days', 'lucide--sm') + 'Starts ' + U.fmt.date(c.cohorts[0].start) + '</li>'
+            : '<li>' + U.i('clock', 'lucide--sm') + 'Recordings being added</li>') +
+          (c.lessons ? '<li>' + U.i('play-circle', 'lucide--sm') + plural(c.lessons, 'lesson') + '</li>' : '') +
+          (c.files ? '<li>' + U.i('paperclip', 'lucide--sm') + c.files + ' slide decks and handouts</li>' : '') +
         '</ul>' +
         '<div class="cprev__buy">' +
           '<div class="cprev__price' + (free ? ' cprev__price--free' : '') + '">' + (free ? 'Free' : '$' + c.price) + '</div>' +
@@ -138,6 +146,7 @@
     b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); setTab(all[(i + d + all.length) % all.length].id.replace('tab-', ''), true); });
   });
   document.getElementById('enroll').addEventListener('click', function () {
+    if (c.draft) { U.toast('This is a draft preview. Students can enroll once the course is published.', { icon: 'eye-off', ms: 5000 }); return; }
     if (free) { U.enroll(c.id); return; }
     U.toast('Checkout is the next screen to design. It will open here with your name and email already filled in.', { icon: 'credit-card', ms: 5600 });
   });

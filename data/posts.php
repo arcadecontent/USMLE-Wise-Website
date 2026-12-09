@@ -71,6 +71,1247 @@ function usmlewise_blog_feed_posts(array $posts): array
 
 $blogPosts = [
     [
+        'slug'     => 'how-to-interpret-abg-usmle',
+        'title'    => 'ABG Interpretation for the USMLE: Step-by-Step Method With Worked Examples',
+        'excerpt'  => 'Six steps, in the same order every time: check the numbers, name the primary disorder, test compensation, then the anion gap and the delta ratio. Seven worked gases you can reproduce in our free Acid-Base Interpreter.',
+        'meta_title'       => 'ABG Interpretation: 6 Steps With Examples (USMLE)',
+        'meta_description' => 'Interpret any ABG for the USMLE in six steps: primary disorder, Winter formula, anion gap and delta ratio, with seven worked examples and a free ABG tool.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-1-resources-guide', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 10,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-abg-interpreter.webp',
+        'body'     => <<<'HTML'
+            <p>An arterial blood gas looks like four numbers and a headache. On Step 1 and Step 2 CK it is really a short routine: the same six steps, in the same order, every time. Follow them and the "mixed disorder" questions that scare people turn into ordinary arithmetic.</p>
+            <p>This guide walks through the six steps, then applies them to seven worked gases. Every example matches a preset case in our free <a href="/acid-base-interpreter">Acid-Base Interpreter</a>, so you can click the case (or type the numbers in) and watch the tool run the same steps while you check your own work.</p>
+
+            <h2>The Six Steps at a Glance</h2>
+            <ol>
+              <li><strong>Do the numbers fit?</strong> Check pH, PaCO2 and HCO3 against each other.</li>
+              <li><strong>Acidemia or alkalemia?</strong> Look at the pH alone.</li>
+              <li><strong>What is the primary disorder?</strong> Which of PaCO2 and HCO3 moved in the direction that explains the pH?</li>
+              <li><strong>Is compensation appropriate?</strong> If not, there is a second disorder.</li>
+              <li><strong>What is the anion gap?</strong> Calculate it even when the HCO3 looks normal.</li>
+              <li><strong>What is the delta ratio?</strong> It tells you whether a high-gap acidosis is hiding another process.</li>
+            </ol>
+
+            <h2>Step 1: Do the Numbers Fit?</h2>
+            <p>The Henderson-Hasselbalch relationship can be written in a form that needs no logarithms: <strong>[H+] (nmol/L) = 24 &times; PaCO2 / HCO3</strong>. Compare the result with the pH using this short table:</p>
+            <table>
+              <thead>
+                <tr><th>pH</th><th>[H+] in nmol/L</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>7.00</td><td>100</td></tr>
+                <tr><td>7.10</td><td>80</td></tr>
+                <tr><td>7.20</td><td>63</td></tr>
+                <tr><td>7.30</td><td>50</td></tr>
+                <tr><td>7.40</td><td>40</td></tr>
+                <tr><td>7.50</td><td>32</td></tr>
+                <tr><td>7.60</td><td>25</td></tr>
+              </tbody>
+            </table>
+            <p>Example: pH 7.19, PaCO2 19, HCO3 7. The formula gives 24 &times; 19 / 7 = 65, which matches a pH just under 7.20. The numbers fit.</p>
+            <p>A caution: most blood gas analyzers print a bicarbonate that is calculated from the pH and PaCO2, so on a real printout it will always fit. The check earns its keep when the HCO3 comes from a separate chemistry panel, or when an exam question gives you numbers that cannot all be true.</p>
+
+            <h2>Step 2: Acidemia or Alkalemia?</h2>
+            <p>Normal pH is about 7.35 to 7.45. Below 7.35 is an acidemia, above 7.45 is an alkalemia. The process that causes it (acidosis or alkalosis) is a separate idea, and one patient can have several at once. A normal pH does not rule out a disorder: if the pH is normal but PaCO2 and HCO3 are both abnormal, suspect two opposing processes. Compensation almost never pushes the pH all the way back to 7.40.</p>
+
+            <h2>Step 3: Name the Primary Disorder</h2>
+            <p>Ask which value moved in a way that explains the pH. HCO3 is the metabolic number and PaCO2 is the respiratory number, so:</p>
+            <table>
+              <thead>
+                <tr><th>pH</th><th>PaCO2</th><th>HCO3</th><th>Primary disorder</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Low</td><td>Normal or low</td><td>Low</td><td>Metabolic acidosis</td></tr>
+                <tr><td>Low</td><td>High</td><td>Normal or high</td><td>Respiratory acidosis</td></tr>
+                <tr><td>High</td><td>Normal or high</td><td>High</td><td>Metabolic alkalosis</td></tr>
+                <tr><td>High</td><td>Low</td><td>Normal or low</td><td>Respiratory alkalosis</td></tr>
+              </tbody>
+            </table>
+            <p>The shortcut: in a <strong>metabolic</strong> disorder, pH and HCO3 move in the same direction. In a <strong>respiratory</strong> disorder, pH and PaCO2 move in opposite directions.</p>
+
+            <h2>Step 4: Is the Compensation Appropriate?</h2>
+            <p>The body answers every primary disorder with a predictable response. If the measured value is not close to the predicted one, a second primary disorder is present.</p>
+            <table>
+              <thead>
+                <tr><th>Primary disorder</th><th>Expected compensation</th><th>If the measured value is off</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Metabolic acidosis</td><td>PaCO2 = 1.5 &times; HCO3 + 8, plus or minus 2 (Winter formula)</td><td>Higher: also respiratory acidosis. Lower: also respiratory alkalosis.</td></tr>
+                <tr><td>Metabolic alkalosis</td><td>PaCO2 rises about 0.7 for each 1 rise in HCO3</td><td>Much higher or lower: a second respiratory process</td></tr>
+                <tr><td>Respiratory acidosis</td><td>HCO3 rises 1 per 10 rise in PaCO2 (acute), 3.5 per 10 (chronic)</td><td>Above the chronic value: also metabolic alkalosis. Below the acute value: also metabolic acidosis.</td></tr>
+                <tr><td>Respiratory alkalosis</td><td>HCO3 falls 2 per 10 fall in PaCO2 (acute), 4 per 10 (chronic)</td><td>Above the acute value: also metabolic alkalosis. Below the chronic value: also metabolic acidosis.</td></tr>
+              </tbody>
+            </table>
+            <p>Two extra tricks. In a metabolic acidosis, the PaCO2 should be roughly the last two digits of the pH (pH 7.25 predicts a PaCO2 near 25), which is a fast sanity check when you do not want to run Winter. And for a respiratory acidosis, the pH tells you how long it has been going on: it falls about 0.08 per 10 mmHg rise in PaCO2 when acute, and only about 0.03 per 10 when the kidneys have had days to compensate.</p>
+            <p>Textbooks disagree slightly on these constants (some use 0.6 for metabolic alkalosis, or 3 to 4 for chronic respiratory acidosis). Exam answer choices are built with enough separation that the small differences do not change the answer.</p>
+
+            <h2>Step 5: Calculate the Anion Gap</h2>
+            <p><strong>Anion gap = Na - (Cl + HCO3).</strong> A normal gap is about 8 to 12. Albumin is the main unmeasured anion, so a low albumin hides a high gap: add 2.5 to the gap for every 1 g/dL that albumin is below 4.</p>
+            <p>Always calculate the gap in a metabolic acidosis, and calculate it even when the HCO3 looks fine, because a gap can sit inside a normal-looking gas (see case 6 below).</p>
+            <ul>
+              <li><strong>High anion gap acidosis</strong> means an acid was added. The classic list is MUDPILES: Methanol, Uremia, DKA (and other ketoacidosis), Propylene glycol, Iron or Isoniazid, Lactic acidosis, Ethylene glycol, Salicylates.</li>
+              <li><strong>Normal gap (hyperchloremic) acidosis</strong> means bicarbonate was lost, and chloride rose to replace it. Think diarrhea, renal tubular acidosis, acetazolamide, early renal failure, and large volumes of normal saline.</li>
+              <li>To tell diarrhea from RTA, use the <strong>urine anion gap</strong> (urine Na + K - Cl). It is negative in diarrhea, because the kidney is excreting plenty of ammonium (as NH4Cl), and positive in RTA, because it cannot.</li>
+            </ul>
+
+            <h2>Step 6: The Delta Ratio</h2>
+            <p>A high-gap acidosis should use up bicarbonate roughly one for one with the rise in the gap. The delta ratio compares them:</p>
+            <p><strong>Delta ratio = (anion gap - 12) / (24 - HCO3)</strong></p>
+            <table>
+              <thead>
+                <tr><th>Delta ratio</th><th>Interpretation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Under 0.4</td><td>Normal gap (hyperchloremic) acidosis</td></tr>
+                <tr><td>0.4 to 0.8</td><td>High gap and normal gap acidosis together</td></tr>
+                <tr><td>0.8 to 2</td><td>Pure high gap acidosis</td></tr>
+                <tr><td>Over 2</td><td>High gap acidosis plus a metabolic alkalosis (or a chronically high HCO3)</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Seven Worked Examples</h2>
+            <p>Each case below is a preset in the <a href="/acid-base-interpreter">Acid-Base Interpreter</a>. Work it yourself first, then compare.</p>
+
+            <h3>Case 1: DKA (pH 7.19, PaCO2 19, HCO3 7, Na 136, Cl 98)</h3>
+            <p>Acidemia with a low HCO3 is a metabolic acidosis. Winter formula: 1.5 &times; 7 + 8 = 18.5 (range 16.5 to 20.5), and the PaCO2 of 19 is inside it, so compensation is appropriate. Anion gap = 136 - (98 + 7) = 31, which is high. Delta ratio = (31 - 12) / (24 - 7) = 1.1, so the acidosis is purely a high gap one. <strong>Answer: high anion gap metabolic acidosis with appropriate respiratory compensation.</strong></p>
+
+            <h3>Case 2: Vomiting (pH 7.50, PaCO2 48, HCO3 37, Na 138, Cl 90)</h3>
+            <p>Alkalemia with a high HCO3 is a metabolic alkalosis. Expected PaCO2 = 40 + 0.7 &times; (37 - 24), about 49, and the measured 48 matches, so the respiratory response is appropriate. The anion gap is normal (138 - 127 = 11). Loss of gastric acid (HCl) leaves bicarbonate behind. <strong>Answer: metabolic alkalosis, appropriately compensated.</strong> Because the cause is chloride loss, the urine chloride is low (under about 20) and the alkalosis corrects with saline.</p>
+
+            <h3>Case 3: Opioid overdose (pH 7.17, PaCO2 75, HCO3 26)</h3>
+            <p>Acidemia with a high PaCO2 is a respiratory acidosis. For an acute process, HCO3 should rise about 1 per 10 mmHg, giving about 27.5. It is 26, so this is acute. A chronic process would have pushed it toward 36. <strong>Answer: acute respiratory acidosis.</strong></p>
+
+            <h3>Case 4: Chronic COPD (pH 7.32, PaCO2 70, HCO3 35)</h3>
+            <p>Same primary disorder, different timeline. Acute compensation would predict an HCO3 near 27. Chronic compensation (3.5 per 10) predicts about 34.5, and the measured 35 fits. The pH is also much closer to normal than in case 3 despite a similar PaCO2. <strong>Answer: chronic respiratory acidosis.</strong> A COPD patient whose PaCO2 suddenly rises well above this baseline is the one who is tiring out.</p>
+
+            <h3>Case 5: Aspirin overdose (pH 7.41, PaCO2 18, HCO3 11, Na 138, Cl 100)</h3>
+            <p>The pH looks normal, but HCO3 and PaCO2 are both very low, so two processes are fighting. Anion gap = 138 - (100 + 11) = 27, so there is a high gap metabolic acidosis. Winter formula predicts a PaCO2 of 1.5 &times; 11 + 8 = 24.5 (range 22.5 to 26.5). The measured 18 is lower, which means a second process is blowing off extra CO2. <strong>Answer: high anion gap metabolic acidosis plus respiratory alkalosis</strong>, the signature of salicylate toxicity (direct stimulation of the respiratory center plus uncoupled oxidative phosphorylation).</p>
+
+            <h3>Case 6: Sepsis and vomiting (pH 7.40, PaCO2 40, HCO3 24, Na 140, Cl 90)</h3>
+            <p>Every number on the gas is normal. This is why you calculate the gap anyway: 140 - (90 + 24) = 26, which is high. A gap that high should have eaten bicarbonate down to about 10, yet the HCO3 is 24. The delta ratio's denominator is zero, a signal that something is adding bicarbonate. <strong>Answer: high anion gap metabolic acidosis (lactate from sepsis) together with a metabolic alkalosis (from vomiting), hiding behind a normal gas.</strong></p>
+
+            <h3>Case 7: Severe diarrhea (pH 7.28, PaCO2 28, HCO3 13, Na 136, Cl 112)</h3>
+            <p>Metabolic acidosis. Winter formula predicts 1.5 &times; 13 + 8 = 27.5, and the PaCO2 of 28 fits. The anion gap is 136 - (112 + 13) = 11, which is normal, so this is a normal gap (hyperchloremic) acidosis from bicarbonate loss in the stool. <strong>Answer: normal anion gap metabolic acidosis with appropriate compensation.</strong></p>
+
+            <h2>Mistakes That Cost Points</h2>
+            <ul>
+              <li><strong>Declaring a gas normal because the pH is normal.</strong> Look at PaCO2 and HCO3 every time.</li>
+              <li><strong>Skipping the anion gap when HCO3 is normal.</strong> Case 6 is the pattern.</li>
+              <li><strong>Forgetting albumin.</strong> A gap of 12 in a patient with an albumin of 2 is really about 17.</li>
+              <li><strong>Applying Winter formula to the wrong disorder.</strong> It is only for metabolic acidosis.</li>
+              <li><strong>Mixing up acute and chronic respiratory disorders.</strong> The HCO3 and the pH give it away.</li>
+              <li><strong>Treating the delta ratio as exact.</strong> It is a clue that a second process exists, not a measurement of it.</li>
+            </ul>
+
+            <h2>Practice It, Then Test Yourself</h2>
+            <p>Open the <a href="/acid-base-interpreter">Acid-Base Interpreter</a>, click each preset above, and read the steps it shows next to your own. Then use its "Read the gas" quiz: you are given a patient and a gas, and each answer opens in the tool so you can see where you went wrong. The same cases show up on a Davenport diagram, which makes the idea of an "expected" point very concrete.</p>
+            <p>Acid-base disorders also pair naturally with other physiology you are likely reviewing right now. See how pH shifts hemoglobin's oxygen affinity in our guide to the <a href="/blog/oxygen-hemoglobin-dissociation-curve-usmle">oxygen-hemoglobin dissociation curve</a>, how loop and thiazide diuretics cause a contraction alkalosis in our <a href="/blog/diuretics-usmle-nephron-guide">diuretics guide</a>, and what COPD and pulmonary edema sound like in <a href="/blog/lung-exam-findings-usmle">lung exam findings for the USMLE</a>.</p>
+            <p>When you are ready to turn knowledge into question practice, the <a href="/qbank">USMLE Wise Qbank</a> has Step 1 questions you can start free.</p>
+            <p><em>These formulas are teaching approximations for exam preparation. They are not a substitute for clinical judgment or for treating a patient.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'oxygen-hemoglobin-dissociation-curve-usmle',
+        'title'    => 'Oxygen Dissociation Curve: Right vs Left Shift, P50 and Mnemonics (USMLE)',
+        'excerpt'  => 'Why the curve is S-shaped, what moves it, why carbon monoxide and anemia are different problems, and the numbers worth memorizing. Try every shift yourself in our free interactive curve.',
+        'meta_title'       => 'Oxygen Dissociation Curve: Right vs Left Shift (USMLE)',
+        'meta_description' => 'The oxyhemoglobin dissociation curve for the USMLE: right and left shifts, P50, CO, methemoglobin and fetal Hb. Free interactive curve.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-1-resources-guide', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 8,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-oxygen-curve.webp',
+        'body'     => <<<'HTML'
+            <p>The oxygen-hemoglobin dissociation curve is one of the most reliably tested pictures in Step 1 physiology, and one of the most commonly misread. Students memorize "right shift is bad" or "left shift is bad" without knowing why, and then lose points on the variants: carbon monoxide, anemia, fetal blood, stored blood, high altitude.</p>
+            <p>This guide builds the curve from the ground up, then walks through every shift and every trap. You can follow along in our free <a href="/oxygen-dissociation-curve">interactive oxygen dissociation curve</a>: change the pH, PCO2, temperature, 2,3-BPG, carbon monoxide, methemoglobin or hemoglobin level and watch the curve, the P50 and the oxygen delivery change together.</p>
+
+            <h2>Why the Curve Is S-Shaped</h2>
+            <p>Hemoglobin has four subunits, and binding oxygen to one subunit makes the others grab oxygen more easily. This is <strong>positive cooperativity</strong>. Hemoglobin shifts from a low-affinity <strong>tense (T) state</strong> to a high-affinity <strong>relaxed (R) state</strong> as oxygen loads. The result is a sigmoid curve rather than a hyperbola.</p>
+            <p>The shape is a design feature with two halves:</p>
+            <ul>
+              <li><strong>The flat top (PO2 above about 60 mmHg).</strong> Saturation stays near 90% to 100% even if the alveolar PO2 drops. The lungs load oxygen reliably.</li>
+              <li><strong>The steep middle (PO2 about 20 to 60 mmHg).</strong> A small drop in tissue PO2 releases a large amount of oxygen. The tissues unload oxygen efficiently.</li>
+            </ul>
+            <p>This is also why 60 mmHg is the number that matters clinically: at a PaO2 of 60 the saturation is about 90%, and below that you fall off the flat part of the curve and saturation drops fast.</p>
+
+            <h2>Four Numbers Worth Memorizing</h2>
+            <table>
+              <thead>
+                <tr><th>PO2</th><th>Hemoglobin saturation</th><th>Where it appears</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>100 mmHg</td><td>About 97% to 98%</td><td>Normal arterial blood</td></tr>
+                <tr><td>60 mmHg</td><td>About 90%</td><td>The threshold for respiratory failure and oxygen therapy</td></tr>
+                <tr><td>40 mmHg</td><td>About 75%</td><td>Normal mixed venous blood (25% of the oxygen has been unloaded)</td></tr>
+                <tr><td>About 27 mmHg (P50)</td><td>50%</td><td>The PO2 at which hemoglobin is half saturated</td></tr>
+              </tbody>
+            </table>
+            <p><strong>P50</strong> is the standard way to describe where the curve sits. A higher P50 means a right-shifted curve (lower affinity). A lower P50 means a left-shifted curve (higher affinity).</p>
+
+            <h2>Right Shift: Hemoglobin Lets Go</h2>
+            <p>A right shift (higher P50, lower affinity) means hemoglobin releases oxygen more readily at the same PO2. It is what you want in working muscle, which is acidic, hot, full of CO2 and burning oxygen. The mnemonic: <strong>CADET, face Right</strong>.</p>
+            <ul>
+              <li><strong>C</strong>O2 increased</li>
+              <li><strong>A</strong>cid (lower pH)</li>
+              <li><strong>D</strong>PG (2,3-bisphosphoglycerate) increased</li>
+              <li><strong>E</strong>xercise</li>
+              <li><strong>T</strong>emperature increased</li>
+            </ul>
+            <p>The effect of CO2 and H+ on hemoglobin affinity is called the <strong>Bohr effect</strong>. The reverse relationship, where oxygenation of hemoglobin helps it release CO2 and H+ in the lung, is the <strong>Haldane effect</strong>. Together they couple oxygen loading to carbon dioxide unloading.</p>
+            <p>2,3-BPG deserves its own sentence. It binds the beta chains of deoxygenated hemoglobin and stabilizes the T state. It rises in chronic hypoxia, at high altitude and in chronic anemia, and it makes sense: the body is buying easier oxygen release at the tissues.</p>
+
+            <h2>Left Shift: Hemoglobin Holds On</h2>
+            <p>A left shift (lower P50, higher affinity) means hemoglobin grips oxygen more tightly. That helps loading in the lungs or placenta and hurts unloading in the tissues.</p>
+            <ul>
+              <li>Decreased CO2, decreased temperature, increased pH (alkalemia)</li>
+              <li>Decreased 2,3-BPG</li>
+              <li><strong>Fetal hemoglobin (HbF)</strong></li>
+              <li><strong>Carbon monoxide</strong> (carboxyhemoglobin)</li>
+              <li><strong>Methemoglobin</strong></li>
+            </ul>
+
+            <h3>Fetal Hemoglobin</h3>
+            <p>HbF has gamma chains in place of beta chains, and gamma chains bind 2,3-BPG poorly. Without that stabilizing effect, HbF has a higher oxygen affinity (P50 around 19 to 20 mmHg) than the mother's HbA. That gradient is how oxygen moves from maternal to fetal blood across the placenta.</p>
+
+            <h3>Stored Blood</h3>
+            <p>Banked red cells lose 2,3-BPG over time, so the curve shifts left and the transfused blood is initially reluctant to give up oxygen. The 2,3-BPG level recovers after transfusion. It is a favorite quiz fact in massive transfusion scenarios.</p>
+
+            <h3>High Altitude</h3>
+            <p>Hypoxia drives hyperventilation, which causes a respiratory alkalosis (a left-shifting force). Over days, 2,3-BPG rises, which offsets that effect. The net result is a curve that stays roughly where it was or shifts slightly right, with the added benefit of polycythemia increasing oxygen capacity. Acetazolamide speeds the renal compensation for the alkalosis and is used for acute mountain sickness.</p>
+
+            <h2>Shape Versus Capacity: Why Anemia Is Not a Shift</h2>
+            <p>Shifts change how tightly hemoglobin holds oxygen. A separate problem is how much hemoglobin there is, or how much of it is usable. Oxygen content in blood is:</p>
+            <p><strong>CaO2 = (1.34 &times; Hb &times; SaO2) + (0.003 &times; PaO2)</strong></p>
+            <p>Take a normal patient: Hb 15 g/dL, saturation 98%, PaO2 100 mmHg. Content is about 1.34 &times; 15 &times; 0.98 + 0.3 = <strong>20 mL O2 per dL</strong>. Oxygen delivery is cardiac output times content, so at 5 L/min delivery is about 5 &times; 20 &times; 10 = <strong>1,000 mL/min</strong>.</p>
+            <p>Now drop the hemoglobin to 7 g/dL. The curve is unchanged, the saturation is still 98% and the PaO2 is still 100. But content falls to about 9.5 mL/dL and delivery to roughly 475 mL/min at the same cardiac output. The patient is short of oxygen with a normal PaO2 and a normal saturation. The body responds by raising cardiac output, which you can try with the "Anemia" preset in the <a href="/oxygen-dissociation-curve">oxygen curve tool</a>.</p>
+            <p>The dissolved oxygen term (0.003 &times; PaO2) is tiny, which is why raising the PaO2 does almost nothing for an anemic patient.</p>
+
+            <h2>Carbon Monoxide and Methemoglobin: Both Shift and Lower Capacity</h2>
+            <p>These two are the favorite traps because they combine a left shift with a loss of usable hemoglobin, and they both fool the pulse oximeter.</p>
+            <table>
+              <thead>
+                <tr><th></th><th>Carbon monoxide poisoning</th><th>Methemoglobinemia</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>What happens</td><td>CO binds hemoglobin with about 200 times the affinity of oxygen</td><td>Iron is oxidized from Fe2+ to Fe3+ and cannot bind oxygen</td></tr>
+                <tr><td>Curve</td><td>Left shift, and a lower plateau</td><td>Left shift, and a lower plateau</td></tr>
+                <tr><td>PaO2</td><td>Normal</td><td>Normal</td></tr>
+                <tr><td>Pulse oximeter</td><td>Falsely normal (reads carboxyhemoglobin as oxyhemoglobin)</td><td>Reads about 85% regardless of the true value</td></tr>
+                <tr><td>Clues</td><td>Headache, confusion, house fire or faulty heater, cherry-red skin (uncommon)</td><td>Cyanosis that does not improve with oxygen, chocolate-brown blood</td></tr>
+                <tr><td>Triggers</td><td>Smoke inhalation, combustion engines, heaters</td><td>Nitrites, dapsone, benzocaine and other local anesthetics, congenital enzyme deficiency</td></tr>
+                <tr><td>Treatment</td><td>100% oxygen, hyperbaric oxygen in severe cases</td><td>Methylene blue (use with caution in G6PD deficiency)</td></tr>
+              </tbody>
+            </table>
+            <p>The diagnostic move for both is <strong>co-oximetry</strong>, which directly measures carboxyhemoglobin and methemoglobin on a blood gas sample. The "CO poisoning" and "Methemoglobinemia" presets in the tool let you see the plateau drop and the content collapse while the PaO2 stays normal.</p>
+
+            <h2>Myoglobin: The Contrast Curve</h2>
+            <p>Myoglobin has one heme and no cooperativity, so its curve is a hyperbola, far to the left of hemoglobin's (P50 only a few mmHg). It holds onto oxygen until the PO2 gets very low, which makes it a storage and delivery buffer for exercising muscle. Switch on "Show myoglobin" in the tool to see how far left it sits.</p>
+
+            <h2>Quick Reference: What Does What</h2>
+            <table>
+              <thead>
+                <tr><th>Change</th><th>Effect on curve</th><th>Effect on P50</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Exercise, fever, acidosis, high CO2</td><td>Right shift</td><td>Increases</td></tr>
+                <tr><td>High 2,3-BPG (altitude, chronic hypoxia, chronic anemia)</td><td>Right shift</td><td>Increases</td></tr>
+                <tr><td>Alkalosis, hypothermia, low CO2</td><td>Left shift</td><td>Decreases</td></tr>
+                <tr><td>Low 2,3-BPG (stored blood)</td><td>Left shift</td><td>Decreases</td></tr>
+                <tr><td>Fetal hemoglobin</td><td>Left shift</td><td>Decreases (about 19 to 20 mmHg)</td></tr>
+                <tr><td>Carbon monoxide, methemoglobin</td><td>Left shift plus lower capacity</td><td>Decreases</td></tr>
+                <tr><td>Anemia, polycythemia</td><td>No shift (content changes)</td><td>Unchanged</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/oxygen-dissociation-curve">oxygen dissociation curve tool</a>, work through the nine presets (exercise, hyperventilation, high altitude, CO, methemoglobinemia, fetal blood, anemia, stored blood), and predict the direction of the shift before you click. Then change the arterial and venous PO2 and the cardiac output to see how delivery responds.</p>
+            <p>These ideas connect directly to other high-yield topics. The pH effect is the Bohr effect from the <a href="/blog/how-to-interpret-abg-usmle">ABG interpretation guide</a>, cardiac output is the subject of our <a href="/blog/pressure-volume-loops-usmle">pressure-volume loop guide</a>, and the clinical side of hypoxemia is in <a href="/blog/lung-exam-findings-usmle">lung exam findings for the USMLE</a>. Question practice is available free to start in the <a href="/qbank">USMLE Wise Qbank</a>.</p>
+            <p><em>The tool is a teaching model built on the Severinghaus equation with simple approximations for 2,3-BPG, carbon monoxide and methemoglobin. For exam preparation, not for patient care.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'pressure-volume-loops-usmle',
+        'title'    => 'Pressure-Volume Loops Explained: Preload, Afterload and Contractility (USMLE)',
+        'excerpt'  => 'A pressure-volume loop is one heartbeat on a single graph. Learn the four corners, what preload, afterload and contractility each do to the shape, and how aortic stenosis, MR and AR distort it, with a free interactive simulator.',
+        'meta_title'       => 'Pressure-Volume (PV) Loops Explained for USMLE',
+        'meta_description' => 'How to read a cardiac pressure-volume loop for Step 1: the four phases, what preload, afterload and contractility change, and valve disease. Free tool.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-1-resources-guide', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 8,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-pv-loops.webp',
+        'body'     => <<<'HTML'
+            <p>Cardiac physiology questions love the pressure-volume (PV) loop. You are shown a normal loop and a changed one and asked what happened: more preload, more afterload, a weaker ventricle, a leaky valve. The students who do well are not the ones who memorized each picture. They are the ones who know what each side of the loop means.</p>
+            <p>This guide shows you how to read the loop in four steps, what each physiologic change does to it, and how the three classic valve lesions distort it. Everything here can be tested hands-on in our free <a href="/pv-loops">PV loop simulator</a>: drag a slider for preload, afterload, contractility, heart rate or stiffness, and the loop moves against the normal one in grey.</p>
+
+            <h2>What the Loop Shows</h2>
+            <p>A PV loop plots left ventricular pressure (vertical axis) against left ventricular volume (horizontal axis) over one cardiac cycle. It is traced <strong>counterclockwise</strong>, and each corner is a valve event.</p>
+            <table>
+              <thead>
+                <tr><th>Point or side</th><th>What happens</th><th>Heart sound</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>A (bottom right)</td><td>End of filling. The mitral valve closes.</td><td>S1</td></tr>
+                <tr><td>A to B</td><td>Isovolumetric contraction. Pressure climbs, volume does not change, all valves are closed.</td><td>None</td></tr>
+                <tr><td>B (top right)</td><td>LV pressure exceeds aortic pressure and the aortic valve opens.</td><td>Ejection click if the valve is abnormal</td></tr>
+                <tr><td>B to C</td><td>Ejection. Volume falls by the stroke volume.</td><td>Systolic murmurs (AS, MR)</td></tr>
+                <tr><td>C (top left)</td><td>The aortic valve closes.</td><td>S2</td></tr>
+                <tr><td>C to D</td><td>Isovolumetric relaxation. Pressure falls, volume does not change.</td><td>None</td></tr>
+                <tr><td>D (bottom left)</td><td>The mitral valve opens.</td><td></td></tr>
+                <tr><td>D to A</td><td>Ventricular filling.</td><td>S3 if volume-overloaded, S4 if stiff</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Four Things You Can Read Straight Off the Loop</h2>
+            <ul>
+              <li><strong>Stroke volume (SV)</strong> is the width of the loop: end-diastolic volume (EDV, point A) minus end-systolic volume (ESV, point C).</li>
+              <li><strong>Ejection fraction (EF)</strong> is SV divided by EDV. A typical ventricle has an EDV of roughly 120 to 130 mL, an ESV of 50 to 60 mL, an SV of about 70 mL and an EF of 55% to 70%.</li>
+              <li><strong>Peak systolic pressure</strong> is the top of the loop.</li>
+              <li><strong>Area inside the loop</strong> is the external work the ventricle does on each beat.</li>
+            </ul>
+
+            <h2>The Two Lines That Pin the Loop Down</h2>
+            <p>The corners are not free to move anywhere. Two curves constrain them, and the question is nearly always about one of these:</p>
+            <ul>
+              <li><strong>The end-systolic pressure-volume relationship (ESPVR)</strong> is the straight line that point C sits on. Its slope is <strong>contractility</strong>. Preload and afterload do not change this line; they only move where on it the ventricle ends up.</li>
+              <li><strong>The end-diastolic pressure-volume relationship (EDPVR)</strong> is the curved line that point A sits on. It describes <strong>compliance</strong>: how much pressure is needed to fill the ventricle to a given volume.</li>
+            </ul>
+            <p>A third idea, <strong>arterial elastance</strong>, is the load the arteries present. It is roughly proportional to systemic vascular resistance, and it is the slope of the line that connects the end-diastolic volume to the end-systolic point. A steeper line means more afterload.</p>
+
+            <h2>What Each Change Does</h2>
+            <h3>Preload: The Right Side of the Loop</h3>
+            <p>More venous return fills the ventricle further, so point A slides right along the EDPVR. The loop gets wider and SV rises (Frank-Starling), but the ESV barely moves because point C is still pinned to the same ESPVR. Causes include fluid loading and regurgitant valves. Diuretics and venodilators like nitrates move the loop back to the left. Hypovolemia is the mirror image: a smaller, narrower loop with a preserved EF, and a fast heart rate to protect cardiac output. A small, fast heart with a normal EF is hypovolemia, not heart failure.</p>
+
+            <h3>Afterload: The Loop Gets Tall and Narrow</h3>
+            <p>A higher resistance means the ventricle must reach a higher pressure to open the aortic valve, and then it empties less completely. The loop becomes taller and narrower, SV falls and ESV rises. Causes: hypertension, aortic stenosis, vasoconstriction. Vasodilators such as ACE inhibitors and hydralazine bring the loop back down.</p>
+
+            <h3>Contractility: The Slope of the ESPVR</h3>
+            <p>A stronger ventricle has a steeper ESPVR, so point C slides up and to the left. ESV falls, SV and EF rise, and the loop gets taller. Sympathetic stimulation, digoxin and dobutamine do this. A weaker ventricle does the opposite: a flatter ESPVR, a higher ESV, a lower EF, and the ventricle dilates (point A moves right) as blood backs up. That is systolic heart failure (HFrEF).</p>
+
+            <h3>Stiffness: The Left Side of the Filling Curve</h3>
+            <p>A stiff, hypertrophied ventricle has a steeper EDPVR. At the same volume, the end-diastolic pressure is higher, so point A moves <strong>up</strong> instead of right. The EF is preserved, but the high filling pressure congests the lungs. That is diastolic dysfunction (HFpEF), and an S4 is heard when the atrium forces blood into the stiff ventricle.</p>
+
+            <h3>Exercise Combines Several Changes</h3>
+            <p>Exercise raises contractility, heart rate and venous return, while muscle vasodilation lowers afterload. The loop gets wider, point C climbs the ESPVR, and the falling afterload keeps the peak pressure from rising much, so cardiac output can rise several-fold without a large rise in blood pressure.</p>
+
+            <h2>Summary Table</h2>
+            <table>
+              <thead>
+                <tr><th>Change</th><th>EDV</th><th>ESV</th><th>SV</th><th>EF</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>More preload</td><td>&uarr;</td><td>Little change</td><td>&uarr;</td><td>About the same</td></tr>
+                <tr><td>Less preload (hypovolemia)</td><td>&darr;</td><td>Little change</td><td>&darr;</td><td>About the same</td></tr>
+                <tr><td>More afterload</td><td>Unchanged at first</td><td>&uarr;</td><td>&darr;</td><td>&darr;</td></tr>
+                <tr><td>More contractility</td><td>Unchanged</td><td>&darr;</td><td>&uarr;</td><td>&uarr;</td></tr>
+                <tr><td>Systolic heart failure</td><td>&uarr;</td><td>&uarr;&uarr;</td><td>&darr;</td><td>&darr;</td></tr>
+                <tr><td>Diastolic dysfunction</td><td>Normal</td><td>Normal</td><td>Normal</td><td>Preserved (filling pressure is high)</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Valve Disease on the Loop</h2>
+            <h3>Aortic Stenosis: Tall and Narrow</h3>
+            <p>The ventricle must generate a pressure far above the aortic pressure to push blood through the narrow valve. On the loop, the top is very high, and the gap between the LV peak pressure and the aortic systolic pressure is the gradient. SV falls as severity rises, and the pulse is weak and late (pulsus parvus et tardus). Concentric hypertrophy makes the ventricle stiff, so end-diastolic pressure rises, and oxygen demand goes up: angina, syncope and heart failure follow.</p>
+
+            <h3>Mitral Regurgitation: No Flat Sides</h3>
+            <p>Blood leaks backward into the low-pressure left atrium the instant the ventricle starts to contract, so there is no true isovolumetric contraction. The relaxation phase is also lost. The loop is a rounded triangle shifted to the left. The total stroke volume is large, but part of it goes backward, so the <strong>forward</strong> stroke volume is smaller. The EF looks normal or high, which can hide a failing ventricle.</p>
+
+            <h3>Aortic Regurgitation: Very Wide, No Isovolumetric Relaxation</h3>
+            <p>Blood leaks back from the aorta into the ventricle during diastole, so the ventricle fills at once as pressure falls and there is no isovolumetric relaxation phase. The loop is very wide because the volume is large. Systolic pressure is high and diastolic pressure is low, giving a wide pulse pressure, bounding pulses, and an early diastolic decrescendo murmur.</p>
+
+            <h3>Mitral Stenosis: Underfilled</h3>
+            <p>Narrowing of the mitral valve limits filling, so the loop is small and shifted to the left, with a low EDV and SV. The pressure gradient sits between the left atrium and the ventricle, so it does not show on the ventricular loop itself, but the left atrial pressure rises and the atrium dilates.</p>
+
+            <h2>A Fast Method for Loop Questions</h2>
+            <table>
+              <thead>
+                <tr><th>If the changed loop is...</th><th>Think...</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Wider, shifted right</td><td>More preload, or volume overload from a regurgitant valve</td></tr>
+                <tr><td>Narrower from the right</td><td>Less preload (hypovolemia, venodilation)</td></tr>
+                <tr><td>Taller and narrower</td><td>More afterload or aortic stenosis</td></tr>
+                <tr><td>Taller, with point C higher and further left</td><td>More contractility</td></tr>
+                <tr><td>Shifted right, with a low, flat top</td><td>Systolic heart failure</td></tr>
+                <tr><td>Point A raised on a steeper curve</td><td>Diastolic dysfunction</td></tr>
+                <tr><td>Missing the vertical sides</td><td>Mitral or aortic regurgitation</td></tr>
+              </tbody>
+            </table>
+            <p>First decide which <em>side</em> of the loop moved (right side is preload and compliance, top left is afterload and contractility), then ask whether ESV or EDV changed, then name the line it sits on.</p>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/pv-loops">PV loop simulator</a> and run each preset (more preload, hypovolemia, more afterload, systolic HF, more contractility, exercise, diastolic dysfunction, aortic stenosis, mitral regurgitation, aortic regurgitation). Predict the change before you click, and watch the stroke volume, EF and cardiac output tiles to check yourself.</p>
+            <p>The valve lesions here sound very different at the bedside. Hear them in the <a href="/murmur">Heart Lab</a> and read about location, radiation and maneuvers in our <a href="/blog/heart-murmurs-usmle">guide to heart murmurs for the USMLE</a>. Cardiac output is also the other half of oxygen delivery: see the <a href="/blog/oxygen-hemoglobin-dissociation-curve-usmle">oxygen-hemoglobin dissociation curve guide</a>. For question practice, the <a href="/qbank">USMLE Wise Qbank</a> is free to start.</p>
+            <p><em>The simulator is a simplified teaching model of the left ventricle. For exam preparation, not for patient care.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'pharmacokinetics-usmle-formulas',
+        'title'    => 'Pharmacokinetics Formulas: Half-Life, Clearance, Vd and Loading Dose (USMLE)',
+        'excerpt'  => 'The six pharmacokinetics formulas Step 1 actually tests, what each one depends on, worked numbers you can reproduce, and why phenytoin breaks the rules. Includes a free drug-level simulator.',
+        'meta_title'       => 'Pharmacokinetics Formulas: Half-Life, Vd, Dosing (USMLE)',
+        'meta_description' => 'Half-life, clearance, volume of distribution, loading dose, steady state and zero-order drugs for the USMLE, with worked examples and a free simulator.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-1-resources-guide', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 9,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-pharmacokinetics.webp',
+        'body'     => <<<'HTML'
+            <p>Pharmacokinetics is the part of Step 1 pharmacology where the math is small and the reasoning is everything. You will not need a calculator for much more than one multiplication and one division, but you do need to know exactly which number controls which outcome. Most wrong answers come from mixing up clearance and volume of distribution.</p>
+            <p>This guide covers the formulas, what each depends on, a set of worked numbers, and the exceptions (zero-order drugs like phenytoin). You can see every effect play out in our free <a href="/pharmacokinetics-lab">pharmacokinetics simulator</a>: change the dose, interval, volume of distribution, clearance or route and watch the blood level, steady state, accumulation and loading dose respond.</p>
+
+            <h2>The Formulas That Matter</h2>
+            <table>
+              <thead>
+                <tr><th>Quantity</th><th>Formula</th><th>What it depends on</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Volume of distribution (Vd)</td><td>Amount of drug in the body / plasma concentration</td><td>Tissue binding and distribution</td></tr>
+                <tr><td>Clearance (CL)</td><td>Rate of elimination / plasma concentration. Also CL = ke &times; Vd</td><td>Kidney and liver function</td></tr>
+                <tr><td>Half-life (t1/2)</td><td>0.693 &times; Vd / CL</td><td>Both Vd and CL</td></tr>
+                <tr><td>Steady-state concentration (Css)</td><td>(F &times; dose rate) / CL</td><td>CL and the dosing rate, not Vd</td></tr>
+                <tr><td>Loading dose</td><td>(target concentration &times; Vd) / F</td><td>Vd, not CL</td></tr>
+                <tr><td>Maintenance dose</td><td>(target concentration &times; CL &times; dosing interval) / F</td><td>CL, not Vd</td></tr>
+              </tbody>
+            </table>
+            <p>F is bioavailability: the fraction of an oral dose that reaches the circulation. It is 1 (100%) for IV drugs. Memorize this rule of thumb: <strong>Vd sets the loading dose, CL sets the maintenance dose, and the half-life depends on both.</strong></p>
+
+            <h2>Volume of Distribution</h2>
+            <p>Vd is an <em>apparent</em> volume: how big a container would have to be to hold the drug at the measured plasma concentration. It is not a real space, which is why it can exceed the total volume of the body.</p>
+            <ul>
+              <li><strong>About 3 to 5 L</strong> means the drug stays in plasma. This is typical of large or highly protein-bound drugs such as heparin and warfarin.</li>
+              <li><strong>About 15 L</strong> means extracellular fluid, typical of hydrophilic drugs like aminoglycosides.</li>
+              <li><strong>About 40 L</strong> means total body water.</li>
+              <li><strong>Hundreds of liters</strong> means the drug is concentrated in tissue (fat, muscle, bone), typical of digoxin, chloroquine and amiodarone.</li>
+            </ul>
+            <p>A bigger Vd means more drug sits outside the blood, which lengthens the half-life and raises the loading dose needed to fill the "container."</p>
+
+            <h2>Half-Life and the "Four to Five" Rule</h2>
+            <p>With first-order elimination, a constant <em>fraction</em> of the drug is removed per unit time. After one half-life, 50% is gone; after two, 75%; after three, 87.5%; after four, 93.75%; after five, 96.9%. That is why:</p>
+            <ul>
+              <li>A drug takes <strong>about 4 to 5 half-lives</strong> to reach steady state during repeated dosing.</li>
+              <li>A drug takes about 4 to 5 half-lives to be eliminated after you stop it.</li>
+            </ul>
+            <p>The time to steady state depends only on the half-life. <strong>Doubling the dose doubles the steady-state level but does not make it arrive sooner.</strong> If you need to get to the target faster, give a loading dose.</p>
+
+            <h2>A Worked Example You Can Reproduce</h2>
+            <p>Take the simulator's default drug: a patient with Vd 50 L and clearance 5 L/h, given 300 mg IV every 8 hours.</p>
+            <ul>
+              <li>Elimination rate constant: ke = CL / Vd = 5 / 50 = 0.1 per hour.</li>
+              <li>Half-life: 0.693 / 0.1 = about 7 hours.</li>
+              <li>Dosing rate: 300 mg / 8 h = 37.5 mg/h.</li>
+              <li>Average steady-state level: 37.5 / 5 = <strong>7.5 mg/L</strong>.</li>
+              <li>Time to steady state: 4 to 5 half-lives = about 28 to 35 hours.</li>
+              <li>Loading dose to hit 7.5 mg/L immediately: 7.5 &times; 50 = <strong>375 mg</strong>.</li>
+            </ul>
+            <p>Now change the patient:</p>
+            <table>
+              <thead>
+                <tr><th>Change</th><th>Half-life</th><th>Average Css</th><th>Time to steady state</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Kidney failure (CL falls to 1.5 L/h)</td><td>About 23 h</td><td>25 mg/L (more than triple)</td><td>About 4 to 5 days</td></tr>
+                <tr><td>Enzyme inducer (CL rises to 12 L/h)</td><td>About 3 h</td><td>About 3 mg/L (below the window)</td><td>About half a day</td></tr>
+                <tr><td>Double the dose (600 mg)</td><td>Same (about 7 h)</td><td>15 mg/L</td><td>Same</td></tr>
+                <tr><td>Vd doubles (100 L)</td><td>About 14 h</td><td>Same, 7.5 mg/L</td><td>Longer</td></tr>
+                <tr><td>Same daily dose, split into smaller doses more often</td><td>Same</td><td>Same average, smaller peaks and troughs</td><td>Same</td></tr>
+              </tbody>
+            </table>
+            <p>Every row in that table is a likely exam question. The kidney failure and enzyme inducer rows are the "Kidney failure" and "Enzyme inducer" presets in the <a href="/pharmacokinetics-lab">simulator</a>. Note the Vd row: a larger Vd lengthens the half-life but does not change the steady-state level, because that is set by clearance alone.</p>
+
+            <h2>Oral Drugs: Bioavailability and Absorption</h2>
+            <p>Oral drugs add two ideas. <strong>Bioavailability (F)</strong> is the fraction that reaches the circulation; first-pass metabolism in the gut wall and liver reduces it. <strong>Absorption rate</strong> controls how quickly the peak is reached. They have different effects: F changes the total exposure, because the average steady-state level is F &times; dose rate / CL, while a slower absorption rate flattens and delays the peak without changing the average.</p>
+            <p>Example: 400 mg orally every 12 hours at 80% bioavailability delivers 0.8 &times; 400 / 12 = 26.7 mg/h to the circulation. With CL of 5 L/h, the average steady-state level is 26.7 / 5 = about 5.3 mg/L. The loading dose also gets divided by F, so an oral load is larger than the IV load.</p>
+            <p>For a continuous IV infusion, steady state is simply infusion rate divided by clearance, and it is reached in the same 4 to 5 half-lives. The loading dose is again what gets you to the target immediately.</p>
+
+            <h2>When the Rules Break: Zero-Order Elimination</h2>
+            <p>First-order elimination removes a constant <em>fraction</em> per hour. <strong>Zero-order elimination</strong> removes a constant <em>amount</em> per hour, because the enzymes are saturated. The classic examples are <strong>P</strong>henytoin, <strong>E</strong>thanol and <strong>A</strong>spirin (at high doses): "PEA."</p>
+            <p>With saturable elimination, three things change:</p>
+            <ul>
+              <li>The half-life is no longer constant; it gets longer as the concentration rises.</li>
+              <li>The concentration-time graph of elimination is a straight line instead of an exponential curve.</li>
+              <li>Steady-state levels rise <strong>out of proportion</strong> to the dose, so small dose increases can cause toxicity.</li>
+            </ul>
+            <p>Phenytoin is the textbook case. Using the simulator's phenytoin model (maximum elimination about 21 mg/h, Km 4 mg/L), a daily dose of 300 mg settles at roughly <strong>6 mg/L</strong>, below the 10 to 20 mg/L therapeutic window. Raising the dose by a third to 400 mg gives roughly <strong>15 mg/L</strong>, which is in the window. Raising it by only another 50 mg, to 450 mg, pushes the level to roughly <strong>33 mg/L</strong>, well into toxicity. A 12% dose increase more than doubled the concentration. That is the exam point: with a saturable drug, titrate in small steps and check levels. Try the three phenytoin presets in the tool to see the curves climb.</p>
+
+            <h2>Three Practice Problems</h2>
+            <p><strong>1. A drug has a volume of distribution of 30 L. You want an immediate plasma concentration of 8 mg/L by IV bolus. What loading dose?</strong> Loading dose = 8 &times; 30 = <strong>240 mg</strong>.</p>
+            <p><strong>2. An oral drug with bioavailability 0.5 and clearance 6 L/h is to be given every 12 hours to reach a steady-state level of 4 mg/L. What is the maintenance dose?</strong> Dose = (4 &times; 6 &times; 12) / 0.5 = <strong>576 mg</strong> every 12 hours.</p>
+            <p><strong>3. A drug has a half-life of 8 hours. When will it reach steady state, and how much remains 24 hours after the last dose?</strong> Steady state takes 4 to 5 half-lives, so <strong>32 to 40 hours</strong>. After 24 hours (three half-lives), 1/8 or <strong>12.5%</strong> remains.</p>
+
+            <h2>Common Traps</h2>
+            <ul>
+              <li><strong>Using Vd to adjust the maintenance dose.</strong> Kidney or liver disease changes clearance; reduce the maintenance dose, not the loading dose.</li>
+              <li><strong>Expecting a bigger dose to shorten the time to steady state.</strong> It raises the level; it does not speed arrival.</li>
+              <li><strong>Forgetting F for oral drugs.</strong> Divide by bioavailability.</li>
+              <li><strong>Treating every drug as first-order.</strong> Phenytoin, ethanol and high-dose aspirin are the exceptions.</li>
+              <li><strong>Mixing up half-life and clearance.</strong> Clearance is the volume of blood cleared per hour; half-life is the time to halve the level. A higher Vd with the same clearance gives a longer half-life.</li>
+            </ul>
+
+            <h2>A Few Related High-Yield Ideas</h2>
+            <ul>
+              <li><strong>Ion trapping.</strong> Weak acids (aspirin, phenobarbital) are excreted faster in alkaline urine, so sodium bicarbonate speeds their removal. Weak bases (amphetamines) are excreted faster in acidic urine. See how aspirin overdose looks on a blood gas in our <a href="/blog/how-to-interpret-abg-usmle">ABG interpretation guide</a>.</li>
+              <li><strong>Enzyme inducers</strong> raise clearance of many drugs and lower their levels (carbamazepine, phenytoin, barbiturates, rifampin, St. John's wort, chronic alcohol use). <strong>Inhibitors</strong> (grapefruit juice, ketoconazole, macrolides, cimetidine, ritonavir, acute alcohol use) do the reverse.</li>
+              <li><strong>Renal drugs.</strong> Diuretics change electrolytes, not drug clearance. See where each class acts in the <a href="/blog/diuretics-usmle-nephron-guide">diuretics guide</a>.</li>
+            </ul>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/pharmacokinetics-lab">Pharmacokinetics Lab</a>, run each preset in turn (IV every 8 hours, oral every 12 hours, kidney failure, enzyme inducer, loading dose, continuous infusion, and the three phenytoin doses), and predict the half-life, steady-state level and time to steady state before you read the tiles. When you are ready for exam-style questions, the <a href="/qbank">USMLE Wise Qbank</a> is free to start.</p>
+            <p><em>The simulator is a one-compartment teaching model with first-order absorption and either first-order or Michaelis-Menten elimination. Real drugs are more complicated. For exam preparation, not for dosing patients.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'diuretics-usmle-nephron-guide',
+        'title'    => 'Diuretics Mechanism of Action: Loop vs Thiazide vs Potassium-Sparing (USMLE)',
+        'excerpt'  => 'Learn the nephron segment by segment and every diuretic falls into place: loops, thiazides, potassium-sparing drugs, acetazolamide, mannitol and SGLT2 inhibitors, with the electrolyte and acid-base effects the exam asks. Includes a free interactive nephron.',
+        'meta_title'       => 'Diuretics Mechanism of Action: Loop vs Thiazide (USMLE)',
+        'meta_description' => 'Loop, thiazide, potassium-sparing, acetazolamide, mannitol and SGLT2 diuretics for the USMLE: site, electrolyte effects and side effects. Free tool.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-1-resources-guide', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 9,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-nephron-lab.webp',
+        'body'     => <<<'HTML'
+            <p>Diuretics are worth learning as renal physiology first and pharmacology second. If you know what each nephron segment does, you can derive almost everything the exam asks about each drug: where it acts, what it does to sodium, potassium, calcium and acid-base balance, and why its side effects look the way they do. Memorizing a drug table without the nephron behind it is how people forget half of it by test day.</p>
+            <p>This guide goes down the nephron one segment at a time. You can follow along in our free <a href="/nephron-lab">interactive Nephron Lab</a>: click a segment to see what it does, or click a diuretic to see where it works and how it changes the blood and urine.</p>
+
+            <h2>The Big Picture: Where Filtered Sodium Goes</h2>
+            <p>The glomerulus filters about 180 liters of fluid a day. No diuretic acts on the glomerulus; every one acts on the tubule, after filtration. The fraction of filtered sodium each segment reabsorbs tells you roughly how powerful a drug acting there can be:</p>
+            <table>
+              <thead>
+                <tr><th>Segment</th><th>Share of filtered sodium</th><th>Key transporter</th><th>Diuretic that acts here</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Proximal convoluted tubule</td><td>About 65%</td><td>Na-H exchanger, carbonic anhydrase, SGLT2</td><td>Acetazolamide, SGLT2 inhibitors, mannitol</td></tr>
+                <tr><td>Thick ascending limb</td><td>About 25%</td><td>NKCC2 (Na-K-2Cl)</td><td>Loop diuretics</td></tr>
+                <tr><td>Distal convoluted tubule</td><td>About 5%</td><td>NCC (Na-Cl)</td><td>Thiazides</td></tr>
+                <tr><td>Collecting duct</td><td>About 2% to 5%</td><td>ENaC, aldosterone receptor</td><td>Amiloride, triamterene, spironolactone, eplerenone</td></tr>
+              </tbody>
+            </table>
+            <p>Loops are called "high ceiling" diuretics because they act on a segment that still has a large amount of sodium to reabsorb. The proximal tubule reabsorbs the most, but the downstream segments simply take back what the proximal drugs leave behind, which is why proximal diuretics are weak.</p>
+
+            <h2>Proximal Tubule</h2>
+            <p>The proximal tubule reclaims about 65% of the sodium and water, nearly all of the filtered glucose and amino acids, and 80% to 90% of the bicarbonate. It does this isosmotically, so the fluid leaving it still has the same osmolarity as plasma.</p>
+            <h3>Acetazolamide (carbonic anhydrase inhibitor)</h3>
+            <p>Without carbonic anhydrase, the proximal tubule cannot reclaim bicarbonate, so bicarbonate, sodium and water are lost in the urine. The result is an alkaline urine and a <strong>hyperchloremic (normal anion gap) metabolic acidosis</strong>. Uses: glaucoma, acute mountain sickness, idiopathic intracranial hypertension, and metabolic alkalosis. Side effects: paresthesias, hypokalemia, calcium phosphate stones, and sulfa allergy. The effect fades after a few days as the body runs out of bicarbonate to lose.</p>
+            <h3>SGLT2 inhibitors</h3>
+            <p>Empagliflozin, dapagliflozin and canagliflozin block glucose-sodium reabsorption in the early proximal tubule, so glucose and sodium leave in the urine. Uses: type 2 diabetes, heart failure and chronic kidney disease. Side effects: genital yeast infections, urinary tract infections, volume depletion, euglycemic diabetic ketoacidosis, and (rarely) Fournier gangrene.</p>
+            <h3>Mannitol (osmotic diuretic)</h3>
+            <p>Mannitol is filtered but not reabsorbed, so it holds water in the proximal tubule and descending limb. In blood it pulls water out of brain cells, which is why it treats raised intracranial pressure and acute angle-closure glaucoma. It first expands the blood volume, so it is <strong>contraindicated in pulmonary edema and anuria</strong>.</p>
+
+            <h2>The Loop of Henle</h2>
+            <p>The descending limb is permeable to water but not salt. Water leaves into the salty medulla, so the fluid inside becomes concentrated. The thin ascending limb is the reverse: impermeable to water, with passive NaCl loss. The <strong>thick ascending limb</strong> actively pumps NaCl out through NKCC2 with no water following, which dilutes the fluid and builds the medullary gradient. It also creates a lumen-positive voltage that drives paracellular reabsorption of calcium and magnesium.</p>
+            <h3>Loop diuretics</h3>
+            <p>Furosemide, bumetanide, torsemide and ethacrynic acid block NKCC2. Because the lumen-positive potential disappears, <strong>calcium and magnesium are lost too</strong>, and because the medullary gradient collapses, the urine cannot be concentrated.</p>
+            <ul>
+              <li><strong>Electrolytes:</strong> hypokalemia, hypocalcemia, hypomagnesemia. Urinary calcium rises. "Loops lose calcium."</li>
+              <li><strong>Acid-base:</strong> metabolic alkalosis (a contraction alkalosis, with potassium loss and aldosterone driving H+ secretion).</li>
+              <li><strong>Other side effects:</strong> ototoxicity (higher risk with aminoglycosides), hyperuricemia and gout, dehydration.</li>
+              <li><strong>Uses:</strong> edema from heart failure, cirrhosis and nephrotic syndrome, acute pulmonary edema, hypertension with kidney disease, and hypercalcemia (with saline).</li>
+              <li><strong>Sulfa allergy:</strong> furosemide is a sulfonamide, but ethacrynic acid is not, so it is the loop option in sulfa-allergic patients. NSAIDs blunt loop diuretics by reducing prostaglandin-dependent renal blood flow.</li>
+            </ul>
+            <p>Genetics reinforces the point: Bartter syndrome (a defect in NKCC2 or ROMK) behaves like a lifelong loop diuretic, with low potassium, alkalosis and high urinary calcium.</p>
+
+            <h2>The Distal Convoluted Tubule</h2>
+            <p>The distal tubule reabsorbs about 5% of the filtered sodium through the Na-Cl cotransporter (NCC). It is impermeable to water, so this segment also dilutes the urine. It reabsorbs calcium under parathyroid hormone control.</p>
+            <h3>Thiazides</h3>
+            <p>Hydrochlorothiazide, chlorthalidone, indapamide and metolazone block NCC. Sodium is lost, but calcium reabsorption goes <em>up</em>, so urinary calcium falls and blood calcium rises. This is the exact opposite of loops: <strong>thiazides keep calcium</strong>.</p>
+            <ul>
+              <li><strong>Electrolytes:</strong> hypokalemia, hyponatremia, hypercalcemia, hypomagnesemia.</li>
+              <li><strong>Acid-base:</strong> metabolic alkalosis.</li>
+              <li><strong>Metabolic side effects, "Hyper-GLUC":</strong> hyperGlycemia, hyperLipidemia, hyperUricemia, hyperCalcemia.</li>
+              <li><strong>Uses:</strong> hypertension, mild heart failure, idiopathic hypercalciuria (to prevent calcium stones), nephrogenic diabetes insipidus (paradoxically reducing urine volume), and osteoporosis.</li>
+            </ul>
+            <p>Gitelman syndrome (an NCC defect) is the genetic thiazide: low potassium, low magnesium, alkalosis and low urinary calcium.</p>
+
+            <h2>The Collecting Duct</h2>
+            <p>The collecting duct is the final control point. <strong>Principal cells</strong> take up sodium through ENaC and secrete potassium through ROMK, both stimulated by aldosterone, and ADH inserts aquaporin-2 to let water leave. <strong>Intercalated cells</strong> control acid-base by secreting H+ (alpha cells) or bicarbonate (beta cells).</p>
+            <h3>Potassium-sparing diuretics</h3>
+            <p>Two groups act here, and both cause <strong>hyperkalemia and a metabolic acidosis</strong>, because potassium and H+ secretion depend on sodium entry.</p>
+            <ul>
+              <li><strong>Aldosterone antagonists (spironolactone, eplerenone)</strong> block the mineralocorticoid receptor. Uses: heart failure with reduced ejection fraction (they lower mortality), primary hyperaldosteronism, ascites in cirrhosis, resistant hypertension, and hirsutism or acne. Spironolactone also blocks androgen receptors, causing gynecomastia and menstrual changes; eplerenone is more selective and causes less.</li>
+              <li><strong>ENaC blockers (amiloride, triamterene)</strong> block the channel directly. Amiloride is used in Liddle syndrome (too much ENaC) and in lithium-induced nephrogenic diabetes insipidus, because lithium enters principal cells through ENaC. Triamterene can cause kidney stones.</li>
+            </ul>
+            <p>The danger zone: potassium-sparing diuretics combined with ACE inhibitors, ARBs or kidney disease.</p>
+
+            <h2>The Comparison Table</h2>
+            <table>
+              <thead>
+                <tr><th>Drug class</th><th>Site</th><th>Blood K</th><th>Blood Ca</th><th>Acid-base</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Acetazolamide</td><td>Proximal tubule</td><td>&darr;</td><td>No major change</td><td>Normal gap metabolic acidosis</td></tr>
+                <tr><td>SGLT2 inhibitors</td><td>Proximal tubule</td><td>No major change</td><td>No major change</td><td>Rarely, euglycemic ketoacidosis</td></tr>
+                <tr><td>Mannitol</td><td>Proximal tubule and descending limb</td><td>Little change</td><td>No major change</td><td>None (raises osmolality)</td></tr>
+                <tr><td>Loop diuretics</td><td>Thick ascending limb</td><td>&darr;&darr;</td><td>&darr;</td><td>Metabolic alkalosis</td></tr>
+                <tr><td>Thiazides</td><td>Distal convoluted tubule</td><td>&darr;</td><td>&uarr;</td><td>Metabolic alkalosis</td></tr>
+                <tr><td>Aldosterone antagonists, ENaC blockers</td><td>Collecting duct</td><td>&uarr;&uarr;</td><td>No major change</td><td>Metabolic acidosis</td></tr>
+              </tbody>
+            </table>
+            <p>Remember the pattern: <strong>every diuretic except the potassium-sparing drugs lowers potassium</strong>, loops lose calcium and thiazides keep it, and the acid-base effect follows potassium and aldosterone (alkalosis with loops and thiazides, acidosis with acetazolamide and the potassium-sparers).</p>
+
+            <h2>Clinical Pearls for Step 2 CK</h2>
+            <ul>
+              <li><strong>Diuretics invalidate the fractional excretion of sodium (FENa).</strong> In a patient on a diuretic with acute kidney injury, use the fractional excretion of urea; a low value (below roughly 35%) points to a prerenal cause.</li>
+              <li><strong>Hypokalemia with metabolic alkalosis</strong> in a normotensive patient with no vomiting suggests surreptitious diuretic use, Bartter syndrome or Gitelman syndrome. The urine calcium separates them: high for Bartter and loops, low for Gitelman and thiazides.</li>
+              <li><strong>Diuretic-induced metabolic alkalosis</strong> is volume-contraction and potassium related. See the vomiting case in the <a href="/blog/how-to-interpret-abg-usmle">ABG interpretation guide</a> for how to read it on a blood gas.</li>
+            </ul>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/nephron-lab">Nephron Lab</a>, click each of the seven drug classes and read the "effect" rows on the blood and urine, then try the "Which diuretic?" quiz: it gives a clue and each answer opens in the lab so you can see where the drug acts. For acid-base and electrolyte reasoning, pair it with the <a href="/acid-base-interpreter">Acid-Base Interpreter</a>, and for the dosing logic behind renal drug adjustment, see our <a href="/blog/pharmacokinetics-usmle-formulas">pharmacokinetics guide</a>. The <a href="/qbank">USMLE Wise Qbank</a> is free to start when you want question practice.</p>
+            <p><em>For exam preparation, not for prescribing.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'lung-exam-findings-usmle',
+        'title'    => 'Lung Exam Findings: Breath Sounds, Percussion and Fremitus Table (USMLE)',
+        'excerpt'  => 'Three bedside questions sort almost every chest vignette: dull or hyperresonant, sound better or worse, and where did the trachea go. A full comparison of pneumonia, effusion, pneumothorax, atelectasis, COPD, asthma, edema and fibrosis, plus a free lung lab where you can hear them.',
+        'meta_title'       => 'Lung Exam Findings: Breath Sounds and Percussion (USMLE)',
+        'meta_description' => 'Breath sounds, percussion, fremitus and tracheal position in pneumonia, effusion, pneumothorax, atelectasis, COPD and more. Hear them in our free lung lab.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-2-ck', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 9,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-lung-lab.webp',
+        'body'     => <<<'HTML'
+            <p>Chest exam findings appear on Step 1 as physiology puzzles and on Step 2 CK as the first clue in a diagnosis stem. The good news is that you do not need to memorize a grid of forty findings. Three bedside questions sort nearly every vignette, and once you understand why, the rest of the table is logic.</p>
+            <p>This guide explains the logic, then compares the major conditions side by side. You can <em>hear</em> every one of them in our free <a href="/lung-lab">interactive Lung Lab</a>: pick a condition, tap a zone on the chest to move the stethoscope, listen, tap to percuss, and compare with a schematic chest X-ray. Use headphones for the quiet sounds. (The lab's sounds are synthesized teaching sounds built from the timing and pitch of each finding, not patient recordings.)</p>
+
+            <h2>The Logic: What Carries Sound and What Blocks It</h2>
+            <p>Everything on the exam follows from one idea: <strong>solid tissue carries sound better than air-filled lung, and fluid or air in the pleural space blocks sound before it reaches the chest wall.</strong></p>
+            <ul>
+              <li>Consolidated (solid) lung conducts sound well. Breath sounds become <strong>bronchial</strong> (loud, high-pitched, as heard over the trachea), tactile fremitus and vocal resonance <strong>increase</strong>, and percussion is <strong>dull</strong>.</li>
+              <li>Fluid or air in the pleural space holds the lung away from the chest wall. Breath sounds and fremitus <strong>decrease or disappear</strong>. Percussion is <strong>stony dull</strong> over fluid and <strong>hyperresonant</strong> over air.</li>
+              <li>Over-inflated lung (emphysema) has less tissue to carry sound, so breath sounds are quiet and the percussion note is hyperresonant.</li>
+            </ul>
+
+            <h2>Three Bedside Questions</h2>
+            <ol>
+              <li><strong>Is the percussion note dull, normal or hyperresonant?</strong></li>
+              <li><strong>Is sound transmitted better or worse?</strong> That means breath sounds, tactile fremitus and egophony.</li>
+              <li><strong>Where is the trachea?</strong> Midline, pushed away, or pulled toward one side.</li>
+            </ol>
+            <p>Then decide whether the problem is solid lung, fluid, air, collapse, or narrowed airways.</p>
+
+            <h2>The Master Comparison Table</h2>
+            <table>
+              <thead>
+                <tr><th>Condition</th><th>Percussion</th><th>Breath sounds</th><th>Tactile fremitus</th><th>Trachea</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Lobar pneumonia</td><td>Dull</td><td>Bronchial, with crackles</td><td>Increased (egophony present)</td><td>Midline</td></tr>
+                <tr><td>Pleural effusion</td><td>Stony dull</td><td>Decreased or absent</td><td>Decreased</td><td>Away if large</td></tr>
+                <tr><td>Simple pneumothorax</td><td>Hyperresonant</td><td>Decreased or absent</td><td>Decreased</td><td>Midline</td></tr>
+                <tr><td>Tension pneumothorax</td><td>Hyperresonant</td><td>Absent</td><td>Decreased</td><td>Away from the affected side</td></tr>
+                <tr><td>Atelectasis (collapse)</td><td>Dull</td><td>Decreased</td><td>Decreased</td><td>Toward the collapse</td></tr>
+                <tr><td>COPD (emphysema)</td><td>Hyperresonant</td><td>Decreased, prolonged expiration</td><td>Decreased</td><td>Midline</td></tr>
+                <tr><td>Asthma attack</td><td>Normal or hyperresonant</td><td>Expiratory wheeze (silent chest if severe)</td><td>Normal or decreased</td><td>Midline</td></tr>
+                <tr><td>Pulmonary edema</td><td>Normal, or dull at the bases with effusions</td><td>Bibasilar crackles</td><td>Normal</td><td>Midline</td></tr>
+                <tr><td>Pulmonary fibrosis</td><td>Normal</td><td>Fine end-inspiratory ("Velcro") crackles</td><td>Normal</td><td>Midline</td></tr>
+              </tbody>
+            </table>
+            <p>The lab shows the same findings <em>zone by zone</em>, because a real exam compares side to side, upper to lower. Click through the six zones for each condition and notice that disease is often regional (right lower lobe pneumonia, a left effusion) while COPD and fibrosis are bilateral.</p>
+
+            <h2>The Condition Notes You Actually Need</h2>
+
+            <h3>Lobar Pneumonia</h3>
+            <p>Alveoli fill with pus and the lobe becomes solid. Expect fever, productive cough, dullness, bronchial breath sounds, crackles, increased fremitus and <strong>egophony</strong> (when the patient says "E," you hear "A" through the stethoscope; whispered pectoriloquy is the same idea with whispered words). The chest X-ray shows lobar consolidation with air bronchograms. The trachea stays midline because the lung has not lost volume.</p>
+
+            <h3>Pleural Effusion</h3>
+            <p>Fluid holds the lung away from the chest wall, so the percussion note is stony dull and breath sounds and fremitus are decreased. Egophony may be heard just above the fluid line, where lung is compressed. A massive effusion pushes the trachea away. The chest X-ray shows blunting of the costophrenic angle with a meniscus. When fluid is sampled, <strong>Light's criteria</strong> classify it as an exudate if any of these are met: pleural/serum protein above 0.5, pleural/serum LDH above 0.6, or pleural LDH above two-thirds of the upper limit of normal for serum. Transudates come from heart failure, cirrhosis and nephrotic syndrome; exudates from infection, malignancy and pulmonary embolism.</p>
+
+            <h3>Pneumothorax</h3>
+            <p>Air in the pleural space lets the lung collapse inward and transmits no sound. Primary spontaneous pneumothorax classically strikes a tall, thin young man (apical blebs), often a smoker; secondary pneumothorax complicates lung disease such as COPD. The note is hyperresonant, breath sounds are absent or decreased, and the X-ray shows a visceral pleural line with no lung markings beyond it.</p>
+            <p><strong>Tension pneumothorax</strong> is a clinical diagnosis and an emergency: a one-way valve traps air, pressure builds, and the mediastinum shifts away, kinking the great veins. Expect tracheal deviation away from the side, distended neck veins, hypotension and tachycardia, with hyperresonance and absent breath sounds. Treatment is <strong>immediate needle decompression</strong>, not waiting for an X-ray.</p>
+
+            <h3>Atelectasis</h3>
+            <p>Part of the lung collapses, usually behind a blocked airway (mucus plug, foreign body, tumor) or after surgery with poor breathing. The airless lobe shrinks and pulls the trachea and mediastinum <strong>toward</strong> the collapse. This is the key discriminator from effusion and tension pneumothorax, which push away. Classic stem: fever and a dull, quiet base on postoperative day 1 or 2.</p>
+
+            <h3>COPD (Emphysema)</h3>
+            <p>Destroyed alveolar walls and floppy airways trap air. The chest is barrel-shaped, the percussion note is hyperresonant, breath sounds are muffled and expiration is prolonged, sometimes with wheezes. The X-ray shows hyperinflation, flattened diaphragms and decreased lung markings. A blood gas in chronic disease shows a compensated respiratory acidosis, which you can practice in the <a href="/blog/how-to-interpret-abg-usmle">ABG interpretation guide</a>.</p>
+
+            <h3>Asthma</h3>
+            <p>Airway muscle tightens and mucus plugs narrow the bronchi, so air whistles through on expiration. Expect expiratory wheezing and a prolonged expiratory phase. A <strong>silent chest</strong> in a severe attack is ominous: so little air is moving that there is nothing to hear.</p>
+
+            <h3>Pulmonary Edema</h3>
+            <p>Fluid backs up from a failing left heart into the air spaces. Bubbling crackles are heard at both bases, and the patient often has an S3, distended neck veins and orthopnea. The X-ray shows cephalization of vessels, Kerley B lines, a bat-wing pattern and small effusions. Hear the associated heart sounds in the <a href="/murmur">Heart Lab</a>.</p>
+
+            <h3>Pulmonary Fibrosis</h3>
+            <p>A scarred, stiff lung with closed small airways that pop open at the end of inspiration, giving a fine dry crackle like Velcro being pulled apart. Look for clubbing, dyspnea, a dry cough and a restrictive pattern on pulmonary function tests. The X-ray shows reticular opacities and honeycombing at the bases with low lung volumes.</p>
+
+            <h2>The Sounds Glossary</h2>
+            <table>
+              <thead>
+                <tr><th>Sound</th><th>What it is</th><th>Typical cause</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Vesicular</td><td>Soft, heard mostly on inspiration</td><td>Normal lung</td></tr>
+                <tr><td>Bronchial</td><td>Loud, high-pitched, expiration as long as inspiration</td><td>Consolidation (normal over the trachea)</td></tr>
+                <tr><td>Fine crackles</td><td>Brief, high-pitched, late inspiration</td><td>Pulmonary fibrosis, early pulmonary edema</td></tr>
+                <tr><td>Coarse crackles</td><td>Louder, bubbling, early to mid inspiration</td><td>Pneumonia, bronchiectasis, pulmonary edema</td></tr>
+                <tr><td>Wheeze</td><td>Continuous, musical, usually on expiration</td><td>Asthma, COPD</td></tr>
+                <tr><td>Rhonchi</td><td>Low-pitched, continuous, clear with cough</td><td>Mucus in large airways, bronchitis</td></tr>
+                <tr><td>Stridor</td><td>Harsh, inspiratory</td><td>Upper airway obstruction (croup, epiglottitis, foreign body)</td></tr>
+                <tr><td>Pleural friction rub</td><td>Creaking, in both phases</td><td>Pleuritis, pleural inflammation</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Four Mini-Vignettes to Try</h2>
+            <p><strong>1.</strong> A 58-year-old smoker with fever and productive cough has dullness to percussion at the right base, bronchial breath sounds and egophony; the trachea is midline. <em>Lobar pneumonia.</em></p>
+            <p><strong>2.</strong> A 70-year-old with heart failure has a stony dull left base, absent breath sounds and decreased fremitus. <em>Pleural effusion</em> (transudative until proven otherwise).</p>
+            <p><strong>3.</strong> A tall, thin 20-year-old has sudden pleuritic chest pain and dyspnea, with a hyperresonant right hemithorax and decreased breath sounds, and the trachea is midline. <em>Primary spontaneous pneumothorax.</em></p>
+            <p><strong>4.</strong> A patient on postoperative day 2 has a fever, a dull, quiet left base and the trachea deviated <em>toward</em> the left. <em>Left lower lobe atelectasis.</em></p>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/lung-lab">Lung Lab</a>, pick each of the nine conditions, and predict the percussion note, fremitus and trachea position before you listen. Then try the "Name the lung disease" quiz, where each answer opens in the lab. Related tools that build on this: the <a href="/acid-base-interpreter">Acid-Base Interpreter</a> for the blood gas side of respiratory disease, and the <a href="/oxygen-dissociation-curve">oxygen dissociation curve</a> for what happens to oxygen delivery. See our <a href="/blog/oxygen-hemoglobin-dissociation-curve-usmle">oxygen-hemoglobin curve guide</a> for the full explanation. When you want question practice, the <a href="/qbank">USMLE Wise Qbank</a> is free to start.</p>
+            <p><em>The chest X-ray in the lab is a schematic drawing, and the sounds are teaching sounds. For exam preparation, not for diagnosis.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'spinal-cord-syndromes-usmle',
+        'title'    => 'Spinal Cord Syndromes: Brown-Sequard, Anterior and Central Cord (USMLE Guide)',
+        'excerpt'  => 'Where each tract crosses is the whole game. Learn the logic once and Brown-Sequard, anterior cord, central cord, tabes dorsalis, B12 deficiency, ALS and polio all become easy to tell apart. Includes a free interactive cord diagram and quiz.',
+        'meta_title'       => 'Spinal Cord Syndromes: Brown-Sequard, Central Cord (USMLE)',
+        'meta_description' => 'Brown-Sequard, anterior cord, central cord, tabes dorsalis, SCD, ALS and polio for the USMLE: where each tract crosses and what is lost. Free diagrams.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-1-resources-guide', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 9,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-spinal-cord.webp',
+        'body'     => <<<'HTML'
+            <p>Spinal cord syndromes are a Step 1 staple because they are pure logic once you know the anatomy: which tract carries what, where it crosses, and which part of the cord a given disease damages. The trap is that the same stem will give you vibration loss on one side and pain loss on the other, and you have to work out why.</p>
+            <p>This guide starts with the tract anatomy, then walks each syndrome. You can follow along in our free <a href="/lesion-localizer">Lesion Localizer</a>: choose a syndrome, set the side and level of the lesion, and see the damaged part of a cord cross-section next to a body map of what the patient loses. Its quiz works the other way, from deficit back to lesion.</p>
+
+            <h2>The One Idea That Explains Everything</h2>
+            <p>A tract's signs appear on the <strong>same side</strong> as the lesion if it has <em>not crossed yet</em>, and on the <strong>opposite side</strong> if it <em>has</em>. Three tracts matter, and each crosses at a different place:</p>
+            <table>
+              <thead>
+                <tr><th>Tract</th><th>Carries</th><th>Crosses</th><th>Signs after a cord lesion</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dorsal columns (gracile and cuneate)</td><td>Vibration, position, fine touch</td><td>In the medulla</td><td>Same side, below the lesion</td></tr>
+                <tr><td>Lateral corticospinal tract</td><td>Voluntary movement</td><td>In the medulla (pyramidal decussation)</td><td>Same side, below the lesion: upper motor neuron signs</td></tr>
+                <tr><td>Spinothalamic tract</td><td>Pain, temperature</td><td>In the cord, 1 to 2 levels above where it entered</td><td>Opposite side, beginning 1 to 2 levels below the lesion</td></tr>
+                <tr><td>Anterior horn</td><td>Lower motor neuron cell bodies</td><td>Not applicable</td><td>Same side, at the level: flaccid weakness, atrophy, fasciculations</td></tr>
+              </tbody>
+            </table>
+            <p>Remember the upper versus lower motor neuron signs: <strong>upper</strong> (corticospinal tract) means spasticity, hyperreflexia, a Babinski sign and weakness without much atrophy. <strong>Lower</strong> (anterior horn or nerve root) means flaccid weakness, hyporeflexia or areflexia, atrophy and fasciculations.</p>
+
+            <h2>A Four-Question Method</h2>
+            <ol>
+              <li><strong>Upper motor neuron, lower motor neuron, or both?</strong></li>
+              <li><strong>Which side?</strong> Is the sensory loss on the same side as the weakness or opposite?</li>
+              <li><strong>Which modality is lost?</strong> Vibration and position (dorsal columns) or pain and temperature (spinothalamic)?</li>
+              <li><strong>Is there a level?</strong> Sensory levels: nipples T4, umbilicus T10, inguinal ligament L1.</li>
+            </ol>
+
+            <h2>Complete Transection</h2>
+            <p>Trauma, tumor or transverse myelitis cuts the entire cord. Below the level, every modality and all voluntary movement are lost on both sides, with bladder and bowel dysfunction. At first there is <strong>spinal shock</strong>: flaccid paralysis and absent reflexes. Over days to weeks, upper motor neuron signs appear with spasticity and hyperreflexia. A cervical lesion at C3 to C5 threatens the phrenic nerve and breathing ("C3, 4, 5 keeps the diaphragm alive").</p>
+
+            <h2>Brown-Sequard Syndrome (Hemisection)</h2>
+            <p>Half of the cord is cut: a stab wound, a tumor, multiple sclerosis or a disc herniation. This is the best test of the crossing rule.</p>
+            <ul>
+              <li><strong>Same side, below the lesion:</strong> upper motor neuron weakness (corticospinal tract) and loss of vibration, position and fine touch (dorsal columns).</li>
+              <li><strong>Opposite side, starting 1 to 2 levels below:</strong> loss of pain and temperature (spinothalamic tract, already crossed).</li>
+              <li><strong>Same side, at the level:</strong> lower motor neuron signs and loss of all sensation in that segment. An ipsilateral Horner syndrome appears if the lesion is above T1.</li>
+            </ul>
+            <p>The exam question is almost always: "Which finding is on the <em>opposite</em> side?" Answer: pain and temperature.</p>
+
+            <h2>Anterior Cord Syndrome</h2>
+            <p>Infarction of the anterior spinal artery, which supplies the anterior two-thirds of the cord. Classic causes are aortic dissection, aortic surgery and severe hypotension, since the thoracic cord is a watershed zone and the lower cord depends on the artery of Adamkiewicz (a large radicular branch entering around T9 to L2).</p>
+            <ul>
+              <li><strong>Lost, bilaterally, below the lesion:</strong> voluntary movement (corticospinal tracts) and pain and temperature (spinothalamic tracts).</li>
+              <li><strong>Preserved:</strong> vibration, position and fine touch, because the dorsal columns are supplied by the posterior spinal arteries.</li>
+              <li>Bladder and bowel dysfunction usually accompany it.</li>
+            </ul>
+
+            <h2>Central Cord Syndrome</h2>
+            <p>A lesion in the center of the cord, most often in the neck. The causes are <strong>syringomyelia</strong> (a fluid-filled cavity, often C8 to T1, associated with Chiari I malformation), or a hyperextension injury in an older patient with cervical spondylosis.</p>
+            <ul>
+              <li><strong>Cape-like (shawl) loss of pain and temperature</strong> over the shoulders and arms, because crossing spinothalamic fibers are cut in the anterior white commissure. Vibration and position are preserved.</li>
+              <li><strong>Weakness greater in the arms than the legs.</strong> Cervical (arm) fibers lie most medially in the corticospinal tract, so a central lesion hits them first. Arms may show lower motor neuron signs as the anterior horns are involved.</li>
+            </ul>
+
+            <h2>Dorsal Column Disease: Tabes Dorsalis</h2>
+            <p>Tertiary neurosyphilis degenerates the dorsal columns and dorsal roots. Expect loss of vibration and position, a <strong>sensory ataxia</strong> (a wide-based, stomping gait that is worse in the dark), a <strong>positive Romberg sign</strong>, areflexia, sharp lancinating pains, Charcot joints and <strong>Argyll Robertson pupils</strong> (they accommodate but do not react to light). Motor strength and pain and temperature are spared. Treatment is penicillin.</p>
+
+            <h2>Subacute Combined Degeneration (Vitamin B12 Deficiency)</h2>
+            <p>The "combined" in the name means dorsal columns <em>and</em> lateral corticospinal tracts (and sometimes spinocerebellar tracts) are involved. The patient has paresthesias and loss of vibration and position together with spastic weakness, hyperreflexia and a Babinski sign. Look for megaloblastic anemia, elevated methylmalonic acid and homocysteine, and a cause: pernicious anemia, ileal disease or resection, fish tapeworm, a strict vegan diet, metformin, or nitrous oxide exposure. Treat with vitamin B12; giving folate alone can correct the anemia while the neurologic damage progresses.</p>
+
+            <h2>Amyotrophic Lateral Sclerosis (ALS)</h2>
+            <p>ALS is the disease of <strong>both upper and lower motor neurons with no sensory loss</strong>. You see spasticity and hyperreflexia (corticospinal) together with fasciculations and atrophy (anterior horn), progressing to bulbar weakness and respiratory failure. Eye movements, bladder and bowel function, and all sensation are spared. A minority of familial cases involve the superoxide dismutase (SOD1) gene. Riluzole, which reduces glutamate excitotoxicity, modestly prolongs survival.</p>
+
+            <h2>Anterior Horn Disease: Poliomyelitis</h2>
+            <p>Poliovirus destroys anterior horn cells. The result is an <strong>asymmetric flaccid paralysis with fasciculations, atrophy and absent reflexes, and no sensory loss</strong>, after a febrile illness. The infantile equivalent is spinal muscular atrophy (SMN1 deletion), the "floppy baby" with tongue fasciculations.</p>
+
+            <h2>Conus Medullaris Versus Cauda Equina</h2>
+            <p>These two are tested together. The spinal cord ends at about L1 to L2; everything below is nerve roots. Both are surgical emergencies that call for urgent MRI.</p>
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Conus medullaris</th><th>Cauda equina</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>What is injured</td><td>The sacral cord segments</td><td>Lumbosacral nerve roots (peripheral nerves)</td></tr>
+                <tr><td>Onset</td><td>Often sudden</td><td>Often gradual</td></tr>
+                <tr><td>Pain</td><td>Less severe, perineal</td><td>Severe radicular pain</td></tr>
+                <tr><td>Distribution</td><td>Symmetric, bilateral</td><td>Often asymmetric</td></tr>
+                <tr><td>Weakness</td><td>Mild, may mix upper and lower motor neuron signs</td><td>Lower motor neuron: flaccid, areflexic</td></tr>
+                <tr><td>Saddle anesthesia</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Bladder and bowel</td><td>Early</td><td>Late</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Summary Table</h2>
+            <table>
+              <thead>
+                <tr><th>Syndrome</th><th>Classic cause</th><th>Motor</th><th>Vibration, position</th><th>Pain, temperature</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Complete transection</td><td>Trauma, tumor, myelitis</td><td>Lost, bilateral</td><td>Lost, bilateral</td><td>Lost, bilateral</td></tr>
+                <tr><td>Brown-Sequard</td><td>Stab wound, tumor, MS</td><td>Same side (UMN)</td><td>Same side</td><td>Opposite side</td></tr>
+                <tr><td>Anterior cord</td><td>Anterior spinal artery infarct</td><td>Lost, bilateral</td><td>Spared</td><td>Lost, bilateral</td></tr>
+                <tr><td>Central cord</td><td>Syringomyelia, hyperextension injury</td><td>Arms worse than legs</td><td>Spared</td><td>Cape-like loss</td></tr>
+                <tr><td>Tabes dorsalis</td><td>Neurosyphilis</td><td>Spared</td><td>Lost</td><td>Spared</td></tr>
+                <tr><td>Subacute combined degeneration</td><td>B12 deficiency</td><td>Spastic weakness</td><td>Lost</td><td>Spared</td></tr>
+                <tr><td>ALS</td><td>Neurodegeneration</td><td>UMN and LMN</td><td>Spared</td><td>Spared</td></tr>
+                <tr><td>Polio</td><td>Poliovirus</td><td>LMN, flaccid, asymmetric</td><td>Spared</td><td>Spared</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/lesion-localizer">Lesion Localizer</a>, switch the side and level of a Brown-Sequard lesion and watch which part of the body map changes, then try the "Find the lesion" quiz. The Localizer also covers the brachial plexus; our companion guide to <a href="/blog/brachial-plexus-injuries-usmle">brachial plexus injuries</a> explains that half. For brain-level localization, see <a href="/blog/stroke-syndromes-by-artery-usmle">stroke syndromes by artery</a> and the <a href="/stroke-lab">Stroke Lab</a>. Question practice is free to start in the <a href="/qbank">USMLE Wise Qbank</a>.</p>
+            <p><em>These are simplified teaching diagrams. For exam preparation, not for diagnosis.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'brachial-plexus-injuries-usmle',
+        'title'    => 'Brachial Plexus Injuries: Erb vs Klumpke, Radial, Ulnar, Median (USMLE)',
+        'excerpt'  => 'Learn the plexus once (roots, trunks, divisions, cords, branches) and every classic injury, from Erb palsy to wrist drop to winged scapula, becomes a short chain of logic. With a free clickable plexus diagram and quiz.',
+        'meta_title'       => 'Brachial Plexus Injuries: Erb vs Klumpke Palsy (USMLE)',
+        'meta_description' => 'Erb vs Klumpke, radial, ulnar, median, axillary and long thoracic nerve injuries for the USMLE: cause, deficit and classic sign. Free clickable plexus diagram.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-1-resources-guide', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 9,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-brachial-plexus.webp',
+        'body'     => <<<'HTML'
+            <p>Brachial plexus questions look like memorization, but they are really a short logic puzzle: where was the nerve injured, which muscles does it supply, and what posture or sign results? A student who knows the layout of the plexus can derive almost every answer, and a student who only memorizes the list will confuse median and ulnar the first time a stem describes a claw hand.</p>
+            <p>This guide builds the plexus first, then goes through each classic injury with its usual cause and its signature sign. You can follow along in our free <a href="/lesion-localizer">Lesion Localizer</a>: switch to the Brachial plexus tab, click any root, trunk, cord or nerve on the diagram, and see the injury it produces. The "Find the lesion" quiz works from deficit back to site.</p>
+
+            <h2>The Layout: Roots, Trunks, Divisions, Cords, Branches</h2>
+            <p>The mnemonic is "<strong>R</strong>andy <strong>T</strong>ravis <strong>D</strong>rinks <strong>C</strong>old <strong>B</strong>eer." The plexus is formed from the ventral rami of C5 to T1.</p>
+            <table>
+              <thead>
+                <tr><th>Level</th><th>Structures</th><th>Useful anchor</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Roots</td><td>C5, C6, C7, C8, T1</td><td>The long thoracic nerve comes straight off the roots (C5 to C7)</td></tr>
+                <tr><td>Trunks</td><td>Upper (C5, C6), middle (C7), lower (C8, T1)</td><td>The suprascapular nerve comes off the upper trunk</td></tr>
+                <tr><td>Divisions</td><td>Three anterior, three posterior</td><td>Rarely tested</td></tr>
+                <tr><td>Cords</td><td>Lateral, posterior, medial (named for their relation to the axillary artery)</td><td>The cords give off the major nerves</td></tr>
+                <tr><td>Terminal branches</td><td>Musculocutaneous, axillary, radial, median, ulnar</td><td>The five nerves you must know</td></tr>
+              </tbody>
+            </table>
+            <p>Which cord gives which nerve, in one line each:</p>
+            <ul>
+              <li><strong>Lateral cord:</strong> musculocutaneous, and part of the median (the lateral head).</li>
+              <li><strong>Posterior cord:</strong> axillary and radial (plus the subscapular and thoracodorsal nerves).</li>
+              <li><strong>Medial cord:</strong> ulnar, and part of the median (the medial head).</li>
+            </ul>
+
+            <h2>Trunk Injuries: Erb and Klumpke</h2>
+            <h3>Erb-Duchenne Palsy (Upper Trunk, C5 to C6)</h3>
+            <p><strong>Mechanism:</strong> excessive separation of the neck and shoulder, such as shoulder dystocia at birth, or a fall or motorcycle crash onto the shoulder.</p>
+            <p><strong>Sign: "waiter's tip" posture.</strong> The arm hangs adducted and internally rotated with the forearm extended and pronated, as if reaching for a tip behind the back. This happens because the deltoid and supraspinatus (abduction), infraspinatus (external rotation) and biceps (elbow flexion and supination) are all weak. Sensation is lost over the lateral arm.</p>
+
+            <h3>Klumpke Palsy (Lower Trunk, C8 to T1)</h3>
+            <p><strong>Mechanism:</strong> excessive abduction of the arm, such as grabbing a branch while falling, or traction on the arm during a breech delivery. A Pancoast tumor of the lung apex also compresses the lower plexus.</p>
+            <p><strong>Sign: claw hand.</strong> The intrinsic muscles of the hand are weak, so the fingers are clawed, and sensation is lost on the medial arm and hand. Because the T1 sympathetic fibers run with this root, an ipsilateral <strong>Horner syndrome</strong> (ptosis, miosis, anhidrosis) may be present.</p>
+
+            <h2>Branches From the Roots and Trunks</h2>
+            <h3>Long Thoracic Nerve (C5 to C7)</h3>
+            <p>Supplies the serratus anterior. Injured during mastectomy or axillary node dissection, or by a blow to the lateral chest. <strong>Sign: winged scapula</strong> (the medial border lifts off the chest wall when the patient pushes against a wall), and difficulty raising the arm above the horizontal.</p>
+            <h3>Suprascapular Nerve (Upper Trunk, C5 to C6)</h3>
+            <p>Supplies the supraspinatus (initiates abduction in the first 15 degrees) and infraspinatus (external rotation). Weak initiation of abduction and weak external rotation.</p>
+
+            <h2>Cord and Nerve Injuries</h2>
+            <h3>Axillary Nerve (Posterior Cord, C5 to C6)</h3>
+            <p><strong>Cause:</strong> surgical neck fracture of the humerus, or anterior shoulder dislocation.</p>
+            <p><strong>Deficit:</strong> paralysis of the deltoid (abduction from about 15 to 90 degrees) and teres minor, and loss of sensation over the lateral shoulder (the "regimental badge" area). The shoulder looks flattened.</p>
+
+            <h3>Radial Nerve (Posterior Cord, C5 to T1)</h3>
+            <p><strong>Cause:</strong> midshaft humeral fracture (the nerve runs in the spiral groove), or compression in the axilla ("crutch palsy") or at the arm ("Saturday night palsy").</p>
+            <p><strong>Deficit: wrist drop.</strong> Loss of wrist and finger extension, with sensory loss over the dorsum of the hand. With a groove injury the triceps is spared because its branches leave the nerve higher up; with an axillary injury the triceps is weak too. Grip is weak because extension of the wrist is needed for a strong fist.</p>
+
+            <h3>Musculocutaneous Nerve (Lateral Cord, C5 to C7)</h3>
+            <p>Supplies the biceps, brachialis and coracobrachialis. <strong>Deficit:</strong> weak elbow flexion and forearm supination, a lost biceps reflex, and sensory loss over the lateral forearm.</p>
+
+            <h3>Median Nerve (Lateral and Medial Cords, C6 to T1)</h3>
+            <p>The location of the injury changes the picture.</p>
+            <ul>
+              <li><strong>Proximal injury (supracondylar fracture of the humerus):</strong> loss of forearm pronation and of flexion of the thumb, index and middle fingers. When the patient tries to make a fist, only the ring and little fingers curl: the <strong>"hand of benediction."</strong></li>
+              <li><strong>Distal injury (carpal tunnel at the wrist):</strong> weakness of thumb opposition and abduction with thenar muscle wasting ("ape hand"), and numbness of the lateral three and a half fingers. The skin over the thenar eminence is spared because the palmar cutaneous branch leaves the nerve before the tunnel.</li>
+            </ul>
+
+            <h3>Ulnar Nerve (Medial Cord, C8 to T1)</h3>
+            <p><strong>Cause:</strong> fracture of the medial epicondyle (the "funny bone," at the elbow), or the hook of the hamate at the wrist.</p>
+            <p><strong>Deficit: claw hand.</strong> Weak finger abduction and adduction (interossei), weak ring and little finger lumbricals, a positive <strong>Froment sign</strong> (the patient pinches paper using thumb flexion to compensate for a weak adductor pollicis), and sensory loss over the medial one and a half fingers. The <strong>ulnar paradox</strong>: a distal injury (the wrist) produces a worse claw than a proximal one (the elbow), because in a proximal injury the flexor digitorum profundus to the ring and little fingers is also paralyzed and cannot curl the fingers.</p>
+
+            <h2>The Master Table</h2>
+            <table>
+              <thead>
+                <tr><th>Injury</th><th>Level</th><th>Usual cause</th><th>Signature sign</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Erb palsy</td><td>Upper trunk (C5 to C6)</td><td>Shoulder dystocia, neck-shoulder separation</td><td>Waiter's tip posture</td></tr>
+                <tr><td>Klumpke palsy</td><td>Lower trunk (C8 to T1)</td><td>Abduction traction, Pancoast tumor</td><td>Claw hand, possible Horner syndrome</td></tr>
+                <tr><td>Long thoracic</td><td>Roots (C5 to C7)</td><td>Mastectomy, axillary dissection</td><td>Winged scapula</td></tr>
+                <tr><td>Suprascapular</td><td>Upper trunk branch</td><td>Shoulder trauma</td><td>Weak abduction start, weak external rotation</td></tr>
+                <tr><td>Axillary</td><td>Posterior cord (C5 to C6)</td><td>Surgical neck fracture, shoulder dislocation</td><td>Deltoid paralysis, lateral shoulder numbness</td></tr>
+                <tr><td>Radial</td><td>Posterior cord (C5 to T1)</td><td>Midshaft humerus fracture, crutches</td><td>Wrist drop</td></tr>
+                <tr><td>Musculocutaneous</td><td>Lateral cord (C5 to C7)</td><td>Rare, trauma</td><td>Weak elbow flexion and supination</td></tr>
+                <tr><td>Median</td><td>Lateral and medial cords (C6 to T1)</td><td>Supracondylar fracture, carpal tunnel</td><td>Hand of benediction (proximal), ape hand (distal)</td></tr>
+                <tr><td>Ulnar</td><td>Medial cord (C8 to T1)</td><td>Medial epicondyle fracture, hook of hamate</td><td>Claw hand, Froment sign</td></tr>
+                <tr><td>Posterior cord</td><td>Axillary plus radial</td><td>Axillary trauma</td><td>Wrist drop plus deltoid loss</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Three Reasoning Shortcuts</h2>
+            <ul>
+              <li><strong>Posture first.</strong> Waiter's tip is Erb. Claw is Klumpke or ulnar. Wrist drop is radial. Hand of benediction is a proximal median injury. Wing is long thoracic.</li>
+              <li><strong>Use the cord.</strong> If the deficits include both deltoid and wrist extension, think posterior cord. If the biceps is weak, think lateral cord or the musculocutaneous nerve.</li>
+              <li><strong>Use the cause.</strong> A birth injury with the arm adducted and internally rotated is Erb. A fall that catches a branch is Klumpke. A mastectomy leads to a winged scapula. A humeral midshaft fracture leads to wrist drop.</li>
+            </ul>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/lesion-localizer">Lesion Localizer</a>, select the Brachial plexus tab and click each of the ten injuries (Erb, Klumpke, long thoracic, suprascapular, axillary, radial, musculocutaneous, median, ulnar, posterior cord) to see which part of the plexus is highlighted. Then run the "Find the lesion" quiz. The tool's spinal cord half is explained in our <a href="/blog/spinal-cord-syndromes-usmle">spinal cord syndromes guide</a>, and for brain-level localization see <a href="/blog/stroke-syndromes-by-artery-usmle">stroke syndromes by artery</a>. For question practice, the <a href="/qbank">USMLE Wise Qbank</a> is free to start.</p>
+            <p><em>These are simplified teaching diagrams. For exam preparation, not for diagnosis.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'stroke-syndromes-by-artery-usmle',
+        'title'    => 'Stroke Syndromes by Artery: ACA, MCA, PCA and Brainstem Strokes (USMLE)',
+        'excerpt'  => 'A systematic way to name the blocked artery from the deficits: cortical signs, then the visual field, then the brainstem pattern. Every classic syndrome from ACA to Wallenberg in two tables, with a free 3D Circle of Willis you can block artery by artery.',
+        'meta_title'       => 'Stroke Syndromes by Artery: ACA vs MCA vs PCA (USMLE)',
+        'meta_description' => 'ACA, MCA, PCA, lacunar, basilar, AICA, PICA and medullary stroke syndromes for the USMLE: deficits, visual fields and clues. Free 3D Circle of Willis lab.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-2-ck', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 11,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-stroke-lab.webp',
+        'body'     => <<<'HTML'
+            <p>"Which artery is occluded?" is one of the most dependable question stems in neurology, on Step 1 for anatomy and on Step 2 CK as part of the stroke workup. The trick is that you do not have to memorize nineteen vessels. You need an order of operations: read the cortical signs first, then the visual field, then look for the crossed pattern that means brainstem.</p>
+            <p>This guide gives you that order, then two tables covering the classic syndromes. You can see every one of them in our free <a href="/stroke-lab">3D Stroke Lab</a>: click an artery in a rotatable Circle of Willis, choose the left or right side, and the brain territory that dies turns red, along with the body map of weakness and sensory loss and the visual-field chart.</p>
+
+            <h2>The Order of Operations</h2>
+            <ol>
+              <li><strong>Cortical signs?</strong> Aphasia, neglect, gaze deviation, or a visual field cut point to a cerebral artery (anterior circulation, or the PCA).</li>
+              <li><strong>Which part of the body is weak?</strong> Leg worse than arm is the ACA. Face and arm worse than leg is the MCA. Face, arm and leg equally, with no cortical signs, is the internal capsule (lacunar or anterior choroidal).</li>
+              <li><strong>What does the visual field look like?</strong> A homonymous hemianopia with macular sparing and no weakness is the PCA.</li>
+              <li><strong>Is there a crossed pattern?</strong> A cranial nerve deficit on one side with limb signs on the other always means brainstem.</li>
+            </ol>
+            <p>A note on language: the left hemisphere runs language in about 95% of right-handed people and about 70% of left-handed people. The Stroke Lab and this guide assume a left-dominant patient, so a left-sided lesion gives aphasia and a right-sided lesion gives neglect.</p>
+
+            <h2>Anterior Circulation</h2>
+            <table>
+              <thead>
+                <tr><th>Artery</th><th>Classic deficits</th><th>What sets it apart</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Internal carotid (ICA)</td><td>Transient monocular blindness (amaurosis fugax) in the eye on the same side, then a large MCA (and sometimes ACA) stroke</td><td>The eye goes first, then the brain on the opposite side</td></tr>
+                <tr><td>Anterior cerebral (ACA)</td><td>Opposite leg weakness and numbness (worse than arm), abulia, urinary incontinence, grasp reflex</td><td>The leg area lives on the medial surface of the brain</td></tr>
+                <tr><td>Middle cerebral (MCA)</td><td>Opposite face and arm weakness and sensory loss, gaze deviation toward the lesion, plus aphasia (left) or neglect (right), and a visual field cut</td><td>The most commonly occluded cerebral artery</td></tr>
+                <tr><td>MCA superior division</td><td>Face and arm weakness, Broca aphasia on the left (non-fluent speech, intact comprehension)</td><td>Knows what to say but cannot say it</td></tr>
+                <tr><td>MCA inferior division</td><td>Wernicke aphasia on the left (fluent but meaningless speech, poor comprehension), or neglect on the right, with a visual field cut and little weakness</td><td>Strong but not making sense</td></tr>
+                <tr><td>Lenticulostriate arteries (lacunar)</td><td>Pure motor hemiparesis, pure sensory loss, ataxic hemiparesis or dysarthria with clumsy hand, with no cortical signs</td><td>Caused by hypertension and diabetes (lipohyalinosis); the face, arm and leg are affected together</td></tr>
+                <tr><td>Anterior choroidal</td><td>Opposite hemiparesis, hemisensory loss and homonymous hemianopia</td><td>A triad with intact language and attention</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Why the cortical homunculus matters:</strong> in the cortex the body is spread out across the surface, so a stroke hits one part of it (leg for ACA, face and arm for MCA). In the internal capsule, the same fibers are squeezed together, so a tiny lacunar stroke can weaken the whole side.</p>
+            <p><strong>The optic radiations run through MCA territory</strong>, so an MCA stroke can add a visual field cut. The lower fibers (temporal lobe, Meyer loop) give a "pie in the sky" superior quadrantanopia, and the upper fibers (parietal lobe) give a "pie on the floor" inferior quadrantanopia. A dominant angular gyrus lesion produces Gerstmann syndrome: agraphia, acalculia, finger agnosia and left-right confusion.</p>
+
+            <h2>Posterior Circulation</h2>
+            <table>
+              <thead>
+                <tr><th>Artery</th><th>Classic deficits</th><th>What sets it apart</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Posterior cerebral (PCA)</td><td>Opposite homonymous hemianopia with macular sparing; alexia without agraphia if left-sided and the corpus callosum splenium is involved; prosopagnosia</td><td>Blind to one side but strong on both</td></tr>
+                <tr><td>Thalamic branches of the PCA</td><td>Opposite sensory loss, later severe burning pain (Dejerine-Roussy thalamic pain syndrome)</td><td>Sensory loss then pain</td></tr>
+                <tr><td>PCA first segment (midbrain perforators)</td><td>Weber syndrome: CN III palsy on the lesion side (eye down and out, dilated pupil) with opposite hemiparesis</td><td>Look at the eye first, then the limbs</td></tr>
+                <tr><td>Top of the basilar</td><td>Drowsiness, bilateral visual loss, inability to look upward, memory loss, peduncular hallucinations</td><td>Sleepy, blind and cannot look up</td></tr>
+                <tr><td>Basilar artery (pons)</td><td>Locked-in syndrome: quadriplegia and loss of speech with preserved consciousness, vertical eye movements and blinking</td><td>Awake, aware and paralyzed</td></tr>
+                <tr><td>Paramedian pontine branches</td><td>Opposite hemiparesis with a lower motor neuron facial palsy (and sometimes lateral gaze palsy) on the lesion side</td><td>Crossed findings: face one side, body the other</td></tr>
+                <tr><td>AICA (lateral inferior pons)</td><td>Facial paralysis, deafness, tinnitus and vertigo on the lesion side; facial pain and temperature loss on the lesion side; opposite body pain and temperature loss; ipsilateral Horner syndrome and ataxia</td><td>Ear and face are involved</td></tr>
+                <tr><td>Superior cerebellar (SCA)</td><td>Ataxia and intention tremor on the lesion side, nausea, dysarthria, sometimes opposite pain and temperature loss</td><td>Same-side clumsiness (the cerebellum does not cross)</td></tr>
+                <tr><td>PICA or vertebral artery (lateral medulla)</td><td>Wallenberg syndrome: facial pain and temperature loss on the lesion side, body pain and temperature loss on the opposite side, hoarseness, dysphagia, vertigo, nystagmus, ipsilateral Horner syndrome and ataxia</td><td>Face one way, body the other, with no weakness</td></tr>
+                <tr><td>Anterior spinal branches (medial medulla)</td><td>Dejerine syndrome: opposite hemiparesis sparing the face, opposite loss of vibration and position, and tongue deviation toward the lesion</td><td>The three Ms: Motor, Medial lemniscus, Move the tongue</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Telling the Brainstem Strokes Apart</h2>
+            <p>Two memory tools save time on brainstem questions.</p>
+            <ul>
+              <li><strong>Lateral versus medial.</strong> Medial strokes affect the motor pathway (weakness), the medial lemniscus (vibration and position) and midline cranial nerves III, IV, VI and XII. Lateral strokes affect the spinothalamic tract (pain and temperature), spinal trigeminal nucleus (face), sympathetic fibers (Horner syndrome) and the cerebellar connections, and they spare strength.</li>
+              <li><strong>AICA versus PICA.</strong> Both are lateral brainstem strokes with crossed pain and temperature loss and Horner syndrome. <strong>AICA</strong> adds a droopy face (facial nerve) and deafness (the labyrinthine artery usually comes off AICA). <strong>PICA</strong> adds hoarseness and difficulty swallowing (nucleus ambiguus) with a normal face and normal hearing.</li>
+            </ul>
+
+            <h2>The Visual Field Cheat Sheet</h2>
+            <table>
+              <thead>
+                <tr><th>Lesion site</th><th>Field defect</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Optic nerve (or ophthalmic artery)</td><td>Blindness in one eye</td></tr>
+                <tr><td>Optic chiasm</td><td>Bitemporal hemianopia</td></tr>
+                <tr><td>Optic tract (anterior choroidal)</td><td>Opposite homonymous hemianopia</td></tr>
+                <tr><td>Temporal lobe (Meyer loop)</td><td>Opposite superior quadrantanopia ("pie in the sky")</td></tr>
+                <tr><td>Parietal lobe</td><td>Opposite inferior quadrantanopia ("pie on the floor")</td></tr>
+                <tr><td>Occipital cortex (PCA)</td><td>Opposite homonymous hemianopia with macular sparing</td></tr>
+              </tbody>
+            </table>
+            <p>Macular sparing happens because the occipital pole has a dual blood supply from the PCA and branches of the MCA.</p>
+
+            <h2>The Connecting Arteries Are Not Strokes, They Are Aneurysms</h2>
+            <p>The anterior communicating artery and posterior communicating artery are collateral channels, so blocking them rarely causes a stroke. Their exam importance is as <strong>berry aneurysm sites</strong>. The anterior communicating artery is the most common, and a rupture causes a subarachnoid hemorrhage with a thunderclap headache. A posterior communicating artery aneurysm compresses the oculomotor nerve, giving an eye turned down and out with a <strong>dilated pupil</strong>. If the pupil is spared (as in diabetic ischemic third nerve palsy), think ischemia rather than compression.</p>
+            <p>The circle itself is complete in only about half of people, which is why the size of a stroke from the same blocked artery can vary between patients.</p>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/stroke-lab">Stroke Lab</a>, block each artery on both sides, and read the deficits before you check the body map. The "Name the artery" quiz gives a patient and asks for the artery, and each answer opens in the lab so you can see the territory. Management (the time windows for thrombolysis and thrombectomy) is a Step 2 CK topic; this guide and the lab stay on anatomy.</p>
+            <p>For spinal-level localization, see the <a href="/blog/spinal-cord-syndromes-usmle">spinal cord syndromes guide</a> and the <a href="/blog/brachial-plexus-injuries-usmle">brachial plexus guide</a>, both built on the <a href="/lesion-localizer">Lesion Localizer</a>. For the cardiac causes of embolic stroke, hear the murmurs in the <a href="/murmur">Heart Lab</a>. Question practice is free to start in the <a href="/qbank">USMLE Wise Qbank</a>.</p>
+            <p><em>The brain and vessels in the Stroke Lab are drawn by our own code for teaching, not from a scan. Territories are approximate and vascular anatomy varies between people. For exam preparation, not for diagnosing or treating a patient.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'heart-murmurs-usmle',
+        'title'    => 'Heart Murmurs Chart: Timing, Location and Maneuvers Explained (USMLE)',
+        'excerpt'  => 'A four-step method to name any murmur: systolic or diastolic, what shape, where it is loudest, and how it changes with inspiration, handgrip, squatting and Valsalva. Includes the full murmur table and a free interactive Heart Lab where you can hear each one.',
+        'meta_title'       => 'Heart Murmurs Chart and Maneuvers Explained (USMLE)',
+        'meta_description' => 'Identify every USMLE heart murmur by timing, location and maneuver: AS, MR, HOCM, MVP, AR, MS, VSD, PDA and more. Free interactive Heart Lab with murmur sounds.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-2-ck', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 10,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-heart-murmurs.webp',
+        'body'     => <<<'HTML'
+            <p>Murmurs are a classic place where memorization alone fails. The exam rarely asks "what does aortic stenosis sound like?" It gives you a patient, a stethoscope finding and a maneuver, and asks you to put them together. The students who do well have a method rather than a list.</p>
+            <p>This guide gives you that method, then the full table of board murmurs and what each maneuver does. You can <em>hear</em> all of them in our free interactive <a href="/murmur">Heart Lab</a>: tap a listening point on the chest figure (Murmur Man) or pick a murmur, press Listen, watch the live sound trace, then apply the bedside maneuvers and hear what changes. (The Heart Lab's sounds are synthesized from each murmur's timing and pitch, not patient recordings; use headphones.)</p>
+
+            <h2>A Four-Step Method</h2>
+            <ol>
+              <li><strong>When is it?</strong> Systolic (between S1 and S2), diastolic (between S2 and the next S1), or continuous. Feel the carotid pulse: a murmur that coincides with the pulse is systolic.</li>
+              <li><strong>What shape?</strong> Crescendo-decrescendo (diamond) means ejection across a narrowed outflow. Plateau (holosystolic) means a constant leak between a high-pressure and a low-pressure chamber. Decrescendo means a leak that fades as pressures equalize. A low rumble means a narrowed inflow valve.</li>
+              <li><strong>Where is it loudest, and where does it radiate?</strong> The five listening points are Aortic (right 2nd intercostal space), Pulmonic (left 2nd), Erb's point (left 3rd), Tricuspid (left lower sternal border) and Mitral (apex, 5th intercostal space).</li>
+              <li><strong>What does a maneuver do?</strong> Maneuvers change preload or afterload, which changes the loudness in a predictable way.</li>
+            </ol>
+
+            <h2>Systolic Murmurs</h2>
+            <h3>Ejection Murmurs (Crescendo-Decrescendo)</h3>
+            <table>
+              <thead>
+                <tr><th>Murmur</th><th>Best heard</th><th>Key clues</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Aortic stenosis</td><td>Right 2nd intercostal space, radiating to the carotids</td><td>Syncope, angina and dyspnea; pulsus parvus et tardus; S4; ejection click if the valve is bicuspid; calcific disease in older adults</td></tr>
+                <tr><td>Pulmonic stenosis</td><td>Left 2nd intercostal space</td><td>Louder with inspiration; Noonan syndrome; congenital rubella</td></tr>
+                <tr><td>Hypertrophic cardiomyopathy (HOCM)</td><td>Left lower sternal border and apex</td><td>Young athlete with syncope or sudden death; family history; S4; louder when preload falls</td></tr>
+                <tr><td>Atrial septal defect</td><td>Left 2nd intercostal space (flow across the pulmonic valve)</td><td>A <strong>wide, fixed split S2</strong> is the real clue; the murmur itself is soft</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Holosystolic (Plateau) Murmurs</h3>
+            <table>
+              <thead>
+                <tr><th>Murmur</th><th>Best heard</th><th>Key clues</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Mitral regurgitation</td><td>Apex, radiating to the axilla</td><td>Causes include mitral valve prolapse, rheumatic disease, endocarditis, a dilated ventricle, and papillary muscle rupture 2 to 7 days after a myocardial infarction</td></tr>
+                <tr><td>Tricuspid regurgitation</td><td>Left lower sternal border</td><td>Louder with inspiration (Carvallo sign); endocarditis in people who inject drugs; Ebstein anomaly; carcinoid; pulsatile liver and prominent v waves</td></tr>
+                <tr><td>Ventricular septal defect</td><td>Left lower sternal border</td><td>Harsh murmur, often with a thrill; smaller defects are louder; a common congenital defect; post-infarction septal rupture can cause one</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Mitral Valve Prolapse: Click Then Murmur</h3>
+            <p>A mid-systolic click followed by a late systolic murmur at the apex. It comes from myxomatous degeneration of the valve (associated with Marfan syndrome and Ehlers-Danlos syndrome). It is one of the two famous murmurs that behave "backwards" with maneuvers (see below).</p>
+
+            <h2>Diastolic Murmurs</h2>
+            <p>Diastolic murmurs are essentially always pathologic, which is a useful exam rule.</p>
+            <table>
+              <thead>
+                <tr><th>Murmur</th><th>Best heard</th><th>Key clues</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Aortic regurgitation</td><td>Left sternal border (Erb's point)</td><td>Early diastolic decrescendo, blowing; wide pulse pressure, bounding pulses, head bobbing; an apical Austin Flint rumble; causes include aortic root dilation (Marfan syndrome), bicuspid valve, endocarditis and syphilis</td></tr>
+                <tr><td>Mitral stenosis</td><td>Apex, best with the patient on the left side</td><td>Opening snap followed by a mid-diastolic rumble; nearly always rheumatic; left atrial enlargement leads to atrial fibrillation, and dysphagia or hoarseness from compression</td></tr>
+              </tbody>
+            </table>
+            <p>Pulmonary regurgitation can also cause an early diastolic murmur (the Graham Steell murmur) in severe pulmonary hypertension.</p>
+
+            <h2>Continuous Murmur: Patent Ductus Arteriosus</h2>
+            <p>A "machine-like" murmur that continues through S2, best heard at the left infraclavicular area. Associated with prematurity and congenital rubella. Indomethacin (an NSAID) closes it; prostaglandin E1 keeps it open when a baby depends on it for survival.</p>
+
+            <h2>What Each Maneuver Does</h2>
+            <p>Maneuvers change how much blood fills the heart (preload) or how hard it pushes against the arteries (afterload). The general rule: <strong>most murmurs get louder with more blood flow</strong>. Two famously go the other way: HOCM and mitral valve prolapse.</p>
+            <table>
+              <thead>
+                <tr><th>Maneuver</th><th>What changes</th><th>Louder</th><th>Softer</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Inspiration</td><td>More blood returns to the right heart</td><td>Right-sided murmurs (TR, PS, TS, PR)</td><td>Left-sided murmurs, slightly</td></tr>
+                <tr><td>Handgrip</td><td>Afterload rises</td><td>MR, AR, VSD (more backward flow)</td><td>AS (less forward gradient) and HOCM</td></tr>
+                <tr><td>Squatting or passive leg raise</td><td>Preload and afterload rise</td><td>Almost all, including AS</td><td>HOCM; the MVP click moves later</td></tr>
+                <tr><td>Valsalva or standing up</td><td>Preload falls</td><td>HOCM; the MVP click moves earlier</td><td>Almost all others</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Why HOCM and MVP Are Backwards</h3>
+            <p>In HOCM, a thickened septum obstructs the outflow tract and the mitral valve is pulled toward it during systole. A <strong>smaller</strong> ventricle (less preload) brings the walls closer together and worsens the obstruction, so the murmur gets <strong>louder</strong> with Valsalva or standing and <strong>softer</strong> with squatting and handgrip. In MVP, a smaller ventricle lets the valve prolapse earlier in systole, so the click moves earlier and the murmur lengthens with Valsalva or standing, and the click moves later with squatting.</p>
+            <p>Try this in the Heart Lab: select HOCM, press Listen, then switch between "At rest," "Valsalva / stand" and "Squat / leg raise" and watch the sound trace change. Then do the same for aortic stenosis and see the opposite pattern.</p>
+
+            <h2>Heart Sounds That Accompany Murmurs</h2>
+            <ul>
+              <li><strong>S1</strong> is mitral and tricuspid closure; <strong>S2</strong> is aortic then pulmonic closure.</li>
+              <li><strong>Splitting of S2:</strong> physiologic splitting widens with inspiration. <strong>Wide split</strong> occurs in right bundle branch block and pulmonic stenosis. <strong>Fixed split</strong> (no change with breathing) is atrial septal defect. <strong>Paradoxical split</strong> (narrower on inspiration) occurs in left bundle branch block and aortic stenosis.</li>
+              <li><strong>S3</strong> is rapid ventricular filling in early diastole: normal in children and young adults, but in older adults it indicates volume overload (heart failure, mitral regurgitation).</li>
+              <li><strong>S4</strong> is atrial contraction into a stiff ventricle in late diastole: left ventricular hypertrophy, hypertrophic cardiomyopathy, aortic stenosis, and after a myocardial infarction.</li>
+            </ul>
+
+            <h2>Four Quick Vignettes</h2>
+            <p><strong>1.</strong> A 72-year-old has exertional syncope and a crescendo-decrescendo systolic murmur at the right upper sternal border radiating to the neck, louder with squatting. <em>Aortic stenosis.</em></p>
+            <p><strong>2.</strong> A 19-year-old athlete collapses during practice. A systolic murmur at the left lower sternal border gets louder when he stands abruptly. <em>Hypertrophic cardiomyopathy.</em></p>
+            <p><strong>3.</strong> A man with new pulmonary edema 4 days after an inferior myocardial infarction has a new holosystolic apical murmur radiating to the axilla. <em>Mitral regurgitation from papillary muscle rupture.</em></p>
+            <p><strong>4.</strong> A person who injects drugs has fever and a holosystolic murmur at the left lower sternal border that gets louder with inspiration. <em>Tricuspid regurgitation from endocarditis.</em></p>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/murmur">Heart Lab</a>, listen to each of the eleven murmurs, and then try "Name that murmur": it plays a mystery murmur and you pick what it is. Murmurs are the sound of the same physiology that you can draw in our <a href="/blog/pressure-volume-loops-usmle">pressure-volume loop guide</a> (try the aortic stenosis, mitral regurgitation and aortic regurgitation loops in the <a href="/pv-loops">simulator</a>). The Heart Lab also has a second mode for heart attacks: see our <a href="/blog/mi-territories-ecg-leads-usmle">MI territories and ECG leads guide</a>. Practice questions are free to start in the <a href="/qbank">USMLE Wise Qbank</a>.</p>
+            <p><em>The heart sounds in the lab are synthesized for teaching. For exam preparation, not for diagnosis.</em></p>
+            HTML,
+    ],
+    [
+        'slug'     => 'mi-territories-ecg-leads-usmle',
+        'title'    => 'STEMI ECG Leads by Territory: Anterior, Inferior, Lateral and Posterior MI (USMLE)',
+        'excerpt'  => 'Anterior, septal, lateral, inferior, posterior and right ventricular infarcts: the leads with ST elevation, the reciprocal changes, the culprit artery and the complication each one is known for. Watch each infarct light up on a free interactive 3D heart with its 12-lead ECG.',
+        'meta_title'       => 'STEMI ECG Leads: Inferior, Anterior, Lateral MI (USMLE)',
+        'meta_description' => 'Which ECG leads show an anterior, lateral, inferior, posterior or RV MI, the culprit artery, reciprocal changes and complications for the USMLE. Free 3D heart.',
+        'wiki_links'       => ['/wiki/exams/step-1', '/wiki/exams/step-2-ck', '/wiki/exams/question-banks-compared'],
+        'category' => 'usmle',
+        'date'     => '2026-12-08',
+        'read'     => 9,
+        'author'   => 'USMLE Wise Team',
+        'featured' => false,
+        'image'    => '/assets/Photos/tool-mi-ecg.webp',
+        'body'     => <<<'HTML'
+            <p>The ECG lets you see which part of the heart is dying, and the part that is dying tells you which coronary artery is blocked. That link (leads to wall to artery) is one of the highest-yield chains in Step 1 and Step 2 CK, and it is easy once you stop memorizing lead lists and start picturing the heart.</p>
+            <p>This guide gives you the lead groups, the infarct-by-infarct table, the reciprocal changes, and the complications each territory is known for. You can watch it all happen in the MI mode of our free interactive <a href="/murmur">Heart Lab</a>: pick an infarct, and the dying wall turns pale on a 3D heart, the blocked artery lights up red, and a 12-lead ECG redraws with the ST changes.</p>
+
+            <h2>The Lead Groups: Picture the Wall</h2>
+            <p>Each lead looks at the heart from one direction. Leads that face a wall show ST elevation when that wall is infarcting. Leads on the opposite side show a mirror image: <strong>reciprocal ST depression</strong>.</p>
+            <table>
+              <thead>
+                <tr><th>Leads</th><th>Wall they face</th><th>Usual artery</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>V1, V2</td><td>Septum</td><td>LAD (septal branches)</td></tr>
+                <tr><td>V3, V4</td><td>Anterior wall</td><td>LAD</td></tr>
+                <tr><td>I, aVL, V5, V6</td><td>Lateral wall</td><td>Left circumflex (LCx), or a diagonal branch of the LAD</td></tr>
+                <tr><td>II, III, aVF</td><td>Inferior wall</td><td>Right coronary artery (RCA), in most people</td></tr>
+                <tr><td>V7 to V9 (back leads)</td><td>Posterior wall</td><td>Posterior descending artery (PDA) or LCx</td></tr>
+                <tr><td>V4R (right-sided leads)</td><td>Right ventricle</td><td>Proximal RCA</td></tr>
+              </tbody>
+            </table>
+            <p>A STEMI needs new ST elevation at the J point in at least two contiguous leads (about 1 mm, with higher thresholds in V2 and V3). The ECG evolves over hours to days: hyperacute T waves, then ST elevation, then Q waves, then T-wave inversion.</p>
+
+            <h2>Coronary Anatomy in One Paragraph</h2>
+            <p>The <strong>left main</strong> artery splits into the <strong>left anterior descending (LAD)</strong>, which supplies the anterior wall, the anterior two-thirds of the septum and often the apex, and the <strong>left circumflex (LCx)</strong>, which supplies the lateral wall. The <strong>right coronary artery (RCA)</strong> supplies the right ventricle, the SA node in about 60% of people and the AV node in about 80%, and gives off the <strong>posterior descending artery (PDA)</strong> in the 85% or so of hearts that are "right dominant." Dominance is defined by which artery gives rise to the PDA. In left-dominant hearts the LCx supplies the inferior wall instead.</p>
+
+            <h2>Infarct by Infarct</h2>
+            <table>
+              <thead>
+                <tr><th>Infarct</th><th>ST elevation</th><th>Reciprocal ST depression</th><th>Culprit artery</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Anterior</td><td>V1 to V4</td><td>II, III, aVF</td><td>LAD</td></tr>
+                <tr><td>Septal</td><td>V1, V2</td><td>Usually none</td><td>Proximal LAD (septal branches)</td></tr>
+                <tr><td>Extensive anterior</td><td>V1 to V6, I, aVL</td><td>II, III, aVF</td><td>Proximal LAD or left main</td></tr>
+                <tr><td>Lateral</td><td>I, aVL, V5, V6</td><td>II, III, aVF (III most)</td><td>LCx or a diagonal</td></tr>
+                <tr><td>Inferior</td><td>II, III, aVF</td><td>I, aVL</td><td>RCA (80% to 90%), otherwise LCx</td></tr>
+                <tr><td>Posterior</td><td>V7 to V9 only</td><td>ST depression in V1 to V3 with tall R waves</td><td>PDA or LCx</td></tr>
+                <tr><td>Right ventricular</td><td>V4R, with II, III, aVF</td><td>Often I, aVL</td><td>Proximal RCA</td></tr>
+              </tbody>
+            </table>
+
+            <h2>What Each Infarct Is Known For</h2>
+            <h3>Anterior MI (LAD): The Widow-Maker</h3>
+            <p>The LAD is the most commonly blocked coronary artery, and a proximal LAD or left main occlusion kills a large share of the left ventricle. Expect heart failure and cardiogenic shock. The septum is also supplied by the LAD, so a <strong>septal rupture</strong> (3 to 5 days) causes a new holosystolic murmur at the left lower sternal border from a ventricular septal defect. Weeks later, an <strong>LV aneurysm</strong> and an apical mural thrombus can form, with a risk of stroke.</p>
+
+            <h3>Septal MI: The Wiring Lives Here</h3>
+            <p>The bundle branches run in the septum, so a new right or left bundle branch block, Mobitz II or complete heart block in a patient with chest pain suggests a septal infarct.</p>
+
+            <h3>Lateral MI (LCx): Easy to Miss</h3>
+            <p>The circumflex territory is electrically quiet, and the ECG can look nearly normal. The clue is often <strong>ST elevation in aVL with ST depression in lead III</strong>. Lateral infarcts often extend to the posterior wall.</p>
+
+            <h3>Inferior MI (RCA): Rhythm and Papillary Muscle Problems</h3>
+            <p>The RCA feeds the SA node and the AV node, so inferior infarcts cause bradycardia and AV block. The posteromedial papillary muscle has a single blood supply, from the PDA, so it ruptures more readily than the anterolateral papillary muscle (which has a dual supply from the LAD and LCx). That produces sudden acute mitral regurgitation with pulmonary edema, usually 2 to 7 days after the infarct. Hear what that sounds like in the <a href="/murmur">Heart Lab's</a> mitral regurgitation murmur. In up to 40% of inferior infarcts the right ventricle is also involved, so check right-sided leads.</p>
+
+            <h3>Posterior MI: The Mirror Image</h3>
+            <p>No standard lead faces the posterior wall, so the front leads see it in mirror image: <strong>ST depression with tall R waves and upright T waves in V1 to V3</strong>. Turn the strip upside down and the depression becomes elevation, and the tall R wave becomes a Q wave. It is confirmed by ST elevation in the posterior leads V7 to V9, usually accompanies an inferior or lateral infarct, and is treated as a STEMI.</p>
+
+            <h3>Right Ventricular MI: The Preload-Dependent Heart</h3>
+            <p>A block high in the RCA, before the branches to the right ventricle. The classic triad is <strong>hypotension, distended neck veins and clear lungs</strong>, often with Kussmaul sign, on a background of inferior ST elevation. The right ventricle needs volume to fill the left ventricle, so treat with IV fluids and <strong>avoid nitrates</strong> (and diuretics and morphine), which drop preload and cause the blood pressure to crash. The classic stem: an inferior infarct whose blood pressure collapses after nitroglycerin.</p>
+
+            <h2>The Timeline of Complications</h2>
+            <table>
+              <thead>
+                <tr><th>When</th><th>Complication</th><th>Clue</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>First 24 hours</td><td>Ventricular arrhythmias, heart failure, cardiogenic shock</td><td>The most common cause of death early on is ventricular fibrillation</td></tr>
+                <tr><td>1 to 3 days</td><td>Fibrinous pericarditis</td><td>Chest pain that changes with position, friction rub</td></tr>
+                <tr><td>3 to 5 days</td><td>Ventricular septal rupture</td><td>New holosystolic murmur at the left lower sternal border (anterior MI)</td></tr>
+                <tr><td>2 to 7 days</td><td>Papillary muscle rupture</td><td>New holosystolic apical murmur, pulmonary edema (inferior MI)</td></tr>
+                <tr><td>5 to 14 days</td><td>Free wall rupture and tamponade</td><td>Sudden hypotension, muffled heart sounds, distended neck veins</td></tr>
+                <tr><td>Weeks to months</td><td>LV aneurysm, mural thrombus, Dressler syndrome</td><td>Persistent ST elevation (aneurysm); fever and pleuritic pain (Dressler, an autoimmune pericarditis)</td></tr>
+              </tbody>
+            </table>
+            <p>Management details are largely a Step 2 CK topic, but the principle is simple: a STEMI is a reperfusion emergency, usually with primary percutaneous coronary intervention.</p>
+
+            <h2>A Fast Way to Answer These Questions</h2>
+            <ol>
+              <li>Name the <strong>leads</strong> with ST elevation.</li>
+              <li>Name the <strong>wall</strong> they face (septal, anterior, lateral, inferior).</li>
+              <li>Name the <strong>artery</strong> (LAD for anterior and septal, LCx for lateral, RCA for inferior).</li>
+              <li>Predict the <strong>complication</strong> the stem is leading you toward (shock, block, a murmur, rupture).</li>
+            </ol>
+
+            <h2>Practice and Connect</h2>
+            <p>Open the <a href="/murmur">Heart Lab</a>, switch to "Heart attacks (MI)", and click through each of the seven infarcts. Use the view buttons to turn the heart (front, left side, back, from below) and watch the ECG leads change. Each infarct also links to the murmur it can cause. Related reading: the murmurs you will hear after an infarct are explained in our <a href="/blog/heart-murmurs-usmle">guide to heart murmurs for the USMLE</a>, and the physiology of a failing ventricle is in the <a href="/blog/pressure-volume-loops-usmle">pressure-volume loop guide</a>. The <a href="/qbank">USMLE Wise Qbank</a> is free to start when you want question practice.</p>
+            <p><em>The 3D heart is a public-domain model. Infarct territories and artery paths are drawn on it approximately, and coronary anatomy varies between people. For exam preparation, not for diagnosis.</em></p>
+            HTML,
+    ],
+    [
         'slug'     => 'where-to-put-your-research-on-eras',
         'title'    => 'Where to Put Your Research on ERAS: A Guide to the MyERAS Scholarly Work Section',
         'excerpt'  => 'MyERAS gives you exactly five categories for scholarly work and no way to create your own. Here is the table to find your exact situation, plus the rules for statuses, authors, and the mistakes that get flagged in review.',

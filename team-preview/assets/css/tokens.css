@@ -121,51 +121,67 @@
   --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }
 
-/* ---- DARK ---- */
+/* ---- DARK ----
+   Charcoal, not navy. Neutral greys (a hint of the brand hue, chroma 0.004 in OKLCH)
+   so the brand blue is the only blue on screen and reads as "this is clickable".
+   Each layer is a visible step lighter than the one under it:
+     page #0c0d0f  <  side panel #19191b  <  cards #1d1e20  <  rows/hover #28282b  <  pressed #333437
+   Text: near-white 15:1 on cards, secondary grey 10:1, faintest grey 5.5:1 even on rows.
+   Selected things are LIGHT: the current menu item and segmented choice are a light pill
+   with dark text, primary buttons are a bright brand blue with dark text.            */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:          #101119;
-  --surface:     #171824;
-  --surface-2:   #1f2030;
-  --surface-3:   #282a3d;
-  --sidebar:     #0b0c13;
-  --sidebar-line:#1b1d2b;
-  --line:        rgba(255,255,255,.08);
-  --line-strong: rgba(255,255,255,.16);
+  --bg:          #0c0d0f;
+  --surface:     #1d1e20;
+  --surface-2:   #28282b;
+  --surface-3:   #333437;
+  --sidebar:     #19191b;
+  --sidebar-line:#232426;
+  --line:        #2e2f32;
+  --line-strong: #444548;
 
-  --text:        #ecedf5;
-  --text-2:      #b6b9ca;
-  --text-3:      #8e91a4;
+  --text:        #f4f5f7;
+  --text-2:      #c9cace;
+  --text-3:      #9d9ea3;
 
-  --accent:        #5663c0;
-  --accent-hover:  #6672cc;
-  --accent-active: #4a56ae;
-  --accent-text:   #aab3f2;
-  --accent-soft:   rgba(120,134,226,.14);
-  --accent-line:   rgba(140,152,235,.35);
-  --on-accent:     #fafaff;
+  --accent:        #96a5f3; /* bright brand blue: fills take DARK text */
+  --accent-hover:  #acb9fb;
+  --accent-active: #8291e5;
+  --accent-text:   #acb9fb;
+  --accent-soft:   rgba(150,165,243,.16);
+  --accent-line:   rgba(150,165,243,.45);
+  --on-accent:     #131736;
 
-  --live:        #ff6b6e;
-  --live-soft:   rgba(255,107,110,.12);
-  --live-line:   rgba(255,107,110,.35);
+  --selected:      #eceef7; /* the light pill: current menu item, chosen segment */
+  --on-selected:   #161929;
 
-  --ok:          #6fd3a0;
-  --ok-soft:     rgba(111,211,160,.12);
-  --warn:        #efc36a;
-  --warn-soft:   rgba(239,195,106,.12);
-  --warn-line:   rgba(239,195,106,.35);
-  --info:        #8fb0f2;
-  --info-soft:   rgba(143,176,242,.12);
+  --live:        #ff7275;
+  --live-soft:   rgba(255,114,117,.16);
+  --live-line:   rgba(255,114,117,.42);
+
+  --ok:          #74dba6;
+  --ok-soft:     rgba(116,219,166,.15);
+  --warn:        #f0c66e;
+  --warn-soft:   rgba(240,198,110,.15);
+  --warn-line:   rgba(240,198,110,.42);
+  --info:        #9bb8f5;
+  --info-soft:   rgba(155,184,245,.14);
+
+  /* the player stays true black; title cards sit on neutral black, not navy */
+  --stage:       #0a0a0c;
+  --stage-2:     #151618;
+  --stage-text:  #eeeff2;
+  --stage-text-2:#a9aaaf;
 
   --ft-pdf:  #ff9d94; --ft-pdf-bg:  rgba(255,120,110,.14);
   --ft-ppt:  #ffb877; --ft-ppt-bg:  rgba(255,160,80,.14);
   --ft-doc:  #9dbcf7; --ft-doc-bg:  rgba(120,160,240,.14);
   --ft-xls:  #7fdcab; --ft-xls-bg:  rgba(100,210,150,.14);
-  --ft-zip:  #b6b9ca; --ft-zip-bg:  rgba(255,255,255,.08);
+  --ft-zip:  #c9cace; --ft-zip-bg:  rgba(255,255,255,.08);
 
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.45);
-  --shadow-pop: 0 8px 20px rgba(0,0,0,.5), 0 22px 48px rgba(0,0,0,.55);
-  --scrim: rgba(4,5,10,.62);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
+  --shadow-pop: 0 8px 20px rgba(0,0,0,.5), 0 22px 48px rgba(0,0,0,.6);
+  --scrim: rgba(0,0,0,.66);
   --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-text);
 }
 

@@ -61,7 +61,7 @@
   /* ---------- player ---------- */
   var stage = document.getElementById('stage'), player = null;
   if (!canWatch) {
-    U.PlayerBlocked(stage, lesson, 'upcoming', { title: lesson.status === 'upcoming' ? 'Opens ' + U.fmt.date(lesson.availableOn) : 'Part of the full course', body: lesson.status === 'upcoming' ? 'This recording unlocks after the live session.' : 'Enroll to watch this lesson. ' + (freeCount ? 'The free preview lessons are open to everyone.' : '') });
+    U.PlayerBlocked(stage, lesson, 'upcoming', { title: lesson.status === 'upcoming' ? U.opens(lesson, true) : 'Part of the full course', body: lesson.status === 'upcoming' ? 'This recording unlocks after the live session.' : 'Enroll to watch this lesson. ' + (freeCount ? 'The free preview lessons are open to everyone.' : '') });
   } else {
     var endHtml = null;
     if (!nextFree) {
