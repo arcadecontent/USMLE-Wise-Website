@@ -13,14 +13,6 @@
   var after = all[idx + 1] || null, nextFree = after && after.free && after.status !== 'upcoming' ? after : null;
   var prevL = all[idx - 1] || null, prevFree = prevL && prevL.free && prevL.status !== 'upcoming' ? prevL : null;
 
-  window.UW_NOTES = [
-    { tag: 'Rule', title: 'Free previews', body: 'Staff can mark any lesson of a paid course as a free preview. A student who has not enrolled can watch just those lessons, nothing else. Files, notes and progress tracking unlock when they enroll.' },
-    { tag: 'Free course', title: 'Completely free courses', body: 'A course priced at zero has every lesson open to watch. Adding it to My courses is one click, no checkout, and unlocks the files and saves progress.' },
-    { tag: 'Banner', title: 'Always say what this is', body: 'A banner under the video says this is a free preview and what enrolling adds, with the Enroll button right there. The student is never left wondering why the rest of the course is locked.' },
-    { tag: 'End of video', title: 'No dead end', body: 'When the preview ends, the next free lesson plays if there is one. If not, the video area becomes an invitation to enroll, with a link back to the full course outline.' },
-    { tag: 'Locked lessons', title: 'Visible but closed', body: 'The lesson list beside the video shows the whole course. Free lessons are playable, the rest show a lock and cannot be opened. Typing the address of a locked lesson shows the same locked state.' },
-    { tag: 'Note', title: 'This video is simulated', body: 'There is no real video. The timer, scrubbing and speed are faked so the behavior can be reviewed.' }
-  ];
   U.shell({ role: 'student', active: 'catalog', crumbs: [['All courses', 'catalog.php'], [course.title, U.previewUrl(course.id)], [lesson.title]] });
   document.title = lesson.title + ' | USMLE Wise Mastery';
 

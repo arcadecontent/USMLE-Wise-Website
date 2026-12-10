@@ -4,19 +4,9 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW;
-  window.UW_NOTES = [
-    { tag: 'Goal', title: 'A new course in a few minutes', body: 'Four short steps: <b>Basics</b> (title, one-line description, categories, cover), <b>Lessons</b> (how it runs, the first cohort, the lesson plan), <b>Price and page</b> (paid or free, free previews, About, what students will learn, mentors, website link) and <b>Review</b>. The card on the right shows how the course will look in All courses while it is being filled in.' },
-    { tag: 'Draft', title: 'Nothing is visible until it is published', body: 'Create course saves a <b>draft</b> and opens it in the course editor. Students cannot see it. Staff upload recordings there and press <b>Publish</b> when ready, which puts it in All courses at its price. A draft can be deleted from the editor.' },
-    { tag: 'Not a new run', title: 'Stops duplicates before they happen', body: 'If the title looks like an existing course (for example "Step 1 Crash Course January 2027"), the page asks whether it is a new run, and offers to add a cohort to that course instead. This is what creates the separate courses that later need <b>Merge courses</b>. It is a suggestion, never a block.' },
-    { tag: 'Lesson plan', title: 'Optional, and fast to type', body: 'Plan the days (or modules, weeks, sessions) and lesson titles now, copy the plan from another course, or skip it and add lessons while uploading. Planned lessons appear in the editor as <b>Awaiting recording</b>. Enter adds the next lesson, Backspace on an empty one removes it. Removing a whole day can be undone from the message that appears.' },
-    { tag: 'Cohorts', title: 'In cohorts or on demand', body: 'A course that runs on dates gets its first cohort here (name, dates, instructor; the name fills in from the start month). Later runs are new cohorts of the same course, never new courses. An on-demand course has one set of lessons and no dates.' },
-    { tag: 'Cover', title: 'Photo, upload or title card', body: 'Pick a photo already used on the site, upload one (it is resized in the browser), or use the generated title card. The real build should store uploads with the other media and let staff set the focal point.' },
-    { tag: 'Saved as you go', title: 'Leaving does not lose work', body: 'The form is kept in the browser as it is typed. Coming back shows a note with <b>Start over</b>. The real build should keep the draft on the server, per staff member.' },
-    { tag: 'Afterwards', title: 'Everything stays editable', body: 'Every field set here should be editable later in the course editor. The mock wires categories, price and the website link there today; title, description, cover, About and the learning points still need fields in the editor.' }
-  ];
   U.shell({ role: 'staff', active: 'courses', crumbs: [['Courses', 'courses.php'], ['New course']] });
 
-  var INSTR = Object.keys(M.INSTRUCTORS).map(function (k) { return M.INSTRUCTORS[k]; });
+  var INSTR = M.MENTORS.filter(function (m) { return m.status === 'active'; }).map(function (m) { return m.name; });
   var PHOTOS = [['step1-crash', 'Step 1 Crash Course'], ['step2-crash', 'Step 2 CK Crash Course'], ['step3-crash', 'Step 3 Crash Course'], ['step1-plan', 'Step 1 Study Plan Workshop'], ['interview-prep', 'Interview Prep Intensive'], ['eras-cv', 'CV & ERAS Masterclass'], ['research-wise', 'Research Wise']]
     .map(function (p) { return { src: 'assets/img/courses/' + p[0] + '.webp', from: p[1] }; });
   var STEPS = ['Basics', 'Lessons', 'Price and page', 'Review'];

@@ -2,15 +2,6 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW;
-  window.UW_NOTES = [
-    { tag: 'Why', title: 'Fix courses that should have been cohorts', body: 'Sometimes a new run of a course gets set up as its own course. Students then see two cards for the same thing and staff maintain two. <b>Merge</b> folds the separate course into the one it belongs to, where it becomes a cohort. The reverse (a cohort becoming its own course) is not covered here.' },
-    { tag: 'Flow', title: 'Pick, review, confirm', body: 'Choose the course to merge and the course it joins (the likely match is suggested), set the new cohort\'s name and dates, and read the plain-language list of what will happen. Nothing changes until the last button, which asks once more inline.' },
-    { tag: 'What moves', title: 'Recordings, files, students', body: 'Recordings are matched to the target\'s Day and Part slots by position. Files travel with their lesson. The merged course\'s students move across and <b>keep their progress</b>. If the merged course has fewer recordings than the target has slots, the last slots are simply left out of the new cohort.' },
-    { tag: 'Access', title: 'The part to double check', body: 'Because anyone enrolled in a course can watch <b>every</b> cohort of it, merging <b>widens</b> access: the merged course\'s students can now watch all the target\'s cohorts, and the target\'s students see the new cohort. The page says this in the summary and in a warning, with both student counts.' },
-    { tag: 'Price and links', title: 'Loose ends handled', body: 'New buyers pay the target course\'s price; people who already bought keep access. If the merged course had a website page, a switch (on by default) redirects it to the target course\'s page so old links and search results keep working. The merged course disappears from All courses.' },
-    { tag: 'Undo', title: 'Reversible for a while', body: 'The merge shows an Undo right after, and a Recent merges list stays at the bottom of this page. Undoing puts the course back as a separate course and removes the cohort. The real build should limit this (for example 30 days) once students have started watching.' },
-    { tag: 'Demo limits', title: 'What the mock picks from', body: 'Only the two stand-alone courses can be merged here, to keep the demo focused. In the real build any course should be mergeable, including one with several cohorts (all of them would come across, or staff pick which).' }
-  ];
   U.shell({ role: 'staff', active: 'courses', crumbs: [['Courses', 'courses.php'], ['Merge courses']] });
 
   var tStudents = { 'step1-crash': 392, 'step2-crash': 131, 'interview-prep': 312 };

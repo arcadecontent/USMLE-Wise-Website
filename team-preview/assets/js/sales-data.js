@@ -4,7 +4,7 @@
    agree: an order is a paid enrollment. 90% of enrollments are paid at checkout; the rest are free seats
    (staff imports, partner lists). The real app reads these from its payment records (SPEC.md 2g).
 
-   Rules the model follows (all stated on the Sales tab and in the dev notes):
+   Rules the model follows (all stated on the Sales tab and in SPEC.md):
    - While an automatic sale runs on a course, every order for it uses the sale price.
    - Otherwise each coupon that applies is used on a share of orders (more for a targeted code).
    - A coupon with a total limit stops when the limit is reached.
@@ -158,7 +158,7 @@
     if (st === 'paused') return { ok: false, reason: 'paused', promo: p };
     if (!M.promoApplies(p, courseId)) return { ok: false, reason: 'course', promo: p };
     if (p.firstOnly && ctx.hasPurchases) return { ok: false, reason: 'first', promo: p };
-    var c = M.getCourse(courseId), price = M.promoPrice(p, c.price), sale = M.saleFor(courseId);
+    var c = M.getProduct(courseId), price = M.promoPrice(p, c.price), sale = M.saleFor(courseId);
     if (sale && sale.price <= price) return { ok: false, reason: 'sale', promo: p, sale: sale };
     return { ok: true, promo: p, price: price, was: c.price, saved: Math.round((c.price - price) * 100) / 100 };
   };

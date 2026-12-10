@@ -3,21 +3,14 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW, A = AN;
-  window.UW_NOTES = [
-    { tag: 'Goal', title: 'Tell the right students, once', body: 'A cohort starts, a recording was fixed, the holiday schedule changed. Write it here, pick who it is for, send it. It lands in the bell on every student page ("From the team") and, if you tick it, in their inbox. Students never reply to an announcement; it is one way.' },
-    { tag: 'Audience', title: 'Everyone, one course, or the quiet ones', body: '<b>Everyone</b> reaches each person once, even if they bought several courses. <b>A course</b> can be narrowed to some of its cohorts (a student counts in the cohort they joined through). <b>Students who have gone quiet</b> is the same list as the Students and Analytics pages: people who stalled or went idle, good for a gentle nudge. The page always says how many people it reaches before you send.' },
-    { tag: 'Preview', title: 'See it as the student will', body: 'The card on the right is the bell entry exactly as students see it (date, sender, title, text). With email on, a second card shows the subject and the start of the message. It updates as you type.' },
-    { tag: 'Sending', title: 'Send now, or schedule it', body: 'Scheduling asks for a date and time in US Eastern and must be in the future. A scheduled announcement can be edited or cancelled (it goes back to a draft) until it sends. Sending asks once more inline and says how many people it reaches, because email cannot be recalled.' },
-    { tag: 'Drafts', title: 'Nothing is lost', body: 'Save draft keeps the message for later, with its audience. Drafts and scheduled ones open in the same editor. Sent announcements can be sent again as a new one, which copies the text and audience into a fresh draft.' },
-    { tag: 'Results', title: 'Who read it', body: 'Each sent announcement shows how many students it reached, how many saw it in the bell and, for email, how many opened it. The real build needs a "seen" record per student (the bell already knows when it is opened) and email open tracking, with a note in the privacy policy.' },
-    { tag: 'Try it', title: 'See it on the student side', body: 'Send an announcement to Everyone or to the Step 1 course, then use "View as student" at the end: the bell on Home shows a new unread dot and your message at the top. Quiet-student announcements do not reach the demo student, who is active.' },
-    { tag: 'Demo', title: 'What is real in the mock', body: 'What you write is saved in this browser only and shows on the student pages here. Reach numbers come from the demo cohort sizes (one person counted once across courses; the quiet list is the 4 named demo students). Nothing is emailed. The real build should send mail from a verified domain, honor unsubscribe for email, and rate-limit large sends.' }
-  ];
   U.shell({ role: 'staff', active: 'announcements', crumbs: [['Announcements']] });
 
   var NOW = M.TODAY + 'T18:40';                                       // the demo's "now": Dec 7, 6:40 pm (same as Analytics "updated")
   var COURSES = A.COURSE_ORDER.filter(function (c) { return A.cohorts.some(function (s) { return s.c === c; }); });
   var FROM = ['Course team', M.STAFF.name];
+  var SELL = M.sellable();                                              // courses a button can sell
+  var PHOTOS = [['step1-crash', 'Step 1 Crash Course'], ['step2-crash', 'Step 2 CK Crash Course'], ['step3-crash', 'Step 3 Crash Course'], ['step1-plan', 'Step 1 Study Plan Workshop'], ['interview-prep', 'Interview Prep Intensive'], ['eras-cv', 'CV and ERAS Masterclass'], ['research-wise', 'Research Wise']].map(function (p) { return { src: 'assets/img/courses/' + p[0] + '.webp', from: p[1] }; });
+  function courseImage(id) { var c = M.getProduct(id); return c && c.photo ? c.photo : null; }
   var plural = function (n, w) { return V(n) + ' ' + w + (n === 1 ? '' : /x$/.test(w) ? 'es' : 's'); };
   function V(n) { return Math.round(n).toLocaleString('en-US'); }
   function cName(id) { var c = M.getCourse(id); return c ? c.short : id; }
@@ -44,7 +37,7 @@
   }
   function stats(a) {
     var h = M.hash(a.id), n = reach(a.audience);
-    return { n: n, seen: 58 + h % 27, mail: a.email ? 36 + (h >> 4) % 24 : null };
+    return { n: n, seen: 58 + h % 27, mail: a.email ? 36 + (h >> 4) % 24 : null, click: a.cta ? 4 + (h >> 8) % 12 : null };
   }
 
   /* ---------- saving (browser only) ---------- */
@@ -86,10 +79,10 @@
   }
   function item(a) {
     var open = !!openIds[a.id], s = a.status === 'sent' ? stats(a) : null, n = reach(a.audience);
-    var h = '<li class="ann' + (open ? ' is-open' : '') + '" data-id="' + a.id + '"><button type="button" class="ann__head" aria-expanded="' + open + '" aria-controls="ad-' + a.id + '"><span class="ann__main"><span class="ann__t truncate">' + U.esc(a.title) + '</span><span class="ann__meta truncate">' + U.esc(audText(a.audience)) + ' &middot; ' + plural(n, 'student') + '</span></span><span class="ann__when">' + U.esc(whenText(a)) + '</span>' + channels(a) + badge(a) + U.i('chevron-down', 'ann__chev') + '</button>';
+    var h = '<li class="ann' + (open ? ' is-open' : '') + '" data-id="' + a.id + '"><button type="button" class="ann__head" aria-expanded="' + open + '" aria-controls="ad-' + a.id + '"><span class="ann__main"><span class="ann__t truncate">' + U.esc(a.title) + '</span><span class="ann__meta truncate">' + U.esc(audText(a.audience)) + ' &middot; ' + plural(n, 'student') + (a.cta ? ' &middot; Button: ' + U.esc(a.cta.label) : '') + '</span></span><span class="ann__when">' + U.esc(whenText(a)) + '</span>' + channels(a) + badge(a) + U.i('chevron-down', 'ann__chev') + '</button>';
     if (open) {
       h += '<div class="ann__body" id="ad-' + a.id + '"><p class="ann__msg">' + U.esc(a.body) + '</p><div class="muted" style="font-size:12.5px">From ' + U.esc(a.by) + '</div>' +
-        (s ? '<div class="pf-stats ann__stats"><div><b>' + V(s.n) + '</b><span>students reached</span></div><div><b>' + (a.isNew ? '--' : s.seen + '%') + '</b><span>' + (a.isNew ? 'seen in the bell (just sent)' : 'saw it in the bell') + '</span></div><div><b>' + (s.mail == null ? '--' : a.isNew ? '--' : s.mail + '%') + '</b><span>' + (s.mail == null ? 'no email sent' : 'opened the email') + '</span></div></div>' : '') +
+        (s ? '<div class="pf-stats ann__stats' + (s.click != null ? ' pf-stats--4' : '') + '"><div><b>' + V(s.n) + '</b><span>students reached</span></div><div><b>' + (a.isNew ? '--' : s.seen + '%') + '</b><span>' + (a.isNew ? 'seen in the bell (just sent)' : 'saw it in the bell') + '</span></div><div><b>' + (s.mail == null ? '--' : a.isNew ? '--' : s.mail + '%') + '</b><span>' + (s.mail == null ? 'no email sent' : 'opened the email') + '</span></div>' + (s.click != null ? '<div><b>' + (a.isNew ? '--' : s.click + '%') + '</b><span>clicked the button</span></div>' : '') + '</div>' : '') +
         '<div class="row row--wrap row--tight" style="margin-top:var(--s-4)" data-for="' + a.id + '">' +
         (a.status === 'sent' ? '<button type="button" class="btn btn--sm" data-act="again">' + U.i('copy', 'lucide--sm') + 'Send again as new</button>' : '') +
         (a.status !== 'sent' ? '<button type="button" class="btn btn--sm" data-act="edit">' + U.i('pencil', 'lucide--sm') + 'Edit</button>' : '') +
@@ -116,12 +109,27 @@
   });
 
   /* ---------- composer ---------- */
-  function blank() { return { id: null, title: '', body: '', by: FROM[0], kind: 'all', course: COURSES[0], cohorts: [], email: false, when: 'now', date: M.addDays(M.TODAY, 1), time: '09:00' }; }
+  function blank() { return { id: null, title: '', body: '', by: FROM[0], kind: 'all', course: COURSES[0], cohorts: [], email: false, when: 'now', date: M.addDays(M.TODAY, 1), time: '09:00', ctaOn: false, ctaType: 'course', ctaCourse: SELL.length ? SELL[0].id : '', ctaUrl: '', ctaLabel: '', image: null, imageAuto: true }; }
   function fromAnn(a) {
     var au = a.audience, o = blank(); o.id = a.id; o.title = a.title; o.body = a.body; o.by = a.by; o.kind = au.kind; o.email = !!a.email;
     if (au.kind === 'course') { o.course = au.course; o.cohorts = au.cohorts ? au.cohorts.slice() : []; }
+    if (a.cta) { o.ctaOn = true; o.ctaType = a.cta.type; if (a.cta.type === 'course') o.ctaCourse = a.cta.course; else o.ctaUrl = a.cta.url; o.ctaLabel = a.cta.label || ''; }
+    o.image = a.image || null; o.imageAuto = !a.image || !!(a.cta && a.cta.type === 'course' && courseImage(a.cta.course) === a.image);
     if (a.status === 'scheduled' && a.ts) { o.when = 'later'; o.date = a.ts.slice(0, 10); o.time = a.ts.slice(11, 16); }
     return o;
+  }
+  function ctaFields() {
+    return '<div class="aud-sub" style="margin-top:var(--s-3)"><div class="seg" role="group" aria-label="The button goes to" style="align-self:flex-start"><button type="button" data-ctat="course" aria-pressed="' + (d.ctaType === 'course') + '">A course or resource</button><button type="button" data-ctat="url" aria-pressed="' + (d.ctaType === 'url') + '">A web page</button></div>' +
+      (d.ctaType === 'course' ? '<div class="field" style="max-width:440px"><label for="a-ccourse">Course or resource</label><select class="select" id="a-ccourse">' + SELL.map(function (c) { return '<option value="' + c.id + '"' + (c.id === d.ctaCourse ? ' selected' : '') + '>' + U.esc(c.short || c.title) + ' (' + U.money(c.price) + ')</option>'; }).join('') + '</select><div class="hint">Students who already own it see "Open course" instead. A running sale shows its lower price on the card automatically. Textbooks and other resources work too.</div></div>'
+        : '<div class="field" style="max-width:520px"><label for="a-curl">Web address</label><input class="input" id="a-curl" type="url" inputmode="url" placeholder="https://usmlewise.com/..." value="' + U.esc(d.ctaUrl) + '" aria-describedby="e-cta"></div>') + err('cta') +
+      '<div class="field" style="max-width:280px"><label for="a-clabel">Button text</label><input class="input" id="a-clabel" maxlength="24" autocomplete="off" placeholder="' + (d.ctaType === 'course' ? (M.getResource(d.ctaCourse) ? 'View resource' : 'View course') : 'Learn more') + '" value="' + U.esc(d.ctaLabel) + '"></div></div>';
+  }
+  function imgTiles() {
+    return '<button type="button" class="nc-photo nc-photo--card" data-img="" aria-pressed="' + !d.image + '"><span class="nc-photo__card">No picture</span></button>' + PHOTOS.map(function (p) { return '<button type="button" class="nc-photo" data-img="' + p.src + '" aria-pressed="' + (d.image === p.src) + '" aria-label="Photo used by ' + U.esc(p.from) + '"><img src="' + U.photoSrc(p.src) + '" alt="" loading="lazy"></button>'; }).join('');
+  }
+  function ctaObj() {
+    if (!d.ctaOn) return null; var label = d.ctaLabel.trim() || (d.ctaType === 'course' ? (M.getResource(d.ctaCourse) ? 'View resource' : 'View course') : 'Learn more');
+    return d.ctaType === 'course' ? { type: 'course', course: d.ctaCourse, label: label } : { type: 'url', url: d.ctaUrl.trim(), label: label };
   }
   function audienceOf() { return d.kind === 'course' ? { kind: 'course', course: d.course, cohorts: d.cohorts.length ? d.cohorts.slice() : null } : { kind: d.kind }; }
   function whenTs() { return d.when === 'later' ? d.date + 'T' + d.time : NOW; }
@@ -141,6 +149,8 @@
       '<div class="nc-grid"><div class="nc-main"><section class="panel" aria-label="Announcement"><div class="panel--pad nc-body" style="padding-top:var(--s-6)">' +
       '<div class="field"><label for="a-title">Title</label><input class="input" id="a-title" maxlength="80" autocomplete="off" value="' + U.esc(d.title) + '" placeholder="For example: December cohort starts tomorrow" aria-describedby="e-title"><div class="row row--between hint"><span>Shown in bold in the bell, and as the email subject.</span><span class="mono" id="tN">' + d.title.length + '/80</span></div>' + err('title') + '</div>' +
       '<div class="field"><label for="a-body">Message</label><textarea class="textarea" id="a-body" rows="6" maxlength="600" placeholder="What students need to know, in a few lines." aria-describedby="e-body" style="min-height:140px">' + U.esc(d.body) + '</textarea><div class="row row--between hint"><span>Plain text. The bell shows all of it, so keep it short.</span><span class="mono" id="bN">' + d.body.length + '/600</span></div>' + err('body') + '</div>' +
+      '<div class="field"><label class="row row--tight" style="cursor:pointer;align-items:flex-start"><input type="checkbox" class="switch" id="a-cta" style="margin-top:2px"' + (d.ctaOn ? ' checked' : '') + '><span style="font-size:var(--fs-3)"><b>Add a button</b><span class="hint" style="display:block">Send students to a course or a web page. This is how to sell something: an offer card with the price and a button.</span></span></label>' + (d.ctaOn ? ctaFields() : '') + '</div>' +
+      '<div class="field"><span class="label" id="imgL">Picture <span class="muted" style="font-weight:400">(optional)</span></span><div class="nc-photos" role="group" aria-labelledby="imgL" id="imgs">' + imgTiles() + '</div><div class="hint">Shown on the Announcements page. With a course button the course photo is chosen for you.</div></div>' +
       '<div class="field" style="max-width:320px"><label for="a-by">Sent from</label><select class="select" id="a-by">' + FROM.map(function (n) { return '<option' + (n === d.by ? ' selected' : '') + '>' + U.esc(n) + '</option>'; }).join('') + '</select></div>' +
       '<hr class="divider" style="margin:var(--s-2) 0">' +
       '<div class="field"><span class="label" id="audL">Who is it for</span><div class="nc-opts aud-opts" role="radiogroup" aria-labelledby="audL">' +
@@ -171,6 +181,7 @@
     var t = d.title.trim() || 'Your title', b = d.body.trim() || 'Your message appears here, exactly as written.', date = d.when === 'later' ? d.date : M.TODAY;
     document.getElementById('pv').innerHTML = '<div class="bell-prev"><div class="bell-prev__head">' + U.i('bell', 'lucide--sm') + 'In the bell</div><div class="notif__item is-unread" style="border-radius:0 0 var(--r-md) var(--r-md)"><div class="eyebrow">' + U.esc(U.fmt.short(date)) + ' &middot; ' + U.esc(d.by) + '<span class="notif__dot" title="New"></span></div><div class="notif__t">' + U.esc(t) + '</div><p class="muted" style="white-space:pre-wrap">' + U.esc(b) + '</p></div></div>' +
       (d.email ? '<div class="bell-prev" style="margin-top:var(--s-4)"><div class="bell-prev__head">' + U.i('mail', 'lucide--sm') + 'Email</div><div class="mail-prev"><div class="muted" style="font-size:12.5px">From ' + U.esc(d.by) + ', USMLE Wise</div><div style="font-weight:600;margin:2px 0 8px">' + U.esc(t) + '</div><p class="muted" style="margin:0;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">' + U.esc(b) + '</p><span class="btn btn--sm" style="margin-top:12px;pointer-events:none">Open the platform</span></div></div>' : '') +
+      '<div class="bell-prev" style="margin-top:var(--s-4)"><div class="bell-prev__head">' + U.i('megaphone', 'lucide--sm') + 'On the Announcements page</div><div class="news-prev" inert>' + U.newsCard({ title: t, body: b, by: d.by, date: date, image: d.image, cta: d.ctaOn ? (d.ctaType === 'url' ? { type: 'url', url: d.ctaUrl.trim() || 'https://', label: d.ctaLabel.trim() || 'Learn more' } : ctaObj()) : null }, { preview: true, isNew: true }) + '</div></div>' +
       '<p class="hint">Dates and names are shown the way students will see them.</p>'; U.icons();
   }
   function paintFoot() {
@@ -186,19 +197,20 @@
     if (forSend) {
       if (d.body.trim().length < 10) e.body = d.body.trim() ? 'Write a little more. Students need to know what to do.' : 'Write the message.';
       if (!reach(audienceOf())) e.aud = 'Nobody is in this audience.';
+      if (d.ctaOn) { if (d.ctaType === 'url' && !/^https?:\/\/[^\s/]+\.[^\s]+$/.test(d.ctaUrl.trim())) e.cta = 'Use a full web address that starts with https://'; if (d.ctaType === 'course' && !M.getProduct(d.ctaCourse)) e.cta = 'Choose a course or resource.'; }
       if (d.when === 'later') { if (!d.date || !d.time) e.when = 'Choose a date and a time.'; else if (d.date + 'T' + d.time <= NOW) e.when = 'Choose a time in the future. It is ' + fmtTs(NOW) + ' now (US Eastern).'; }
     }
     return e;
   }
   function showErrors(e) {
     U.$$('.nc-err', page).forEach(function (x) { x.textContent = ''; }); U.$$('[aria-invalid="true"]', page).forEach(function (x) { x.removeAttribute('aria-invalid'); });
-    var first = null, map = { title: 'a-title', body: 'a-body', aud: null, when: d.when === 'later' ? (d.date ? 'a-time' : 'a-date') : null };
+    var first = null, map = { title: 'a-title', body: 'a-body', cta: d.ctaType === 'url' ? 'a-curl' : 'a-ccourse', aud: null, when: d.when === 'later' ? (d.date ? 'a-time' : 'a-date') : null };
     Object.keys(e).forEach(function (k) { var box = document.getElementById('e-' + k); if (box) box.textContent = e[k]; var el = k === 'aud' ? U.$('.aud[aria-checked="true"]') : document.getElementById(map[k]); if (el) { if (k !== 'aud') el.setAttribute('aria-invalid', 'true'); if (!first) first = el; } });
     if (first) first.focus(); return !first;
   }
   function clearErr(k) { var b = document.getElementById('e-' + k); if (b) b.textContent = ''; }
   function record(status) {
-    return { title: d.title.trim(), body: d.body.trim(), by: d.by, ts: status === 'draft' ? null : whenTs(), email: d.email, status: status, audience: audienceOf() };
+    return { title: d.title.trim(), body: d.body.trim(), by: d.by, ts: status === 'draft' ? null : whenTs(), email: d.email, status: status, audience: audienceOf(), cta: ctaObj(), image: d.image || null };
   }
   function store(status) {
     var rec = record(status);
@@ -210,7 +222,7 @@
     view = 'done';
     page.innerHTML = '<div class="imp-done panel panel--pad"><span class="imp-done__ico">' + U.i(status === 'scheduled' ? 'calendar-clock' : 'circle-check', 'lucide--xl') + '</span><h1 class="section-title" style="font-size:var(--fs-6)" tabindex="-1" id="doneH">' + (status === 'scheduled' ? 'Scheduled for ' + U.esc(fmtTs(a.ts)) : 'Sent to ' + plural(n, 'student')) + '</h1>' +
       '<p class="muted" style="max-width:46ch;margin:var(--s-2) auto 0;font-size:var(--fs-3)"><b>' + U.esc(a.title) + '</b><br>' + (status === 'scheduled' ? 'It goes to ' + plural(n, 'student') + (a.email ? ' in the bell and by email' : ' in the bell') + '. You can edit or cancel it until then.' : 'It is in the bell now' + (a.email ? ' and on its way to ' + plural(n, 'inbox') : '') + '. Students see a new dot until they open it.') + '</p>' +
-      '<div class="row row--wrap row--tight" style="justify-content:center;margin-top:var(--s-5)">' + (status === 'sent' && sees ? '<a class="btn btn--primary" href="' + U.base.student + 'index.php">' + U.i('eye') + 'View as a student</a>' : '') + '<button type="button" class="btn' + (status === 'sent' && sees ? '' : ' btn--primary') + '" id="toList">Back to announcements</button><button type="button" class="btn btn--ghost" id="another">Write another</button></div>' +
+      '<div class="row row--wrap row--tight" style="justify-content:center;margin-top:var(--s-5)">' + (status === 'sent' && sees ? '<a class="btn btn--primary" href="' + U.base.student + 'announcements.php">' + U.i('eye') + 'View as a student</a>' : '') + '<button type="button" class="btn' + (status === 'sent' && sees ? '' : ' btn--primary') + '" id="toList">Back to announcements</button><button type="button" class="btn btn--ghost" id="another">Write another</button></div>' +
       (status === 'sent' && !sees ? '<p class="hint" style="margin-top:var(--s-4)">The demo student is not in this audience, so her bell will not show it.</p>' : '') + '</div>';
     U.icons(); window.scrollTo(0, 0); document.getElementById('doneH').focus();
     document.getElementById('toList').addEventListener('click', function () { st.filter = 'all'; openIds[id] = true; leaveComposer(); });
@@ -221,11 +233,15 @@
   page.addEventListener('input', function (e) {
     if (view !== 'compose') return; var t = e.target;
     if (t.id === 'a-title') { d.title = t.value; document.getElementById('tN').textContent = t.value.length + '/80'; clearErr('title'); paintPreview(); }
+    else if (t.id === 'a-curl') { d.ctaUrl = t.value; clearErr('cta'); paintPreview(); }
+    else if (t.id === 'a-clabel') { d.ctaLabel = t.value; paintPreview(); }
     else if (t.id === 'a-body') { d.body = t.value; document.getElementById('bN').textContent = t.value.length + '/600'; clearErr('body'); paintPreview(); }
   });
   page.addEventListener('change', function (e) {
     if (view !== 'compose') return; var t = e.target;
     if (t.id === 'a-by') { d.by = t.value; paintPreview(); }
+    else if (t.id === 'a-cta') { d.ctaOn = t.checked; if (d.ctaOn && d.ctaType === 'course' && d.imageAuto && !d.image) d.image = courseImage(d.ctaCourse); renderCompose(); document.getElementById('a-cta').focus(); }
+    else if (t.id === 'a-ccourse') { d.ctaCourse = t.value; clearErr('cta'); var lb = document.getElementById('a-clabel'); if (lb) lb.placeholder = M.getResource(t.value) ? 'View resource' : 'View course'; if (d.imageAuto) { d.image = courseImage(t.value); document.getElementById('imgs').innerHTML = imgTiles(); } paintPreview(); }
     else if (t.id === 'a-course') { d.course = t.value; d.cohorts = []; renderCompose(); document.getElementById('a-course').focus(); }
     else if (t.dataset.coh) { var i = d.cohorts.indexOf(t.dataset.coh); if (t.checked && i < 0) d.cohorts.push(t.dataset.coh); if (!t.checked && i > -1) d.cohorts.splice(i, 1); paintReach(); }
     else if (t.id === 'a-email') { d.email = t.checked; paintPreview(); paintReach(); }
@@ -234,7 +250,9 @@
   });
   page.addEventListener('click', function (e) {
     if (view !== 'compose') return; var b = e.target.closest('button'); if (!b) return; var x = b.dataset;
-    if (x.kind) { d.kind = x.kind; clearErr('aud'); renderCompose(); U.$('.aud[data-kind="' + x.kind + '"]').focus(); }
+    if (x.ctat) { d.ctaType = x.ctat; if (d.ctaType === 'course' && d.imageAuto) d.image = courseImage(d.ctaCourse); renderCompose(); U.$('[data-ctat="' + x.ctat + '"]').focus(); }
+    else if (x.img != null) { d.image = x.img || null; d.imageAuto = false; document.getElementById('imgs').innerHTML = imgTiles(); var again = U.$('#imgs [data-img="' + x.img + '"]'); if (again) again.focus(); paintPreview(); }
+    else if (x.kind) { d.kind = x.kind; clearErr('aud'); renderCompose(); U.$('.aud[data-kind="' + x.kind + '"]').focus(); }
     else if (x.when) { d.when = x.when; renderCompose(); U.$('[data-when="' + x.when + '"]').focus(); }
     else if (b.id === 'cancel') leaveComposer();
     else if (b.id === 'keep') { confirm = null; paintFoot(); document.getElementById('sendBtn').focus(); }

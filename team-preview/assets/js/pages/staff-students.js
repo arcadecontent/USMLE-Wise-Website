@@ -2,14 +2,6 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW;
-  window.UW_NOTES = [
-    { tag: 'Goal', title: 'Answer a support question in under 10 seconds', body: '"Why can\'t Tariq see the December cohort?" Search the name, open the side panel, see every enrollment, fix it right there. No separate page, no losing your place in the list.' },
-    { tag: 'Access', title: 'Granting a cohort', body: 'Enrolling someone in any cohort of a course gives them every cohort of that course. The panel lets staff add a course enrollment, and change which cohort is the student\'s <i>default</i> (the one they land on first). It never locks them out of the others.' },
-    { tag: 'Bulk assign', title: 'Tick people, assign a course', body: 'Tick the boxes (the top box selects everyone in the current view, so filter first), then <b>Assign to a course</b>. The side panel shows who will get it and who already has it (skipped), lets staff pick the starting cohort, and can email them. Done in one click with an Undo. No list to tick? <b>Bulk assign</b> in the header takes a pasted list of emails instead. Assigned courses are marked as granted by staff, no payment taken.' },
-    { tag: 'Import', title: 'Add students from a spreadsheet', body: '<b>Import students</b> opens a separate page: upload a CSV (or paste cells), review every row with problems flagged, then import. New students show as <b>Invited</b> until they sign in.' },
-    { tag: 'Status', title: 'Status chips', body: 'Active (watched in the last 4 days), Stalled (under 25% and idle 5+ days), New (joined in the last 7 days), Inactive (idle 3+ weeks), Invited (imported or invited, has not signed in yet).' },
-    { tag: 'Safety', title: 'Revoking access', body: 'Revoke is an inline two-step confirm inside the panel. It does not delete progress; re-enrolling restores it.' }
-  ];
   U.shell({ role: 'staff', active: 'students', crumbs: [['Students']] });
 
   var courses = M.allCourses();

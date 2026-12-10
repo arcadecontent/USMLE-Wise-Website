@@ -99,6 +99,42 @@
   };
   UW.lessonUrl = function (id, extra) { return UW.base.student + 'lesson.php?l=' + encodeURIComponent(id) + (extra || ''); };
   UW.courseUrl = function (id) { return UW.base.student + 'course.php?c=' + encodeURIComponent(id); };
+  // A deck or PDF lesson keeps progress as "reading time" so every progress bar and total works as it does for video:
+  // pos = seconds-equivalent of the pages already passed; the page comes back from it.
+  UW.docPage = function (l, pos) { return Math.max(1, Math.min(l.doc.pages, Math.floor((pos || 0) / l.dur * l.doc.pages) + 1)); };
+  UW.docPos = function (l, page) { return Math.ceil((page - 1) / l.doc.pages * l.dur); };
+  // the length of a lesson as a student reads it: "42 min" for video, "24 slides" or "18 pages" (and the reading time when long)
+  UW.lessonLen = function (l, long) { if (l.kind !== 'doc') return UW.fmt.dur(l.dur); var s = l.doc.pages + (l.doc.type === 'pptx' ? ' slides' : ' pages'); return long ? s + ' \u00b7 ' + UW.fmt.dur(l.dur) + ' read' : s; };
+
+  /* ---------- notes: a student's private notes, saved per lesson (uw.notes.<lessonId>) ----------
+     { id, text, at (date), t } for a video (t = seconds) or { id, text, at, p } for a deck or PDF (p = slide or page).
+     Demo notes come from MOCK.noteSeed until the student changes that lesson's list. */
+  UW.notes = {
+    newId: function () { return 'n' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); },
+    pos: function (n) { return n.p != null ? n.p : n.t; },
+    get: function (lessonId) {
+      var l = UW.store.get('notes.' + lessonId, null); if (!l) l = M.noteSeed(lessonId);
+      return l.map(function (n, i) { if (!n.id) n.id = lessonId + '#' + i; return n; });
+    },
+    set: function (lessonId, list) { UW.store.set('notes.' + lessonId, list); },
+    // every lesson that has notes: [{ lesson, notes[] }]
+    all: function () {
+      var ids = Object.keys(M.NOTE_SEED);
+      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('uw.notes.') === 0) { var id = k.slice(9); if (ids.indexOf(id) < 0) ids.push(id); } }); } catch (e) {}
+      return ids.map(function (id) { var lesson = M.getLesson(id); return lesson && M.isOwned(lesson.course) ? { lesson: lesson, notes: UW.notes.get(id) } : null; }).filter(function (x) { return x && x.notes.length; });
+    }
+  };
+
+  UW.initials = function (name) { return String(name || '').replace(/^Dr\.\s*/, '').split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase(); };
+  // a course's mentors for the About tab: name, role and topics. Falls back to plain names for a course with no mentor records.
+  UW.mentorList = function (courseId, fallbackNames) {
+    var ms = M.courseMentors(courseId).map(function (m) { return { name: m.name, sub: m.title + (m.topics.length ? ' \u00b7 ' + m.topics.slice(0, 3).join(', ') : ''), bio: m.bio }; });
+    if (!ms.length) ms = (fallbackNames || []).map(function (n) { return { name: n, sub: 'USMLE Wise mentor', bio: '' }; });
+    return '<ul class="mentors">' + ms.map(function (m) { return '<li class="row" style="align-items:flex-start"><span class="avatar" aria-hidden="true">' + UW.esc(UW.initials(m.name)) + '</span><div style="min-width:0"><div style="font-weight:600">' + UW.esc(m.name) + '</div><div class="muted" style="font-size:13px">' + UW.esc(m.sub) + '</div>' + (m.bio ? '<div class="muted" style="font-size:13px;margin-top:2px;max-width:60ch">' + UW.esc(m.bio) + '</div>' : '') + '</div></li>'; }).join('') + '</ul>';
+  };
+  UW.resourceUrl = function (id) { return UW.base.student + 'resource.php?r=' + encodeURIComponent(id); };
+  // where a course or a resource opens for this student
+  UW.productUrl = function (id, owned) { return M.getResource(id) ? UW.resourceUrl(id) : owned ? UW.courseUrl(id) : UW.previewUrl(id); };
   UW.previewUrl = function (id) { return UW.base.student + 'course-preview.php?c=' + encodeURIComponent(id); };
   // Enrolling (free courses for now; paid ones will go through checkout). The course moves from All courses
   // into My courses the next time a page loads, then we open it.
@@ -110,7 +146,7 @@
 
   /* ---------- UI builders ---------- */
   UW.fileTile = function (t, sm) { return '<span class="ft' + (sm ? ' ft--sm' : '') + '" data-t="' + t + '" aria-hidden="true">' + (t === 'pptx' ? 'PPT' : t === 'docx' ? 'DOC' : t === 'xlsx' ? 'XLS' : t.toUpperCase()) + '</span>'; };
-  UW.fileKind = function (t) { return { pdf: 'PDF document', pptx: 'Slides', docx: 'Word document', xlsx: 'Spreadsheet', zip: 'Archive' }[t] || 'File'; };
+  UW.fileKind = function (t) { return { pdf: 'PDF document', pptx: 'Slides', docx: 'Word document', xlsx: 'Spreadsheet', epub: 'E-book', zip: 'Archive' }[t] || 'File'; };
   UW.thumb = function (l, o) {
     o = o || {}; var p = UW.progress.get(l.id); var pct = p.done ? 100 : Math.min(100, Math.round((p.pos || 0) / l.dur * 100));
     var course = M.getCourse(l.course);
@@ -122,8 +158,8 @@
       (photo ? '<img src="' + UW.photoSrc(course.photo) + '" alt="" decoding="async" style="object-position:' + (course.photoPos || '50% 50%') + '"><span class="thumb__scrim"></span>' : '') +
       (photo ? '' : '<div class="thumb__day"><small>' + label + '</small>' + l.day + '</div>' +
         '<div class="thumb__sub">' + UW.esc(l.dayTitle) + ' &middot; Part ' + l.part + '</div>') +
-      (o.len === false ? '' : '<span class="thumb__len">' + UW.fmt.clock(l.dur) + '</span>') +
-      (o.play === false ? '' : '<div class="thumb__play"><span>' + UW.i('play') + '</span></div>') +
+      (o.len === false ? '' : '<span class="thumb__len">' + (l.kind === 'doc' ? UW.lessonLen(l) : UW.fmt.clock(l.dur)) + '</span>') +
+      (o.play === false ? '' : '<div class="thumb__play' + (l.kind === 'doc' ? ' thumb__play--doc' : '') + '"><span>' + UW.i(l.kind === 'doc' ? (l.doc.type === 'pptx' ? 'presentation' : 'file-text') : 'play') + '</span></div>') +
       (o.bar === false || !pct ? '' : '<div class="thumb__bar"><span style="width:' + pct + '%"></span></div>') +
       '</div>';
   };
@@ -154,9 +190,19 @@
         (c.cohorts.length > 1 ? '<div class="ccard__cohort">' + UW.i('calendar-days', 'lucide--sm') + '<span>Last watched: <strong>' + UW.esc(h.label) + '</strong></span></div>' : '') +
         '<div class="crow__prog" style="margin-top:auto"><div class="progress' + (st.pct === 100 ? ' is-done' : '') + '"><span style="width:' + st.pct + '%"></span></div><span class="pct">' + st.pct + '%</span></div>' +
         '<div class="ccard__acts">' + (r
-          ? '<a class="btn btn--primary" href="' + UW.lessonUrl(r.lesson.id) + '">' + UW.i('play') + (r.kind === 'resume' ? 'Resume' : r.kind === 'start' ? 'Start' : r.kind === 'rewatch' ? 'Rewatch' : 'Continue') + '</a>'
+          ? '<a class="btn btn--primary" href="' + UW.lessonUrl(r.lesson.id) + '">' + UW.i(c.kind === 'documents' ? 'book-open' : 'play') + (r.kind === 'resume' ? 'Resume' : r.kind === 'start' ? 'Start' : r.kind === 'rewatch' ? (c.kind === 'documents' ? 'Read again' : 'Rewatch') : 'Continue') + '</a>'
           : '<a class="btn" href="' + UW.courseUrl(c.id) + '">Open course</a>') + '</div>' +
       '</div></article>';
+  };
+  // Card for a resource (textbook, question bank, templates): Resources page, library and the staff preview. o.preview: static.
+  UW.resourceCard = function (r, o) {
+    o = o || {}; var owned = !o.preview && M.ownsResource(r.id), href = o.preview ? '#' : UW.resourceUrl(r.id), n = r.files.length;
+    return '<article class="ccard">' +
+      '<a class="ccard__thumb" href="' + href + '" aria-hidden="true" tabindex="-1">' + UW.courseThumb(r) + (owned ? '<span class="ccard__flag">' + UW.i('check', 'lucide--sm') + 'In your library</span>' : '') + '</a>' +
+      '<div class="ccard__body"><div class="row row--tight"><span class="badge badge--outline">' + UW.esc(r.type) + '</span><span class="muted" style="font-size:12.5px">' + n + ' file' + (n === 1 ? '' : 's') + ' &middot; ' + M.sizeStr(M.totalKb(r)) + '</span></div>' +
+      '<h2 class="ccard__title"><a href="' + href + '">' + UW.esc(r.title || 'Resource title') + '</a></h2><p class="muted ccard__blurb">' + UW.esc(r.blurb || 'Your one-line description appears here.') + '</p>' +
+      (owned ? '' : '<div class="ccard__price" style="margin-top:auto">' + UW.priceHtml(r) + '</div>') +
+      '<div class="ccard__acts"' + (owned ? ' style="margin-top:auto"' : '') + '><a class="btn' + (owned ? ' btn--primary' : '') + '" href="' + href + '">' + (owned ? 'Open' : 'View') + '</a></div></div></article>';
   };
   // Card for a course the student can buy (All courses). It opens the in-platform overview page, never the website.
   UW.availCard = function (c) {
@@ -170,6 +216,21 @@
         '<div class="ccard__price" style="margin-top:auto">' + UW.priceHtml(c) + '</div>' +
         '<div class="ccard__acts"><a class="btn"' + ext + '>View course</a></div>' +
       '</div></article>';
+  };
+  /* ---------- announcements as cards (student Announcements page, and the staff preview) ---------- */
+  UW.unreadNews = function () { var seen = UW.store.get('annSeen', []); return M.announcementsFor(M.STUDENT).filter(function (a) { return seen.indexOf(a.id) < 0; }).length; };
+  // o.isNew: show the New badge; o.preview: static, as if the student does not own the course
+  UW.newsCard = function (a, o) {
+    o = o || {}; var cta = a.cta, c = cta && cta.type === 'course' ? M.getProduct(cta.course) : null, owned = c && !o.preview && M.ownsProduct(c.id), btn = '', price = '';
+    if (cta && cta.type === 'course' && c) {
+      if (owned) btn = '<a class="btn" href="' + UW.productUrl(c.id, true) + '">' + (c.isResource ? 'Open in your library' : 'Open course') + UW.i('arrow-right', 'lucide--sm') + '</a>';
+      else { btn = '<a class="btn btn--primary" href="' + (o.preview ? '#' : UW.productUrl(c.id)) + '">' + UW.esc(cta.label || 'View course') + '</a>'; if (c.price != null) price = '<div class="news__course"><span class="news__cname truncate">' + UW.esc(c.title) + '</span><span class="ccard__price">' + UW.priceHtml(c) + '</span></div>'; }
+    } else if (cta && cta.type === 'url' && cta.url) btn = '<a class="btn btn--primary" href="' + (o.preview ? '#' : UW.esc(cta.url)) + '"' + (o.preview ? '' : ' target="_blank" rel="noopener"') + '>' + UW.esc(cta.label || 'Learn more') + UW.i('arrow-up-right', 'lucide--sm') + '</a>';
+    var offer = !!(cta && (btn || o.preview));
+    return '<article class="news__item panel' + (a.image ? ' has-img' : '') + '"' + (a.id ? ' id="n-' + UW.esc(a.id) + '"' : '') + '>' +
+      (a.image ? '<div class="news__img"><img src="' + UW.photoSrc(a.image) + '" alt="" loading="lazy" decoding="async"></div>' : '') +
+      '<div class="news__body"><div class="row row--tight row--wrap"><span class="eyebrow">' + UW.esc(UW.fmt.short(a.date || M.TODAY)) + ' &middot; ' + UW.esc(a.by) + '</span>' + (o.isNew ? '<span class="badge badge--accent">New</span>' : '') + (offer ? '<span class="badge badge--outline">Offer</span>' : '') + '</div>' +
+      '<h2 class="news__t">' + UW.esc(a.title) + '</h2><p class="news__text">' + UW.esc(a.body) + '</p>' + price + (btn ? '<div class="news__cta">' + btn + '</div>' : '') + '</div></article>';
   };
   // what a course with no recordings yet says instead of its length
   UW.newCourseLine = function (c) {
@@ -188,13 +249,13 @@
   UW.money = function (n) { return '$' + (n % 1 ? n.toFixed(2) : n); };
   // the price line of a course card: Free, the plain price, or a running sale with the old price crossed out
   UW.priceHtml = function (c) {
-    if (c.price === 0) return '<strong class="ccard__price--free">Free</strong><span class="muted">Watch any lesson now</span>';
+    if (c.price === 0) return '<strong class="ccard__price--free">Free</strong><span class="muted">' + (c.isResource ? 'Download it now' : 'Watch any lesson now') + '</span>';
     var sale = M.saleFor(c.id);
     if (!sale) return '<strong>' + UW.money(c.price) + '</strong>';
     return '<strong>' + UW.money(sale.price) + '</strong><s class="price-was">' + UW.money(c.price) + '</s><span class="sale-tag">' + UW.esc(sale.promo.name) + ', ends ' + UW.fmt.short(sale.promo.end) + '</span>';
   };
   UW.offerText = function (p) { return p.type === 'percent' ? p.value + '% off' : UW.money(p.value) + ' off'; };
-  UW.offerWhere = function (p) { if (p.courses === 'all') return 'every course'; var n = p.courses.map(function (id) { var c = M.getCourse(id); return c ? c.short : id; }); return n.length > 2 ? n.length + ' courses' : n.join(' and '); };
+  UW.offerWhere = function (p) { if (p.courses === 'all') return 'every course and resource'; var n = p.courses.map(function (id) { var c = M.getProduct(id); return c ? c.short : id; }); return n.length > 2 ? n.length + ' courses' : n.join(' and '); };
   UW.statusBadge = function (l) {
     if (l.status === 'processing') return '<span class="badge badge--warn">' + UW.i('loader') + 'Processing</span>';
     if (l.status === 'draft') return '<span class="badge">Draft</span>';
@@ -337,7 +398,7 @@
     var node = UW.el('<div role="menu">' +
       '<div class="menu-head"><div style="font-weight:600">' + UW.esc(u.name) + '</div><div class="hint">' + UW.esc(u.email) + '</div></div>' +
       '<div class="menu-sep"></div>' +
-      (role === 'staff' ? '<div class="menu-mobile-only"><a class="menu-item" href="' + UW.base.staff + 'promotions.php">' + UW.i('ticket-percent') + 'Promotions</a><a class="menu-item" href="' + UW.base.staff + 'announcements.php">' + UW.i('megaphone') + 'Announcements</a><div class="menu-sep"></div></div>' : '') +
+      '<div class="menu-mobile-only">' + navFor(role).slice(4).map(function (n) { return '<a class="menu-item" href="' + (role === 'staff' ? UW.base.staff : UW.base.student) + n[3] + '">' + UW.i(n[2]) + n[1] + '</a>'; }).join('') + '<div class="menu-sep"></div></div>' +
       '<div class="menu-head"><div class="label" style="margin-bottom:6px">Theme</div><div class="seg" id="themeSeg"><button type="button" data-th="light" aria-pressed="' + (theme === 'light') + '">' + UW.i('sun', 'lucide--sm') + 'Light</button><button type="button" data-th="dark" aria-pressed="' + (theme === 'dark') + '">' + UW.i('moon', 'lucide--sm') + 'Dark</button></div></div>' +
       '<div class="menu-sep"></div>' +
       '<a class="menu-item" href="' + other.href + '">' + UW.i(other.icon) + other.label + '<span class="badge badge--outline" style="margin-left:auto">demo</span></a>' +
@@ -353,25 +414,31 @@
     UW.popover(anchor, node, { align: 'end', up: anchor.dataset.up === '1', matchWidth: false });
   }
 
+  // the side menu for each role: [key, label, icon, page, short label for the phone bar]. On phones the first four get a slot
+  // and the rest sit under More, so adding a page never crowds the bottom bar.
+  function navFor(role) {
+    return role === 'staff'
+      ? [['overview', 'Overview', 'layout-dashboard', 'index.php'], ['courses', 'Courses', 'library', 'courses.php'], ['resources', 'Resources', 'book-marked', 'resources.php'], ['students', 'Students', 'users', 'students.php'], ['mentors', 'Mentors', 'user-round-check', 'mentors.php'], ['sessions', '1:1 sessions', 'calendar-clock', 'sessions.php'], ['analytics', 'Analytics', 'chart-column', 'analytics.php'], ['promotions', 'Promotions', 'ticket-percent', 'promotions.php'], ['announcements', 'Announcements', 'megaphone', 'announcements.php']]
+      : [['home', 'Home', 'house', 'index.php'], ['courses', 'My courses', 'book-open', 'courses.php'], ['notebook', 'Notebook', 'notebook-pen', 'notebook.php'], ['catalog', 'All courses', 'layout-grid', 'catalog.php'], ['resources', 'Resources', 'book-marked', 'resources.php'], ['mentoring', '1:1 mentoring', 'calendar-check', 'mentoring.php'], ['files', 'Files', 'folder-open', 'files.php'], ['announcements', 'Announcements', 'megaphone', 'announcements.php']];
+  }
   UW.shell = function (o) {
     var role = o.role, main = document.getElementById('main');
     var user = role === 'staff' ? M.STAFF : M.STUDENT;
-    var nav = role === 'staff'
-      ? [['overview', 'Overview', 'layout-dashboard', 'index.php'], ['courses', 'Courses', 'library', 'courses.php'], ['students', 'Students', 'users', 'students.php'], ['analytics', 'Analytics', 'chart-column', 'analytics.php'], ['promotions', 'Promotions', 'ticket-percent', 'promotions.php'], ['announcements', 'Announcements', 'megaphone', 'announcements.php']]
-      : [['home', 'Home', 'house', 'index.php'], ['courses', 'My courses', 'book-open', 'courses.php'], ['catalog', 'All courses', 'layout-grid', 'catalog.php'], ['files', 'Files', 'folder-open', 'files.php']];
+    var nav = navFor(role);
     var base = role === 'staff' ? UW.base.staff : UW.base.student;
 
     var courseLinks = '';
     if (role === 'student') {
-      courseLinks = '<div class="sb-nav"><div class="eyebrow sb-label">Courses</div>' + M.COURSES.map(function (c) {
+      courseLinks = '<div class="sb-nav sb-courses"><div class="eyebrow sb-label">Courses</div>' + M.COURSES.map(function (c) {
         var st = UW.stats(c.id, UW.cohortSel.get(c.id));
         return '<a class="sb-link sb-course' + (o.course === c.id ? ' is-active' : '') + '" href="' + UW.courseUrl(c.id) + '"><span class="sb-course__title">' + UW.esc(c.short) + '</span><span class="progress' + (st.pct === 100 ? ' is-done' : '') + '"><span style="width:' + st.pct + '%"></span></span></a>';
       }).join('') + '</div>';
     }
 
-    var sidebar = UW.el('<aside class="sidebar" id="sidebar" aria-label="Main">' +
-      '<a class="sb-brand" href="' + base + 'index.php" style="text-decoration:none"><img class="is-light" src="' + UW.base.root + 'assets/logo-horizontal.svg" alt="USMLE Wise"><img class="is-dark" src="' + UW.base.root + 'assets/logo-horizontal-dark.svg" alt="USMLE Wise">' + (role === 'staff' ? '<span class="sb-brand__role">Staff</span>' : '') + '</a>' +
-      '<nav class="sb-nav" aria-label="Primary">' + nav.map(function (n) { return '<a class="sb-link' + (o.active === n[0] ? ' is-active' : '') + '" href="' + base + n[3] + '"' + (o.active === n[0] ? ' aria-current="page"' : '') + '>' + UW.i(n[2]) + n[1] + '</a>'; }).join('') + '</nav>' +
+    var sidebar = UW.el('<aside class="sidebar" id="sidebar" aria-label="Main"><div class="sb-top">' +
+      '<a class="sb-brand" href="' + base + 'index.php" style="text-decoration:none"><img class="is-light" src="' + UW.base.root + 'assets/logo-horizontal.svg" alt="USMLE Wise"><img class="is-dark" src="' + UW.base.root + 'assets/logo-horizontal-dark.svg" alt="USMLE Wise"><img class="sb-emblem" src="' + UW.base.root + 'assets/emblem.svg" alt="USMLE Wise">' + (role === 'staff' ? '<span class="sb-brand__role">Staff</span>' : '') + '</a>' +
+      '<button type="button" class="btn btn--ghost btn--icon sb-toggle" id="navToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse side panel">' + UW.i('menu') + '</button></div>' +
+      '<nav class="sb-nav" aria-label="Primary">' + nav.map(function (n) { var cnt = role === 'student' && n[0] === 'announcements' ? UW.unreadNews() : 0; return '<a class="sb-link' + (o.active === n[0] ? ' is-active' : '') + '" href="' + base + n[3] + '" data-tip="' + UW.esc(n[1]) + '"' + (o.active === n[0] ? ' aria-current="page"' : '') + '>' + UW.i(n[2]) + '<span class="sb-t">' + n[1] + '</span>' + (cnt ? '<span class="count" aria-label="' + cnt + ' new">' + cnt + '</span>' : '') + '</a>'; }).join('') + '</nav>' +
       courseLinks + '<div class="sb-spacer"></div>' +
       '<button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false" data-up="1"><span class="avatar">' + user.initials + '</span><span class="grow" style="min-width:0"><span class="user-btn__name truncate" style="display:block">' + UW.esc(user.name) + '</span><span class="user-btn__sub">' + (role === 'staff' ? user.role : 'Student') + '</span></span>' + UW.i('chevrons-up-down', 'lucide--sm') + '</button></aside>');
 
@@ -380,9 +447,9 @@
       '<div class="topbar__actions">' + (role === 'student' ? '<button type="button" class="btn btn--ghost btn--icon notif-btn" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">' + UW.i('bell') + '<span class="notif-btn__n" id="notifN" hidden></span></button>' : '') + '<button type="button" class="search-trigger" id="searchBtn" aria-label="Search">' + UW.i('search') + '<span>' + (role === 'staff' ? 'Search students and courses' : 'Search lessons and files') + '</span><kbd class="kbd">/</kbd></button></div></header>');
 
     // phones: five slots. Staff have more pages than fit, so the last slot is More (account menu plus the extra pages)
-    var bottomNav = role === 'staff' ? nav.slice(0, 4) : nav, moreActive = role === 'staff' && nav.slice(4).some(function (n) { return o.active === n[0]; });
+    var bottomNav = nav.slice(0, 4), moreActive = nav.slice(4).some(function (n) { return o.active === n[0]; });
     var bottom = UW.el('<nav class="bottomnav" aria-label="Mobile">' + bottomNav.map(function (n) { return '<a href="' + base + n[3] + '" class="' + (o.active === n[0] ? 'is-active' : '') + '">' + UW.i(n[2]) + n[1] + '</a>'; }).join('') +
-      '<a href="#" id="moreBtn" data-up="1" class="' + (moreActive ? 'is-active' : '') + '">' + UW.i(role === 'staff' ? 'ellipsis' : 'circle-user-round') + (role === 'staff' ? 'More' : 'Account') + '</a></nav>');
+      '<a href="#" id="moreBtn" data-up="1" class="' + (moreActive ? 'is-active' : '') + '">' + UW.i('ellipsis') + 'More</a></nav>');
 
     var app = document.createElement('div'); app.className = 'app';
     var content = document.createElement('div'); content.className = 'content';
@@ -393,22 +460,22 @@
     document.body.appendChild(bottom);
     main.classList.add('main');
 
-    // The menu button: on a phone it opens and closes the menu drawer; on a wide screen it collapses and
-    // reopens the side panel, and remembers the choice for next time.
-    var narrow = window.matchMedia('(max-width: 900px)'), menuBtn = UW.$('#menuBtn');
+    // Two buttons. On a phone the top-bar one opens and closes the menu drawer. On a wide screen the one inside the side
+    // panel collapses the panel to a rail of icons and opens it again, and the choice is remembered for next time.
+    var narrow = window.matchMedia('(max-width: 900px)'), menuBtn = UW.$('#menuBtn'), navToggle = UW.$('#navToggle');
     function paintMenu() {
-      var on = narrow.matches ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-collapsed');
-      var label = narrow.matches ? (on ? 'Close menu' : 'Open menu') : (on ? 'Collapse side panel' : 'Open side panel');
-      menuBtn.setAttribute('aria-expanded', String(on)); menuBtn.setAttribute('aria-label', label); menuBtn.title = label;
+      var open = document.body.classList.contains('nav-open'), rail = document.body.classList.contains('nav-collapsed') && !narrow.matches;
+      var ml = open ? 'Close menu' : 'Open menu'; menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', ml); menuBtn.title = ml;
+      var tl = rail ? 'Expand side panel' : 'Collapse side panel'; navToggle.setAttribute('aria-expanded', String(!rail)); navToggle.setAttribute('aria-label', tl); navToggle.title = tl;
+      UW.$$('.sb-link[data-tip]', sidebar).forEach(function (a) { if (rail) a.title = a.getAttribute('data-tip'); else a.removeAttribute('title'); });   // names on hover while only icons show
+      var ub = UW.$('#userBtn'); if (ub) { if (rail) ub.title = user.name; else ub.removeAttribute('title'); }
     }
     function setNav(v) { document.body.classList.toggle('nav-open', v); paintMenu(); }
     function applyPref() { document.body.classList.toggle('nav-collapsed', !narrow.matches && UW.store.get('nav', 'open') === 'collapsed'); paintMenu(); }
     applyPref();
     if (narrow.addEventListener) narrow.addEventListener('change', function () { document.body.classList.remove('nav-open'); applyPref(); });
-    menuBtn.addEventListener('click', function () {
-      if (narrow.matches) { setNav(!document.body.classList.contains('nav-open')); return; }
-      var c = document.body.classList.toggle('nav-collapsed'); UW.store.set('nav', c ? 'collapsed' : 'open'); paintMenu();
-    });
+    menuBtn.addEventListener('click', function () { setNav(!document.body.classList.contains('nav-open')); });
+    navToggle.addEventListener('click', function () { var c = document.body.classList.toggle('nav-collapsed'); UW.store.set('nav', c ? 'collapsed' : 'open'); paintMenu(); });
     UW.$('#sbScrim').addEventListener('click', function () { setNav(false); });
     UW.$('#userBtn').addEventListener('click', function (e) { if (e.currentTarget.getAttribute('aria-expanded') === 'true') UW.closePop(); else userMenu(e.currentTarget, role); });
     UW.$('#moreBtn').addEventListener('click', function (e) { e.preventDefault(); userMenu(e.currentTarget, role); });
@@ -420,7 +487,6 @@
       if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); UW.search.open(role); }
     });
     if (role === 'student') UW.notifications(UW.$('#notifBtn'));
-    if (window.UW_NOTES) UW.notesPanel(topbar.querySelector('.topbar__actions'));
     UW.icons();
   };
 
@@ -443,24 +509,10 @@
         return '<li class="notif__item' + (isNew ? ' is-unread' : '') + '"><div class="eyebrow">' + UW.fmt.short(a.date) + ' &middot; ' + UW.esc(a.by) + (isNew ? '<span class="notif__dot" title="New"></span>' : '') + '</div><div class="notif__t">' + UW.esc(a.title) + '</div><p class="muted">' + UW.esc(a.body) + '</p></li>';
       }).join('');
       var pop = UW.el('<div class="notif-pop" role="dialog" aria-label="From the team"><div class="notif-pop__head"><div class="label">From the team</div></div>' +
-        (rows ? '<ul class="notif__list">' + rows + '</ul>' : '<div class="notif__empty">Nothing new right now.</div>') + '</div>');
+        (rows ? '<ul class="notif__list">' + rows + '</ul>' : '<div class="notif__empty">Nothing new right now.</div>') + '<a class="notif-pop__foot" href="' + UW.base.student + 'announcements.php">See all announcements' + UW.i('arrow-right', 'lucide--sm') + '</a></div>');
       UW.popover(btn, pop, { align: 'end' });
       UW.store.set('annSeen', items.map(function (a) { return a.id; })); paint();   // opening it marks everything as read
     });
-  };
-
-  /* ---------- notes panel (mockup chrome, not product UI) ---------- */
-  UW.notesPanel = function (host) {
-    var btn = UW.el('<button type="button" class="btn btn--sm mock-notes-btn" aria-expanded="false" title="Behavior notes for the developer (mockup only)">' + UW.i('notebook-pen', 'lucide--sm') + 'Dev notes</button>');
-    host.insertBefore(btn, host.firstChild);
-    var panel = UW.el('<aside class="mock-notes" aria-label="Developer notes" aria-hidden="true"><div class="mock-notes__head"><div><div class="eyebrow">Mockup only</div><strong>How this screen should behave</strong></div><button type="button" class="btn btn--ghost btn--icon btn--sm" aria-label="Close notes">' + UW.i('x') + '</button></div><div class="mock-notes__body">' +
-      window.UW_NOTES.map(function (n) { return '<h3>' + (n.tag ? '<span class="tag">' + UW.esc(n.tag) + '</span>' : '') + UW.esc(n.title) + '</h3><p>' + n.body + '</p>'; }).join('') + '</div></aside>');
-    document.body.appendChild(panel);
-    function toggle(v) { panel.classList.toggle('is-open', v); panel.setAttribute('aria-hidden', String(!v)); btn.setAttribute('aria-expanded', String(v)); }
-    btn.addEventListener('click', function () { toggle(!panel.classList.contains('is-open')); });
-    panel.querySelector('button').addEventListener('click', function () { toggle(false); btn.focus(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) toggle(false); });
-    UW.icons();
   };
 
   /* ---------- global search (command palette) ---------- */
@@ -471,6 +523,9 @@
       M.STUDENTS.forEach(function (s) { out.push({ g: 'Students', t: s.name, s: s.email, href: UW.base.staff + 'students.php?s=' + s.id, icon: 'user' }); });
       M.CREATED.forEach(function (c) { out.push({ g: 'Courses', t: c.title, s: c.draft ? 'Draft' : 'New course', href: UW.base.staff + 'course.php?c=' + c.id, icon: 'library' }); });
       M.PROMOS.forEach(function (p) { out.push({ g: 'Promotions', t: p.kind === 'coupon' ? p.code : p.name, s: UW.offerText(p) + ' · ' + (p.kind === 'coupon' ? 'Coupon' : 'Sale'), href: UW.base.staff + 'promotions.php?open=' + p.id, icon: p.kind === 'coupon' ? 'ticket-percent' : 'badge-percent', k: 'promo coupon code discount sale' }); });
+      M.RESOURCES.forEach(function (r) { out.push({ g: 'Resources', t: r.title, s: r.type + ' \u00b7 ' + (r.status === 'draft' ? 'Draft' : r.price ? UW.money(r.price) : 'Free'), href: UW.base.staff + 'resource.php?r=' + r.id, icon: 'book-marked' }); });
+      M.MENTORS.forEach(function (m) { out.push({ g: 'Mentors', t: m.name, s: m.title + ' \u00b7 ' + m.email, href: UW.base.staff + 'mentors.php?open=' + m.id, icon: 'user-round-check' }); });
+      out.push({ g: 'Pages', t: '1:1 sessions', s: 'Private sessions students book with mentors', href: UW.base.staff + 'sessions.php', icon: 'calendar-clock', k: 'bookings mentoring appointments meetings' });
       out.push({ g: 'Pages', t: 'Announcements', s: 'Write a message to students', href: UW.base.staff + 'announcements.php', icon: 'megaphone', k: 'announce message email notify send news' });
       out.push({ g: 'Pages', t: 'New course', s: 'Set up a course: basics, lessons, price', href: UW.base.staff + 'new-course.php', icon: 'plus', k: 'create add course' });
       out.push({ g: 'Pages', t: 'Analytics', s: 'Activity, lesson drop-off and cohort progress', href: UW.base.staff + 'analytics.php', icon: 'chart-column', k: 'statistics stats reports engagement watch time' });
@@ -488,6 +543,12 @@
       });
       c.files.forEach(function (f) { out.push({ g: 'Files', t: f.name, s: c.short + ' &middot; Course file', href: UW.courseUrl(c.id) + '&tab=files', ft: f.type }); });
     });
+    M.RESOURCES.filter(function (r) { return r.status === 'published'; }).forEach(function (r) { out.push({ g: 'Resources', t: r.title, s: r.type + ' \u00b7 ' + (r.price ? UW.money(r.price) : 'Free'), href: UW.resourceUrl(r.id), icon: 'book-marked' }); });
+    out.push({ g: 'Pages', t: 'Announcements', s: 'News and offers from the team', href: UW.base.student + 'announcements.php', icon: 'megaphone', k: 'news offers sale discount' });
+    out.push({ g: 'Pages', t: '1:1 mentoring', s: 'Book a private session with a mentor, free or paid', href: UW.base.student + 'mentoring.php', icon: 'calendar-check', k: 'mentor meeting session book appointment coaching call' });
+    out.push({ g: 'Pages', t: 'Notebook', s: 'Every note you have taken in a lesson', href: UW.base.student + 'notebook.php', icon: 'notebook-pen', k: 'notes notebook study remember' });
+    UW.notes.all().forEach(function (g) { g.notes.forEach(function (n) { out.push({ g: 'Notes', t: n.text.length > 70 ? n.text.slice(0, 68) + '...' : n.text, s: g.lesson.title + ' · ' + (n.p != null ? (g.lesson.doc && g.lesson.doc.type === 'pptx' ? 'Slide ' : 'Page ') + n.p : UW.fmt.clock(n.t)), href: UW.lessonUrl(g.lesson.id, (n.p != null ? '&p=' + n.p : '&t=' + n.t) + '&tab=notes'), icon: 'notebook-pen', k: n.text }); }); });
+    M.announcementsFor(M.STUDENT).forEach(function (a) { out.push({ g: 'Announcements', t: a.title, s: UW.fmt.short(a.date) + ' · ' + a.by, href: UW.base.student + 'announcements.php#n-' + a.id, icon: 'megaphone' }); });
     return out;
   }
   UW.search = {

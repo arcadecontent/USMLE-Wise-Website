@@ -10,16 +10,6 @@
   if (id && M.isOwned(id)) { location.replace(U.courseUrl(id)); return; }
   var c = M.getCatalog(id);
 
-  window.UW_NOTES = [
-    { tag: 'Rule', title: 'An overview, not a sales page', body: 'Clicking a course the student is not enrolled in opens this page inside the platform. It explains the course in general. They never get sent to the website to find out what a course is.' },
-    { tag: 'Free previews', title: 'Some lessons can be free', body: 'Staff can mark individual lessons of a paid course as free previews. They show a green "Free preview" badge and open in the player; every other lesson stays locked. Only the video is free: files, notes and progress unlock when the student enrolls.' },
-    { tag: 'Free courses', title: 'Some courses can be completely free', body: 'A course priced at zero shows "Free" instead of a price, every lesson is open to watch, and the button reads "Start free course". One click adds it to My courses (no checkout), where the files and progress tracking are available. Try "Step 1 Study Plan Workshop".' },
-    { tag: 'Structure', title: 'The full course, just locked', body: 'Below the card is the same structure as the real course page: Lessons, Files and About tabs. Every module is open, every lesson shows its length and how many files it carries, and the Files tab lists every file by name. A course with several cohorts shows them as locked chips ("Includes all 4 cohorts").' },
-    { tag: 'Layout', title: 'Everything to decide, in one card', body: 'The card at the top holds the photo and everything needed to decide: title, short description, key facts, price, the Enroll button and the optional website link. The photo is a thumbnail, not a banner, so the information starts at the top of the screen. Mentors are not named in the card, because most courses have more than one: they are listed in the About tab.' },
-    { tag: 'Website', title: 'The website link is optional', body: 'The small "View on usmlewise.com" link next to the price only appears when the course has a website page. Staff set it per course and can leave it empty. "Research Wise" in this demo has none.' },
-    { tag: 'Enroll', title: 'Paid checkout comes next', body: 'For a paid course the Enroll button is not wired up yet. It will open a one-page checkout with name and email already filled in, then land the student back in My courses.' },
-    { tag: 'Data', title: 'Placeholders', body: 'Prices, lesson lengths, file names, descriptions and instructor names are invented for this mockup.' }
-  ];
   U.shell({ role: 'student', active: 'catalog', crumbs: [['All courses', 'catalog.php'], [c ? c.title : 'Course not found']] });
   var page = document.getElementById('page');
 
@@ -94,9 +84,7 @@
       (c.about ? '<section class="cprev__sec"><h2 class="section-title">About this course</h2><p>' + U.esc(c.about) + '</p></section>' : '') +
       (c.learn.length ? '<section class="cprev__sec"><h2 class="section-title">What you will learn</h2><ul class="checks">' + c.learn.map(function (t) { return '<li>' + U.i('check') + '<span>' + U.esc(t) + '</span></li>'; }).join('') + '</ul></section>' : '') +
       '<section class="cprev__sec"><h2 class="section-title">Categories</h2><div class="row row--tight row--wrap">' + M.categoriesOf(c).map(function (k, i) { return '<span class="badge ' + (i === 0 ? 'badge--accent' : 'badge--outline') + '">' + U.esc(k) + (i === 0 ? ' &middot; main' : '') + '</span>'; }).join('') + '</div></section>' +
-      '<section class="cprev__sec"><h2 class="section-title">Mentors</h2><ul class="mentors">' + (c.mentors && c.mentors.length ? c.mentors : [c.instructor]).map(function (m) {
-        return '<li class="row"><span class="avatar" aria-hidden="true">' + U.esc(m.replace(/^Dr\.\s*/, '').split(' ').map(function (w) { return w.charAt(0); }).join('')) + '</span><div><div style="font-weight:600">' + U.esc(m) + '</div><div class="muted" style="font-size:13px">USMLE Wise mentor</div></div></li>';
-      }).join('') + '</ul></section>';
+      '<section class="cprev__sec"><h2 class="section-title">Mentors</h2>' + U.mentorList(c.id, c.mentors && c.mentors.length ? c.mentors : [c.instructor]) + '</section>';
   }
 
   /* ----- the page ----- */

@@ -2,11 +2,6 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW;
-  window.UW_NOTES = [
-    { tag: 'Why', title: 'Files are first-class', body: 'Students come back for the slides long after they finish a lesson. This page answers "where was that cardiac drug cheat sheet?" without remembering which day or which cohort it was in.' },
-    { tag: 'Filters', title: 'Cohort filter only when it matters', body: 'The cohort menu stays disabled until a course with several cohorts is picked. Search matches file names; the command palette (<span class="kbd">/</span>) also matches lesson topics.' },
-    { tag: 'Paging', title: 'Large libraries', body: 'Thousands of files are expected over time. The mock shows 30 at a time with "Show more". The real list should be paginated or virtualized on the server.' }
-  ];
   U.shell({ role: 'student', active: 'files', crumbs: [['Files']] });
 
   var all = [];

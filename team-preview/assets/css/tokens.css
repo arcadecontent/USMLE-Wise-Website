@@ -116,46 +116,47 @@
 
   /* ---- Layout ---- */
   --sidebar-w: 248px;
+  --rail-w: 68px;           /* the side panel when collapsed to icons */
   --topbar-h: 56px;
   --content-max: 1180px;
   --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }
 
 /* ---- DARK ----
-   Taken from the reference dashboard the owner picked (sampled from its video, 2026-12-09):
-   near-black page, a slightly lighter side panel, soft grey cards, and colour only as muted
-   pastels. Nothing on screen is saturated.
-     page #111013 < side panel #16171a < cards, tables, inputs #1c1d20 < hover, selected row #232429
-     < menu pill, badges #292a2f < chosen segment #37383b
-   Text: #f6f7fa (16:1 on cards), #a5a4a9 (7.5:1), #8f9095 (5.3:1).
-   Primary buttons are WHITE with dark text. Powder blue #bfcfe7 is the one accent: links,
-   progress, highlighted badges, the "Continue watching" card. Blush pink is for alerts. */
+   Slate gray, with a clear step between every layer so cards, rows, fields and menus never melt into each other
+   (2026-12-10; the earlier near-black version made everything read as one dark mass).
+     side panel #181c21 (darkest, frames the page) < inputs #1c2024 (sunk) < page #24282d < cards, tables, panels #34383e
+     < table heads, hover rows #43484e < pills, pressed #54595e.   Borders #51565b, strong borders #73787e.
+   Text #f1f4f7 (10.7:1 on cards), #d6d9dd (8.3:1), #b8bbbe (6.1:1, and 4.8:1 even on a hover row).
+   Primary buttons are WHITE with dark text. Powder blue #bfcfe7 is the one accent: links, progress, highlighted
+   badges, the "Continue watching" card. Blush pink is for alerts. Status colors are soft pastels. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:          #111013;
-  --surface:     #1c1d20;
-  --surface-2:   #232429;
-  --surface-3:   #292a2f;
-  --sidebar:     #16171a;
-  --sidebar-line:#1f2023;
-  --line:        #26272a;
-  --line-strong: #36373c;
+  --bg:          #24282d;
+  --surface:     #34383e;
+  --surface-2:   #43484e;
+  --surface-3:   #54595e;
+  --sidebar:     #181c21;
+  --sidebar-line:#2c3137;
+  --field:       #1c2024;   /* inputs and search sit sunk below the card they are on */
+  --line:        #51565b;
+  --line-strong: #73787e;
 
-  --text:        #f6f7fa;
-  --text-2:      #a5a4a9;
-  --text-3:      #8f9095;
+  --text:        #f1f4f7;
+  --text-2:      #d6d9dd;
+  --text-3:      #b8bbbe;
 
   --accent:        #f4f4f4; /* white fills: primary buttons, ticked boxes; they take DARK text */
   --accent-hover:  #ffffff;
   --accent-active: #dcdcdf;
   --accent-text:   #bfcfe7; /* powder blue: links, icons, progress, focus */
-  --accent-soft:   rgba(191,207,231,.13);
-  --accent-line:   rgba(191,207,231,.38);
-  --on-accent:     #111013;
+  --accent-soft:   rgba(191,207,231,.16);
+  --accent-line:   rgba(191,207,231,.42);
+  --on-accent:     #1c2024;
 
-  --selected:      #292a2f; /* current menu item: a quiet grey pill */
-  --on-selected:   #f6f7fa;
-  --seg-on:        #37383b; /* chosen option in a segmented control */
+  --selected:      #4a5057; /* current menu item: a lighter slate pill */
+  --on-selected:   #f1f4f7;
+  --seg-on:        #5d636a; /* chosen option in a segmented control */
   --pastel-blue:   #bfcfe7;
   --pastel-pink:   #e4bcdd;
   --pastel-sand:   #cabab9;

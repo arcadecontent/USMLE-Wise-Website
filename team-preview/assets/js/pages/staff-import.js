@@ -2,15 +2,6 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW;
-  window.UW_NOTES = [
-    { tag: 'Goal', title: 'Add a whole batch in one pass', body: 'A partner sends a spreadsheet of 200 students, or a webinar ends with a sign-up list. Staff upload it, <b>see every row checked before anything is created</b>, fix or drop the bad ones, and import the rest. Nothing is created until the last button.' },
-    { tag: 'Format', title: 'Only name and email are required', body: 'Columns can be in any order when the first row has headings (name, email, course, cohort; "first name" and "last name" also work). Without headings the order is name, email, course, cohort. Commas, semicolons and tab-separated text pasted straight from a spreadsheet all work. Excel files need Save as CSV first.' },
-    { tag: 'Checks', title: 'What gets flagged', body: 'Missing or invalid email, missing name, the same email twice in the file, a course or cohort that does not exist, and people who are <b>already students</b>. Problem rows can be fixed in place or removed. Rows that still need attention are simply left out of the import.' },
-    { tag: 'Courses', title: 'Optional course per row', body: 'A row can name a course (and cohort) to enroll the new student in. Rows that do not can all be given one course in Options. Leaving the cohort blank uses the latest open cohort, and the student can watch every cohort of that course anyway.' },
-    { tag: 'Existing', title: 'People who already have an account', body: 'Staff choose once: skip them, or add the course to their existing account. Their progress and other courses are never touched.' },
-    { tag: 'Invites', title: 'Invitation emails', body: 'New students get an email with a link to set their password. Switch it off to create accounts quietly (for example to send a custom welcome first). They show as <b>Invited</b> in Students until they sign in once.' },
-    { tag: 'Real build', title: 'Not simulated here', body: 'In the mock the file is read in your browser and the new students are saved only in this browser. The real version should parse on the server, handle up to a few thousand rows, and keep an import log so a mistaken import can be rolled back.' }
-  ];
   U.shell({ role: 'staff', active: 'students', crumbs: [['Students', 'students.php'], ['Import']] });
 
   var courses = M.allCourses();

@@ -3,24 +3,14 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW, SL = window.SL;
-  window.UW_NOTES = [
-    { tag: 'Two kinds', title: 'Coupons and sales are different tools', body: '<b>Coupon codes</b> are typed by the student at checkout, so you decide who gets one (a webinar, a partner list, a friend). <b>Sales</b> need no code: for the dates you pick, the course simply costs less for everyone, and the card in All courses shows the old price crossed out. Each has its own tab.' },
-    { tag: 'No stacking', title: 'The student gets the lower price, never both', body: 'A coupon and a sale do not add up. If a student enters a code while a sale is running, they pay whichever price is lower, and the page tells them when the sale is already better. Decide with the team whether you ever want stacking; it is the usual cause of surprise discounts.' },
-    { tag: 'Status', title: 'Where a promotion is in its life', body: '<b>Active</b>: running now. <b>Scheduled</b>: starts later. <b>Ended</b>: past its end date or ended by hand. <b>Paused</b>: switched off for now, can be resumed. <b>Used up</b>: a coupon that reached its total limit. The status is worked out from the dates, the limit and the pause switch, never typed in.' },
-    { tag: 'Safe edits', title: 'Once someone has used it, the money part is locked', body: 'After a coupon or sale has been used, the code, discount, courses and start date can no longer be changed, because the history would stop making sense. You can still rename it, move the end date, change the limit, pause it or end it. To change the discount, duplicate it and end the old one. A promotion nobody used can be deleted.' },
-    { tag: 'Checks', title: 'Mistakes caught before saving', body: 'The code must be 3 to 20 letters, numbers or dashes and unique. Percent is 1 to 100, dollars are at least $1. An end date cannot come before the start. A limit cannot be lower than what is already used. The panel shows what students will pay for each course, warns when a discount makes a course free, and warns when two sales overlap.' },
-    { tag: 'Student side', title: 'Where students see it', body: 'An active sale shows on the course card and the course page (old price crossed out, "Sale ends Dec 21"). A coupon is entered under "Have a promo code?" on the course page: it says what the price becomes, or why the code does not work (expired, not for this course, first purchase only, limit reached). Try WELCOME10 on CV and ERAS Writing Masterclass, and any code on Step 3 to see the sale win. Checkout itself is not designed yet.' },
-    { tag: 'Results', title: 'Every row shows what it earned', body: 'Orders, discount given and revenue come from the same order records as the Sales tab in Analytics, so they always agree. A promotion created here starts at zero. Open one for its all-time results and a link to the Sales tab.' },
-    { tag: 'Demo', title: 'What is real in the mock', body: 'Everything you create, edit or delete is saved in this browser only and shows on the student pages here. Codes and prices are invented. The real build should check codes on the server at checkout (never in the browser), count uses atomically so a limit cannot be passed, and log who changed what.' }
-  ];
   U.shell({ role: 'staff', active: 'promotions', crumbs: [['Promotions']] });
 
   var money = U.money, plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
   function usd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
   function nm(c) { return c.short || c.title; }
-  function courseName(id) { var c = M.getCourse(id); return c ? c.short : id; }
+  function courseName(id) { var c = M.getProduct(id); return c ? c.short : id; }
   function valid(p) { return p.end ? U.fmt.range(p.start, p.end) : 'From ' + U.fmt.date(p.start) + ', no end'; }
-  function where(p) { return p.courses === 'all' ? 'All courses' : p.courses.length === 1 ? courseName(p.courses[0]) : plural(p.courses.length, 'course'); }
+  function where(p) { return p.courses === 'all' ? 'Everything' : p.courses.length === 1 ? courseName(p.courses[0]) : plural(p.courses.length, 'item'); }
   var ORDER = { active: 0, 'used up': 1, paused: 2, scheduled: 3, ended: 4 };
   var TAB = { coupons: 'coupon', sales: 'sale' };
   var st = { tab: location.hash === '#sales' ? 'sales' : 'coupons', q: '', status: 'all' };
@@ -137,7 +127,7 @@
       '<div class="field"><label for="pf-name">Name</label><input class="input" id="pf-name" maxlength="60" autocomplete="off" value="' + U.esc(draft.name) + '" placeholder="' + (coupon ? 'For example: October webinar guests' : 'For example: Black Friday') + '" aria-describedby="e-name">' + err('name') + '<div class="hint">' + (coupon ? 'For your team only. Students never see it.' : 'Students see this name on the sale price, for example "Black Friday ends Dec 1".') + '</div></div>' +
       '<div class="field"><span class="label" id="pfTypeL">Discount</span><div class="row row--wrap"><div class="seg" role="group" aria-labelledby="pfTypeL"><button type="button" data-type="percent" aria-pressed="' + (draft.type === 'percent') + '"' + dis + '>Percent off</button><button type="button" data-type="amount" aria-pressed="' + (draft.type === 'amount') + '"' + dis + '>Dollars off</button></div>' +
         '<div class="pf-val"><span class="pf-val__pre" aria-hidden="true">' + (draft.type === 'amount' ? '$' : '') + '</span><input class="input" id="pf-value" type="number" min="1" max="' + (draft.type === 'percent' ? 100 : 999) + '" step="1" inputmode="numeric" value="' + U.esc(draft.value) + '" aria-label="' + (draft.type === 'percent' ? 'Percent off' : 'Dollars off') + '" aria-describedby="e-value"' + dis + '><span class="pf-val__suf" aria-hidden="true">' + (draft.type === 'percent' ? '%' : '') + '</span></div></div>' + err('value') + '</div>' +
-      '<div class="field"><span class="label" id="pfWhereL">Applies to</span><div class="seg" role="group" aria-labelledby="pfWhereL"><button type="button" data-where="all" aria-pressed="' + (draft.coursesMode === 'all') + '"' + dis + '>All courses</button><button type="button" data-where="some" aria-pressed="' + (draft.coursesMode === 'some') + '"' + dis + '>Selected courses</button></div>' +
+      '<div class="field"><span class="label" id="pfWhereL">Applies to</span><div class="seg" role="group" aria-labelledby="pfWhereL"><button type="button" data-where="all" aria-pressed="' + (draft.coursesMode === 'all') + '"' + dis + '>Everything</button><button type="button" data-where="some" aria-pressed="' + (draft.coursesMode === 'some') + '"' + dis + '>Chosen items</button></div>' +
         (draft.coursesMode === 'some' ? '<div class="nc-prev" role="group" aria-labelledby="pfWhereL" style="margin-top:var(--s-2)">' + M.sellable().map(function (c) { return '<label class="check"><input type="checkbox" data-course="' + c.id + '"' + (draft.courses.indexOf(c.id) > -1 ? ' checked' : '') + dis + '><span>' + U.esc(nm(c)) + ' <span class="muted">' + money(c.price) + '</span></span></label>'; }).join('') + '</div>' : '') + err('courses') + '</div>' +
       '<div class="field"><span class="label">Dates</span><div class="pf-row2"><div class="field"><label for="pf-start" class="sr-only">Starts</label><input class="input" id="pf-start" type="date" value="' + draft.start + '" aria-label="Starts" aria-describedby="e-dates"' + dis + '><div class="hint">Starts</div></div><div class="field"><input class="input" id="pf-end" type="date" value="' + draft.end + '" aria-label="Ends" aria-describedby="e-dates"><div class="hint">Ends' + (coupon ? ' (optional)' : '') + '</div></div></div>' + err('dates') + '</div>' +
       (coupon ? '<div class="field"><label for="pf-limit">Total uses <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="pf-limit" type="number" min="1" step="1" inputmode="numeric" value="' + U.esc(draft.limit) + '" placeholder="No limit" style="max-width:160px" aria-describedby="e-limit">' + err('limit') + '<div class="hint">The code stops working after this many orders' + (p && t.uses ? ' (' + t.uses + ' used so far)' : '') + '.</div></div>' +
@@ -151,7 +141,7 @@
     var v = +draft.value, okV = draft.type === 'percent' ? v >= 1 && v <= 100 : v >= 1, list = applicable(), p = { type: draft.type, value: v };
     var h = '<div class="pf-prev"><div class="eyebrow">What students pay</div>';
     if (!okV) h += '<p class="muted" style="font-size:var(--fs-3);margin:6px 0 0">Enter a discount to see the prices.</p>';
-    else if (!list.length) h += '<p class="muted" style="font-size:var(--fs-3);margin:6px 0 0">Choose at least one course.</p>';
+    else if (!list.length) h += '<p class="muted" style="font-size:var(--fs-3);margin:6px 0 0">Choose at least one item.</p>';
     else {
       var free = [];
       h += '<ul class="pf-prev__list">' + list.slice(0, 4).map(function (c) { var after = M.promoPrice(p, c.price); if (after === 0) free.push(nm(c)); return '<li><span class="truncate">' + U.esc(nm(c)) + '</span><span class="pf-prev__p"><s>' + money(c.price) + '</s> <b>' + (after === 0 ? 'Free' : money(after)) + '</b></span></li>'; }).join('') + '</ul>' + (list.length > 4 ? '<div class="muted" style="font-size:12.5px">and ' + (list.length - 4) + ' more</div>' : '');
@@ -196,7 +186,7 @@
     }
     if (!draft.name.trim()) e.name = coupon ? 'Give it a name so the team knows what it is for.' : 'Give the sale a name. Students see it.';
     if (draft.type === 'percent' ? !(v >= 1 && v <= 100 && v % 1 === 0) : !(v >= 1 && v <= 999 && v % 1 === 0)) e.value = draft.type === 'percent' ? 'Enter a whole percent from 1 to 100.' : 'Enter whole dollars from 1 to 999.';
-    if (draft.coursesMode === 'some' && !draft.courses.length) e.courses = 'Choose at least one course.';
+    if (draft.coursesMode === 'some' && !draft.courses.length) e.courses = 'Choose at least one item.';
     if (!draft.start) e.dates = 'Set a start date.';
     else if (!coupon && !draft.end) e.dates = 'A sale needs an end date.';
     else if (draft.end && draft.end < draft.start) e.dates = 'The end date is before the start date.';
@@ -296,7 +286,7 @@
       openPanel(null, p.kind, c2); U.toast('Copied. Change what you need, then create it.', { icon: 'copy' });
     }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && draft && !document.querySelector('.pop, .cmdk-scrim, .mock-notes.is-open')) closePanel(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && draft && !document.querySelector('.pop, .cmdk-scrim')) closePanel(); });
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
   renderAll();

@@ -5,18 +5,9 @@
   var courseId = U.qs('c') || 'step1-crash';
   // A course the student has not enrolled in has no lessons to open: send them to its overview instead.
   if (!M.isOwned(courseId) && M.getCatalog(courseId)) { location.replace(U.previewUrl(courseId)); return; }
-  var course = M.getCourse(courseId) || M.COURSES[0];
+  var course = M.getCourse(courseId) || M.COURSES[0], isDocCourse = course.kind === 'documents';
   courseId = course.id;
 
-  window.UW_NOTES = [
-    { tag: 'Core idea', title: 'Cohorts are recordings, not seats', body: 'A "cohort" is one run of the live course. The student has access to <b>all</b> of them and picks which recording set to watch. Same curriculum, different instructor take, different Q&amp;A. Nobody gets locked out of an older cohort.' },
-    { tag: 'State', title: 'Selection is remembered', body: 'The chosen cohort is saved per student, per course, and also lives in the URL (<code>?c=step1-crash&amp;h=aug26</code>) so links and the back button work. Default: the cohort they enrolled in.' },
-    { tag: 'Scale', title: 'Built for dozens of cohorts', body: 'A course can run every month, so this stays compact however many cohorts there are: a short row of chips (the newest few, plus the one being watched and the student\'s own), then <b>All N cohorts</b>, a dropdown with every cohort, a search box once there are more than 8, and year headings once they span more than one year. A one-line summary under the chips shows dates, instructor and progress for the selected cohort. With 6 or fewer cohorts every cohort is a chip and the dropdown is not needed. On a phone the chips are replaced by the dropdown alone.' },
-    { tag: 'Progress', title: 'Progress is per recording', body: 'Watching Day 3 in August does not mark Day 3 in November as done. The selected cohort shows its own "x of y watched", and so does each row in the "All cohorts" menu. <i>Open question: do you want a soft hint when the same session was watched in another cohort?</i>' },
-    { tag: 'Edge case', title: 'Upcoming cohorts', body: 'A cohort that has not started is selectable but its lessons are locked ("Opens Dec 8"). Recordings publish about an hour after each live session, then the lock disappears.' },
-    { tag: 'Edge case', title: 'Single-cohort courses', body: 'Self-paced courses (Interview Prep) have exactly one cohort, so this whole selector is hidden. Try it: open Interview Prep Intensive.' },
-    { tag: 'Layout', title: 'Lesson list', body: 'Days collapse. The day containing "continue" opens by default. A lesson row shows state (done / in progress / not started / locked), length and how many files it carries.' }
-  ];
   U.shell({ role: 'student', active: 'courses', course: courseId, crumbs: [['Courses', 'courses.php'], [course.short]] });
 
   // cohort from URL wins and is remembered
@@ -90,7 +81,7 @@
   function stateIcon(l) {
     var p = U.progress.get(l.id);
     if (l.status === 'upcoming') return '<span class="ls-state is-locked" title="Locked">' + U.i('lock') + '</span>';
-    if (p.done) return '<span class="ls-state is-done" title="Watched">' + U.i('check-circle-2') + '</span>';
+    if (p.done) return '<span class="ls-state is-done" title="' + (isDocCourse ? 'Read' : 'Watched') + '">' + U.i('check-circle-2') + '</span>';
     if (p.pos > 0) { var pct = Math.min(100, Math.round(p.pos / l.dur * 100)); return '<span class="ls-state is-part" title="In progress"><svg viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="' + (pct * 0.5027).toFixed(1) + ' 60" transform="rotate(-90 10 10)"/></svg></span>'; }
     return '<span class="ls-state" title="Not started">' + U.i('circle') + '</span>';
   }
@@ -112,8 +103,8 @@
         html += '<ul class="lessons">' + d.lessons.map(function (l) {
           var p = U.progress.get(l.id), locked = l.status === 'upcoming', cur = r && r.lesson.id === l.id;
           return '<li><a class="lrow' + (cur ? ' is-current' : '') + (locked ? ' is-locked' : '') + '" href="' + U.lessonUrl(l.id) + '">' + stateIcon(l) +
-            '<span class="grow"><span class="lrow__t">' + U.esc(l.title) + '</span><span class="lrow__m"><span>Part ' + l.part + '</span><span>' + U.fmt.dur(l.dur) + '</span>' + (l.files.length ? '<span>' + U.i('paperclip', 'lucide--sm') + l.files.length + '</span>' : '') + '</span></span>' +
-            (locked ? '<span class="badge badge--outline">' + U.opens(l) + '</span>' : (cur && !p.done ? '<span class="badge badge--accent">' + (p.pos > 0 ? 'Resume ' + U.fmt.clock(p.pos) : 'Up next') + '</span>' : '')) + '</a></li>';
+            '<span class="grow"><span class="lrow__t">' + U.esc(l.title) + '</span><span class="lrow__m"><span>Part ' + l.part + '</span><span>' + U.lessonLen(l) + '</span>' + (l.files.length ? '<span>' + U.i('paperclip', 'lucide--sm') + l.files.length + '</span>' : '') + '</span></span>' +
+            (locked ? '<span class="badge badge--outline">' + U.opens(l) + '</span>' : (cur && !p.done ? '<span class="badge badge--accent">' + (p.pos > 0 ? 'Resume ' + (l.kind === 'doc' ? (l.doc.type === 'pptx' ? 'slide ' : 'page ') + U.docPage(l, p.pos) : U.fmt.clock(p.pos)) : 'Up next') + '</span>' : '')) + '</a></li>';
         }).join('') + '</ul>';
       }
       html += '</section>';
@@ -161,7 +152,7 @@
 
   function renderAbout() {
     var h = M.getCohort(courseId, cohortId), ls = M.getLessons(courseId, cohortId);
-    document.getElementById('panel-about').innerHTML = '<div class="about"><h3>This cohort</h3><dl class="dl"><dt>Cohort</dt><dd>' + U.esc(h.label) + '</dd><dt>Dates</dt><dd>' + U.esc(U.fmt.range(h.start, h.end)) + '</dd><dt>Instructor</dt><dd>' + U.esc(h.instructor) + '</dd><dt>Content</dt><dd>' + ls.length + ' recordings, ' + U.fmt.hours(ls.reduce(function (a, l) { return a + l.dur; }, 0)) + '</dd></dl><h3>What you get</h3><p class="muted">Every recording from the live course, the slides and handouts used in each session, and the course syllabus. Files stay available after the cohort ends.</p></div>';
+    document.getElementById('panel-about').innerHTML = '<div class="about"><h3>This cohort</h3><dl class="dl"><dt>Cohort</dt><dd>' + U.esc(h.label) + '</dd><dt>Dates</dt><dd>' + U.esc(U.fmt.range(h.start, h.end)) + '</dd><dt>Instructor</dt><dd>' + U.esc(h.instructor) + '</dd><dt>Content</dt><dd>' + ls.length + ' recordings, ' + U.fmt.hours(ls.reduce(function (a, l) { return a + l.dur; }, 0)) + '</dd></dl><h3>' + (M.courseMentors(courseId).length === 1 ? 'Mentor' : 'Mentors') + '</h3>' + U.mentorList(courseId, [h.instructor]) + '<h3>What you get</h3><p class="muted">Every recording from the live course, the slides and handouts used in each session, and the course syllabus. Files stay available after the cohort ends.</p></div>';
   }
 
   /* ----- side column + head CTA ----- */
@@ -169,12 +160,12 @@
     var r = U.resume(courseId, cohortId), host = document.getElementById('side'), h = M.getCohort(courseId, cohortId), st = U.stats(courseId, cohortId);
     var next = r ? '<div class="panel side-card"><div class="eyebrow" style="margin-bottom:10px">' + (r.kind === 'resume' ? 'Continue' : 'Up next') + '</div><a href="' + U.lessonUrl(r.lesson.id) + '" style="display:block;text-decoration:none">' + U.thumb(r.lesson) + '</a><div style="font-weight:600;margin-top:10px">' + course.dayLabel + ' ' + r.lesson.day + ' &middot; Part ' + r.lesson.part + '</div><div class="muted" style="font-size:13.5px">' + U.esc(r.lesson.title) + '</div><a class="btn btn--primary btn--block" style="margin-top:12px" href="' + U.lessonUrl(r.lesson.id) + '">' + U.i('play') + (r.kind === 'resume' ? 'Resume at ' + U.fmt.clock(r.pos) : 'Start') + '</a></div>'
       : '<div class="panel side-card"><div class="eyebrow">Locked</div><p class="muted" style="margin-top:6px;font-size:13.5px">Recordings unlock after each live session.</p></div>';
-    var prog = h.status === 'open' ? '<div class="panel side-card"><div class="row row--between"><span class="eyebrow">This cohort</span><span class="pct">' + st.pct + '%</span></div><div class="progress' + (st.pct === 100 ? ' is-done' : '') + '" style="margin:10px 0 8px"><span style="width:' + st.pct + '%"></span></div><div class="muted" style="font-size:13px">' + st.done + ' of ' + st.total + ' lessons watched &middot; ' + U.fmt.hours(st.secLeft) + ' left</div></div>' : '';
+    var prog = h.status === 'open' ? '<div class="panel side-card"><div class="row row--between"><span class="eyebrow">This cohort</span><span class="pct">' + st.pct + '%</span></div><div class="progress' + (st.pct === 100 ? ' is-done' : '') + '" style="margin:10px 0 8px"><span style="width:' + st.pct + '%"></span></div><div class="muted" style="font-size:13px">' + st.done + ' of ' + st.total + ' lessons ' + (isDocCourse ? 'read' : 'watched') + ' &middot; ' + U.fmt.hours(st.secLeft) + ' left</div></div>' : '';
     var cf = course.files.length ? '<div class="panel side-card"><div class="eyebrow" style="margin-bottom:6px">Course files</div><ul class="flist">' + course.files.map(function (f) { return '<li class="frow">' + U.fileTile(f.type, true) + '<span class="grow"><span class="frow__name truncate">' + U.esc(f.name) + '</span><span class="frow__meta">' + f.size + '</span></span><button type="button" class="btn btn--sm btn--icon btn--ghost" data-dl="' + U.esc(f.name) + '" aria-label="Download">' + U.i('download', 'lucide--sm') + '</button></li>'; }).join('') + '</ul></div>' : '';
     host.innerHTML = next + prog + cf; UW.icons();
     U.$$('[data-dl]', host).forEach(function (b) { b.addEventListener('click', function () { U.toast('Downloading ' + b.dataset.dl, { icon: 'download' }); }); });
     var cta = document.getElementById('headCta');
-    cta.innerHTML = r ? '<a class="btn btn--primary btn--lg" href="' + U.lessonUrl(r.lesson.id) + '">' + U.i('play') + (r.kind === 'resume' ? 'Resume' : r.kind === 'rewatch' ? 'Rewatch' : 'Start watching') + '</a>' : '';
+    cta.innerHTML = r ? '<a class="btn btn--primary btn--lg" href="' + U.lessonUrl(r.lesson.id) + '">' + U.i(isDocCourse ? 'book-open' : 'play') + (r.kind === 'resume' ? 'Resume' : r.kind === 'rewatch' ? (isDocCourse ? 'Read again' : 'Rewatch') : (isDocCourse ? 'Start reading' : 'Start watching')) + '</a>' : '';
     UW.icons();
   }
 

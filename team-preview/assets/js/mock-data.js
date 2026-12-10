@@ -76,6 +76,21 @@
       { t: 'Surgery & Emergency Medicine', l: [['Trauma, acute abdomen and burns', 'ATLS primary survey|Acute abdomen|Burn management'], ['Perioperative care and critical care', 'Preoperative risk|Postoperative fever|Shock and ventilation']] },
       { t: 'Ethics, Statistics & Review', l: [['Patient safety, ethics and statistics', 'Error disclosure|Consent edge cases|Study design review'], ['Mixed-case review and test strategy', 'Mixed vignettes|Time management|Final Q&A']] }
     ],
+    'slides-biostats': [
+      { t: 'Study design', l: [
+        ['Study designs and when to use them', 'Cohort and case-control|Cross-sectional and randomized trials|Measures of association', 25, 2, 0, { k: 'pptx', n: 24 }],
+        ['Bias and confounding', 'Selection and information bias|Confounding and effect modification|Ways to reduce bias', 20, 1, 0, { k: 'pdf', n: 18 }]] },
+      { t: 'Diagnostic tests', l: [
+        ['Sensitivity, specificity and predictive values', 'The 2 by 2 table|Sensitivity and specificity|Predictive values and prevalence', 35, 2, 0, { k: 'pptx', n: 28 }],
+        ['Likelihood ratios and ROC curves', 'Likelihood ratios|ROC curves and cutoffs|Choosing a threshold', 18, 1, 0, { k: 'pdf', n: 14 }]] },
+      { t: 'Inference', l: [
+        ['Hypothesis testing and p-values', 'Null and alternative hypotheses|Type I and type II errors|Reading a p-value', 28, 2, 0, { k: 'pptx', n: 22 }],
+        ['Confidence intervals and statistical power', 'Confidence intervals|Statistical power|Sample size and effect size', 22, 1, 0, { k: 'pdf', n: 16 }],
+        ['Choosing the right test', 'Comparing means|Comparing proportions|Correlation and regression', 25, 2, 0, { k: 'pptx', n: 20 }]] },
+      { t: 'Review', l: [
+        ['Practice vignettes with explanations', 'Study design vignettes|Test performance vignettes|Inference vignettes', 40, 1, 0, { k: 'pdf', n: 30 }],
+        ['Rapid review deck', 'Study design checklist|Formula sheet|Common traps', 30, 1, 0, { k: 'pptx', n: 36 }]] }
+    ],
     'interview-prep': [
       { t: 'Foundations', l: [['How residency interviews are scored', 'What programs actually rank|Common red flags|Signal vs noise'], ['Preparing your story', 'Your three-sentence story|Evidence bank|Specialty-specific themes']] },
       { t: 'Core Questions', l: [['Behavioral questions with the STAR method', 'STAR structure|Conflict and failure questions|Teamwork questions'], ['Tell me about yourself', 'The 90-second answer|Common mistakes|Live rewrite']] },
@@ -145,6 +160,19 @@
         { id: 'cf4', name: 'Interview question bank (400 questions).pdf', type: 'pdf', size: '2.1 MB', added: '2026-06-02' },
         { id: 'cf5', name: 'Answer worksheet.docx', type: 'docx', size: '120 KB', added: '2026-06-02' },
         { id: 'cf6', name: 'Mock interview scorecard.xlsx', type: 'xlsx', size: '64 KB', added: '2026-06-02' }
+      ]
+    },
+    {
+      // A course with NO videos: every lesson is a slide deck or a PDF read in the platform (the document viewer), with extra files attached.
+      id: 'slides-biostats', title: 'Biostatistics and Epidemiology: Slides and PDFs', short: 'Biostatistics Deck Course', exam: 'Step 1', categories: ['Step 1', 'Step 2 CK'],
+      photo: 'assets/img/courses/step1-crash.webp', photoPos: '50% 20%', price: 49, kind: 'documents',
+      format: 'Slides and PDFs', category: 'exam', dayLabel: 'Module',
+      blurb: 'Read at your own pace. Every lesson is a slide deck or a PDF you open right here, with practice files to download.',
+      cohorts: [
+        { id: 'on-demand', label: 'On demand', start: null, end: null, instructor: INSTRUCTORS.nadia, status: 'open', omit: [] }
+      ],
+      files: [
+        { id: 'cf7', name: 'Course guide and reading order.pdf', type: 'pdf', size: '420 KB', added: '2026-11-18' }
       ]
     }
   ];
@@ -308,6 +336,16 @@
           while (files.length < ls[3]) files.push({ id: id + '.fx' + files.length, name: ls[0] + ' (notes).pdf', type: 'pdf', size: sizeStr(rnd(seed + 'sx' + files.length, 300, 3000)), added: baseAdded });
           files = files.slice(0, ls[3]);
         }
+        // document lesson: the main thing is a deck or a PDF read in the platform; the attached files are extras (practice questions, a cheat sheet)
+        var spec = ls[5] || null, doc = null, sections = [];
+        if (spec) {
+          var kinds = [['Practice questions', 'pdf', 600, 2400], ['Cheat sheet', 'pdf', 200, 900], ['Worked examples', 'docx', 80, 400]];
+          files = []; for (var fk = 0; fk < (ls[3] || 1); fk++) { var kx = kinds[fk % kinds.length]; files.push({ id: id + '.f' + (fk + 1), name: ls[0].split(' and ')[0] + ' ' + kx[0].toLowerCase() + '.' + kx[1], type: kx[1], size: sizeStr(rnd(seed + 'dx' + fk, kx[2], kx[3])), added: baseAdded }); }
+          doc = { type: spec.k, pages: spec.n, name: ls[0] + (spec.k === 'pptx' ? ' (slides).pptx' : ' (reading).pdf'), size: sizeStr(rnd(seed + 'ds', 1800, 14000)) };
+          sections.push({ p: 1, title: 'Overview and goals' });
+          topics.forEach(function (tp, k) { sections.push({ p: 2 + Math.round((spec.n - 4) * k / topics.length), title: tp }); });
+          sections.push({ p: spec.k === 'pptx' ? spec.n : spec.n - 1, title: 'Summary and what to do next' });
+        }
         // a new course with no recordings yet: every lesson waits ("Opens Jan 12" on a dated cohort, "Coming soon" otherwise)
         var upcoming = cohort.status === 'upcoming' || !!course.fresh;
         out.push({
@@ -315,7 +353,7 @@
           title: ls[0], dayTitle: day.t, dur: dur, instructor: cohort.instructor,
           status: upcoming ? 'upcoming' : 'published',
           availableOn: cohort.status === 'upcoming' ? addDays(cohort.start, di) : null,
-          topics: topics, chapters: chapters, files: upcoming ? [] : files,
+          topics: topics, chapters: spec ? [] : chapters, kind: spec ? 'doc' : 'video', doc: doc, sections: sections, files: upcoming ? [] : files,
           desc: 'In this session: ' + topics.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'
         });
       });
@@ -326,7 +364,7 @@
   /* ---------- Student + seeded progress ---------- */
   var STUDENT = {
     id: 'stu-001', name: 'Layla Haddad', first: 'Layla', initials: 'LH', email: 'layla.haddad@example.com',
-    enrolled: { 'step1-crash': 'nov26', 'step2-crash': 'nov26', 'interview-prep': 'on-demand' }
+    enrolled: { 'step1-crash': 'nov26', 'step2-crash': 'nov26', 'interview-prep': 'on-demand', 'slides-biostats': 'on-demand' }
   };
   var STAFF = { id: 'stf-001', name: 'Dr. Omar Siddiqui', first: 'Omar', initials: 'OS', email: 'omar@example.com', role: 'Instructor' };
 
@@ -348,6 +386,9 @@
     p['step2-crash.nov26.d1p2'] = { pos: 640, done: false };
     // Interview prep: two modules done
     ['d1p1', 'd1p2', 'd2p1'].forEach(function (s) { done('interview-prep.on-demand.' + s); });
+    // Biostatistics deck course (a slide or PDF lesson stores progress as the equivalent of reading time): two lessons read, a third at slide 12 of 28
+    done('slides-biostats.on-demand.d1p1'); done('slides-biostats.on-demand.d1p2');
+    p['slides-biostats.on-demand.d2p1'] = { pos: Math.ceil(11 / 28 * 35 * 60), done: false };
     return p;
   }
 
@@ -445,10 +486,10 @@
   }
   function promoApplies(p, courseId) { return p.courses === 'all' || p.courses.indexOf(courseId) > -1; }
   // courses a promotion can apply to: everything sold for money, drafts left out
-  function sellable() { var seen = {}; return COURSES.concat(CATALOG).filter(function (c) { return c.price > 0 && !seen[c.id] && (seen[c.id] = 1); }); }
+  function sellable() { var seen = {}; return COURSES.concat(CATALOG, RESOURCES.filter(function (r) { return r.status === 'published'; })).filter(function (c) { return c.price > 0 && !seen[c.id] && (seen[c.id] = 1); }); }
   // the automatic sale running today for a course (the lowest price wins), or null
   function saleFor(courseId) {
-    var c = getCourse(courseId), best = null; if (!c || !c.price) return null;
+    var c = getProduct(courseId), best = null; if (!c || !c.price) return null;
     PROMOS.forEach(function (p) {
       if (p.kind !== 'sale' || promoStatus(p) !== 'active' || !promoApplies(p, courseId)) return;
       var price = promoPrice(p, c.price); if (!best || price < best.price) best = { promo: p, price: price, was: c.price };
@@ -458,15 +499,19 @@
 
   /* ---------- Announcements ----------
      { id, title, body, by, ts:'YYYY-MM-DDTHH:MM', date, email, status:'sent'|'scheduled'|'draft',
-       audience:{ kind:'all' } | { kind:'course', course, cohorts:[ids]|null } | { kind:'quiet' } }
-     A sent one shows in the bell of every student it reaches (student pages); email is optional. */
+       audience:{ kind:'all' } | { kind:'course', course, cohorts:[ids]|null } | { kind:'quiet' },
+       image: path|data URL|null, cta: { type:'course', course, label } | { type:'url', url, label } | null }
+     A sent one shows in the bell of every student it reaches and on their Announcements page (student/announcements.html);
+     email is optional. One with a button (cta) is an offer: it can sell a course or send people to a web page. */
   var ANN_SEED = [
     { id: 'a-hol', title: 'Live sessions pause for the holidays', body: 'Live sessions pause from Dec 24 to Jan 1. Every recording stays available, and the January cohorts start on their usual dates.', by: 'Course team', ts: '2026-12-14T09:00', email: true, status: 'scheduled', audience: { kind: 'all' } },
+    { id: 'a-step3', title: 'Step 3 starts Dec 14: 15% off until Dec 21', body: 'The December cohort of the Step 3 High-Yield Crash Course starts Dec 14. Enroll before Dec 21 and the whole course is 15% off. Every cohort is included, and you can watch them in any order.', by: 'Course team', ts: '2026-12-07T08:00', email: true, status: 'sent', audience: { kind: 'all' }, image: 'assets/img/courses/step3-crash.webp', cta: { type: 'course', course: 'step3-crash', label: 'View course' } },
     { id: 'a1', title: 'December cohort starts tomorrow', body: 'Live sessions begin Tuesday, Dec 8. Recordings appear in the December cohort about an hour after each session ends.', by: 'Dr. Omar Siddiqui', ts: '2026-12-07T09:00', email: true, status: 'sent', audience: { kind: 'course', course: 'step1-crash', cohorts: null } },
     { id: 'a2', title: 'Day 4 slides updated', body: 'We fixed two labeled diagrams in the respiratory physiology deck. Re-download if you saved it before Dec 3.', by: 'Course team', ts: '2026-12-04T14:30', email: false, status: 'sent', audience: { kind: 'course', course: 'step1-crash', cohorts: ['nov26'] } },
     { id: 'a3', title: 'Two September recordings were re-uploaded', body: 'Day 3 Part 2 and Day 6 Part 1 had audio problems. Both are fixed. If you finished them already, they do not need to be watched again.', by: 'Course team', ts: '2026-11-18T11:00', email: true, status: 'sent', audience: { kind: 'course', course: 'step2-crash', cohorts: ['sep26'] } },
+    { id: 'a-nbme', title: 'NBME-style coaching: new weekly groups', body: 'Weekly question review with a mentor, in small groups that fill up quickly. The next groups start in January.', by: 'Dr. Priya Raman', ts: '2026-12-02T10:00', email: false, status: 'sent', audience: { kind: 'all' }, image: null, cta: { type: 'url', url: 'https://usmlewise.com/coaching', label: 'Learn about coaching' } },
     { id: 'a4', title: 'Welcome to the August cohort', body: 'Your Step 1 recordings are ready. Start with the syllabus in Course files, then watch Day 1. The study planner spreadsheet is in the same place.', by: 'Dr. Priya Raman', ts: '2026-08-10T10:00', email: true, status: 'sent', audience: { kind: 'course', course: 'step1-crash', cohorts: ['aug26'] } },
-    { id: 'a-draft', title: 'Step 3: 15% off until Dec 21', body: 'The Step 3 High-Yield Crash Course is 15% off until Dec 21, and the December cohort starts Dec 14. Find it in All courses.', by: 'Course team', ts: null, email: true, status: 'draft', audience: { kind: 'all' } }
+    { id: 'a-draft', title: 'CV season: 20% off the ERAS CV Masterclass', body: 'Programs read your CV in seconds. The CV and ERAS Writing Masterclass shows what to keep, what to cut and how to write entries that show impact. 20% off this week.', by: 'Course team', ts: null, email: true, status: 'draft', audience: { kind: 'all' }, image: 'assets/img/courses/eras-cv.webp', cta: { type: 'course', course: 'eras-cv', label: 'See the course' } }
   ];
   var ANNOUNCEMENTS = [];
   function loadAnnouncements() {
@@ -495,6 +540,34 @@
     { who: 'Hana Kobayashi', what: 'downloaded 6 files from Step 2 CK, November 2026', when: 'Yesterday', icon: 'download' },
     { who: 'Tariq Aziz', what: 'enrolled in Step 1 Crash Course, December 2026', when: 'Yesterday', icon: 'user-plus' }
   ];
+
+  /* ---------- Demo notes ---------- */
+  var NOTE_SEED = {
+    'step1-crash.nov26.d1p1': [
+      { id: 'sn1', t: 312, at: '2026-11-25', text: 'Von Gierke (type I glycogen storage) = glucose-6-phosphatase deficiency: severe fasting hypoglycemia, big liver, lactic acidosis and high uric acid.' },
+      { id: 'sn2', t: 1405, at: '2026-11-25', text: 'Pompe (type II) = lysosomal acid maltase. Cardiomegaly and floppy baby. The only glycogen storage disease that is a lysosomal one.' }],
+    'step1-crash.nov26.d2p1': [
+      { id: 'sn3', t: 840, at: '2026-11-26', text: 'Type II hypersensitivity = antibody against cell-surface antigens (Goodpasture, hemolytic anemia). Type III = immune complexes (SLE, serum sickness).' },
+      { id: 'sn4', t: 1260, at: '2026-11-26', text: 'Type IV is delayed and T-cell mediated: contact dermatitis, TB skin test. No antibodies involved.' }],
+    'step1-crash.nov26.d3p1': [
+      { id: 'sn5', t: 1520, at: '2026-11-28', text: 'PV loops: more preload makes the loop wider (bigger stroke volume). More afterload makes it taller and narrower.' }],
+    'step1-crash.nov26.d4p1': [
+      { id: 'sn6', t: 600, at: '2026-12-01', text: 'Right shift of the O2 curve (CADET face right): CO2, Acid, 2,3-BPG, Exercise, Temperature. Hemoglobin lets go of oxygen more easily.' }],
+    'step1-crash.nov26.d4p2': [
+      { id: 'sn7', t: 1100, at: '2026-12-02', text: 'Obstructive: FEV1/FVC low and TLC up. Restrictive: FEV1/FVC normal or high and TLC down. Always check the ratio first.' }],
+    'step2-crash.nov26.d1p1': [
+      { id: 'sn8', t: 420, at: '2026-12-03', text: 'STEMI: aspirin, a P2Y12 inhibitor, anticoagulation, and PCI within 90 minutes of arrival (door-to-balloon).' }],
+    'interview-prep.on-demand.d1p1': [
+      { id: 'sn9', t: 900, at: '2026-11-20', text: 'Programs rank on fit and communication. Do not memorize a script: have three stories ready and adapt them.' }],
+    'interview-prep.on-demand.d2p1': [
+      { id: 'sn10', t: 600, at: '2026-11-22', text: 'STAR: Situation, Task, Action, Result. Spend most of the time on Action and Result.' }],
+    'slides-biostats.on-demand.d1p1': [
+      { id: 'sn11', p: 7, at: '2026-12-04', text: 'Cohort: exposure to outcome, gives relative risk. Case-control: outcome to exposure, gives odds ratio.' }],
+    'slides-biostats.on-demand.d2p1': [
+      { id: 'sn12', p: 5, at: '2026-12-06', text: 'Sensitivity = TP / (TP + FN); a high one rules OUT (SnNout). Specificity = TN / (TN + FP); a high one rules IN (SpPin).' },
+      { id: 'sn13', p: 11, at: '2026-12-06', text: 'PPV goes up with prevalence, NPV goes down. The test did not change, the population did.' }]
+  };
+  function noteSeed(id) { return JSON.parse(JSON.stringify(NOTE_SEED[id] || [])); }
 
   /* ---------- Expose ---------- */
   var cache = {};
@@ -548,6 +621,96 @@
     MERGED.push({ src: src, into: into, cohort: h, on: m.on });
   });
 
+  /* ---------- Resources: textbooks, question banks and other material sold as standalone products ----------
+     resource { id, title, blurb, type, categories[] (first = main), photo|null, price (0 = free), files[{ id, name, type, kb, sample }],
+                delivery:'both'|'online', watermark, about, inside[], authors[], url, status:'published'|'draft', updated, sold }
+     A student buys it once and keeps it in their library. 'sample' files can be opened before buying. Staff manage these in
+     staff/resources.html. Created or edited ones live in this browser only (uw.resources, uw.resEdits); what the demo student
+     owns is uw.library. Every title, price and number below is invented. */
+  var RESOURCE_TYPES = ['Textbook', 'Question bank', 'Study guide', 'Cheat sheets', 'Flashcards', 'Template or planner', 'Other'];
+  var RES_SEED = [
+    { id: 'res-biostats', title: 'High-Yield Biostatistics Handbook', blurb: 'A 148-page handbook that makes biostatistics and epidemiology quick to learn and hard to forget.', type: 'Textbook', categories: ['Step 1', 'Step 2 CK'], photo: null, price: 39,
+      files: [{ id: 'f1', name: 'Biostatistics Handbook.pdf', type: 'pdf', kb: 18840, sample: false }, { id: 'f2', name: 'Chapter 1 sample.pdf', type: 'pdf', kb: 1230, sample: true }, { id: 'f3', name: 'Practice problems and answers.pdf', type: 'pdf', kb: 3890, sample: false }],
+      delivery: 'both', watermark: true, about: 'Biostatistics is a small part of the exam that is worth a lot of points, and most people lose them to a handful of ideas they never quite learned. This handbook teaches those ideas once, with worked examples, and then gives you 120 problems to make them stick.', inside: ['Sensitivity, specificity and predictive values, with worked examples', 'Study designs and bias at a glance', 'Hypothesis testing without the math anxiety', '120 practice problems with full explanations'], authors: ['Dr. Nadia Karimi'], url: 'https://usmlewise.com/biostatistics-handbook', status: 'published', updated: '2026-11-20', sold: 214 },
+    { id: 'res-step2-algos', title: 'Step 2 CK Clinical Algorithms Pack', blurb: 'The management algorithms CK keeps asking about, one clean page each. Print them or keep them on your tablet.', type: 'Cheat sheets', categories: ['Step 2 CK', 'Step 3'], photo: null, price: 29,
+      files: [{ id: 'f1', name: 'Clinical algorithms (full set).pdf', type: 'pdf', kb: 9830, sample: false }, { id: 'f2', name: 'Printable one-pagers.zip', type: 'zip', kb: 14540, sample: false }, { id: 'f3', name: 'Sample: chest pain algorithm.pdf', type: 'pdf', kb: 410, sample: true }],
+      delivery: 'both', watermark: true, about: 'Every algorithm is one page: the first question to ask, the branch points, and the next step. Built for the last two weeks before the exam, when you want to see the whole map quickly.', inside: ['42 algorithms across medicine, surgery, OB/GYN, pediatrics and psychiatry', 'A printable one-page version of each', 'The "next best step" cue for every branch'], authors: ['Dr. Omar Siddiqui'], url: '', status: 'published', updated: '2026-10-28', sold: 167 },
+    { id: 'res-interview-kit', title: 'Residency Interview Answer Templates', blurb: 'Fill-in templates and example answers for the questions every program asks.', type: 'Template or planner', categories: ['Match'], photo: 'assets/img/courses/interview-prep.webp', price: 15,
+      files: [{ id: 'f1', name: 'Answer worksheet templates.docx', type: 'docx', kb: 310, sample: false }, { id: 'f2', name: 'Example answers.pdf', type: 'pdf', kb: 1130, sample: false }, { id: 'f3', name: 'Mock interview scorecard.xlsx', type: 'xlsx', kb: 64, sample: false }, { id: 'f4', name: 'Example answers (first three).pdf', type: 'pdf', kb: 220, sample: true }],
+      delivery: 'both', watermark: false, about: 'Most people know what they want to say and still ramble. These templates give every answer a shape, and the example answers show what a strong one sounds like out loud.', inside: ['Templates for the 12 most common questions', 'Strong and weak example answers, side by side', 'A scorecard to rate your own mock interviews'], authors: ['Dr. Priya Raman'], url: '', status: 'published', updated: '2026-09-14', sold: 96 },
+    { id: 'res-planner', title: 'Step 1 Ten-Week Study Planner', blurb: 'A free spreadsheet that turns your exam date into a weekly plan you can keep.', type: 'Template or planner', categories: ['Step 1'], photo: 'assets/img/courses/step1-plan.webp', price: 0,
+      files: [{ id: 'f1', name: 'Ten-week study planner.xlsx', type: 'xlsx', kb: 88, sample: false }],
+      delivery: 'both', watermark: false, about: 'Enter your exam date and your weekly hours and the planner lays out what to study each day, with catch-up days built in.', inside: ['A week-by-week plan with catch-up days', 'A tracker for practice question scores', 'Works in Excel and Google Sheets'], authors: ['Dr. Priya Raman'], url: '', status: 'published', updated: '2026-08-02', sold: 1204 },
+    { id: 'res-pharm-cards', title: 'Pharmacology Mnemonics Flashcards', blurb: 'The drug lists you have to know, as short cards with the mnemonic that makes each one stick.', type: 'Flashcards', categories: ['Step 1'], photo: null, price: 24,
+      files: [{ id: 'f1', name: 'Pharmacology flashcards (Anki deck).apkg', type: 'other', kb: 6650, sample: false }],
+      delivery: 'both', watermark: false, about: '', inside: [], authors: ['Dr. Omar Siddiqui'], url: '', status: 'draft', updated: '2026-12-05', sold: 0 }
+  ];
+  var RESOURCES = [];
+  // add the fields the shared card builders expect from a course (short, format, exam), so one thumbnail and one price line serve both
+  function normRes(r) { r.short = r.title; r.format = r.type; r.exam = (r.categories && r.categories[0]) || 'Other'; r.isResource = true; r.files = r.files || []; r.inside = r.inside || []; r.authors = r.authors || []; return r; }
+  function loadResources() {
+    var made = []; try { made = JSON.parse(localStorage.getItem('uw.resources') || '[]') || []; } catch (e) {}
+    var edits = savedObj('resEdits'); RESOURCES.length = 0;
+    RES_SEED.map(function (r) { return JSON.parse(JSON.stringify(r)); }).concat(made).forEach(function (r) {
+      var e = edits[r.id]; if (e && e.deleted) return; if (e) Object.keys(e).forEach(function (k) { r[k] = e[k]; });
+      r.created = made.some(function (x) { return x.id === r.id; }); RESOURCES.push(normRes(r));
+    });
+  }
+  loadResources();
+  function getResource(id) { return RESOURCES.filter(function (r) { return r.id === id; })[0] || null; }
+  // a course or a resource: anything with a price that a promotion, an announcement button or a code can point at
+  function getProduct(id) { return getCourse(id) || getResource(id); }
+  function libraryIds() { var add = []; try { add = JSON.parse(localStorage.getItem('uw.libAdd') || '[]') || []; } catch (e) {} return ['res-biostats'].concat(add.filter(function (id) { return id !== 'res-biostats'; })); }
+  function ownsResource(id) { return libraryIds().indexOf(id) > -1; }
+  function ownsProduct(id) { return isOwned(id) || ownsResource(id); }
+  function fileKind(name) { var e = (String(name).split('.').pop() || '').toLowerCase(); return { pdf: 'pdf', epub: 'epub', docx: 'docx', doc: 'docx', xlsx: 'xlsx', xls: 'xlsx', csv: 'xlsx', pptx: 'pptx', ppt: 'pptx', zip: 'zip' }[e] || 'other'; }
+  function totalKb(r) { return r.files.reduce(function (n, f) { return n + (f.kb || 0); }, 0); }
+
+  /* ---------- Mentors ----------
+     mentor { id, name, title, email, bio, topics[], status:'active'|'inactive', joined, last }
+     A course can have several mentors and a mentor can teach several courses (course page, About tab). Which one LEADS a given
+     cohort is the cohort's `instructor` (a mentor's name). Staff manage this in staff/mentors.html and in the course editor;
+     the assignments and any new or edited mentors live in this browser only (uw.mentors, uw.mentorEdits, uw.courseMentors).
+     Every name, email and bio is invented. */
+  var MENTOR_TITLES = ['Instructor', 'Co-instructor', 'Guest mentor', 'Advisor'];
+  var MENTOR_SEED = [
+    { id: 'omar', name: INSTRUCTORS.omar, title: 'Instructor', email: 'omar@example.com', bio: 'Internal medicine physician who teaches the high-yield systems courses. Known for turning pathology into a story you can retell.', topics: ['Step 1', 'Cardiology', 'Pulmonology'], status: 'active', joined: '2024-03-12', last: '2026-12-04' },
+    { id: 'priya', name: INSTRUCTORS.priya, title: 'Instructor', email: 'priya@example.com', bio: 'Leads the interview and Match programs and has coached hundreds of applicants through their cycle.', topics: ['Interviews', 'Match', 'Step 1'], status: 'active', joined: '2024-05-20', last: '2026-12-02' },
+    { id: 'nadia', name: INSTRUCTORS.nadia, title: 'Instructor', email: 'nadia@example.com', bio: 'Teaches clinical science for Step 2 CK and Step 3, with a focus on how the exam asks about management.', topics: ['Step 2 CK', 'Step 3', 'Biostatistics'], status: 'active', joined: '2024-09-03', last: '2026-12-05' },
+    { id: 'amir', name: 'Dr. Amir Haddad', title: 'Guest mentor', email: 'amir@example.com', bio: 'Clinical pharmacologist who joins as a guest for drug and toxicology sessions.', topics: ['Pharmacology', 'Toxicology'], status: 'active', joined: '2026-10-08', last: '2026-11-18' },
+    { id: 'lena', name: 'Dr. Lena Kovacs', title: 'Advisor', email: 'lena@example.com', bio: 'Research mentor who advises on case reports, study design and getting a first paper submitted.', topics: ['Research', 'Match'], status: 'active', joined: '2025-11-14', last: '2026-10-30' },
+    { id: 'samuel', name: 'Dr. Samuel Okoro', title: 'Instructor', email: 'samuel@example.com', bio: 'Taught the neurology and behavioral science sessions until 2025.', topics: ['Neurology', 'Behavioral science'], status: 'inactive', joined: '2024-04-02', last: '2025-08-14' }
+  ];
+  // who teaches what, to begin with (a course can have several). Staff change this in the course editor or on the Mentors page.
+  var COURSE_MENTORS = { 'step1-crash': ['omar', 'priya'], 'step2-crash': ['nadia', 'omar'], 'interview-prep': ['priya', 'nadia'], 'step3-crash': ['nadia', 'omar'], 'eras-cv': ['priya', 'nadia'], 'research-wise': ['omar', 'priya', 'nadia'], 'step1-plan': ['priya', 'omar'], 'slides-biostats': ['nadia', 'omar'] };
+  var COURSE_STUDENTS = { 'step1-crash': 392, 'step2-crash': 131, 'interview-prep': 312, 'slides-biostats': 24 };   // same totals as the Courses page
+  var MENTORS = [];
+  function loadMentors() {
+    var made = []; try { made = JSON.parse(localStorage.getItem('uw.mentors') || '[]') || []; } catch (e) {}
+    var edits = savedObj('mentorEdits'); MENTORS.length = 0;
+    MENTOR_SEED.map(function (m) { return JSON.parse(JSON.stringify(m)); }).concat(made).forEach(function (m) {
+      var e = edits[m.id]; if (e && e.deleted) return; if (e) Object.keys(e).forEach(function (k) { m[k] = e[k]; });
+      m.created = made.some(function (x) { return x.id === m.id; }); MENTORS.push(m);
+    });
+  }
+  loadMentors();
+  function getMentor(id) { return MENTORS.filter(function (m) { return m.id === id; })[0] || null; }
+  function mentorByName(name) { return MENTORS.filter(function (m) { return m.name === name; })[0] || null; }
+  function courseMentorIds(courseId) {
+    var ov = savedObj('courseMentors'), ids = ov[courseId] || COURSE_MENTORS[courseId];
+    if (!ids) { var c = getCatalog(courseId); ids = ((c && c.mentors) || []).map(function (n) { var m = mentorByName(n); return m && m.id; }).filter(Boolean); }   // a course made with New course lists names
+    return ids.filter(function (id) { return !!getMentor(id); });
+  }
+  function courseMentors(courseId) { return courseMentorIds(courseId).map(getMentor); }
+  function setCourseMentors(courseId, ids) { var ov = savedObj('courseMentors'); ov[courseId] = ids; try { localStorage.setItem('uw.courseMentors', JSON.stringify(ov)); } catch (e) {} }
+  function mentorCourseIds(id) { return allCourses().filter(function (c) { return courseMentorIds(c.id).indexOf(id) > -1; }).map(function (c) { return c.id; }); }
+  // courses, cohorts they lead (a cohort's instructor is a name) and the students in their courses
+  function mentorStats(m) {
+    var ids = mentorCourseIds(m.id), led = 0, students = 0, ledBy = {};
+    ids.forEach(function (cid) { var c = getCourse(cid) || getCatalog(cid); var n = ((c && c.cohorts) || []).filter(function (h) { return h.instructor === m.name; }).length; if (n) ledBy[cid] = n; led += n; students += COURSE_STUDENTS[cid] || 0; });
+    return { courses: ids, cohorts: led, students: students, ledBy: ledBy };
+  }
+
   // Every course staff can assign: the ones the demo student owns plus the ones on sale.
   function allCourses() { return COURSES.concat(CATALOG.concat(DRAFTS).map(courseFromCatalog)); }
 
@@ -557,6 +720,9 @@
     seedProgress: seedProgress, getCourse: getCourse, getCohort: getCohort, getLessons: getLessons, getLesson: getLesson,
     hash: hash, rnd: rnd, addDays: addDays,
     PROMOS: PROMOS, promoStatus: promoStatus, promoPrice: promoPrice, promoApplies: promoApplies, promoUses: promoUses, sellable: sellable, saleFor: saleFor,
-    announcementsFor: announcementsFor, annReaches: annReaches, reloadAnnouncements: loadAnnouncements
+    announcementsFor: announcementsFor, annReaches: annReaches, reloadAnnouncements: loadAnnouncements,
+    NOTE_SEED: NOTE_SEED, noteSeed: noteSeed,
+    MENTORS: MENTORS, MENTOR_TITLES: MENTOR_TITLES, COURSE_STUDENTS: COURSE_STUDENTS, getMentor: getMentor, mentorByName: mentorByName, courseMentorIds: courseMentorIds, courseMentors: courseMentors, setCourseMentors: setCourseMentors, mentorCourseIds: mentorCourseIds, mentorStats: mentorStats, reloadMentors: loadMentors,
+    RESOURCES: RESOURCES, RESOURCE_TYPES: RESOURCE_TYPES, getResource: getResource, getProduct: getProduct, libraryIds: libraryIds, ownsResource: ownsResource, ownsProduct: ownsProduct, reloadResources: loadResources, fileKind: fileKind, totalKb: totalKb, sizeStr: sizeStr
   };
 })();

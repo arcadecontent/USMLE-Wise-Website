@@ -8,16 +8,8 @@
   if (!M.isOwned(lesson.course)) { window.UW_LESSON_PREVIEW = lesson; return; }
   var course = M.getCourse(lesson.course), cohort = M.getCohort(lesson.course, lesson.cohort);
   var multi = course.cohorts.length > 1;
+  var isDoc = lesson.kind === 'doc', docWord = isDoc && lesson.doc.type === 'pptx' ? 'slide' : 'page';   // a deck or PDF lesson is read in the document viewer, not watched
 
-  window.UW_NOTES = [
-    { tag: 'Layout', title: 'Video first, everything else beside it', body: 'Desktop: video + tabs on the left, the lesson list on the right so the student never loses their place. Mobile: the video sticks to the top while they scroll the tabs; the list moves to its own "Lessons" tab.' },
-    { tag: 'Cohorts', title: 'Switching cohorts keeps your place', body: 'The cohort picker sits above the lesson list. Switching jumps to the <b>same session</b> in the other cohort (Day 4 Part 2 stays Day 4 Part 2) and says so in a toast. If that session does not exist there (e.g. Day 10 in the February cohort) it lands on the nearest day and tells the student why.' },
-    { tag: 'Resume', title: 'Resume and autoplay', body: 'Each recording remembers its own position. Opening it paused at the saved spot with a "Resuming from 18:20 / Start over" notice. When a lesson ends, an 8 s "Up next" countdown plays the next one (cancelable).' },
-    { tag: 'Completion', title: 'Marked complete automatically', body: 'At 92% watched the lesson is marked complete. The student can also toggle it manually (with Undo). Completion is what fills the progress bars everywhere.' },
-    { tag: 'Files', title: 'Files live with the lesson', body: 'Slides and handouts are attached to the exact recording they belong to. Preview opens inline (no new tab, no download needed); Download is one click. "Download all" bundles everything for the lesson.' },
-    { tag: 'Keys', title: 'Keyboard shortcuts', body: '<span class="kbd">Space</span>/<span class="kbd">K</span> play, <span class="kbd">J</span>/<span class="kbd">&larr;</span> back 10 s, <span class="kbd">L</span>/<span class="kbd">&rarr;</span> forward 10 s, <span class="kbd">&lt;</span> <span class="kbd">&gt;</span> speed, <span class="kbd">C</span> captions, <span class="kbd">F</span> fullscreen.' },
-    { tag: 'Note', title: 'This video is simulated', body: 'There is no real video. The timer, scrubbing, speed and captions are faked so the behavior can be reviewed. Replace the title card with the real player.' }
-  ];
   U.shell({ role: 'student', active: 'courses', course: course.id, crumbs: [['Courses', 'courses.php'], [course.short, U.courseUrl(course.id) + '&h=' + cohort.id], [course.dayLabel + ' ' + lesson.day + ' · Part ' + lesson.part]] });
   U.cohortSel.set(course.id, cohort.id); U.setLast(lesson.id);
   document.title = lesson.title + ' | USMLE Wise Mastery';
@@ -26,33 +18,43 @@
 
   var all = M.getLessons(course.id, cohort.id), idx = all.indexOf(lesson), prev = all[idx - 1] || null, next = all[idx + 1] || null;
   var page = document.getElementById('page'); page.classList.add('page--flush');
-  var tab = ['overview', 'lessons', 'files', 'notes'].indexOf(U.qs('tab')) > -1 ? U.qs('tab') : 'overview';
+  var tab = ['overview', 'lessons', 'files', 'notes'].indexOf(U.qs('tab')) > -1 ? U.qs('tab') : 'files';
   var prog = U.progress.get(lesson.id);
 
   page.innerHTML =
     '<div class="lesson"><div class="lesson__main">' +
-      '<div class="stage-wrap"><div id="stage"></div></div>' +
+      '<div class="stage-wrap' + (isDoc ? ' stage-wrap--doc' : '') + '"><div id="stage"></div></div>' +
       '<div class="lesson__pad">' +
         '<div class="lesson__head"><div class="grow">' +
           '<div class="eyebrow">' + U.esc(course.short) + (multi ? ' &middot; ' + U.esc(cohort.label) : '') + ' &middot; ' + course.dayLabel + ' ' + lesson.day + ', ' + U.esc(lesson.dayTitle) + '</div>' +
           '<h1 class="lesson__title">' + U.esc(lesson.title) + '</h1>' +
-          '<div class="lesson__meta"><span>Part ' + lesson.part + ' of ' + all.filter(function (l) { return l.day === lesson.day; }).length + '</span><span>' + U.fmt.dur(lesson.dur) + '</span><span>' + U.esc(lesson.instructor) + '</span>' + U.statusBadge(lesson) + '</div></div>' +
+          '<div class="lesson__meta"><span>Part ' + lesson.part + ' of ' + all.filter(function (l) { return l.day === lesson.day; }).length + '</span><span>' + U.lessonLen(lesson, true) + '</span><span>' + U.esc(lesson.instructor) + '</span>' + U.statusBadge(lesson) + '</div></div>' +
           '<div class="lesson__actions" id="actions"></div></div>' +
         '<div class="tabs" role="tablist" aria-label="Lesson sections">' +
-          '<button class="tab" role="tab" id="tab-overview" type="button">Overview</button>' +
-          '<button class="tab tab--lessons" role="tab" id="tab-lessons" type="button">Lessons</button>' +
           '<button class="tab" role="tab" id="tab-files" type="button">Files <span class="n">' + lesson.files.length + '</span></button>' +
-          '<button class="tab" role="tab" id="tab-notes" type="button">Notes <span class="n" id="nNotes">0</span></button></div>' +
-        '<div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview"></div>' +
-        '<div class="tab-panel" id="panel-lessons" role="tabpanel" aria-labelledby="tab-lessons" hidden></div>' +
+          '<button class="tab" role="tab" id="tab-notes" type="button">Notes <span class="n" id="nNotes">0</span></button>' +
+          '<button class="tab" role="tab" id="tab-overview" type="button">Overview</button>' +
+          '<button class="tab tab--lessons" role="tab" id="tab-lessons" type="button">Lessons</button></div>' +
         '<div class="tab-panel" id="panel-files" role="tabpanel" aria-labelledby="tab-files" hidden></div>' +
         '<div class="tab-panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden></div>' +
+        '<div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" hidden></div>' +
+        '<div class="tab-panel" id="panel-lessons" role="tabpanel" aria-labelledby="tab-lessons" hidden></div>' +
       '</div></div>' +
     '<aside class="lesson__aside" id="aside" aria-label="Lessons"></aside></div>';
 
   /* ---------- player ---------- */
-  var player = null, stage = document.getElementById('stage');
-  if (lesson.status === 'upcoming') {
+  var player = null, viewer = null, ready = false, stage = document.getElementById('stage');
+  // reading progress: the page you are on is saved, and reaching the last one marks the lesson complete (like a video ending)
+  function savePage(p, n) {
+    var cur = U.progress.get(lesson.id), at = document.getElementById('noteAt'); if (at) at.textContent = docWord + ' ' + p;
+    U.progress.set(lesson.id, { pos: U.docPos(lesson, p), done: cur.done });
+    if (p === n && !cur.done && ready) { U.progress.set(lesson.id, { pos: U.docPos(lesson, p), done: true }); renderActions(); renderAside(); U.toast('Marked complete', { icon: 'check-circle-2' }); }
+  }
+  if (isDoc && lesson.status === 'published') {
+    viewer = U.DocViewer(stage, { id: lesson.id, name: lesson.doc.name, type: lesson.doc.type, pages: lesson.doc.pages, start: parseInt(U.qs('p'), 10) || (prog.done ? 1 : U.docPage(lesson, prog.pos)),
+      eyebrow: course.short, title: lesson.title, sub: lesson.instructor, sections: lesson.sections, onPage: savePage,
+      download: function () { U.toast('Downloading \u201c' + lesson.doc.name + '\u201d (' + lesson.doc.size + ', demo).', { icon: 'download' }); } });
+  } else if (lesson.status === 'upcoming') {
     U.PlayerBlocked(stage, lesson, 'upcoming', { title: U.opens(lesson, true), body: 'This recording unlocks about an hour after the live session ends. You can watch any earlier cohort in the meantime.' });
   } else if (lesson.status === 'processing') {
     U.PlayerBlocked(stage, lesson, 'processing', { title: 'This video is still processing', body: 'It usually takes a few minutes. Refresh this page shortly.' });
@@ -90,7 +92,7 @@
       var pw = document.createElement('div'); pw.className = 'side__picker'; pw.appendChild(picker); side.appendChild(pw);
     }
     var head = document.createElement('div'); head.className = 'side__head';
-    head.innerHTML = '<div class="row row--between"><h2 class="section-title" style="font-size:var(--fs-4)">Lessons</h2><span class="pct">' + st.done + ' of ' + st.total + (cohort.status === 'upcoming' ? '' : ' watched') + '</span></div><div class="progress' + (st.pct === 100 ? ' is-done' : '') + '" style="margin-top:8px"><span style="width:' + st.pct + '%"></span></div>';
+    head.innerHTML = '<div class="row row--between"><h2 class="section-title" style="font-size:var(--fs-4)">Lessons</h2><span class="pct">' + st.done + ' of ' + st.total + (cohort.status === 'upcoming' ? '' : course.kind === 'documents' ? ' read' : ' watched') + '</span></div><div class="progress' + (st.pct === 100 ? ' is-done' : '') + '" style="margin-top:8px"><span style="width:' + st.pct + '%"></span></div>';
     side.appendChild(head);
     var list = document.createElement('div'); list.className = 'side__list';
     var g = []; all.forEach(function (l) { var d = g[g.length - 1]; if (!d || d.n !== l.day) { d = { n: l.day, title: l.dayTitle, ls: [] }; g.push(d); } d.ls.push(l); });
@@ -98,8 +100,8 @@
       var open = !!openDays[d.n], done = d.ls.filter(function (l) { return U.progress.get(l.id).done; }).length;
       return '<section class="sday"><button type="button" class="sday__btn" aria-expanded="' + open + '" data-day="' + d.n + '">' + U.i('chevron-right', 'sday__chev') + '<span class="grow"><span class="eyebrow" style="display:block">' + course.dayLabel + ' ' + d.n + '</span><span class="sday__t">' + U.esc(d.title) + '</span></span><span class="pct">' + done + '/' + d.ls.length + '</span></button>' +
         (open ? '<ul>' + d.ls.map(function (l) {
-          var p = U.progress.get(l.id), cur = l.id === lesson.id, icon = l.status === 'upcoming' ? 'lock' : p.done ? 'check-circle-2' : cur ? 'play-circle' : p.pos > 0 ? 'circle-dot-dashed' : 'circle';
-          return '<li><a class="srow' + (cur ? ' is-current' : '') + (p.done ? ' is-done' : '') + '" href="' + U.lessonUrl(l.id) + '"' + (cur ? ' aria-current="true"' : '') + '><span class="srow__ico">' + U.i(icon) + '</span><span class="grow"><span class="srow__t">' + U.esc(l.title) + '</span><span class="srow__m">Part ' + l.part + ' &middot; ' + U.fmt.dur(l.dur) + (l.files.length ? ' &middot; ' + l.files.length + ' file' + (l.files.length > 1 ? 's' : '') : '') + '</span></span></a></li>';
+          var p = U.progress.get(l.id), cur = l.id === lesson.id, icon = l.status === 'upcoming' ? 'lock' : p.done ? 'check-circle-2' : cur ? (l.kind === 'doc' ? 'book-open' : 'play-circle') : p.pos > 0 ? 'circle-dot-dashed' : 'circle';
+          return '<li><a class="srow' + (cur ? ' is-current' : '') + (p.done ? ' is-done' : '') + '" href="' + U.lessonUrl(l.id) + '"' + (cur ? ' aria-current="true"' : '') + '><span class="srow__ico">' + U.i(icon) + '</span><span class="grow"><span class="srow__t">' + U.esc(l.title) + '</span><span class="srow__m">Part ' + l.part + ' &middot; ' + U.lessonLen(l) + (l.files.length ? ' &middot; ' + l.files.length + ' file' + (l.files.length > 1 ? 's' : '') : '') + '</span></span></a></li>';
         }).join('') + '</ul>' : '') + '</section>';
     }).join('');
     side.appendChild(list);
@@ -126,10 +128,12 @@
   function renderOverview() {
     document.getElementById('panel-overview').innerHTML =
       '<div class="ov"><div class="ov__main"><p class="ov__desc">' + U.esc(lesson.desc) + '</p>' +
-      '<h3 class="ov__h">Chapters</h3><ol class="chapters">' + lesson.chapters.map(function (c, i) { return '<li><button type="button" class="chap" data-t="' + c.t + '"><span class="chap__t mono">' + U.fmt.clock(c.t) + '</span><span>' + U.esc(c.title) + '</span></button></li>'; }).join('') + '</ol></div>' +
+      (isDoc ? '<h3 class="ov__h">Sections</h3><ol class="chapters">' + lesson.sections.map(function (c) { return '<li><button type="button" class="chap" data-p="' + c.p + '"><span class="chap__t mono">' + (docWord === 'slide' ? 'Slide ' : 'Page ') + c.p + '</span><span>' + U.esc(c.title) + '</span></button></li>'; }).join('') + '</ol></div>'
+      : '<h3 class="ov__h">Chapters</h3><ol class="chapters">' + lesson.chapters.map(function (c, i) { return '<li><button type="button" class="chap" data-t="' + c.t + '"><span class="chap__t mono">' + U.fmt.clock(c.t) + '</span><span>' + U.esc(c.title) + '</span></button></li>'; }).join('') + '</ol></div>') +
       '<div class="ov__side"><h3 class="ov__h" style="margin-top:0">Taught by</h3><div class="row"><span class="avatar avatar--lg">' + lesson.instructor.replace('Dr. ', '').split(' ').map(function (w) { return w[0]; }).join('') + '</span><div><div style="font-weight:600">' + U.esc(lesson.instructor) + '</div><div class="muted" style="font-size:13px">' + U.esc(cohort.label) + ' cohort</div></div></div></div></div>';
     document.querySelectorAll('.chap').forEach(function (b) {
       b.addEventListener('click', function () {
+        if (viewer && b.dataset.p) { viewer.go(+b.dataset.p); document.getElementById('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); viewer.el.focus({ preventScroll: true }); return; }
         if (!player) { U.toast('This recording is not available yet', { icon: 'lock' }); return; }
         player.seek(+b.dataset.t); player.play(); document.getElementById('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
@@ -178,21 +182,27 @@
     pv.outerHTML = previewHTML(f, (+pv.dataset.page) + (+pg.dataset.pg)); U.icons();
   });
 
-  /* ---------- notes ---------- */
-  function notes() { return U.store.get('notes.' + lesson.id, []); }
+  /* ---------- notes: saved with the current time (video) or the current slide or page (deck, PDF); every note also appears in the Notebook ---------- */
+  function posLabel(n) { return n.p != null ? (docWord === 'slide' ? 'Slide ' : 'Page ') + n.p : U.fmt.clock(n.t); }
+  function nowAt() { return isDoc ? (viewer ? viewer.page() : 1) : Math.floor(player ? player.time() : 0); }
+  function nowLabel() { return isDoc ? docWord + ' ' + nowAt() : U.fmt.clock(nowAt()); }
   function renderNotes() {
-    var list = notes(), host = document.getElementById('panel-notes');
-    host.innerHTML = '<div class="notes"><div class="note-new"><label class="sr-only" for="noteText">Add a note</label><textarea class="textarea" id="noteText" placeholder="Write a note. It is saved with the current time in the video."></textarea><div class="row row--between" style="margin-top:8px"><span class="hint">Private to you. Only you can see your notes.</span><button type="button" class="btn btn--primary" id="addNote">' + U.i('plus') + 'Add note at <span id="noteAt">' + U.fmt.clock(player ? player.time() : 0) + '</span></button></div></div>' +
-      (list.length ? '<ul class="note-list">' + list.map(function (n, i) { return '<li class="note"><button type="button" class="chap__t mono note__t" data-t="' + n.t + '">' + U.fmt.clock(n.t) + '</button><p class="grow">' + U.esc(n.text) + '</p><button type="button" class="btn btn--sm btn--icon btn--ghost" data-del="' + i + '" aria-label="Delete note">' + U.i('trash-2', 'lucide--sm') + '</button></li>'; }).join('') + '</ul>' : '<div class="empty" style="padding:var(--s-8) 0">' + U.i('notebook-pen') + '<h3>No notes yet</h3><p>Pause the video, jot down the point, and it will link back to this exact moment.</p></div>') + '</div>';
+    var list = U.notes.get(lesson.id), host = document.getElementById('panel-notes');
+    host.innerHTML = '<div class="notes"><div class="note-new"><label class="sr-only" for="noteText">Add a note</label><textarea class="textarea" id="noteText" placeholder="' + (isDoc ? 'Write a note. It is saved with the ' + docWord + ' you are on.' : 'Write a note. It is saved with the current time in the video.') + '"></textarea><div class="row row--between" style="margin-top:8px"><span class="hint">Private to you. <a class="small-link" href="notebook.php">Open your notebook</a> to see every note.</span><button type="button" class="btn btn--primary" id="addNote">' + U.i('plus') + 'Add note at <span id="noteAt">' + nowLabel() + '</span></button></div></div>' +
+      (list.length ? '<ul class="note-list">' + list.map(function (n) { return '<li class="note"><button type="button" class="chap__t mono note__t" data-' + (n.p != null ? 'p' : 't') + '="' + U.notes.pos(n) + '">' + posLabel(n) + '</button><p class="grow">' + U.esc(n.text) + '</p><button type="button" class="btn btn--sm btn--icon btn--ghost" data-del="' + n.id + '" aria-label="Delete note">' + U.i('trash-2', 'lucide--sm') + '</button></li>'; }).join('') + '</ul>' : '<div class="empty" style="padding:var(--s-8) 0">' + U.i('notebook-pen') + '<h3>No notes yet</h3><p>' + (isDoc ? 'Jot down the point and it will link back to this exact ' + docWord + '.' : 'Pause the video, jot down the point, and it will link back to this exact moment.') + '</p></div>') + '</div>';
     document.getElementById('nNotes').textContent = list.length; U.icons();
     var ta = document.getElementById('noteText');
     document.getElementById('addNote').addEventListener('click', function () {
       var v = ta.value.trim(); if (!v) { ta.setAttribute('aria-invalid', 'true'); ta.focus(); U.toast('Write something first', { icon: 'pencil' }); return; }
-      var l = notes(); l.push({ t: Math.floor(player ? player.time() : 0), text: v }); l.sort(function (a, b) { return a.t - b.t; }); U.store.set('notes.' + lesson.id, l); renderNotes(); U.toast('Note saved');
+      var l = U.notes.get(lesson.id), nn = { id: U.notes.newId(), text: v, at: M.TODAY }; if (isDoc) nn.p = nowAt(); else nn.t = nowAt();
+      l.push(nn); l.sort(function (x, y) { return U.notes.pos(x) - U.notes.pos(y); }); U.notes.set(lesson.id, l); renderNotes(); U.toast('Note saved', { icon: 'notebook-pen' });
     });
     ta.addEventListener('input', function () { ta.removeAttribute('aria-invalid'); });
-    host.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { var l = notes(); l.splice(+b.dataset.del, 1); U.store.set('notes.' + lesson.id, l); renderNotes(); }); });
-    host.querySelectorAll('.note__t').forEach(function (b) { b.addEventListener('click', function () { if (player) { player.seek(+b.dataset.t); stage.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }); });
+    host.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { U.notes.set(lesson.id, U.notes.get(lesson.id).filter(function (x) { return x.id !== b.dataset.del; })); renderNotes(); }); });
+    host.querySelectorAll('.note__t').forEach(function (b) { b.addEventListener('click', function () {
+      if (b.dataset.p && viewer) { viewer.go(+b.dataset.p); stage.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); viewer.el.focus({ preventScroll: true }); }
+      else if (player && b.dataset.t) { player.seek(+b.dataset.t); stage.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }); });
   }
 
   /* ---------- tabs ---------- */
@@ -202,7 +212,7 @@
       var on = n === t, b = document.getElementById('tab-' + n); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById('panel-' + n).hidden = !on;
     });
     if (focus) document.getElementById('tab-' + t).focus();
-    if (t === 'notes' && player) { var at = document.getElementById('noteAt'); if (at) at.textContent = U.fmt.clock(player.time()); }
+    if (t === 'notes') { var at = document.getElementById('noteAt'); if (at) at.textContent = nowLabel(); }
   }
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab[role="tab"]'));
   tabBtns.forEach(function (b) {
@@ -210,8 +220,8 @@
     b.addEventListener('keydown', function (e) { var vis = tabBtns.filter(function (x) { return x.offsetParent !== null; }); var i = vis.indexOf(b); var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); setTab(vis[(i + d + vis.length) % vis.length].id.replace('tab-', ''), true); });
   });
 
-  renderActions(); renderAside(); renderOverview(); renderFiles(); renderNotes();
-  if (tab === 'lessons' && window.matchMedia('(min-width: 1101px)').matches) tab = 'overview';
+  renderActions(); renderAside(); renderOverview(); renderFiles(); renderNotes(); ready = true;
+  if (tab === 'lessons' && window.matchMedia('(min-width: 1101px)').matches) tab = 'files';
   setTab(tab);
   if (U.qs('autoplay') === '1') { try { history.replaceState(null, '', U.lessonUrl(lesson.id)); } catch (e) {} }
 })();

@@ -17,11 +17,11 @@
   --seq-1: #e5eafd; --seq-2: #c6cff3; --seq-3: #a3b1eb; --seq-4: #8192e2; --seq-5: #5f70d2; --seq-6: #4450b6; --seq-7: #2e368b;
 }
 :root[data-theme="dark"] {
-  /* dark: softer blue / rose / sand to sit with the pastel UI; re-validated on #1c1d20, all pairs: every check passes
+  /* dark: softer blue / rose / sand to sit with the pastel UI; re-validated on the slate card #34383e, all pairs: every check passes
      (worst colour-blind difference 8.5, normal vision 18.5) */
   --viz-s1: #578ed4; --viz-s2: #d06b9e; --viz-s3: #b48f3c;
-  --viz-mute: #4c4d50;
-  --seq-1: #272e38; --seq-2: #3c4653; --seq-3: #525f70; --seq-4: #69798e; --seq-5: #8094ad; --seq-6: #99b0ce; --seq-7: #b3cdef;
+  --viz-mute: #64696f;
+  --seq-1: #3d4958; --seq-2: #505f72; --seq-3: #64768d; --seq-4: #798ea9; --seq-5: #8ea7c7; --seq-6: #a4c0e4; --seq-7: #bbdaff;
 }
 
 /* ---------- filter row (one row above everything it scopes) ---------- */

@@ -2,13 +2,6 @@
 (function () {
   'use strict';
   var M = MOCK, U = UW;
-  window.UW_NOTES = [
-    { tag: 'Rule', title: 'One list of everything', body: 'Every course USMLE Wise sells, in one place. Courses the student is enrolled in carry an "Enrolled" tag, their progress and a Resume button. The rest show a price. My courses stays a clean list of only what they own.' },
-    { tag: 'Filter', title: 'By category', body: 'Chips filter by category (Step 1, Step 2 CK, Step 3, Match, Research). A course can be under several categories, with one main one: it shows up under every chip it belongs to (the count on each chip includes it), but its card always shows its main category, and "All" counts it once. Example: Research Wise is mainly Research and also under Match. The selection is not remembered, it is a quick filter, not a setting.' },
-    { tag: 'Buying', title: 'Clicking a course you are not enrolled in', body: 'Opens that course\'s overview page inside the platform (what it is, what they will learn, the outline, the price). Never the website. The website page, if the course has one, is a separate optional link on the overview page. The checkout behind the Enroll button is not mocked yet.' },
-    { tag: 'Services', title: 'Coaching is not a course', body: 'Live coaching and cohort programs have no price here because they are booked, not bought off the shelf. They sit below the courses. Their "Learn more" link goes to the website and, like a course\'s website link, is optional: leave the address empty and the button is not shown.' },
-    { tag: 'Data', title: 'Placeholders', body: 'Prices, hours and lesson counts are invented. In the real build they come from the same product records that checkout uses, so the price shown here can never differ from the price charged.' }
-  ];
   U.shell({ role: 'student', active: 'catalog', crumbs: [['All courses']] });
 
   var ORDER = M.CATEGORIES;
