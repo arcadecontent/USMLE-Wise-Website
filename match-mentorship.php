@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <h1 id="heroTitle" style="font-family:var(--font-display);font-weight:400;font-size:clamp(38px,7.4vw,64px);line-height:1.03;letter-spacing:-0.02em;margin:20px 0 0;color:var(--uw-ink-900);text-wrap:pretty">Match on your <em>first attempt</em>.</h1>
       <h2 style="font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1.3;letter-spacing:-0.015em;margin:16px 0 0;color:var(--uw-blue-500)">Backed by our 100% Match Guarantee.</h2>
       <p style="font-size:17.5px;line-height:1.55;color:var(--uw-ink-600);max-width:62ch;margin:20px 0 0;text-wrap:pretty">We teach you how to write your personal statement, build your ERAS CV, pick your programs, and answer interview questions, all built on proven frameworks that get you matched.</p>
-      <p style="font-size:14px;color:var(--uw-ink-500);margin:10px 0 0">For IMGs, MDs, and DOs.</p>
+      <p style="font-size:14px;color:var(--uw-ink-500);margin:10px 0 0">For US MDs, DOs, and international graduates.</p>
       <div data-cta="pricing" style="display:flex;justify-content:center;gap:12px;margin-top:30px;cursor:pointer">
         <button type="button" class="btn btn--primary btn--xl">Enroll now →</button>
       </div>
@@ -730,7 +730,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </details>
         <details style="border-bottom:1px solid var(--uw-border)">
           <summary style="padding:14px 18px;font-family:var(--font-sans);font-size:14px;font-weight:500;color:var(--uw-ink-900);display:flex;justify-content:space-between;align-items:center;gap:16px">Who is this for?<span class="uw-plus" style="font-size:18px;color:var(--uw-ink-500);line-height:1;transition:transform var(--dur-fast) var(--ease-out)">+</span></summary>
-          <p style="margin:0;padding:0 18px 16px;font-size:13.5px;line-height:1.55;color:var(--uw-ink-600)">IMGs, US IMGs, US MDs, and DOs. First-time applicants who want to get it right from the start, and reapplicants rebuilding a stronger cycle. If you’re applying to the Match, these frameworks work for you.</p>
+          <p style="margin:0;padding:0 18px 16px;font-size:13.5px;line-height:1.55;color:var(--uw-ink-600)">US MDs, DOs, US IMGs, and non-US IMGs. First-time applicants who want to get it right from the start, and reapplicants rebuilding a stronger cycle. If you’re applying to the Match, these frameworks work for you.</p>
         </details>
         <details style="border-bottom:1px solid var(--uw-border)">
           <summary style="padding:14px 18px;font-family:var(--font-sans);font-size:14px;font-weight:500;color:var(--uw-ink-900);display:flex;justify-content:space-between;align-items:center;gap:16px">Are the masterclasses live or recorded?<span class="uw-plus" style="font-size:18px;color:var(--uw-ink-500);line-height:1;transition:transform var(--dur-fast) var(--ease-out)">+</span></summary>

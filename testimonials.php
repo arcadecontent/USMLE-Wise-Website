@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Testimonials | USMLE Wise";
-$pageDescription = "Real results from real IMGs. Videos and messages from USMLE Wise students who matched into U.S. residency programs, passed Step 1 and Step 2, and had research accepted at national meetings.";
+$pageDescription = "Real results from real students. Videos and messages from USMLE Wise students who matched into U.S. residency programs, passed Step 1 and Step 2, and had research accepted at national meetings.";
 $canonical = "https://usmlewise.com/testimonials";
 $bodyClass = "msp";
 $stylesheets = [
@@ -19,7 +19,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap msp-hero__grid">
           <div class="msp-hero__copy reveal">
             <h1 id="heroTitle" class="msp-h1">
-              Real IMGs.<br /><em>Real matches.</em>
+              Real students.<br /><em>Real matches.</em>
             </h1>
             <p class="msp-lede">
               Match Day messages, Step score reports and accepted abstracts,
@@ -49,12 +49,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <div class="msp-hero__frame reveal">
               <picture>
                 <source srcset="/assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp" type="image/webp">
-                <img src="/assets/Photos/fotos-CCDMI3dfnIo-unsplash.jpg" alt="IMG physicians celebrating Match Day" fetchpriority="high" decoding="async" />
+                <img src="/assets/Photos/fotos-CCDMI3dfnIo-unsplash.jpg" alt="Physicians celebrating Match Day" fetchpriority="high" decoding="async" />
               </picture>
             </div>
             <div class="msp-float-note" aria-hidden="true">
               <span class="msp-float-note__num">300<small>+</small></span>
-              <span class="msp-float-note__label">IMGs mentored</span>
+              <span class="msp-float-note__label">Students mentored</span>
               <span class="msp-float-note__sub">88% match rate &middot; 4.9 rating</span>
             </div>
           </div>
@@ -146,7 +146,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-head reveal">
             <span class="msp-eyebrow">Video Testimonials</span>
             <h2 id="videosTitle" class="msp-h2">Hear it directly</h2>
-            <p class="msp-sub">Short conversations with IMGs on what the process was actually like, from Step prep to Match Day.</p>
+            <p class="msp-sub">Short conversations with students on what the process was actually like, from Step prep to Match Day.</p>
           </div>
 
           <div class="tsm-videos__grid">

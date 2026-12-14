@@ -194,7 +194,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="msp-wrap msp-hero__grid">
         <div class="msp-hero__copy reveal">
           <h1 id="heroTitle" class="msp-h1">Apply to fewer programs. <span class="msp-h1__accent">Hear back from more.</span></h1>
-          <p class="msp-lede">Most of what an IMG spends on ERAS goes to programs that were never going to call. Match Maker scores every active residency program against your actual profile, shows you where your odds are real, and places each signal where it moves them the most.</p>
+          <p class="msp-lede">Most of what an applicant spends on ERAS goes to programs that were never going to call. Match Maker scores every active residency program against your actual profile, shows you where your odds are real, and places each signal where it moves them the most.</p>
           <div class="msp-cta-row">
             <a class="btn btn--primary btn--xl" href="https://matchmaker.usmlewise.com/signup" target="_blank" rel="noopener noreferrer">Build My Free Program List</a>
             <a class="btn btn--outline btn--xl" href="#how">See How It Works</a>
@@ -424,7 +424,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               How accurate are the interview-odds estimates?
             </button>
             <div class="accordion__body">
-              They are estimates, not predictions, and we'd rather be straight about that. Each one is the historical rate at which a program interviewed applicants whose credentials resemble yours, over five cycles of match data. That is a far better starting point than prestige rankings or a guess, but it cannot account for a program changing its leadership, its funding, or its appetite for IMGs this year. Use the numbers to rank and compare programs against each other, not as a promise about any single one.
+              They are estimates, not predictions, and we'd rather be straight about that. Each one is the historical rate at which a program interviewed applicants whose credentials resemble yours, over five cycles of match data. That is a far better starting point than prestige rankings or a guess, but it cannot account for a program changing its leadership, its funding, or its appetite for applicants like you this year. Use the numbers to rank and compare programs against each other, not as a promise about any single one.
             </div>
           </div>
           <div class="accordion__item">

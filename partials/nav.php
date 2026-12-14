@@ -254,7 +254,7 @@ $ccNavLive = static function (string $step): string {
           </a>
           <a href="/testimonials" class="msp-nav__dd-link">
             <span class="msp-nav__dd-name">Testimonials</span>
-            <span class="msp-nav__dd-meta">Real IMG match outcomes</span>
+            <span class="msp-nav__dd-meta">Real student match outcomes</span>
           </a>
           <a href="/research-awards" class="msp-nav__dd-link">
             <span class="msp-nav__dd-name">Research Awards</span>

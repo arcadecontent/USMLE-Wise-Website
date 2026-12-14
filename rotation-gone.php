@@ -25,7 +25,7 @@ $pageTitle = $rgOutage
     : "Rotation No Longer Available | USMLE Wise";
 $pageDescription = $rgOutage
     ? "Our rotation catalogue could not be loaded. Please try again in a few minutes."
-    : "This clinical rotation placement has been retired. Browse our current U.S. rotation placements for IMGs.";
+    : "This clinical rotation placement has been retired. Browse our current U.S. rotation placements.";
 $canonical = "https://usmlewise.com/" . ($rotGoneSlug ?? 'rotations');
 $bodyClass = "msp";
 $stylesheets = [

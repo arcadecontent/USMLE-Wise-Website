@@ -211,7 +211,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       </div>
       <div class="s1-founder__copy">
         <p>I'm Dr. Manik Madaan, and this course is built from the same experience that got me a 271 on Step&nbsp;2 myself.</p>
-        <p>When I was preparing, I found the same problem every IMG runs into: endless resources, all labeled &ldquo;high-yield,&rdquo; and no clear signal on what the exam actually rewards.</p>
+        <p>When I was preparing, I found the same problem every USMLE student runs into: endless resources, all labeled &ldquo;high-yield,&rdquo; and no clear signal on what the exam actually rewards.</p>
         <p class="s1-founder__pull">Only about 20% of what's in the traditional resources actually moves the needle.</p>
         <p>The other 80% is outdated fluff that just slows you down, and Step&nbsp;2's longer, chart-heavy vignettes punish anyone who hesitates.</p>
         <p>So I built the course I wish I'd had, live this time: only what the NBME actually tests, taught by instructors who scored 270+ themselves, with a mentor in the room to clear every doubt as it comes up.</p>

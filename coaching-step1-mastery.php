@@ -64,7 +64,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="msp-wrap msp-hero__grid">
         <div class="msp-hero__copy reveal">
                     <h1 id="heroTitle" class="msp-h1">Master Step 1 from the ground up, in 6&nbsp;months.</h1>
-          <p class="msp-lede">A structured, live-mentored program for IMGs who want to go beyond memorisation and develop real, lasting clinical understanding — from biochemistry to neurology.</p>
+          <p class="msp-lede">A structured, live-mentored program for students who want to go beyond memorisation and develop real, lasting clinical understanding — from biochemistry to neurology.</p>
           <div class="msp-cta-row">
             <a class="btn btn--primary btn--xl" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Free Guidance Call</a>
             <a class="btn btn--outline btn--xl" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
@@ -150,8 +150,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="compass" width="20" height="20"></i></div>
-              <p class="pg-feat__title">Built for IMGs</p>
-              <p class="pg-feat__body">Everything — the curriculum sequence, the pacing, the advice — is designed specifically for international medical graduates.</p>
+              <p class="pg-feat__title">Built for how you actually study</p>
+              <p class="pg-feat__body">The curriculum sequence, the pacing, and the advice are designed for real test-takers, whether you trained in the US or abroad.</p>
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="target" width="20" height="20"></i></div>

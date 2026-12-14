@@ -761,7 +761,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           </div>
           <div class="accordion__item">
             <button class="accordion__head" type="button">3. Who should sign up for Advanced Interviewing?</button>
-            <div class="accordion__body">This course is for IMGs, MDs, or DOs preparing for residency interviews. Whether you've done mock interviews or are just starting, Advanced Interviewing takes your skills to the next level, helping you connect effectively with interviewers in any format.</div>
+            <div class="accordion__body">This course is for US MDs, DOs, and international graduates preparing for residency interviews. Whether you've done mock interviews or are just starting, Advanced Interviewing takes your skills to the next level, helping you connect effectively with interviewers in any format.</div>
           </div>
           <div class="accordion__item">
             <button class="accordion__head" type="button">4. Are mock interviews included in the course?</button>

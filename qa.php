@@ -57,7 +57,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   What does USMLE Wise offer?
                 </button>
                 <div class="accordion__body">
-                  USMLE Wise supports international medical graduates (IMGs) from exam prep to Match Day. Our programs fall into four areas: <a href="/coaching">USMLE exam prep</a> for Step 1, Step 2 CK and Step 3; <a href="/match">residency Match support</a>, from your ERAS CV and personal statement to interviews and SOAP; <a href="/research">research guidance</a> and publication programs; and <a href="/rotations">U.S. clinical rotations</a>. We also run three tools: the <a href="/qbank">StepNinja Qbank</a> for Step 1; <a href="/match-maker">Match Maker</a>, a program list and signal planner; and the <a href="/conference-finder">Conference Finder</a>.
+                  USMLE Wise supports medical students and graduates, whether you trained in the US or abroad, from exam prep to Match Day. Our programs fall into four areas: <a href="/coaching">USMLE exam prep</a> for Step 1, Step 2 CK and Step 3; <a href="/match">residency Match support</a>, from your ERAS CV and personal statement to interviews and SOAP; <a href="/research">research guidance</a> and publication programs; and <a href="/rotations">U.S. clinical rotations</a>. We also run three tools: the <a href="/qbank">StepNinja Qbank</a> for Step 1; <a href="/match-maker">Match Maker</a>, a program list and signal planner; and the <a href="/conference-finder">Conference Finder</a>.
                 </div>
               </div>
 
@@ -92,10 +92,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 
               <div class="accordion__item">
                 <button class="accordion__head" type="button">
-                  I am an IMG based outside the U.S. Can I still enroll?
+                  I am based outside the U.S. Can I still enroll?
                 </button>
                 <div class="accordion__body">
-                  Yes. USMLE Wise is built for IMGs, and our exam prep, Match and research programs are all online, so you can join from anywhere. Our live crash course and Research Wise workshops run on U.S. Eastern Time and are recorded if you cannot attend live. Clinical rotations are the exception: they take place in person at U.S. host sites, so you will need to be able to travel to the U.S. for them.
+                  Yes. Our exam prep, Match and research programs are all online, so you can join from anywhere. Our live crash course and Research Wise workshops run on U.S. Eastern Time and are recorded if you cannot attend live. Clinical rotations are the exception: they take place in person at U.S. host sites, so you will need to be able to travel to the U.S. for them.
                 </div>
               </div>
 
@@ -418,7 +418,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   Do you offer interview prep?
                 </button>
                 <div class="accordion__body">
-                  Yes. Interview Preparation has two parts you can take together or separately: the recorded Advanced Interview Course by Dr. Manik Madaan, covering behavioral, ethical and program-specific questions with IMG-specific framing, and the live Mock Interview Package, with 4 mentor-led sessions and 20 peer sessions, timed mocks and personalized feedback. The course is included at no extra cost in every complete Match package.
+                  Yes. Interview Preparation has two parts you can take together or separately: the recorded Advanced Interview Course by Dr. Manik Madaan, covering behavioral, ethical and program-specific questions, with framing for gaps, red flags and non-traditional paths, and the live Mock Interview Package, with 4 mentor-led sessions and 20 peer sessions, timed mocks and personalized feedback. The course is included at no extra cost in every complete Match package.
                 </div>
               </div>
 
@@ -613,7 +613,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   Who are the mentors in the coaching programs?
                 </button>
                 <div class="accordion__body">
-                  Our coaching mentors are physicians who scored 260+ on the same exam you are preparing for. Many are IMGs themselves, so they understand the visa, timeline and gap questions you face.
+                  Our coaching mentors are physicians who scored 260+ on the same exam you are preparing for. Many are IMGs themselves, so they understand the visa, timeline and gap questions international applicants face.
                 </div>
               </div>
 

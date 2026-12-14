@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Clinical Rotations | USMLE Wise";
-$pageDescription = "U.S. clinical rotation placements for IMGs: gain hands-on experience, build strong LORs, and strengthen your residency application with mentored rotations across key specialties.";
+$pageDescription = "U.S. clinical rotation placements: gain hands-on experience, build strong LORs, and strengthen your residency application with mentored rotations across key specialties.";
 $canonical = "https://usmlewise.com/rotations";
 $bodyClass = "msp";
 $stylesheets = [
@@ -13,7 +13,7 @@ $scripts = [
 // The browse section (cards + filters) renders from CRM data; see
 // partials/rotations-browse.php, shared with /clinical-rotations.
 $rotBrowseEyebrow = ''; // heading + subheading only, no label above
-$rotBrowseTitle   = "U.S. clinical rotations for IMGs";
+$rotBrowseTitle   = "U.S. clinical rotations";
 $rotBrowseStacked = true; // subheading under the heading, not beside it
 $rotBrowsePageSize = 12;  // first 12 placements, then a "Show more" button
 
@@ -318,7 +318,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 Are rotations IMG-friendly?
               </button>
               <div class="accordion__body">
-                Yes. Our opportunities are specifically selected with IMGs in mind.
+                Yes. Our opportunities are selected with IMG applicants in mind, including those who need U.S. clinical experience for their application, and they are open to other applicants too.
               </div>
             </div>
             <div class="accordion__item">

@@ -208,7 +208,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       </div>
       <div class="s1-founder__copy">
         <p>I'm Dr. Manik Madaan, and this course is built from the same system that got me through all three Step exams myself.</p>
-        <p>When I was preparing for Step&nbsp;3, I found the same problem every IMG runs into: endless resources, all labeled &ldquo;high-yield,&rdquo; and no clear signal on what the exam, or the CCS cases, actually rewards.</p>
+        <p>When I was preparing for Step&nbsp;3, I found the same problem every USMLE student runs into: endless resources, all labeled &ldquo;high-yield,&rdquo; and no clear signal on what the exam, or the CCS cases, actually rewards.</p>
         <p class="s1-founder__pull">Only about 20% of what's in the traditional resources actually moves the needle.</p>
         <p>The other 80% is outdated fluff that just slows you down, and Step&nbsp;3's two exam days punish anyone who hasn't built real stamina and pacing.</p>
         <p>So I built the course I wish I'd had, live this time: only what the NBME actually tests, with CCS practice cases built in, taught by instructors who scored 270+ themselves.</p>

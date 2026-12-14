@@ -190,7 +190,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       </div>
       <div class="s1-founder__copy">
         <p>I'm Dr. Manik Madaan, and this course is built from the same experience that got me a 271 on Step&nbsp;2 myself.</p>
-        <p>When I was preparing, I found the same problem every IMG runs into: endless resources, all labeled &ldquo;high-yield,&rdquo; and no clear signal on what the exam actually rewards.</p>
+        <p>When I was preparing, I found the same problem every USMLE student runs into: endless resources, all labeled &ldquo;high-yield,&rdquo; and no clear signal on what the exam actually rewards.</p>
         <p class="s1-founder__pull">Only about 20% of what's in the traditional resources actually moves the needle.</p>
         <p>The other 80% is outdated fluff that just slows you down, and Step&nbsp;2's longer, chart-heavy vignettes punish anyone who hesitates.</p>
         <p>So I built the course I wish I'd had: 70 hours, only what the NBME actually tests, taught entirely by instructors who scored 270+ themselves.</p>
@@ -306,8 +306,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="accordion__body">100% self-paced. Every lesson is pre-recorded, so you get instant access the moment you enroll and can pause, rewind, or rewatch as often as you need. There's no cohort to wait for. Prefer live teaching? We also run <a href="/step-2-live-crash-course">live cohorts</a> periodically.</div>
       </div>
       <div class="accordion__item">
-        <button class="accordion__head" type="button">I'm an IMG preparing from outside the US. Is this suitable for me?</button>
-        <div class="accordion__body">Yes. IMGs are a significant part of the room, and the mentors teaching you took the same route.</div>
+        <button class="accordion__head" type="button">I'm preparing from outside the US. Is this suitable for me?</button>
+        <div class="accordion__body">Yes. The course is open to anyone sitting the exam, wherever you trained. IMGs are a significant part of the room, and the mentors teaching you took the same exam.</div>
       </div>
       <div class="accordion__item">
         <button class="accordion__head" type="button">I'm a US MD or DO. Is this suitable for me?</button>

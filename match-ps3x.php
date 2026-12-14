@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Personal Statement | USMLE Wise";
-$pageDescription = "Physician-guided personal statement mentorship for IMG residency applicants — strategy, story development, and editing across three sessions. $600 per specialty.";
+$pageDescription = "Physician-guided personal statement mentorship for residency applicants: strategy, story development, and editing across three sessions. $600 per specialty.";
 $canonical = "https://usmlewise.com/match-ps3x";
 $bodyClass = "msp";
 $stylesheets = [

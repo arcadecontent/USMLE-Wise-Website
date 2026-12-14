@@ -149,7 +149,7 @@ $rotHeadEsc = static function ($v) { return htmlspecialchars((string) $v, ENT_NO
             <span class="msp-eyebrow"><?php echo $rotHeadEsc($rotEyebrowText); ?></span>
 <?php endif; ?>
             <h2 id="rotTitle" class="msp-h2"><?php echo $rotHeadEsc($rotBrowseTitle ?? 'Rotations that open doors. Not just fill weeks.'); ?></h2>
-            <p class="msp-sub"><?php echo $rotHeadEsc($rotBrowseSub ?? 'IMG-friendly placements with hospital letterhead LORs, monthly starts, and full clinical exposure.'); ?></p>
+            <p class="msp-sub"><?php echo $rotHeadEsc($rotBrowseSub ?? 'Placements with hospital letterhead LORs, monthly starts, and full clinical exposure.'); ?></p>
           </div>
 
           <!-- Search bar -->

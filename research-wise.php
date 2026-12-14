@@ -28,7 +28,7 @@ $rwFaqs = [
     ],
     [
         'q' => 'Will research help my residency application?',
-        'a' => 'Yes. Programs look at research when they review applications, especially for IMGs. Starting early gives you more time to finish a project before you apply.',
+        'a' => 'Yes. Programs look at research when they review applications, especially in competitive specialties. Starting early gives you more time to finish a project before you apply.',
     ],
     [
         'q' => 'Will I get a certificate?',
@@ -300,7 +300,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <span style="font-size:18px;font-weight:600;color:var(--uw-ink-900)">Shivani Ravipati</span>
             <span style="align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--uw-blue-50);color:var(--uw-blue-600);font-size:12.5px;font-weight:600">Teaches Day 1</span>
             <ul style="margin:6px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px;line-height:1.45;color:var(--uw-ink-700)">
-              <li>5 first-author publications</li><li>8+ co-authored papers</li><li>1 AHA poster presentation</li><li>IRB-approved clinical trial lead for PRP research</li><li>Actively guiding IMGs through research, Steps and ERAS applications</li>
+              <li>5 first-author publications</li><li>8+ co-authored papers</li><li>1 AHA poster presentation</li><li>IRB-approved clinical trial lead for PRP research</li><li>Actively guiding applicants through research, Steps and ERAS applications</li>
             </ul>
           </div>
         </div>

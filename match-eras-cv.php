@@ -858,7 +858,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="accordion__item">
               <button class="accordion__head" type="button">Do you help with geographic and setting preferences?</button>
-              <div class="accordion__body">Yes. Regional ties, IMG-friendly states, and urban, suburban, or rural preferences are all covered. We help you phrase them so they strengthen your chances instead of limiting them.</div>
+              <div class="accordion__body">Yes. Regional ties, states that are open to your profile, and urban, suburban, or rural preferences are all covered. We help you phrase them so they strengthen your chances instead of limiting them.</div>
             </div>
             <div class="accordion__item">
               <button class="accordion__head" type="button">What about program signaling?</button>

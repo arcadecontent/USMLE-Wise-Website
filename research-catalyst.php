@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Research Catalyst — 12-Month Publication Mentorship | USMLE Wise";
-$pageDescription = "A dedicated 12-month research mentorship for IMG applicants. From topic selection to accepted publication — guided by an expert mentor every step of the way.";
+$pageDescription = "A dedicated 12-month research mentorship for residency applicants. From topic selection to accepted publication, guided by an expert mentor every step of the way.";
 $canonical = "https://usmlewise.com/research-catalyst";
 $bodyClass = "msp";
 $stylesheets = [
@@ -77,7 +77,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap">
           <div class="rc-problems__head reveal">
             <span class="msp-eyebrow">Why research stays on the to-do list</span>
-            <h2 id="problemsTitle" class="msp-h2">The four walls most IMGs hit.</h2>
+            <h2 id="problemsTitle" class="msp-h2">The four walls most applicants hit.</h2>
           </div>
           <div class="rc-problems__grid">
             <div class="rc-problem rc-problem--blue reveal">
@@ -445,7 +445,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <ul class="rc-mtr__creds">
                   <li>5 first-author publications &middot; 1 AHA poster presentation &middot; 8+ co-authored papers</li>
                   <li>IRB-approved clinical trial lead for PRP research</li>
-                  <li>Actively guiding IMGs through research, steps and ERAS applications</li>
+                  <li>Actively guiding applicants through research, steps and ERAS applications</li>
                 </ul>
               </div>
             </article>

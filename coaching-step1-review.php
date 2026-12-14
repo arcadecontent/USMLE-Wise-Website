@@ -41,7 +41,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="msp-wrap msp-hero__grid">
         <div class="msp-hero__copy reveal">
                     <h1 id="heroTitle" class="msp-h1">A focused 10-day review before your Step 1 date.</h1>
-          <p class="msp-lede">A recorded, high-yield review course covering every Step 1 subject in a systematic order — built for IMGs who have done their first pass and are ready to sharpen.</p>
+          <p class="msp-lede">A recorded, high-yield review course covering every Step 1 subject in a systematic order — built for students who have done their first pass and are ready to sharpen.</p>
           <div class="msp-cta-row">
             <a class="btn btn--primary btn--xl" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Free Guidance Call</a>
             <a class="btn btn--outline btn--xl" href="/coaching">Back to Coaching</a>
@@ -64,7 +64,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <div class="msp-divider" aria-hidden="true"></div>
             <div class="msp-stat reveal"><b>Step 1 &ndash; 3</b><span>All USMLE steps covered</span></div>
             <div class="msp-divider" aria-hidden="true"></div>
-            <div class="msp-stat reveal"><b>IMG-focused</b><span>Built for international graduates</span></div>
+            <div class="msp-stat reveal"><b>Recorded</b><span>Watch on your own schedule</span></div>
           </div>
         </div>
     </section>
@@ -123,8 +123,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="compass" width="20" height="20"></i></div>
-              <p class="pg-feat__title">Built for IMGs</p>
-              <p class="pg-feat__body">The pacing, the emphasis, the approach — all calibrated for how international medical graduates study and where they tend to struggle.</p>
+              <p class="pg-feat__title">Built for your second pass</p>
+              <p class="pg-feat__body">The pacing, the emphasis, and the approach are calibrated for students who have already covered the material and need to fix where they tend to struggle.</p>
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="target" width="20" height="20"></i></div>

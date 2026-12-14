@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Research Guidance | USMLE Wise";
-$pageDescription = "Build the academic profile your residency application needs. Research opportunity matching, publication strategy, and application integration for IMGs.";
+$pageDescription = "Build the academic profile your residency application needs. Research opportunity matching, publication strategy, and application integration for residency applicants.";
 $canonical = "https://usmlewise.com/research-junior-scientist";
 $bodyClass = "msp";
 $stylesheets = [

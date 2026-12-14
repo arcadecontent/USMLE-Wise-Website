@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Interview Preparation | USMLE Wise";
-$pageDescription = "Mock interviews, peer buddy sessions, and a 1,200+ question bank to prepare IMG residency applicants for ranking season. Advanced Interview Course $399, Mock Interview Package $1,000.";
+$pageDescription = "Mock interviews, peer buddy sessions, and a 1,200+ question bank to prepare US and international residency applicants for ranking season. Advanced Interview Course $399, Mock Interview Package $1,000.";
 $canonical = "https://usmlewise.com/match-interview";
 $bodyClass = "msp";
 $stylesheets = [
@@ -132,7 +132,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-head reveal">
           <span class="msp-eyebrow">The problem</span>
           <h2 id="problemTitle" class="msp-h2">Paper credentials don't speak for themselves in the room.</h2>
-          <p class="msp-sub">Most IMG applicants arrive at interviews having spent months on their application — and almost no time on the interview itself. The gap between how strong your application looks and how confidently you perform live can cost you a rank. You need more than knowledge of your own CV; you need the ability to articulate your journey, handle curveball questions, and connect authentically with Program Directors under pressure.</p>
+          <p class="msp-sub">Most applicants arrive at interviews having spent months on their application and almost no time on the interview itself. The gap between how strong your application looks and how confidently you perform live can cost you a rank. You need more than knowledge of your own CV; you need the ability to articulate your journey, handle curveball questions, and connect authentically with Program Directors under pressure.</p>
         </div>
       </div>
     </section>
@@ -143,7 +143,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-head reveal">
           <span class="msp-eyebrow">What we offer</span>
           <h2 id="featuresTitle" class="msp-h2">Everything you need to own the interview season.</h2>
-          <p class="msp-sub">Our interview preparation program is built around four pillars — each one targeting a specific gap we've seen hold back IMG applicants across five match cycles.</p>
+          <p class="msp-sub">Our interview preparation program is built around four pillars, each one targeting a specific gap we've seen hold back applicants across five match cycles.</p>
         </div>
         <div class="pg-feat-grid">
           <div class="pg-feat reveal">
@@ -164,7 +164,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="compass" width="20" height="20"></i></div>
             <p class="pg-feat__title">Behavioral &amp; communication strategy</p>
-            <p class="pg-feat__body">We teach you how to structure answers, navigate sensitive questions about your IMG background, and tell your story in a way that is memorable and honest. No rehearsed monologues. No cookie-cutter STAR frameworks that make every answer sound the same.</p>
+            <p class="pg-feat__body">We teach you how to structure answers, navigate sensitive questions about your background (a gap, a repeated exam, training abroad, a late graduation), and tell your story in a way that is memorable and honest. No rehearsed monologues. No cookie-cutter STAR frameworks that make every answer sound the same.</p>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="ip-auth-badge__item">
               <div class="ip-auth-badge__icon"><i data-lucide="heart" width="16" height="16"></i></div>
-              <p class="ip-auth-badge__text">IMG-centered strategy that turns your international background into an asset, not a liability.</p>
+              <p class="ip-auth-badge__text">Strategy that turns the parts of your profile you worry about into an asset, not a liability.</p>
             </div>
           </div>
         </div>
@@ -225,7 +225,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <ul class="msp-tier__features">
                 <li>Full recorded curriculum from Dr. Manik</li>
                 <li>Behavioral, ethical &amp; program-specific question walkthroughs</li>
-                <li>IMG-specific framing &amp; communication strategy</li>
+                <li>Framing &amp; communication strategy for gaps, red flags &amp; unconventional paths</li>
                 <li>Self-paced — watch anytime, revisit before every interview</li>
               </ul>
             </div>
@@ -277,7 +277,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               Do I need both?
             </button>
             <div class="accordion__body">
-              Not necessarily. If you're confident under pressure and just want the frameworks and IMG-specific strategy, the course alone may be enough. If you want live practice, timed reps, and personalized feedback before the real thing, the Mock Interview Package is where that happens.
+              Not necessarily. If you're confident under pressure and just want the frameworks and strategy, the course alone may be enough. If you want live practice, timed reps, and personalized feedback before the real thing, the Mock Interview Package is where that happens.
             </div>
           </div>
           <div class="accordion__item">

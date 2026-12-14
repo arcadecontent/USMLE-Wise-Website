@@ -28,8 +28,8 @@
  *   - Cover full names on score reports, USMLE IDs, emails and phone numbers.
  *   - Skip messages that mention another brand or an old product name.
  *
- * There are no Step 3 specific screenshots yet. Step 3 pages fall back to the
- * "any" ones and then to Step 2.
+ * Step 3 pages show the four 'step3' screenshots first, then the "any" ones and
+ * then Step 2. The standalone Step 3 enrollment page uses the same files.
  * ---------------------------------------------------------------------------
  */
 return [
@@ -68,5 +68,9 @@ return [
         ['step-2-score-263-email.webp', 'step2', ['general'], 'Email from a student who scored 263 on Step 2 CK', 706, 548],
         ['step-2-ck-245-up-from-229.webp', 'step2', ['general'], 'Step 2 CK score of 245, up from 229 on Step 1', 808, 722],
         ['step-1-255-step-2-260.webp', 'step2', ['general'], 'A student shares a Step 1 score of 255 and a Step 2 CK score of 260', 900, 1456],
+        ['step-3-score-223-crash-course.webp', 'step3', ['crash-course'], 'Step 3 pass with a 223: a student says the Step 3 crash course conveniently summed up the First Aid concepts', 900, 1032],
+        ['step-3-pass-mock-exam-guidance.webp', 'step3', ['nbme', 'tutoring'], 'Step 3 pass: a student thanks their mentor for guidance on when to take the mock exams and for helping find their mistakes', 642, 1090],
+        ['step-3-pass-phew.webp', 'step3', ['general'], 'A student tells their mentor they passed Step 3', 900, 1012],
+        ['step-3-pass-two-friends.webp', 'step3', ['general'], 'Two students share in a group chat that they both passed Step 3', 900, 764],
     ],
 ];

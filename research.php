@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Research Guidance | USMLE Wise";
-$pageDescription = "Build the academic profile your residency application needs. Research opportunity matching, publication strategy, and application integration for IMGs.";
+$pageDescription = "Build the academic profile your residency application needs. Research opportunity matching, publication strategy, and application integration for residency applicants.";
 $canonical = "https://usmlewise.com/research";
 $bodyClass = "msp";
 $stylesheets = [
@@ -26,7 +26,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <span class="msp-h1__accent">that gets you noticed.</span>
             </h1>
             <p class="msp-lede">
-              Research is one of the most misunderstood parts of the IMG
+              Research is one of the most misunderstood parts of the residency
               application. We help you find the right opportunities, get
               published, and translate your work into application strength.
             </p>
@@ -474,7 +474,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <ul class="msp-mtr-e__creds">
                   <li>5 first-author publications &middot; 1 AHA poster presentation &middot; 8+ co-authored papers</li>
                   <li>IRB-approved clinical trial lead for PRP research</li>
-                  <li>Actively guiding IMGs through research, steps and ERAS applications</li>
+                  <li>Actively guiding applicants through research, steps and ERAS applications</li>
                 </ul>
               </div>
             </article>

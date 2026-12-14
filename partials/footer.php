@@ -7,7 +7,7 @@
         <a class="msp-brand" href="/" aria-label="USMLE Wise home">
           <img src="/assets/usmle-design-system/assets/Logo-Horizontal-Dark.svg" alt="USMLE Wise" height="36" />
         </a>
-        <p>Guiding international medical graduates from USMLE to Match Day.</p>
+        <p>Guiding medical students and graduates from USMLE to Match Day.</p>
       </div>
       <nav class="msp-foot__nav" aria-label="Footer navigation">
         <div class="msp-foot__nav-group">

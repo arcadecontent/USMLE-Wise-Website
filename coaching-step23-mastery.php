@@ -163,8 +163,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           </div>
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="compass" width="20" height="20"></i></div>
-            <p class="pg-feat__title">Built for IMGs</p>
-            <p class="pg-feat__body">The coaching accounts for how IMGs typically approach NBME questions — and specifically addresses the patterns and traps that catch international graduates most often.</p>
+            <p class="pg-feat__title">Built around NBME patterns</p>
+            <p class="pg-feat__body">The coaching accounts for how students typically approach NBME questions, and specifically addresses the patterns and traps that catch test-takers most often, whether you trained in the US or abroad.</p>
           </div>
         </div>
       </div>

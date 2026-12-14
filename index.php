@@ -2,7 +2,7 @@
 require __DIR__ . '/routes.php';
 
 $pageTitle = "USMLE Wise — Match Into a U.S. Residency";
-$pageDescription = "From USMLE prep to ERAS applications and interview coaching, USMLE Wise helps international medical graduates navigate the entire Match process with expert mentorship and step-by-step support.";
+$pageDescription = "From USMLE prep to ERAS applications and interview coaching, USMLE Wise helps medical students and graduates, from US MDs and DOs to international graduates, navigate the entire Match process with expert mentorship and step-by-step support.";
 $canonical = "https://usmlewise.com/";
 $bodyClass = "lpx";
 $stylesheets = [
@@ -25,7 +25,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="msp-hero__copy reveal">
         <h1 id="heroTitle" class="msp-h1">
           Your Complete
-          <span class="msp-h1__accent">IMG Roadmap</span> to U.S. Residency
+          <span class="msp-h1__accent">Roadmap</span> to U.S. Residency
         </h1>
         <p class="msp-lede">
           USMLE coaching, ERAS applications, research experience, and residency
@@ -56,7 +56,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <source srcset="/assets/Photos/fotos-CCDMI3dfnIo-unsplash.webp" type="image/webp">
             <img
               src="/assets/Photos/fotos-CCDMI3dfnIo-unsplash.jpg"
-              alt="IMG physician preparing for U.S. residency"
+              alt="Physician preparing for U.S. residency"
               width="1920"
               height="1446"
               fetchpriority="high"
@@ -66,7 +66,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
         <div class="msp-float-note" aria-hidden="true">
           <span class="msp-float-note__num">300<small>+</small></span>
-          <span class="msp-float-note__label">IMGs mentored</span>
+          <span class="msp-float-note__label">Students mentored</span>
           <span class="msp-float-note__sub"
             >4.9 rating &middot; 88% match rate</span
           >
@@ -78,7 +78,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="msp-bar__inner">
         <div class="msp-stat reveal">
           <b data-count="300" data-suffix="+">300+</b>
-          <span>IMGs mentored</span>
+          <span>Students mentored</span>
         </div>
         <div class="msp-divider" aria-hidden="true"></div>
         <div class="msp-stat reveal">
@@ -107,7 +107,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           Hard enough with help. Brutal without it.
         </h2>
         <p class="lpx-prose">
-          Most IMGs face USMLE exams, ERAS deadlines, rotations, and interviews
+          Most applicants face USMLE exams, ERAS deadlines, rotations, and interviews
           with no real guidance. The cost of getting it wrong is another year lost.
         </p>
         <p class="lpx-prose lpx-prose--strong">
@@ -133,7 +133,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   <section class="lpx-section lpx-solution" id="solution" aria-labelledby="solTitle">
     <div class="lpx-wrap">
       <div class="lpx-head reveal">
-        <h2 id="solTitle" class="lpx-h2">Everything you need to go from IMG to matched resident</h2>
+        <h2 id="solTitle" class="lpx-h2">Everything you need to go from applicant to matched resident</h2>
         <p class="lpx-sub">
           USMLE Wise combines mentorship, exam prep, residency strategy, and
           application support into one complete system.
@@ -188,7 +188,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <div class="lpx-wrap">
       <div class="lpx-head lpx-head--center reveal">
         <span class="lpx-eyebrow">What We Offer</span>
-        <h2 class="lpx-h2">Every service an IMG needs, in one place</h2>
+        <h2 class="lpx-h2">Every service an applicant needs, in one place</h2>
         <p class="lpx-sub">From your first USMLE exam to Match Day, we cover every step of the journey.</p>
       </div>
     </div>
@@ -664,7 +664,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   <section class="lpx-section lpx-why" aria-labelledby="whyTitle">
     <div class="lpx-wrap">
       <div class="lpx-head reveal">
-        <h2 id="whyTitle" class="lpx-h2">Why IMGs choose USMLE Wise</h2>
+        <h2 id="whyTitle" class="lpx-h2">Why students choose USMLE Wise</h2>
       </div>
       <div class="lpx-compare">
         <div class="lpx-comp lpx-comp--generic reveal">
@@ -680,7 +680,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="lpx-comp lpx-comp--us reveal">
           <h3><img src="/assets/usmle-design-system/assets/emblem.svg" alt="" width="22" height="22" loading="lazy" decoding="async" /> USMLE Wise</h3>
           <ul>
-            <li><i data-lucide="check" width="17" height="17"></i> Personalized IMG strategy</li>
+            <li><i data-lucide="check" width="17" height="17"></i> Personalized strategy for your profile</li>
             <li><i data-lucide="check" width="17" height="17"></i> Dedicated mentorship</li>
             <li><i data-lucide="check" width="17" height="17"></i> End-to-end Match support</li>
             <li><i data-lucide="check" width="17" height="17"></i> Application + interview guidance</li>
@@ -695,7 +695,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
   <section class="lpx-section lpx-faq" id="faq" aria-labelledby="faqTitle">
     <div class="lpx-wrap">
       <div class="lpx-head lpx-head--center reveal">
-        <h2 id="faqTitle" class="lpx-h2">Questions IMGs ask us first</h2>
+        <h2 id="faqTitle" class="lpx-h2">Questions students ask us first</h2>
         <p class="lpx-sub">Still unsure where you stand? The strategy call exists to answer exactly that.</p>
         <a class="btn btn--outline btn--lg lpx-faq__cta" href="#book">Book a Free Strategy Call</a>
       </div>
@@ -706,7 +706,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
         <div class="accordion__item">
           <button class="accordion__head" type="button">Do you only help top-scoring students?</button>
-          <div class="accordion__body">No. We work with IMGs at different stages and create a plan based on your current profile and goals.</div>
+          <div class="accordion__body">No. We work with US and international applicants at every stage and create a plan based on your current profile and goals.</div>
         </div>
         <div class="accordion__item">
           <button class="accordion__head" type="button">Can you help with interview preparation?</button>
@@ -725,7 +725,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     <div class="lpx-wrap">
       <div class="lpx-final__card reveal" aria-labelledby="finalTitle">
         <h2 id="finalTitle" class="lpx-final__title">Your residency journey gets easier when you stop doing it alone.</h2>
-        <p class="lpx-final__sub">Get expert guidance, a clear roadmap, and support from mentors who understand the IMG journey from the inside.</p>
+        <p class="lpx-final__sub">Get expert guidance, a clear roadmap, and support from mentors who understand the Match journey from the inside.</p>
         <div class="lpx-final__actions">
           <a class="btn btn--primary btn--xl" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Free Guidance Call</a>
           <a class="btn btn--outline btn--xl lpx-final__outline" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>

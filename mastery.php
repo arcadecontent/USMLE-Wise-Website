@@ -137,7 +137,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <p class="msp-lede">
               Exam crash courses, research training, and application writing
               courses, all built and taught by mentors who scored 260-plus and
-              matched as IMGs themselves.
+              matched into competitive U.S. residencies themselves.
             </p>
             <div class="msp-cta-row">
               <a class="btn btn--primary btn--xl" href="#catalog">Browse Courses</a>
@@ -199,7 +199,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <h2 id="catalogTitle" class="msp-h2">Pick a track, or take them all</h2>
             <p class="msp-sub">
               Every course is built by a 260-plus scoring mentor and mapped to
-              a specific stage of the IMG journey, from exam prep through the
+              a specific stage of the journey, from exam prep through the
               Match.
             </p>
           </div>
@@ -336,7 +336,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <span class="mst-card__format">Recorded</span>
               </div>
               <h3 class="mst-card__title">Personal Statement Writing Course</h3>
-              <p class="mst-card__desc">A structured course on drafting a personal statement that sounds like you, not a template, with examples from matched IMGs.</p>
+              <p class="mst-card__desc">A structured course on drafting a personal statement that sounds like you, not a template, with examples from matched applicants.</p>
               <div class="mst-card__foot">
                 <span class="mst-card__price">Self-paced</span>
                 <a href="/match-ps3x" class="btn btn--ghost btn--sm">View Course <i data-lucide="arrow-right" width="14" height="14"></i></a>
@@ -381,8 +381,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="mst-feat reveal">
               <div class="mst-feat__icon"><i data-lucide="compass" width="20" height="20"></i></div>
-              <p class="mst-feat__title">Built for IMGs specifically</p>
-              <p class="mst-feat__body">Sequencing, pacing, and examples are designed around the international medical graduate timeline, not adapted from AMG material.</p>
+              <p class="mst-feat__title">Built around the real timeline</p>
+              <p class="mst-feat__body">Sequencing, pacing, and examples follow the actual Match calendar, whether you are a US graduate or an international one.</p>
             </div>
           </div>
         </div>

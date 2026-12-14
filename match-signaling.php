@@ -76,7 +76,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="msp-wrap msp-hero__grid">
         <div class="msp-hero__copy reveal">
           <h1 id="heroTitle" class="msp-h1">Your signals are limited. Spend them like it.</h1>
-          <p class="msp-lede">ERAS gives every applicant a limited number of Gold and Silver signals to tell programs you're seriously interested — and IMG applicants can't afford to waste one on a program that was never in reach, or a program you were always going to interview at anyway. We build your signal strategy around your actual competitiveness, not a guess.</p>
+          <p class="msp-lede">ERAS gives every applicant a limited number of Gold and Silver signals to tell programs you're seriously interested, and no applicant can afford to waste one on a program that was never in reach, or a program you were always going to interview at anyway. We build your signal strategy around your actual competitiveness, not a guess.</p>
           <div class="msp-cta-row">
             <a class="btn btn--primary btn--xl" href="https://team.manikmadaan.com/guidance-call/book" target="_blank" rel="noopener noreferrer">Book a Free Guidance Call</a>
             <a class="btn btn--outline btn--xl" href="/match">Back to Match</a>
@@ -144,7 +144,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="pg-feat reveal">
             <div class="pg-feat__icon"><i data-lucide="search" width="20" height="20"></i></div>
             <p class="pg-feat__title">The Matchmaker tool</p>
-            <p class="pg-feat__body">Self-serve access to the Matchmaker tool our advisors built in-house — a searchable database of IMG-friendly programs with match history and stats, profile-to-program matching, and a signal allocation calculator that shows exactly where each Gold and Silver signal should go.</p>
+            <p class="pg-feat__body">Self-serve access to the Matchmaker tool our advisors built in-house — a searchable database of residency programs with match history and stats, profile-to-program matching, and a signal allocation calculator that shows exactly where each Gold and Silver signal should go.</p>
           </div>
         </div>
       </div>
@@ -219,7 +219,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               What is the Matchmaker tool?
             </button>
             <div class="accordion__body">
-              It's a tool our advisors built in-house: a searchable database of IMG-friendly programs with match history and stats, a profile-matching engine that shortlists realistic programs from your Step scores, specialty, and background, and a signal allocation calculator to help you decide exactly where each Gold and Silver signal should go. Access is self-serve — you get your own login and can keep using it as your list evolves, not just during your strategy call.
+              It's a tool our advisors built in-house: a searchable database of residency programs with match history and stats, a profile-matching engine that shortlists realistic programs from your Step scores, specialty, and background, and a signal allocation calculator to help you decide exactly where each Gold and Silver signal should go. Access is self-serve — you get your own login and can keep using it as your list evolves, not just during your strategy call.
             </div>
           </div>
         </div>

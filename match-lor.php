@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "LOR Editing &mdash; Letters of Recommendation | USMLE Wise";
-$pageDescription = "Strategic editing and review of Letters of Recommendation for IMG residency applicants. Strengthen your LORs before submission.";
+$pageDescription = "Strategic editing and review of Letters of Recommendation for US and international residency applicants. Strengthen your LORs before submission.";
 $canonical = "https://usmlewise.com/match-lor";
 $bodyClass = "msp";
 $stylesheets = [
@@ -107,12 +107,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="target" width="20" height="20"></i></div>
               <p class="pg-feat__title">Specialty-specific focus</p>
-              <p class="pg-feat__body">We edit with your target programme and specialty in mind. Generic LORs rarely help IMG applications.</p>
+              <p class="pg-feat__body">We edit with your target programme and specialty in mind. Generic LORs rarely help any application.</p>
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="user-check" width="20" height="20"></i></div>
-              <p class="pg-feat__title">IMG-specific expertise</p>
-              <p class="pg-feat__body">We understand what programme directors look for in IMG LORs and how to frame an international reference effectively.</p>
+              <p class="pg-feat__title">Program director's-eye view</p>
+              <p class="pg-feat__body">We understand what programme directors look for in a strong LOR and how to frame any reference effectively, including letters from outside the US.</p>
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="clock" width="20" height="20"></i></div>
@@ -141,8 +141,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="compass" width="20" height="20"></i></div>
-              <p class="pg-feat__title">IMG-aware editing</p>
-              <p class="pg-feat__body">Letters for IMG applicants require specific framing. We know how to position international references for a US programme director.</p>
+              <p class="pg-feat__title">Framing for every referee</p>
+              <p class="pg-feat__body">A letter from US faculty, an international supervisor, or a research mentor each needs different framing. We know how to position each one for a US programme director.</p>
             </div>
             <div class="pg-feat reveal">
               <div class="pg-feat__icon"><i data-lucide="zap" width="20" height="20"></i></div>
