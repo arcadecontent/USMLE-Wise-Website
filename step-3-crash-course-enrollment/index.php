@@ -142,6 +142,9 @@ document.addEventListener('DOMContentLoaded', function () {
     .cc-3 { grid-template-columns: 1fr !important; }
     .cc-hide-sm { display: none !important; }
     .cc-marquee-track { animation-duration: 42s; }
+    /* Phones: student screenshot ticker goes right under the hero, above the stats band */
+    .cc-proof { display: flex; flex-direction: column; }
+    .cc-proof .cc-ticker-sec { order: -1; border-top: 0 !important; padding-top: 36px !important; }
   }
   @media (max-width: 700px) {
     .cc-offer { padding-top: 12px !important; padding-bottom: 22px !important; scroll-margin-top: 50px !important; }
@@ -241,6 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </section>
   </header>
 
+  <div class="cc-proof">
   <section style="background:var(--uw-blue-700);color:#fff;position:relative;overflow:hidden">
     <div class="dot-tex" style="position:absolute;inset:0;opacity:.8"></div>
     <div class="cc-stats" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(36px,4vw,52px) clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px">
@@ -267,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <section style="background:var(--uw-bg);border-top:1px solid var(--uw-border);padding:clamp(56px,7vw,96px) 0">
+  <section class="cc-ticker-sec" style="background:var(--uw-bg);border-top:1px solid var(--uw-border);padding:clamp(56px,7vw,96px) 0">
     <div style="max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
       <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-500);margin-bottom:14px;text-align:center">From our students</div>
       <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.02em;margin:0 auto clamp(30px,3.6vw,40px);color:var(--uw-ink-900);text-align:center;max-width:24ch">What everyone is saying</h2>
@@ -282,6 +286,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div style="margin-top:clamp(30px,3.5vw,40px);text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg">Save my seat</span></a></div>
     </div>
   </section>
+  </div>
 
   <section style="background:var(--uw-surface);padding:clamp(56px,7vw,96px) clamp(20px,5vw,48px)">
     <div style="max-width:1080px;margin:0 auto">
