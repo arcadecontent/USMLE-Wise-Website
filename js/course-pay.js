@@ -18,6 +18,8 @@
     'step3-live': { eyebrow: 'Step 3 Live Crash Course', item: 'Step 3 Live Crash Course', sub: 'This month’s cohort + recorded course', price: 49900 },
     // Step 1 sells the Step 1 cohort on sale now (Mastery src/lib/step1-cohorts.ts), with the 90-day QBank.
     'step1-live': { eyebrow: 'Step 1 Live Crash Course', item: 'Step 1 Live Crash Course', sub: 'Next live cohort + 90-day QBank', price: 49900 },
+    // The recorded Step 1 page sells Mastery's recorded course (STEP1_RECORDED_COURSE_ID), by its course id.
+    'cmwv4zpoz0000rlbfq1l109c7': { eyebrow: 'Step 1 Recorded Crash Course', item: 'Step 1 Recorded Crash Course', sub: 'Self-paced, one-time payment', price: 19900 },
     // Research Wise live registration closed 2026-11-15; the page sells the recordings course instead.
     'research-wise-recordings': { eyebrow: 'Research Wise', item: 'Session recordings & resources', sub: 'All 3 sessions + notes', price: 2000 },
     // Since 2026-11-16 each session is sold on its own ($20 each). The buyer ticks one or more days
