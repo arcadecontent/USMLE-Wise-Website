@@ -49,8 +49,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-hero__frame-wrap">
             <div class="msp-hero__frame reveal">
               <picture>
-                <source srcset="/assets/Photos/stethoscope-tablet-notes-desk.webp" type="image/webp">
-                <img src="/assets/Photos/stethoscope-tablet-notes-desk.jpg" alt="Hands holding a stethoscope beside a laptop and a tablet with handwritten study notes" fetchpriority="high" decoding="async" style="object-position: center 40%" />
+                <source srcset="/assets/Photos/coaching-hero-first-aid-2.webp" type="image/webp">
+                <img src="/assets/Photos/coaching-hero-first-aid-2.jpg" alt="Smiling student in black scrubs holding up a copy of First Aid for the USMLE Step 1" width="900" height="1600" fetchpriority="high" decoding="async" style="object-position: center 55%" />
               </picture>
             </div>
             <div class="msp-float-note" aria-hidden="true">
