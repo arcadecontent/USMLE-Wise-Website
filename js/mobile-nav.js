@@ -115,7 +115,14 @@
         var itemsWrap = document.createElement('div');
         itemsWrap.className = 'mob-nav-group__items';
 
+        var seenHrefs = {};
         ddPanel.querySelectorAll('.msp-nav__dd-link').forEach(function (ddLink) {
+          /* A megamenu may list one page under several categories (e.g. 1:1 Tutoring under
+             every step); the flat drawer shows each page once. */
+          var href = ddLink.getAttribute('href');
+          if (seenHrefs[href]) return;
+          seenHrefs[href] = true;
+
           var a = document.createElement('a');
           a.className = 'mob-nav-group__item';
           a.href = ddLink.getAttribute('href');
@@ -125,8 +132,17 @@
 
           var nameSpan = document.createElement('span');
           nameSpan.className = 'mob-nav-group__item-name';
-          nameSpan.textContent = nameEl ? nameEl.textContent.trim() : '';
+          /* data-mob-name: the desktop menu groups links under headings and uses short
+             names ("Step 1"); the drawer has no headings, so it needs the full name. */
+          nameSpan.textContent = ddLink.getAttribute('data-mob-name') ||
+            (nameEl ? nameEl.textContent.trim() : '');
           a.appendChild(nameSpan);
+
+          /* Mark the page the visitor is on. */
+          if (ddLink.pathname.replace(/\/+$/, '').toLowerCase() ===
+              (window.location.pathname.replace(/\/+$/, '') || '/').toLowerCase()) {
+            a.setAttribute('aria-current', 'page');
+          }
 
           if (metaEl) {
             var metaSpan = document.createElement('span');
@@ -135,7 +151,12 @@
             a.appendChild(metaSpan);
           }
 
-          itemsWrap.appendChild(a);
+          /* On desktop the "view all" link is a footer row; in the drawer it leads the list. */
+          if (ddLink.classList.contains('msp-nav__dd-link--all')) {
+            itemsWrap.insertBefore(a, itemsWrap.firstChild);
+          } else {
+            itemsWrap.appendChild(a);
+          }
         });
 
         group.appendChild(itemsWrap);

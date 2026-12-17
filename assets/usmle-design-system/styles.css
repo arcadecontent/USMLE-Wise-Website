@@ -1969,20 +1969,28 @@ svg.lucide {
   box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
   padding: 6px;
   opacity: 0;
-  pointer-events: none;
+  /* visibility (not pointer-events) hides it, so the open delay below can hold it back
+     and a closed menu's links stay out of the Tab order. It flips after the fade-out. */
+  visibility: hidden;
   transform: translateY(-6px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
   z-index: 200;
 }
 .msp-nav__dropdown::-webkit-scrollbar { display: none; }
 .msp-nav__item:hover .msp-nav__dropdown,
 .msp-nav__item:focus-within .msp-nav__dropdown {
   opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
   /* "none", not translateY(0): any transform would make this scrolling box the
      reference for the side lists inside it (see "Nested lists" below) and clip them. */
   transform: none;
+  transition-delay: 0s;
 }
+/* Hover intent: wait 120ms before opening on mouse hover, so sweeping the pointer
+   across the bar doesn't flash every menu open (the coaching one is wide). Keyboard
+   focus opens at once (the :focus-within rule above comes first, this one only applies
+   while the item is hovered but not focused). */
+.msp-nav__item:hover:not(:focus-within) .msp-nav__dropdown { transition-delay: 0.12s, 0.12s, 0.12s; }
 .msp-nav__dd-link {
   display: flex;
   flex-direction: column;
@@ -1993,6 +2001,255 @@ svg.lucide {
   transition: background 0.1s ease;
 }
 .msp-nav__dd-link:hover { background: var(--uw-ink-75); }
+/* ---- Megamenu (Exam Coaching, Research; markup in partials/nav-mega.php) ----
+   Categories down the left; the hovered (or keyboard-focused) category shows its pages
+   in the middle and a blurb on the right. No JS needed for the switching: each category
+   (.msp-mega__cat) owns its pane (.msp-mega__pane), which is positioned over the right
+   part of the grid and shown while its category is :hover / :focus-within. The cats touch
+   each other (spacing is padding inside them) so the pointer never leaves one on the way
+   to the next. Nothing is highlighted until something is hovered or focused: until then,
+   (and while the "view all" card is hovered) the overview pane (.msp-mega__pane--all)
+   describes the whole menu.
+   Desktop only (1200px and up); the drawer lists the .msp-nav__dd-link elements. */
+.msp-nav__dropdown--mega { padding: 0; }
+@media (min-width: 1200px) {
+  /* Overview card across the top: the same .msp-nav__dd-link--all link the drawer lists
+     first, styled like a category card (grey card, white icon tile) but full width. It
+     goes blue on hover, exactly like a category. */
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 12px 12px 0;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    background: var(--uw-ink-75);
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all:hover {
+    background: var(--uw-blue-50);
+    border-color: var(--uw-blue-100, var(--uw-border));
+  }
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all .msp-nav__dd-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all .msp-nav__dd-name { font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--uw-ink-900); }
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all .msp-nav__dd-meta { display: block; font-family: var(--font-sans, inherit); font-size: 12.5px; letter-spacing: 0; color: var(--uw-ink-600); }
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all .msp-nav__dd-all-arrow { color: var(--uw-ink-400); transition: transform 0.15s ease, color 0.15s ease; }
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all:hover .msp-nav__dd-all-arrow { color: var(--uw-blue-500); transform: translate(2px, -2px); }
+  .msp-nav__dropdown--mega > .msp-nav__dd-link--all:hover .msp-mega__icon { background: var(--uw-blue-500); color: #fff; }
+  [data-theme="dark"] .msp-nav .msp-nav__dropdown--mega > .msp-nav__dd-link--all:hover,
+  [data-theme="dark"] .msp-nav .msp-nav__dropdown--mega > .msp-nav__dd-link--all[aria-current="page"]:hover { background: rgba(44,51,134,0.3); }
+  [data-theme="dark"] .msp-nav__dropdown--mega > .msp-nav__dd-link--all:hover .msp-nav__dd-all-arrow { color: var(--uw-blue-300); }
+  /* On /research itself the script marks this link aria-current, which would give it the
+     blue "you are here" tint used for ordinary menu links. Keep it a plain grey card there
+     (the "Research" item above already carries the underline). The selectors are long on
+     purpose: they have to outrank the shared current-page rules further down. */
+  .msp-nav .msp-nav__dropdown--mega > .msp-nav__dd-link--all[aria-current="page"] { background: var(--uw-ink-75); }
+  .msp-nav .msp-nav__dropdown--mega > .msp-nav__dd-link--all[aria-current="page"]:hover { background: var(--uw-blue-50); }
+  .msp-nav .msp-nav__dropdown--mega > .msp-nav__dd-link--all[aria-current="page"] .msp-nav__dd-name { color: var(--uw-ink-900); font-weight: 600; }
+  .msp-nav__dropdown--mega {
+    width: min(960px, calc(100vw - 48px));   /* js/nav-flyouts.js centres it on the page */
+    max-height: none;
+    overflow: visible;
+  }
+  .msp-mega {
+    position: relative;
+    /* tall enough for the card column, or for the longest page list (~61px a row) */
+    min-height: max(290px, calc(var(--mega-rows, 0) * 61px + 28px));
+    padding: 12px;
+  }
+  .msp-mega__cat { width: 290px; padding: 4px 0; }
+  .msp-mega__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    background: var(--uw-ink-75);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: var(--uw-ink-900);
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .msp-mega__trigger-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .msp-mega__trigger-name { font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .msp-mega__trigger-sub { font-size: 12.5px; line-height: 1.35; color: var(--uw-ink-600); }
+  .msp-mega__pane {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 314px;      /* category column (290px) + .msp-mega's 12px padding on each side */
+    right: 0;
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    border-left: 1px solid var(--uw-border);
+    background: var(--uw-bg);
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, visibility 0s linear 0.12s;
+  }
+  .msp-mega__pages { padding: 12px; display: flex; flex-direction: column; gap: 2px; align-content: start; }
+  .msp-mega__pages .msp-nav__dd-link {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .msp-mega__pages .msp-nav__dd-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  /* Diagonal arrow: marks a link that goes to another page. Quiet until hovered. */
+  .msp-mega__out {
+    flex-shrink: 0;
+    color: var(--uw-ink-400);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .msp-mega__pages .msp-nav__dd-link:hover .msp-mega__out,
+  .msp-mega__pages .msp-nav__dd-link:focus-visible .msp-mega__out {
+    color: var(--uw-blue-500);
+    transform: translate(2px, -2px);
+  }
+  [data-theme="dark"] .msp-mega__pages .msp-nav__dd-link:hover .msp-mega__out { color: var(--uw-blue-300); }
+  /* Category icon: a lucide icon on a rounded tile (the svg itself is the tile). White
+     tile on the grey card; solid blue with a white icon while its category is showing
+     (the active-state selectors further down set that). */
+  .msp-mega__icon {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+    border-radius: 12px;
+    background: var(--uw-bg);
+    color: var(--uw-blue-500);
+    stroke-width: 1.75;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .msp-mega__trigger-text { flex: 1; }
+  .msp-mega__pages .msp-nav__dd-name { font-size: 14.5px; }
+  .msp-mega__pages .msp-nav__dd-meta { font-size: 11px; }
+  .msp-mega__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 22px;
+    border-left: 1px solid var(--uw-border);
+  }
+  .msp-mega__detail { display: none; flex-direction: column; gap: 10px; }
+  .msp-mega__detail.is-active { display: flex; }
+  .msp-mega__aside-head {
+    margin: 0;
+    max-width: none;
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.2;
+    color: var(--uw-ink-900);
+  }
+  .msp-mega__aside-text { margin: 0; max-width: none; font-size: 13px; line-height: 1.55; color: var(--uw-ink-600); }
+
+  /* Overview pane: the hint on the left, the description of the whole menu on the right.
+     It is what you see until you hover or focus a category, and again while the "view all"
+     card is hovered. */
+  .msp-mega__hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--uw-ink-400);
+  }
+  .msp-mega:not(:has(.msp-mega__cat:hover, .msp-mega__cat:focus-within)) > .msp-mega__pane--all,
+  .msp-nav__dropdown--mega:has(> .msp-nav__dd-link--all:hover) > .msp-mega > .msp-mega__pane--all {
+    opacity: 1;
+    /* "inherit", not "visible": a visible child of the closed (visibility: hidden) menu
+       would still show up in hit-testing and swallow clicks on the page underneath. */
+    visibility: inherit;
+    transition-delay: 0s;
+  }
+
+  /* Which category is showing: the hovered one, else the focused one. */
+  .msp-mega__cat:hover > .msp-mega__pane,
+  .msp-mega__cat:focus-within > .msp-mega__pane {
+    opacity: 1;
+    visibility: inherit;
+    transition-delay: 0s;
+  }
+  .msp-mega__cat:hover > .msp-mega__trigger,
+  .msp-mega__cat:focus-within > .msp-mega__trigger {
+    background: var(--uw-blue-50);
+    border-color: var(--uw-blue-100, var(--uw-border));
+  }
+  .msp-mega__cat:hover > .msp-mega__trigger .msp-mega__icon,
+  .msp-mega__cat:focus-within > .msp-mega__trigger .msp-mega__icon {
+    background: var(--uw-blue-500);
+    color: #fff;
+  }
+  /* Pointer wins over a stale keyboard focus in another category. */
+  .msp-mega:has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__trigger .msp-mega__icon {
+    background: var(--uw-bg);
+    color: var(--uw-blue-500);
+  }
+  .msp-mega:has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__pane {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0.12s;
+  }
+  .msp-mega:has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__trigger {
+    background: var(--uw-ink-75);
+    border-color: transparent;
+  }
+  /* Pointer on the "view all" card: back to the overview, whatever was focused before. */
+  .msp-nav__dropdown--mega:has(> .msp-nav__dd-link--all:hover) .msp-mega__cat > .msp-mega__pane {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0.12s;
+  }
+  .msp-nav__dropdown--mega:has(> .msp-nav__dd-link--all:hover) .msp-mega__cat > .msp-mega__trigger {
+    background: var(--uw-ink-75);
+    border-color: transparent;
+  }
+  .msp-nav__dropdown--mega:has(> .msp-nav__dd-link--all:hover) .msp-mega__cat > .msp-mega__trigger .msp-mega__icon {
+    background: var(--uw-bg);
+    color: var(--uw-blue-500);
+  }
+
+  [data-theme="dark"] .msp-mega__cat:hover > .msp-mega__trigger,
+  [data-theme="dark"] .msp-mega__cat:focus-within > .msp-mega__trigger {
+    background: rgba(44,51,134,0.3);
+  }
+}
+
+/* Current page: its menu link is tinted, and its top-level item gets a small underline
+   (both set by js/nav-flyouts.js, which adds aria-current / .is-current). */
+/* ".msp-nav" prefix: a few page stylesheets (e.g. research-catalyst.css) style
+   ".msp-nav__links a[aria-current]" for their own purposes and would otherwise win. */
+.msp-nav .msp-nav__dd-link[aria-current="page"] { background: var(--uw-blue-50); color: inherit; }
+.msp-nav__dd-link[aria-current="page"] .msp-nav__dd-name { color: var(--uw-blue-700); font-weight: 600; }
+.msp-nav__item.is-current > a { color: var(--uw-ink-900); position: relative; }
+.msp-nav__item.is-current > a::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--uw-blue-500);
+}
+[data-theme="dark"] .msp-nav__dd-link[aria-current="page"] { background: rgba(44,51,134,0.3); }
+[data-theme="dark"] .msp-nav__dd-link[aria-current="page"] .msp-nav__dd-name { color: var(--uw-blue-300); }
+[data-theme="dark"] .msp-nav__item.is-current > a::after { background: var(--uw-blue-300); }
+.mob-nav-group__item[aria-current="page"] { background: var(--uw-blue-50); }
+.mob-nav-group__item[aria-current="page"] .mob-nav-group__item-name { color: var(--uw-blue-700); font-weight: 600; }
+[data-theme="dark"] .mob-nav-group__item[aria-current="page"] { background: rgba(44,51,134,0.3); }
+[data-theme="dark"] .mob-nav-group__item[aria-current="page"] .mob-nav-group__item-name { color: var(--uw-blue-300); }
 .msp-nav__dd-name {
   font-size: 13.5px;
   font-weight: 500;

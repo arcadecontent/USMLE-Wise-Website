@@ -66,6 +66,76 @@
     window.setTimeout(function () { if (item.matches(':focus-within')) place(item); }, 200);
   });
 
+  /* Current page: mark the menu link that points at this page (aria-current, tinted by
+     the CSS) and give its top-level item an underline (.is-current). Done here so the
+     ~40 links in nav.php stay plain. Paths are compared without a trailing slash. */
+  function norm(p) { return (p || '/').replace(/\/+$/, '').toLowerCase() || '/'; }
+  var here = norm(window.location.pathname);
+  document.querySelectorAll('.msp-nav__item--has-dd').forEach(function (item) {
+    var current = false;
+    item.querySelectorAll('.msp-nav__dd-link').forEach(function (a) {
+      if (a.origin === window.location.origin && norm(a.pathname) === here) {
+        a.setAttribute('aria-current', 'page');
+        current = true;
+      }
+    });
+    var top = item.querySelector(':scope > a');
+    if (top && top.origin === window.location.origin && norm(top.pathname) === here) current = true;
+    if (current) item.classList.add('is-current');
+  });
+
+  /* Megamenu (Research): a wide panel, centred on the page rather than hung from its
+     link (which would run off the right edge). It is absolutely positioned inside its
+     item, so shift it by the item's distance from where the centred panel should start.
+     Nothing is selected when it opens. */
+  var MEGA = '.msp-nav__dropdown--mega';
+  function placeMega(item) {
+    var dd = item.querySelector(':scope > ' + MEGA);
+    if (!dd || window.innerWidth < 1200) return;
+    var vw = document.documentElement.clientWidth;
+    var w = dd.offsetWidth;
+    var x = Math.max(EDGE, Math.min((vw - w) / 2, vw - w - EDGE));
+    dd.style.left = '0px';
+    dd.style.left = (x - dd.getBoundingClientRect().left) + 'px';
+  }
+  document.addEventListener('mouseover', function (e) {
+    var item = e.target.closest && e.target.closest('.msp-nav__item');
+    if (item && item.querySelector(':scope > ' + MEGA)) placeMega(item);
+  });
+  document.addEventListener('focusin', function (e) {
+    var item = e.target.closest && e.target.closest('.msp-nav__item');
+    if (item && item.querySelector(':scope > ' + MEGA)) placeMega(item);
+  });
+  window.addEventListener('resize', function () {
+    document.querySelectorAll('.msp-nav__item').forEach(function (item) {
+      if (item.querySelector(':scope > ' + MEGA)) placeMega(item);
+    });
+  });
+  /* Right-hand description: it follows whatever was hovered / focused last. Detail 0 in a
+     pane is the category's own; detail N+1 belongs to the Nth page link (matched by
+     position). So pointing at the category card shows the category, pointing at a page
+     shows that page, and it stays there while the pointer moves over to read it. The
+     overview (default, and for the "view all" card) is handled by CSS alone. */
+  function showDetail(pane, idx) {
+    pane.querySelectorAll('.msp-mega__detail').forEach(function (d, i) {
+      d.classList.toggle('is-active', i === idx);
+    });
+  }
+  function onPageLink(e) {
+    var link = e.target.closest && e.target.closest('.msp-mega__pages .msp-nav__dd-link');
+    if (!link) return;
+    var pane = link.closest('.msp-mega__pane');
+    var links = pane.querySelectorAll('.msp-mega__pages .msp-nav__dd-link');
+    showDetail(pane, Array.prototype.indexOf.call(links, link) + 1);
+  }
+  function onTrigger(e) {
+    var trig = e.target.closest && e.target.closest('.msp-mega__trigger');
+    if (!trig) return;
+    var pane = trig.parentNode.querySelector('.msp-mega__pane');
+    if (pane) showDetail(pane, 0);
+  }
+  document.addEventListener('mouseover', function (e) { onPageLink(e); onTrigger(e); });
+  document.addEventListener('focusin', function (e) { onPageLink(e); onTrigger(e); });
   function follow() {
     if (last && (last.matches(':hover') || last.matches(':focus-within'))) place(last);
   }
