@@ -136,6 +136,47 @@
   }
   document.addEventListener('mouseover', function (e) { onPageLink(e); onTrigger(e); });
   document.addEventListener('focusin', function (e) { onPageLink(e); onTrigger(e); });
+  /* Megamenu selection is sticky. The category you touched last stays selected (blue, its
+     pages shown) while the pointer crosses the gap between its card and its pages, and
+     until you touch another category, the "view all" card, or leave the menu. (Plain CSS
+     :hover would drop the selection in that gap.) */
+  function setActiveCat(mega, cat) {
+    mega.classList.toggle('has-active', !!cat);
+    mega.querySelectorAll(':scope > .msp-mega__cat').forEach(function (c) {
+      c.classList.toggle('is-active', c === cat);
+    });
+  }
+  document.querySelectorAll('.msp-mega').forEach(function (m) { m.classList.add('is-js'); });
+  function touched(e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var cat = t.closest('.msp-mega__cat');
+    if (cat) { setActiveCat(cat.parentNode, cat); return; }
+    var all = t.closest('.msp-nav__dropdown--mega > .msp-nav__dd-link--all');
+    if (all) {
+      var mega = all.parentNode.querySelector(':scope > .msp-mega');
+      if (mega) setActiveCat(mega, null);
+    }
+  }
+  document.addEventListener('mouseover', touched);
+  document.addEventListener('focusin', touched);
+  /* A click on a category card would leave it focused, which keeps the whole menu open
+     (:focus-within) after the pointer leaves. Cards do nothing on click, so skip the focus;
+     keyboard users still reach them with Tab. */
+  document.addEventListener('mousedown', function (e) {
+    if (e.target.closest && e.target.closest('.msp-mega__trigger')) e.preventDefault();
+  });
+  document.querySelectorAll('.msp-nav__item').forEach(function (item) {
+    var mega = item.querySelector('.msp-mega');
+    if (!mega) return;
+    item.addEventListener('mouseleave', function () {
+      /* After the fade-out, so the panel does not flip to the overview while closing. */
+      window.setTimeout(function () {
+        if (!item.matches(':hover') && !item.matches(':focus-within')) setActiveCat(mega, null);
+      }, 300);
+    });
+  });
+
   function follow() {
     if (last && (last.matches(':hover') || last.matches(':focus-within'))) place(last);
   }

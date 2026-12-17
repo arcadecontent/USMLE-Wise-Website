@@ -2154,7 +2154,13 @@ svg.lucide {
 
   /* Overview pane: the hint on the left, the description of the whole menu on the right.
      It is what you see until you hover or focus a category, and again while the "view all"
-     card is hovered. */
+     card is hovered.
+
+     State: js/nav-flyouts.js adds .is-js to each .msp-mega and keeps .is-active on the
+     category you touched last (and .has-active on the .msp-mega), so it STAYS selected while
+     the pointer crosses the gap to its pages, and until you touch another category, the
+     "view all" card, or leave the menu. Without JS the plain :hover / :focus-within rules
+     (the .msp-mega:not(.is-js) selectors) do the switching. */
   .msp-mega__hint {
     display: flex;
     align-items: center;
@@ -2165,7 +2171,8 @@ svg.lucide {
     text-align: center;
     color: var(--uw-ink-400);
   }
-  .msp-mega:not(:has(.msp-mega__cat:hover, .msp-mega__cat:focus-within)) > .msp-mega__pane--all,
+  .msp-mega.is-js:not(.has-active) > .msp-mega__pane--all,
+  .msp-mega:not(.is-js):not(:has(.msp-mega__cat:hover, .msp-mega__cat:focus-within)) > .msp-mega__pane--all,
   .msp-nav__dropdown--mega:has(> .msp-nav__dd-link--all:hover) > .msp-mega > .msp-mega__pane--all {
     opacity: 1;
     /* "inherit", not "visible": a visible child of the closed (visibility: hidden) menu
@@ -2174,34 +2181,37 @@ svg.lucide {
     transition-delay: 0s;
   }
 
-  /* Which category is showing: the hovered one, else the focused one. */
-  .msp-mega__cat:hover > .msp-mega__pane,
-  .msp-mega__cat:focus-within > .msp-mega__pane {
+  /* Which category is showing: the one touched last (JS), or the hovered / focused one (no JS). */
+  .msp-mega.is-js > .msp-mega__cat.is-active > .msp-mega__pane,
+  .msp-mega:not(.is-js) > .msp-mega__cat:hover > .msp-mega__pane,
+  .msp-mega:not(.is-js) > .msp-mega__cat:focus-within > .msp-mega__pane {
     opacity: 1;
     visibility: inherit;
     transition-delay: 0s;
   }
-  .msp-mega__cat:hover > .msp-mega__trigger,
-  .msp-mega__cat:focus-within > .msp-mega__trigger {
+  .msp-mega.is-js > .msp-mega__cat.is-active > .msp-mega__trigger,
+  .msp-mega:not(.is-js) > .msp-mega__cat:hover > .msp-mega__trigger,
+  .msp-mega:not(.is-js) > .msp-mega__cat:focus-within > .msp-mega__trigger {
     background: var(--uw-blue-50);
     border-color: var(--uw-blue-100, var(--uw-border));
   }
-  .msp-mega__cat:hover > .msp-mega__trigger .msp-mega__icon,
-  .msp-mega__cat:focus-within > .msp-mega__trigger .msp-mega__icon {
+  .msp-mega.is-js > .msp-mega__cat.is-active > .msp-mega__trigger .msp-mega__icon,
+  .msp-mega:not(.is-js) > .msp-mega__cat:hover > .msp-mega__trigger .msp-mega__icon,
+  .msp-mega:not(.is-js) > .msp-mega__cat:focus-within > .msp-mega__trigger .msp-mega__icon {
     background: var(--uw-blue-500);
     color: #fff;
   }
-  /* Pointer wins over a stale keyboard focus in another category. */
-  .msp-mega:has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__trigger .msp-mega__icon {
+  /* No JS: pointer wins over a stale keyboard focus in another category. */
+  .msp-mega:not(.is-js):has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__trigger .msp-mega__icon {
     background: var(--uw-bg);
     color: var(--uw-blue-500);
   }
-  .msp-mega:has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__pane {
+  .msp-mega:not(.is-js):has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__pane {
     opacity: 0;
     visibility: hidden;
     transition-delay: 0s, 0.12s;
   }
-  .msp-mega:has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__trigger {
+  .msp-mega:not(.is-js):has(.msp-mega__cat:hover) > .msp-mega__cat:not(:hover) > .msp-mega__trigger {
     background: var(--uw-ink-75);
     border-color: transparent;
   }
@@ -2220,8 +2230,9 @@ svg.lucide {
     color: var(--uw-blue-500);
   }
 
-  [data-theme="dark"] .msp-mega__cat:hover > .msp-mega__trigger,
-  [data-theme="dark"] .msp-mega__cat:focus-within > .msp-mega__trigger {
+  [data-theme="dark"] .msp-mega.is-js > .msp-mega__cat.is-active > .msp-mega__trigger,
+  [data-theme="dark"] .msp-mega:not(.is-js) > .msp-mega__cat:hover > .msp-mega__trigger,
+  [data-theme="dark"] .msp-mega:not(.is-js) > .msp-mega__cat:focus-within > .msp-mega__trigger {
     background: rgba(44,51,134,0.3);
   }
 }
