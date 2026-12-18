@@ -20,6 +20,13 @@
     'step1-live': { eyebrow: 'Step 1 Live Crash Course', item: 'Step 1 Live Crash Course', sub: 'Next live cohort + 90-day QBank', price: 49900 },
     // The recorded Step 1 page sells Mastery's recorded course (STEP1_RECORDED_COURSE_ID), by its course id.
     'cmwv4zpoz0000rlbfq1l109c7': { eyebrow: 'Step 1 Recorded Crash Course', item: 'Step 1 Recorded Crash Course', sub: 'Self-paced, one-time payment', price: 19900 },
+    // The $99 seat deposit on /reserve-your-spot (Mastery src/lib/seat-deposit.ts). No course
+    // content, so the thank-you text promises WhatsApp contact instead of a login.
+    'seat-deposit': {
+      eyebrow: 'Reserve your spot', item: 'Seat reservation deposit', sub: 'Non-refundable, credited toward your course fee', price: 9900, noPromo: true,
+      title: 'Pay your deposit', emailHint: 'Your confirmation and receipt are sent here.', doneHead: 'Your spot is reserved. Thank you!',
+      done: 'Your spot is reserved. We’ve emailed your confirmation and receipt to {email}. Our team will message you on WhatsApp within 24 hours to confirm your place.'
+    },
     // Research Wise live registration closed 2026-11-15; the page sells the recordings course instead.
     'research-wise-recordings': { eyebrow: 'Research Wise', item: 'Session recordings & resources', sub: 'All 3 sessions + notes', price: 2000 },
     // Since 2026-11-16 each session is sold on its own ($20 each). The buyer ticks one or more days
@@ -319,6 +326,12 @@
     $('cpEyebrow').textContent = c.eyebrow;
     $('cpItem').textContent = c.item;
     $('cpItemSub').textContent = c.sub;
+    // A product without course content (c.done) says so instead of promising a login.
+    if (!openDialog.text) openDialog.text = { title: $('cpTitle').textContent, hint: $('cpEmailHint').textContent, head: $('cpDoneHead').textContent };
+    $('cpTitle').textContent = c.title || openDialog.text.title;
+    $('cpEmailHint').textContent = c.emailHint || openDialog.text.hint;
+    $('cpDoneHead').textContent = c.doneHead || openDialog.text.head;
+    $('cpAccess').hidden = !!c.done;
     form.hidden = false;
     done.hidden = true;
     $('cpDoneGroup').hidden = true;
@@ -373,11 +386,14 @@
     var email = $('cpEmail').value.trim();
     form.hidden = true;
     done.hidden = false;
-    doneText('Your payment is confirmed. We’re emailing your receipt and your login for ', PLATFORM, ' to ' + email + '.');
+    var c = COURSES[courseId];
+    $('cpDoneGo').hidden = !!c.done;
+    if (c.done) $('cpDoneText').textContent = c.done.replace('{email}', email);
+    else doneText('Your payment is confirmed. We’re emailing your receipt and your login for ', PLATFORM, ' to ' + email + '.');
     track('Purchase', { content_name: COURSES[courseId].days ? 'Research Wise ' + daysLabel() : COURSES[courseId].item, currency: 'USD', value: paidCents / 100 });
     post('/confirm', { paymentIntentId: intentId })
       .then(function (d) {
-        if (!d.paid || d.pending) return;
+        if (!d.paid || d.pending || c.done) return;
         if (d.newAccount) doneText('Your payment is confirmed and your course is unlocked on ', PLATFORM, '. We’ve emailed ' + d.email + ' a link to set your password and start learning, plus your receipt.');
         else doneText('Your payment is confirmed and the course is now in your account on ', PLATFORM, ' (' + d.email + '). Sign in with your usual password. Your receipt is in your inbox.');
         $('cpDoneGo').textContent = d.newAccount ? 'Open our learning platform' : 'Sign in to our learning platform';

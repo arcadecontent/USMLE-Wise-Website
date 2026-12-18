@@ -2,11 +2,10 @@
 $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/styles.css') ?: '1';
 
 // ── Edit these ─────────────────────────────────────────────────────────
-// Stripe Payment Link for the $99 deposit. Leave empty until it exists: the
-// button then shows as "not available yet" instead of going nowhere.
-$rs_pay_link = '';
-
-$rs_amount = 99;                               // Shown on the page. Must match the Stripe link.
+// Payment runs in the on-page popup (partials/course-pay.php, product
+// "seat-deposit"). The price charged is set on Mastery (src/lib/seat-deposit.ts);
+// the buyer is emailed a confirmation and the team an alert with their WhatsApp.
+$rs_amount = 99;                               // Shown on the page. Must match SEAT_DEPOSIT_PRICE_CENTS on Mastery.
 $rs_course = 'our upcoming course';            // e.g. 'the Step 2 CK Mastery cohort'
 $rs_whatsapp = 'https://wa.me/19192015700';    // Help link at the bottom.
 
@@ -20,7 +19,6 @@ $rs_includes = [
 function rs_e($value) {
   return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
-$rs_ready = $rs_pay_link !== '';
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,9 +67,7 @@ $rs_ready = $rs_pay_link !== '';
 
   .rs-terms { margin: 22px 0 0; text-align: center; font-size: 13px; line-height: 1.45; color: var(--uw-ink-500); }
   .rs-pay { width: 100%; margin-top: 12px; justify-content: center; gap: 10px; }
-  .rs-pay[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
   .rs-secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0; font-size: 13px; color: var(--uw-ink-500); }
-  .rs-unset { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--uw-red-500); }
 
   .rs-help { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--uw-border); text-align: center; font-size: var(--fs-14); line-height: 1.5; color: var(--uw-ink-600); }
   .rs-help a { color: var(--uw-blue-500); font-weight: 600; text-decoration: none; }
@@ -102,12 +98,7 @@ $rs_ready = $rs_pay_link !== '';
 
     <p class="rs-terms">The $<?php echo (int) $rs_amount; ?> deposit is non-refundable.</p>
 
-    <?php if ($rs_ready): ?>
-    <a class="btn btn--primary btn--lg rs-pay" id="rsPay" href="<?php echo rs_e($rs_pay_link); ?>">Pay $<?php echo (int) $rs_amount; ?> deposit</a>
-    <?php else: ?>
-    <a class="btn btn--primary btn--lg rs-pay" id="rsPay" href="#" aria-disabled="true" tabindex="-1">Pay $<?php echo (int) $rs_amount; ?> deposit</a>
-    <p class="rs-unset">Payment link not set yet. Add it to $rs_pay_link at the top of reserve-your-spot.php.</p>
-    <?php endif; ?>
+    <a class="btn btn--primary btn--lg rs-pay" id="rsPay" href="<?php echo rs_e($rs_whatsapp); ?>" data-cp-course="seat-deposit">Pay $<?php echo (int) $rs_amount; ?> deposit</a>
 
     <p class="rs-secure">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -118,14 +109,14 @@ $rs_ready = $rs_pay_link !== '';
   </div>
 </main>
 
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/course-pay.php'; ?>
 <script>
 (function () {
   var pay = document.getElementById('rsPay');
-  if (!pay || pay.getAttribute('aria-disabled') === 'true') return;
+  if (!pay) return;
+  // The popup itself sends the Meta Pixel InitiateCheckout and Purchase events.
   pay.addEventListener('click', function () {
-    var data = { value: <?php echo (int) $rs_amount; ?>, currency: 'USD', content_name: 'Course deposit' };
-    try { if (window.fbq) window.fbq('track', 'InitiateCheckout', data); } catch (_) {}
-    try { if (window.gtag) window.gtag('event', 'begin_checkout', { value: data.value, currency: data.currency, items: [{ item_name: data.content_name }] }); } catch (_) {}
+    try { if (window.gtag) window.gtag('event', 'begin_checkout', { value: <?php echo (int) $rs_amount; ?>, currency: 'USD', items: [{ item_name: 'Course deposit' }] }); } catch (_) {}
   });
 })();
 </script>
