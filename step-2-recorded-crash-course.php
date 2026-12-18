@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="ccx-h1" style="background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:var(--r-lg);padding:26px">
           <div style="width:42px;height:42px;background:var(--uw-blue-50);color:var(--uw-blue-500);border-radius:var(--r-md);display:grid;place-items:center;margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"></path><rect width="14" height="12" x="2" y="6" rx="2"></rect></svg></div>
           <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-0.01em;color:var(--uw-ink-900)">Recorded. Rewatchable. No black boxes.</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--uw-ink-600)">Pause, rewind, and rewatch until it clicks. Every module comes with the same mentor support and community Q&amp;A, on your schedule instead of theirs.</p>
+          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--uw-ink-600)">Pause, rewind, and rewatch until it clicks. Learn on your schedule instead of theirs.</p>
         </div>
         <div class="ccx-h1" style="background:var(--uw-surface);border:1px solid var(--uw-border);border-radius:var(--r-lg);padding:26px">
           <div style="width:42px;height:42px;background:var(--uw-blue-50);color:var(--uw-blue-500);border-radius:var(--r-md);display:grid;place-items:center;margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="10"></circle></svg></div>
@@ -410,10 +410,6 @@ foreach (array_merge($m2_marquee, $m2_marquee) as $img):
           <div style="display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--uw-border)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>
             <span style="font-size:15.5px;line-height:1.55;color:var(--uw-ink-800)">Lifetime access to every module, watch anytime</span>
-          </div>
-          <div style="display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--uw-border)">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>
-            <span style="font-size:15.5px;line-height:1.55;color:var(--uw-ink-800)">Doubt-clearing support from mentors in the community, whenever you're stuck</span>
           </div>
           <div style="display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--uw-border)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--uw-success-500)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>

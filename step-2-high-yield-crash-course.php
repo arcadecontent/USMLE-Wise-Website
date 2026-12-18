@@ -259,10 +259,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
         <div class="s1-offer__item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="s1-offer__item-name">Doubt-clearing support from mentors in the community, whenever you're stuck</span>
-        </div>
-        <div class="s1-offer__item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="s1-offer__item-name">The 2026 Step 2 Rapid Review notes, included</span>
         </div>
       </div>
