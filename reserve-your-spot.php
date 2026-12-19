@@ -7,7 +7,7 @@ $styles_v = @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/usmle-design-system/
 // the buyer is emailed a confirmation and the team an alert with their WhatsApp.
 $rs_amount = 99;                               // Shown on the page. Must match SEAT_DEPOSIT_PRICE_CENTS on Mastery.
 $rs_course = 'our upcoming course';            // e.g. 'the Step 2 CK Mastery cohort'
-$rs_whatsapp = 'https://wa.me/19192015700';    // Help link at the bottom.
+$rs_whatsapp = 'https://wa.me/19192015700';    // Fallback if the checkout popup cannot load.
 
 $rs_includes = [
   'Your seat is held in the next cohort',
@@ -69,9 +69,6 @@ function rs_e($value) {
   .rs-pay { width: 100%; margin-top: 12px; justify-content: center; gap: 10px; }
   .rs-secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0; font-size: 13px; color: var(--uw-ink-500); }
 
-  .rs-help { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--uw-border); text-align: center; font-size: var(--fs-14); line-height: 1.5; color: var(--uw-ink-600); }
-  .rs-help a { color: var(--uw-blue-500); font-weight: 600; text-decoration: none; }
-  .rs-help a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -104,8 +101,6 @@ function rs_e($value) {
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       Secure payment powered by Stripe
     </p>
-
-    <p class="rs-help">Questions before you pay? <a href="<?php echo rs_e($rs_whatsapp); ?>" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
   </div>
 </main>
 

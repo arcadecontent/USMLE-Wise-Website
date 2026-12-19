@@ -23,7 +23,7 @@
     // The $99 seat deposit on /reserve-your-spot (Mastery src/lib/seat-deposit.ts). No course
     // content, so the thank-you text promises WhatsApp contact instead of a login.
     'seat-deposit': {
-      eyebrow: 'Reserve your spot', item: 'Seat reservation deposit', sub: 'Non-refundable, credited toward your course fee', price: 9900, noPromo: true,
+      eyebrow: 'Reserve your spot', item: 'Seat reservation deposit', sub: '', price: 9900, noPromo: true,
       title: 'Pay your deposit', emailHint: 'Your confirmation and receipt are sent here.', doneHead: 'Your spot is reserved. Thank you!',
       done: 'Your spot is reserved. We’ve emailed your confirmation and receipt to {email}. Our team will message you on WhatsApp within 24 hours to confirm your place.'
     },
