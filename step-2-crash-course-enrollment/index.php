@@ -1103,6 +1103,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // ---- promo preview: updates the price shown. The real price and codes are
   // verified by Mastery at checkout (src/lib/course-checkout.ts COURSE_PROMOS), keep in sync.
   var PROMOS = { STEP100: { price: 399, save: 600, msg: 'STEP100 applied. You save $100. Verified at checkout.' },
+                 STEP150: { price: 349, save: 650, msg: 'STEP150 applied. You save $150. Verified at checkout.' },
                  STEP50:  { price: 249.5, save: 750.5, msg: 'STEP50 applied. 50% off. Verified at checkout.' } };
   var input = document.getElementById('s2-promo');
   var applyBtn = document.getElementById('s2-promo-apply');
