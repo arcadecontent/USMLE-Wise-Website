@@ -982,17 +982,21 @@ document.addEventListener('DOMContentLoaded', function () {
     window.scrollTo({ top: Math.max(0, included.getBoundingClientRect().top + window.scrollY + pad - navH - 16) });
   });
 
-  // Promo code: STEP100 takes $100 off and pre-fills the code at Stripe checkout.
+  // Promo codes take money off and pre-fill the code at Stripe checkout.
+  // The codes themselves live in Stripe (promotion codes on the Step 3 product), keep in sync.
   var STRIPE = 'https://buy.stripe.com/eVq9AUe5sfTDbx6604es03c';
+  var PROMOS = { STEP100: { price: '$399', save: '$600', msg: 'STEP100 applied. You save $100.' },
+                 STEP150: { price: '$349', save: '$650', msg: 'STEP150 applied. You save $150.' } };
   var form = document.getElementById('cc-promo-form');
   var promoInput = document.getElementById('cc-promo');
   var promoMsg = document.getElementById('cc-promo-msg');
   var priceEl = document.getElementById('cc-price');
   var saveEl = document.getElementById('cc-save');
-  function setApplied(on) {
-    if (priceEl) priceEl.textContent = on ? '$399' : '$499';
-    if (saveEl) saveEl.textContent = 'You save ' + (on ? '$600' : '$500');
-    var url = on ? STRIPE + '?prefilled_promo_code=STEP100' : STRIPE;
+  function setApplied(code) {
+    var p = code ? PROMOS[code] : null;
+    if (priceEl) priceEl.textContent = p ? p.price : '$499';
+    if (saveEl) saveEl.textContent = 'You save ' + (p ? p.save : '$500');
+    var url = p ? STRIPE + '?prefilled_promo_code=' + code : STRIPE;
     document.querySelectorAll('[data-checkout]').forEach(function (a) { a.setAttribute('href', url); });
   }
   function say(text, color) {
@@ -1004,8 +1008,8 @@ document.addEventListener('DOMContentLoaded', function () {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var code = promoInput.value.trim().toUpperCase();
-      if (code === 'STEP100') { setApplied(true); say('STEP100 applied. You save $100.', 'var(--uw-success-300)'); }
-      else { setApplied(false); say(code ? "That code isn't valid." : 'Enter a promo code.', 'var(--uw-red-200)'); }
+      if (PROMOS[code]) { setApplied(code); say(PROMOS[code].msg, 'var(--uw-success-300)'); }
+      else { setApplied(null); say(code ? "That code isn't valid." : 'Enter a promo code.', 'var(--uw-red-200)'); }
     });
     promoInput.addEventListener('input', function () { say('', ''); });
   }
