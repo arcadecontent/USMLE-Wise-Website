@@ -2012,6 +2012,14 @@ svg.lucide {
    describes the whole menu.
    Desktop only (1200px and up); the drawer lists the .msp-nav__dd-link elements. */
 .msp-nav__dropdown--mega { padding: 0; }
+/* The closed megamenu panels (960px wide, hung from their nav item until the script centres
+   them on hover) would otherwise stick out past the right edge and make every page scroll
+   sideways. Clipping the header on x only (y stays visible, so the open panels still drop
+   down) keeps them out of the page's scrollable width; open panels sit inside the window. */
+.msp-nav { overflow-x: clip; }
+/* The footer link columns must be allowed to shrink and wrap on tablets (the per-page
+   sheets set flex-shrink: 0, which made the row overflow between about 640 and 1160px). */
+.msp-foot .msp-foot__nav { flex-shrink: 1; min-width: 0; max-width: 100%; }
 @media (min-width: 1200px) {
   /* Overview card across the top: the same .msp-nav__dd-link--all link the drawer lists
      first, styled like a category card (grey card, white icon tile) but full width. It

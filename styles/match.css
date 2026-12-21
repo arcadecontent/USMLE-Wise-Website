@@ -106,6 +106,8 @@
   letter-spacing: var(--tracking-display);
   color: var(--uw-ink-900);
   margin: 0 0 var(--space-6);
+  overflow-wrap: anywhere;   /* a long word ("recommendation,") must not push the page wider on 320-375px phones */
+  hyphens: auto;
 }
 .msp-h1 em { font-style: italic; color: var(--uw-blue-500); }
 .msp-h1__accent { color: var(--uw-blue-500); }
