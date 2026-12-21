@@ -1,103 +1,150 @@
 /* ============================================================
-   USMLE Wise: Research Wise page.
-   Body markup carries its own inline styles (ported from the design file);
-   this holds the class-based rules, hover states and the mobile sticky CTA.
+   USMLE Wise: Research Wise page (recorded course).
+   Built on the msp-* system in research-catalyst.css, same family as
+   /research-cohort. Only page-specific rules live here (rw- prefix).
    ============================================================ */
-.rw { background: #fff; }
-.rw section { scroll-margin-top: 84px; }
-.rw button { font-family: inherit; }
 
-  .rw { font-family: var(--font-sans); color: var(--uw-ink-800); -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
-  /* The hero's decorative award wall is a rotated grid 1.5x to 2.6x the screen
-     width. overflow:hidden alone has let transformed layers leak on iOS Safari,
-     and Safari before 16 ignores overflow-x:clip (hence the hidden fallback
-     above), so it is clipped three ways. */
-  .rw-wall-clip { contain: paint; -webkit-clip-path: inset(0); clip-path: inset(0); }
-  .rw-hero { contain: paint; }
-  /* Swiping the awards row past its end shouldn't drag the page sideways. */
-  .rw-aw-row { overscroll-behavior-x: contain; }
-  .rw a { color: inherit; text-decoration: none; }
-  .rw a.rw-link { color: var(--uw-blue-500); text-decoration: underline; text-underline-offset: 3px; }
-  .rw a.rw-link:hover { color: var(--uw-red-500); }
-  .rw ::selection { background: var(--uw-blue-100); }
-  .rw-aw-row::-webkit-scrollbar { height: 6px; } .rw-aw-row::-webkit-scrollbar-thumb { background: var(--uw-ink-200); border-radius: 3px; }
-  .rw .dot-tex { background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px); background-size: 16px 16px; }
-  @media (max-width: 767px) {
-    .rw-3, .rw-2, .rw-mentors, .rw-tests { grid-template-columns: 1fr !important; }
-    .rw-dc-col + .rw-dc-col { border-left: 0 !important; border-top: 1px solid var(--uw-border) !important; }
-    .rw-dc-col { padding: 18px 20px !important; }
-    .rw-badge { width: 84px !important; height: 84px !important; top: -50px !important; right: -4px !important; font-size: 10.5px !important; }
-    .rw-day { grid-template-columns: 1fr !important; }
-    .rw-day-left { border-right: 0 !important; border-bottom: 1px solid var(--uw-blue-100) !important; padding: 16px 20px !important; flex-direction: row !important; flex-wrap: wrap; align-items: baseline !important; gap: 4px 12px !important; }
-    .rw-day-right { padding: 18px 20px 22px !important; }
-    .rw-aw { width: 82% !important; }
-    .rw-lbl { font-size: 10.5px !important; gap: 8px !important; padding-left: 12px !important; letter-spacing: .08em !important; }
-    .rw-wall { width: 260% !important; gap: 10px !important; opacity: .2 !important; }
-    .rw-offer { padding-top: 28px !important; }
-    .rw-offer-eb { margin-bottom: 6px !important; font-size: 11px !important; }
-    .rw-offer-h { font-size: 23px !important; line-height: 1.2 !important; }
-    .rw-offer-card { margin-top: 14px !important; }
-    .rw-offer-card > div:first-child { padding: 2px 16px !important; }
-    .rw-chk { padding: 8px 0 !important; gap: 10px !important; }
-    .rw-chk span { font-size: 13.5px !important; line-height: 1.4 !important; }
-    .rw-chk svg { width: 16px !important; height: 16px !important; }
-    #checkout { padding: 16px 16px 18px !important; scroll-margin-top: 80px; }
-    .rw-pl { font-size: 10px !important; letter-spacing: .1em !important; }
-    .rw-price { font-size: 48px !important; margin-top: 4px !important; }
-    .rw-once { margin-top: 2px !important; font-size: 13px !important; }
-    #checkout-btn { height: 50px !important; margin-top: 12px !important; font-size: 16px !important; }
-    .rw-founder { grid-template-columns: 1fr !important; }
-    .rw-founder img { width: 120px !important; height: 120px !important; }
-    .rw-stats { grid-template-columns: repeat(2,minmax(0,1fr)) !important; row-gap: 32px !important; }
-    .rw-stat { border-left: 0 !important; }
-    .rw-stat:nth-child(even) { border-left: 1px solid var(--uw-border) !important; }
-    .rw-award { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
-    .rw-guar { flex-direction: column !important; text-align: center; }
-    .rw-nav-cta { padding: 0 12px !important; font-size: 13px !important; height: 36px !important; }
-    .rw-logo { height: 26px !important; }
-    .rw-tz td, .rw-tz th { padding: 11px 12px !important; font-size: 14px !important; }
-  }
+.rw-alt { background: var(--uw-surface-sunk); border-block: 1px solid var(--uw-border); }
 
-/* ---- PHONES ----
-   Inline styles carry the desktop design, so these overrides need !important. */
+/* Long CTA label ("Choose your sessions · $20 each") must wrap on the narrowest phones instead of widening the page. */
+.msp-hero__copy .btn, .rc-cta .btn { max-width: 100%; height: auto; min-height: 56px; white-space: normal; text-align: center; justify-content: center; }
+
+/* ---- FEATURE CARDS (problem + sessions share the grid) ---- */
+.rw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+  margin-top: clamp(8px, 2vw, 24px);
+}
+.rw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--uw-bg);
+  border: 1px solid var(--uw-border);
+  border-radius: clamp(14px, 1.8vw, 20px);
+  padding: clamp(22px, 2.6vw, 32px);
+}
+.rw-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--uw-blue-50);
+  display: grid; place-items: center;
+  color: var(--uw-blue-600);
+  flex-shrink: 0;
+}
+.rw-card__title { font-size: var(--fs-md); font-weight: 600; color: var(--uw-ink-900); margin: 0; }
+.rw-card__body { font-size: var(--fs-base); line-height: 1.65; color: var(--uw-ink-600); margin: 0; text-wrap: pretty; }
+
+/* Closing line under the problem cards */
+.rw-callout {
+  margin-top: clamp(20px, 2.6vw, 32px);
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+  border-radius: clamp(14px, 1.8vw, 20px);
+  background: var(--uw-blue-500);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.rw-callout__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.25;
+  color: #fff;
+  text-wrap: balance;
+}
+.rw-callout__line--accent { font-style: italic; color: var(--uw-blue-200); }
+
+/* ---- SESSIONS ---- */
+.rw-session { gap: 12px; }
+.rw-session__num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--uw-red-500);
+}
+.rw-session__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(21px, 2vw, 25px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--uw-ink-900);
+  margin: 0;
+  text-wrap: balance;
+}
+.rw-session__by { font-size: var(--fs-14); color: var(--uw-ink-500); }
+.rw-leave {
+  margin-top: 4px;
+  padding: 12px 16px;
+  border-radius: var(--r-md, 10px);
+  background: var(--uw-blue-50);
+  font-size: var(--fs-14);
+  line-height: 1.55;
+  color: var(--uw-blue-700);
+}
+.rw-leave strong { font-weight: 600; }
+.rw-session__buy { align-self: flex-start; margin-top: auto; }
+.rw-session .rw-leave + .rw-session__buy { margin-top: 10px; }
+
+/* ---- HOW IT WORKS ---- */
+.rw-steps {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+.rw-step { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid var(--uw-blue-500); }
+.rw-step__num { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--uw-red-500); }
+.rw-step__title { margin: 0 0 6px; font-size: var(--fs-md); font-weight: 600; color: var(--uw-ink-900); }
+
+/* ---- PRICE ---- */
+.rw-buy {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  background: var(--uw-bg);
+  border: 1px solid var(--uw-border);
+  border-radius: clamp(16px, 2vw, 24px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.rw-buy__price {
+  background: var(--uw-blue-500);
+  background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+  padding: clamp(32px, 4vw, 52px) clamp(24px, 3.5vw, 44px);
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  color: #fff;
+}
+.rw-buy__label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.rw-buy__amount { font-family: var(--font-display); font-size: clamp(64px, 8vw, 96px); line-height: 1; letter-spacing: -0.03em; }
+.rw-buy__sub { font-size: var(--fs-base); color: var(--uw-blue-100); }
+.rw-buy__main { padding: clamp(28px, 3.5vw, 44px); display: flex; flex-direction: column; gap: 22px; }
+.rw-buy__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.rw-buy__list li { display: flex; gap: 12px; align-items: flex-start; font-size: var(--fs-base); line-height: 1.55; color: var(--uw-ink-800); }
+.rw-buy__list li i, .rw-buy__list li svg { flex: none; margin-top: 2px; color: var(--uw-success-500, #1f9d55); }
+.rw-buy__list strong { font-weight: 600; color: var(--uw-ink-900); }
+.rw-buy__btn { align-self: flex-start; max-width: 100%; height: auto; min-height: 56px; white-space: normal; text-align: center; }
+.rw-buy__note { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--uw-ink-500); max-width: 56ch; }
+
+/* ---- NEXT STEPS ---- */
+.rw-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.rw-next__card { text-decoration: none; transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.rw-next__card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); border-color: var(--uw-blue-200); }
+.rw-next__go { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-14); font-weight: 600; color: var(--uw-blue-500); }
+.rw-next__card:hover .rw-next__go { color: var(--uw-red-500); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+  .rw-grid, .rw-steps { grid-template-columns: minmax(0, 1fr); }
+  .rw-buy { grid-template-columns: minmax(0, 1fr); }
+  .rw-session__buy { align-self: stretch; justify-content: center; }
+}
 @media (max-width: 640px) {
-  /* Desktop section rhythm (64-96px) leaves long empty stretches on a phone. */
-  .rw > section:not(.rw-hero) { padding-top: 52px !important; padding-bottom: 52px !important; }
-  .rw > section.rw-stats-sec { padding-top: 36px !important; padding-bottom: 36px !important; }
-
-  /* Hero schedule strip: the full breakdown sits further down, so keep this compact. */
-  .rw-dc-col { padding: 14px 18px !important; gap: 2px !important; }
-  .rw-dc-col > span:nth-child(2) { font-size: 20px !important; }
-
-  /* Stats: top-align so the numbers sit on one line even when labels wrap differently. */
-  .rw-stats { align-items: start !important; }
-  .rw-stat > span:last-child { font-size: 14px !important; max-width: none !important; }
-
-  /* Every primary CTA gets the same full-width thumb target. */
-  .rw .rwh1, .rw .rwh4 { width: 100%; max-width: 420px; box-sizing: border-box; justify-content: center; }
-  .rw-final-ctas { width: 100%; flex-direction: column; align-items: center; }
-
-  /* Mentor cards: small photo beside the name, credentials list at full width
-     instead of squeezed into the column next to the photo. */
-  .rw-mentor { display: grid !important; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px !important; row-gap: 6px !important; align-items: center !important; padding: 20px !important; }
-  .rw-mentor > img { grid-column: 1; grid-row: 1 / span 2; width: 72px !important; height: 72px !important; }
-  .rw-mentor__body { display: contents !important; }
-  .rw-mentor__body > span:first-child { grid-column: 2; grid-row: 1; align-self: end; }
-  .rw-mentor__body > span:nth-child(2) { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; }
-  .rw-mentor__body > ul { grid-column: 1 / -1; grid-row: 3; margin-top: 10px !important; }
-
-  /* FAQ answers can use the full width; the +/- column only matters for the question row. */
-  .rw-faq__a { padding-right: 0 !important; }
+  .rw-next { grid-template-columns: 1fr; }
+  .rw-buy__btn { align-self: stretch; justify-content: center; }
 }
 
-.rw .rwh1:hover{background:var(--uw-red-600)!important;box-shadow:var(--shadow-red)!important}
-.rw .rwh2:hover{color:var(--uw-red-500)!important}
-.rw .rwh3:hover{box-shadow:var(--shadow-md)!important;transform:translateY(-2px)!important}
-.rw .rwh4:hover{background:rgba(255,255,255,.08)!important;border-color:#fff!important}
-
-
-
-/* Per-day buy button inside each "What happens each day" card. */
-.rw a.rw-day-buy { align-self: flex-start; margin-top: 10px; display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--r-md); border: 1.5px solid var(--uw-red-500); color: var(--uw-red-500); font-size: 15px; font-weight: 600; transition: background .15s, color .15s; }
-.rw a.rw-day-buy:hover { background: var(--uw-red-500); color: #fff; }
-@media (max-width: 767px) { .rw a.rw-day-buy { align-self: stretch; justify-content: center; } }
+/* The shared footer's link columns are flex-shrink:0, so at roughly 700 to 1200px they are wider than
+   the footer and push the whole page sideways. Let them wrap here. (Same bug exists on other pages.) */
+.msp-foot__nav { flex-shrink: 1; min-width: 0; }

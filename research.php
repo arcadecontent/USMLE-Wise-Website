@@ -303,10 +303,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <article class="msp-sva-row reveal">
               <div class="msp-sva-img" style="background-image: url('assets/Photos/team-young-specialist-doctors-standing-corridor-hospital.webp');"></div>
               <div class="msp-sva-body">
-                <span class="msp-sva-eyebrow">05 &middot; Live &middot; 3 Sunday sessions</span>
+                <span class="msp-sva-eyebrow">05 &middot; Recorded &middot; 3 sessions</span>
                 <h3 class="msp-sva-title">Research Wise</h3>
-                <div class="msp-sva-price">$49</div>
-                <p class="msp-sva-desc">Your first step into research. Three live Sunday sessions on case reports and case series, original studies, and systematic reviews and meta-analyses.</p>
+                <div class="msp-sva-price">$20 <span style="font-size:.5em;font-weight:400">per session</span></div>
+                <p class="msp-sva-desc">Your first step into research. Three recorded sessions on case reports and case series, original studies, and systematic reviews and meta-analyses.</p>
                 <div class="msp-sva-ctas">
                   <a href="/research-wise#reserve" class="btn btn--primary btn--sm">Buy Now</a>
                   <a href="/research-wise" class="btn btn--ghost btn--sm">Learn More <i data-lucide="arrow-right" width="14" height="14"></i></a>

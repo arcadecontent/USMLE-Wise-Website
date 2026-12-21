@@ -133,9 +133,9 @@ require_once __DIR__ . '/nav-mega.php';   // usmlewise_nav_mega(): Exam Coaching
                     'text'  => 'Case reports, original studies, systematic reviews and meta-analyses, plus a self-paced library on study design, writing, publishing and conferences.',
                     'pages' => [
                         [
-                            '/research-wise', 'Research Wise', 'Research workshop for beginners',
+                            '/research-wise', 'Research Wise', 'Recorded course for beginners',
                             'Start with no experience',
-                            'A 9-hour workshop for absolute beginners: case reports, original studies, systematic reviews and meta-analyses.',
+                            'A 9-hour recorded course for absolute beginners: case reports, original studies, systematic reviews and meta-analyses.',
                         ],
                         [
                             '/research-cohort', 'Research Cohort Access', '9 recorded sessions, self-paced',

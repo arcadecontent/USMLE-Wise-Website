@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div>
           <div style="width:42px;height:42px;background:var(--uw-blue-50);color:var(--uw-blue-500);border-radius:var(--r-md);display:grid;place-items:center;margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></div>
           <h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:clamp(21px,2.3vw,27px);font-weight:600;letter-spacing:-0.015em;line-height:1.22;color:var(--uw-ink-900)">Built by the world's most-followed USMLE expert.</h3>
-          <p style="margin:0;font-size:16px;line-height:1.62;color:var(--uw-ink-600);max-width:58ch">Dr. Manik Madaan scored 271 on Step&nbsp;3 and has helped 14,000+ USMLE aspirants hit scores they once thought were impossible. He designed every hour of this curriculum, and sessions are led by his expert team of 260+ Step 3 Instructors.</p>
+          <p style="margin:0;font-size:16px;line-height:1.62;color:var(--uw-ink-600);max-width:58ch">Dr. Manik Madaan scored 271 on Step&nbsp;2 and has helped 14,000+ USMLE aspirants hit scores they once thought were impossible. He designed every hour of this curriculum, and sessions are led by his expert team of 260+ Step 3 Instructors.</p>
         </div>
       </div>
 
@@ -821,7 +821,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <span style="font-size:15.5px;font-weight:500;color:var(--uw-ink-900);line-height:1.45">Who teaches this, and what are their scores?</span>
                 <span class="cc-faq-sign" style="flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--uw-blue-500);width:22px;text-align:center;margin-top:1px">+</span>
               </button>
-              <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">Every mentor scored 260+ on Step 3. The team is coordinated by Dr. Manik Madaan, who scored 271 on Step 3 and has helped 14,000+ USMLE aspirants.</div>
+              <div class="cc-faq-a" style="padding:0 20px 18px;font-size:14.5px;line-height:1.62;color:var(--uw-ink-600);max-width:66ch;display:none">Every mentor scored 260+ on Step 3. The team is coordinated by Dr. Manik Madaan, who scored 271 on Step 2 and has helped 14,000+ USMLE aspirants.</div>
             </div>
             <div style="border:1px solid var(--uw-border);border-radius:var(--r-md);background:var(--uw-surface);overflow:hidden">
               <button type="button" class="cc-faq-btn" aria-expanded="false" style="all:unset;box-sizing:border-box;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 20px;cursor:pointer">

@@ -74,7 +74,7 @@ $curatedPages = [
     ['/research-junior-scientist',    '2026-11-15', 'monthly', '0.8'],
     ['/research-original',            '2026-11-03', 'monthly', '0.8'],
     ['/research-networking',          '2026-10-21', 'monthly', '0.8'],
-    ['/research-wise',                '2026-11-17', 'monthly', '0.8'],
+    ['/research-wise',                '2026-12-21', 'monthly', '0.8'],
     ['/research-cohort',              '2026-10-21', 'monthly', '0.8'],
     ['/research-j1-fellowship',       '2026-11-05', 'monthly', '0.8'],
     ['/research',                     '2026-11-17', 'monthly', '0.9'],
