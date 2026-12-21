@@ -437,6 +437,22 @@ function uwcc_schedule_rows(array $c): array
 }
 
 /**
+ * The same rows for a course with no cohort on sale: the usual daily start (New
+ * York time, e.g. '07:00') and session length, worked out from the next time
+ * that start comes round, so the table is never missing. Daylight saving shifts
+ * some zones by an hour in other seasons, which is why pages show these as
+ * "usual" times until a dated cohort replaces them.
+ */
+function uwcc_typical_schedule_rows(string $startTime, float $sessionHours, ?DateTimeImmutable $now = null): array
+{
+    $tz = new DateTimeZone(UWCC_TZ);
+    if (!$now) $now = new DateTimeImmutable(defined('UWCC_NOW') ? UWCC_NOW : 'now', $tz);
+    $first = $now->setTimezone($tz)->modify('today ' . $startTime);
+    if ($first <= $now) $first = $first->modify('+1 day');
+    return uwcc_schedule_rows(['start' => $first, 'session_hours' => $sessionHours]);
+}
+
+/**
  * Flag shown faded behind each row of the time-zone table, by the place name
  * uwcc_schedule_rows() uses (the text before the bracket). Files are in
  * /assets/Photos/Flags/. Add a line here when a zone is added above.

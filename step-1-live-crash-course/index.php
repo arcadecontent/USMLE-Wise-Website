@@ -753,14 +753,14 @@ foreach ($s1Plan as $s1d) foreach ($s1d['subjects'] as [$s1n]) if (stripos($s1n,
           <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--uw-red-300);margin-bottom:12px">Your timing</div>
           <h3 style="font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.6vw,32px);letter-spacing:-0.015em;line-height:1.2;margin:0 auto;max-width:16em;color:#fff;text-wrap:balance"><?= $s1Start ? 'Sessions start at ' . $s1E($s1Cohort['startTime']) . ', every day.' : 'Sessions usually start at 7:00 AM Eastern, every day.' ?></h3>
         </div>
-        <?php if ($s1Start): ?>
+        <?php /* With no cohort on sale the table still shows, from the usual 7:00 AM Eastern start. */ ?>
         <div style="border:1px solid rgba(255,255,255,.14);border-radius:var(--r-lg);overflow:hidden">
           <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;background:rgba(255,255,255,.08);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)"><span></span><span>Starts</span><span>Ends</span></div>
-          <?php foreach (uwcc_schedule_rows($s1Cohort) as $s1i => [$s1Place, $s1From, $s1To]): ?>
+          <?php foreach (($s1Start ? uwcc_schedule_rows($s1Cohort) : uwcc_typical_schedule_rows('07:00', (float) $s1Daily)) as $s1i => [$s1Place, $s1From, $s1To]): ?>
           <div<?= $s1i ? ' style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1);color:#fff"' : ' style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding:12px 18px;font-size:14.5px;color:#fff"' ?>><span style="color:rgba(255,255,255,.85)"><?= $s1E($s1Place) ?></span><span><?= $s1E($s1From) ?></span><span><?= $s1E($s1To) ?></span></div>
           <?php endforeach; ?>
         </div>
-          <?php endif; ?>
+        <?php if (!$s1Start): ?><p style="margin:-8px 0 0;text-align:center;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.6)">Usual times. The exact times are confirmed when the next cohort is announced.</p><?php endif; ?>
       </div>
       <div style="margin-top:40px;text-align:center"><a href="#offer"><span class="btn btn--primary btn--lg">Save my seat</span></a></div>
     </div>
