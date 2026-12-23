@@ -1045,10 +1045,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <section class="msp-section msp-faq" id="faq" aria-labelledby="faqTitle">
         <div class="msp-wrap">
           <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
-            <span class="msp-eyebrow" style="justify-content:center">F.A.Q</span>
-            <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto">
-              Your questions, answered.
-            </h2>
+            <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto;max-width:none">Your questions, answered.</h2>
           </div>
           <div class="accordion accordion--faq reveal">
             <div class="accordion__item">

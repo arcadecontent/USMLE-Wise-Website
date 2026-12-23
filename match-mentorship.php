@@ -712,9 +712,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   <section data-screen-label="FAQ" class="msp-section" id="faq" aria-labelledby="faqTitle" style="background:var(--uw-surface);border-bottom:1px solid var(--uw-border)">
     <div class="msp-wrap" style="max-width:760px">
-      <div class="msp-head" style="text-align:center;margin-inline:auto">
-        <span class="msp-eyebrow" style="justify-content:center">FAQ</span>
-        <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto">Questions, answered honestly.</h2>
+      <div class="msp-head" style="max-width:68ch;margin-inline:auto;text-align:center">
+        <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto;max-width:none;text-wrap:balance">Your questions, answered.</h2>
       </div>
       <!-- Native <details>/<summary> on purpose, not the shared .accordion
            component's JS-toggled classes. This originally worked around the

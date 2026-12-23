@@ -526,7 +526,7 @@ function usmlewise_team_members(): array
 
         'mohamed-samir-bacha' => [
             'group'     => 'marketing',
-            'name'      => 'Mohamed Samir Bacha',
+            'name'      => 'Dr. Mohamed Samir Bacha',
             'role'      => 'Content Creator',
             'sub'       => 'Sales, Marketing, USMLE Wise',
             'photo'     => '/assets/Photos/Team-Members/Mohamed-Samir-Bacha.webp',
@@ -574,7 +574,7 @@ function usmlewise_team_members(): array
 
         'shrunga' => [
             'group'     => 'marketing',
-            'name'      => 'Shrunga',
+            'name'      => 'Dr. Shrunga',
             'role'      => 'Content Creator',
             'sub'       => 'Marketing, USMLE Wise',
             'photo'     => '/assets/Photos/Team-Members/Shrunga.webp',
@@ -590,7 +590,7 @@ function usmlewise_team_members(): array
 
         'pratyusha' => [
             'group'     => 'marketing',
-            'name'      => 'Pratyusha',
+            'name'      => 'Dr. Pratyusha',
             'role'      => 'Content Creator',
             'sub'       => 'Marketing, USMLE Wise',
             'photo'     => '/assets/Photos/Team-Members/Pratyusha.webp',
@@ -606,7 +606,7 @@ function usmlewise_team_members(): array
 
         'uzair' => [
             'group'     => 'marketing',
-            'name'      => 'Uzair',
+            'name'      => 'Dr. Uzair',
             'role'      => 'Content Creator',
             'sub'       => 'Marketing, USMLE Wise',
             'photo'     => '/assets/Photos/Team-Members/Uzair.webp',
@@ -756,7 +756,7 @@ function usmlewise_team_members(): array
 
         'janushee' => [
             'group'     => 'coaching',
-            'name'      => 'Janushee Modi',
+            'name'      => 'Dr. Janushee Modi',
             'role'      => 'Coaching Team Lead',
             'sub'       => 'ECFMG-Certified IMG &middot; 2027 Match Applicant',
             'photo'     => '/assets/Photos/Team-Members/Janushree.jpg',

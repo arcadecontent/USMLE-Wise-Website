@@ -834,8 +834,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <section class="msp-section msp-faq ec-problem" id="faq" aria-labelledby="faqTitle">
         <div class="msp-wrap">
           <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
-            <span class="msp-eyebrow" style="justify-content:center">Common questions</span>
-            <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto">Questions, answered.</h2>
+            <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto;max-width:none;text-wrap:balance">Your questions, answered.</h2>
             <p class="msp-sub" style="margin-inline:auto">Still unsure? The guidance call is free and covers your specific situation.</p>
             <a class="btn btn--outline msp-faq__cta" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Get Your Questions Answered</a>
           </div>

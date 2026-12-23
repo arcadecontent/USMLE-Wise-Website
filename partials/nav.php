@@ -126,7 +126,7 @@ require_once __DIR__ . '/nav-mega.php';   // usmlewise_nav_mega(): Exam Coaching
                     ],
                 ],
                 [
-                    'name'  => 'Learn research',
+                    'name'  => 'Research courses',
                     'sub'   => 'Workshops, recorded sessions',
                     'icon'  => 'graduation-cap',
                     'head'  => 'Start from zero',
