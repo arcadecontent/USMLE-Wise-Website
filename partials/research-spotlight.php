@@ -34,12 +34,11 @@ $rspId    = 'rspTrack';
 <section class="msp-section rsp" id="research-spotlight" aria-labelledby="rspTitle">
   <div class="msp-wrap">
 
-    <div class="msp-head reveal">
-      <span class="msp-eyebrow">Research Spotlight</span>
-      <h2 id="rspTitle" class="msp-h2">In their words.</h2>
+    <div class="msp-head msp-head--stacked reveal">
+      <h2 id="rspTitle" class="msp-h2">Research spotlight</h2>
       <p class="msp-sub">
-        Students whose abstracts were accepted at national meetings, on what
-        working with their mentor was actually like.
+        Students whose abstracts were accepted at national meetings share what
+        it was like to work with their mentor.
       </p>
     </div>
 

@@ -25,11 +25,13 @@ $fmtDate = function ($iso) {
 ?>
 <section class="msp-section awd-carousel" id="awards" aria-labelledby="awardsTitle">
   <div class="msp-wrap">
-    <div class="msp-head reveal">
-      <span class="msp-eyebrow">Recognition</span>
-      <h2 id="awardsTitle" class="msp-h2">Awards that back our results.</h2>
-      <p class="msp-sub">
-        Conference recognition earned by students in our research programs.
+    <?php /* Centered inline: the page stylesheets split a head into two columns on wide screens
+             unless it is centered inline (see their ".msp-head:has(> .msp-sub)" rules), and
+             this partial is shared by the home page and nine research pages. */ ?>
+    <div class="msp-head msp-head--stacked reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
+      <h2 id="awardsTitle" class="msp-h2" style="margin-inline:auto">Student awards</h2>
+      <p class="msp-sub" style="margin-inline:auto;text-wrap:balance">
+        Conference awards won by students in our research programs.
         <a href="/research-awards">See all research awards</a>
       </p>
     </div>

@@ -53,6 +53,7 @@ $curatedPages = [
     ['/match-ps3x',                   '2026-11-05', 'monthly', '0.8'],
     ['/match-soap',                   '2026-11-05', 'monthly', '0.8'],
     ['/match-signaling',              '2026-11-05', 'monthly', '0.8'],
+    ['/match-cv-building',            '2026-12-22', 'monthly', '0.8'],
     ['/match-maker',                  '2026-11-05', 'monthly', '0.8'],
     ['/qbank',                        '2026-11-25', 'monthly', '0.8'],
     ['/match-mentorship',             '2026-11-05', 'monthly', '0.8'],

@@ -1203,6 +1203,66 @@
   .msp-cta-a__stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
 }
 
+/* ---- Simple final CTA card: heading, subheading, two buttons ----
+   The same card the other research pages use (copied from research-catalyst.css,
+   which this page does not load). The .msp-cta-a block above is still used by
+   research-junior-scientist.php. */
+.rc-cta-wrap { padding-block: clamp(56px, 7vw, 96px); }
+.rc-cta {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.rc-cta__head {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #fff;
+  margin: 0;
+}
+.rc-cta__sub {
+  font-size: clamp(15px, 1.3vw, 17px);
+  color: rgba(255,255,255,.6);
+  line-height: 1.65;
+  max-width: 52ch;
+  margin: 0;
+}
+.rc-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: var(--space-2);
+}
+.rc-cta-card {
+  max-width: none;
+  background: linear-gradient(145deg, oklch(14% 0.08 255) 0%, oklch(10% 0.04 270) 50%, oklch(15% 0.09 240) 100%);
+  border-radius: var(--r-2xl);
+  padding: clamp(40px, 5.5vw, 72px) clamp(26px, 4.5vw, 64px);
+  align-items: center;
+  text-align: center;
+}
+.rc-cta-card .rc-cta__sub { margin-inline: auto; }
+.rc-cta-card .rc-cta__actions {
+  justify-content: center;
+  gap: clamp(12px, 1.5vw, 16px);
+}
+/* Outline button on a dark card (same as .lpx-final__outline on the home page). */
+.rc-cta__outline {
+  border-color: rgba(255,255,255,.4) !important;
+  color: #fff !important;
+  background: transparent !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.rc-cta__outline:hover {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #08111f !important;
+  box-shadow: 0 8px 24px rgba(255,255,255,0.12) !important;
+}
+
 /* ---------- FOOTER ---------- */
 .msp-foot {
   background: var(--uw-ink-900);
@@ -2061,24 +2121,26 @@
    Guards, in order: :has(> .msp-sub) skips heads that are only an eyebrow
    plus a heading (which includes both centered FAQ heads, so they stay
    centered), and :not([style*="center"]) skips any head centered inline.
+   :not(.msp-head--stacked) lets a single head opt out and keep heading over
+   subheading (as on coaching.php and coaching-tutoring.php).
    Browsers without :has() drop the whole block and keep the old layout. */
 @media (min-width: 1280px) {
-  .msp-head:has(> .msp-sub):not([style*="center"]) {
+  .msp-head:has(> .msp-sub):not([style*="center"]):not(.msp-head--stacked) {
     max-width: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(40px, 5vw, 88px);
     align-items: start;
   }
-  .msp-head:has(> .msp-sub):not([style*="center"]) > .msp-eyebrow {
+  .msp-head:has(> .msp-sub):not([style*="center"]):not(.msp-head--stacked) > .msp-eyebrow {
     grid-area: 1 / 1 / 2 / 2;
   }
-  .msp-head:has(> .msp-sub):not([style*="center"]) > .msp-h2 {
+  .msp-head:has(> .msp-sub):not([style*="center"]):not(.msp-head--stacked) > .msp-h2 {
     grid-area: 2 / 1 / 3 / 2;
     max-width: 24ch;
     margin-bottom: 0;
   }
-  .msp-head:has(> .msp-sub):not([style*="center"]) > .msp-sub {
+  .msp-head:has(> .msp-sub):not([style*="center"]):not(.msp-head--stacked) > .msp-sub {
     grid-area: 2 / 2 / 3 / 3;
     max-width: 62ch;
   }

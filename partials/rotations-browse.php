@@ -108,6 +108,17 @@ $rotRenderCard = static function (array $r) use ($rotCityCoords): string {
                     '                     data-lng="' . (float) $rotCityCoords[$coordKey][1] . '"' . "\n";
     }
 
+    // Where "View Rotation" goes. A rotation with detail-page content is served at
+    // /rotation-<slug> (routes.php looks it up by slug), so build the link from the
+    // slug, the same rule the sitemap uses. The feed's own detail_url is typed by hand
+    // in the CRM and has been wrong before (/rotation-nephrology-NewYork for slug
+    // nephrology-hands-on, which answered 410 Gone). A rotation WITHOUT detail content
+    // keeps the feed's detail_url (the CRM points it at the guidance call booking).
+    $slug       = (string) ($r['slug'] ?? '');
+    $detailHref = (!empty($r['detail']) && preg_match('/\A[a-z0-9-]+\z/', $slug) === 1)
+        ? '/rotation-' . $slug
+        : (string) ($r['detail_url'] ?? '#');
+
     return
         '            <article class="rot-pg-card reveal"' . "\n" .
         '                     data-specialty="' . $attr($r['specialty_value'] ?? '') . '"' . "\n" .
@@ -131,7 +142,7 @@ $rotRenderCard = static function (array $r) use ($rotCityCoords): string {
         '                <span class="rot-pg-card__price">' . $price . '</span>' . "\n" .
         '                <span class="rot-pg-card__meta">' . $metaHtml . '</span>' . "\n" .
         '              </div>' . "\n" .
-        '              <a href="' . $attr($r['detail_url'] ?? '#') . '" class="btn btn--outline rot-pg-card__cta">' . "\n" .
+        '              <a href="' . $attr($detailHref) . '" class="btn btn--outline rot-pg-card__cta">' . "\n" .
         '                View Rotation <i data-lucide="arrow-right" width="14" height="14"></i>' . "\n" .
         '              </a>' . "\n" .
         '            </article>';

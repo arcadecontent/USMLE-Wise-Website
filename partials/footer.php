@@ -45,6 +45,7 @@
           <a href="/match-interview">Interview Preparation</a>
           <a href="/match-soap">SOAP Match Support</a>
           <a href="/match-signaling">Program Signaling Strategy</a>
+          <a href="/match-cv-building">CV Building Strategy</a>
           <a href="/match-maker">Match Maker</a>
         </div>
         <div class="msp-foot__nav-group">

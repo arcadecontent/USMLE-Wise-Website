@@ -246,15 +246,20 @@ require_once __DIR__ . '/nav-mega.php';   // usmlewise_nav_mega(): Exam Coaching
                 ],
                 [
                     'name'  => 'Strategy',
-                    'sub'   => 'Signal planning',
+                    'sub'   => 'Signals, profile building',
                     'icon'  => 'target',
                     'head'  => 'Play the Match smartly',
-                    'text'  => 'Personalized program selection and signal planning, so your Gold and Silver signals go where they matter.',
+                    'text'  => 'Personalized program selection and signal planning, plus early profile planning so your experiences build toward the specialty you want.',
                     'pages' => [
                         [
                             '/match-signaling', 'Program Signaling Strategy', 'Gold & Silver signal planning',
                             'Spend your signals well',
                             'Personalized program selection, geographic and competitiveness planning, and a strategy session to place your Gold and Silver signals where they matter.',
+                        ],
+                        [
+                            '/match-cv-building', 'CV Building Strategy', 'Build your profile early',
+                            'Build the experiences programs look for',
+                            'Plan and build the research, grants, volunteering, leadership and rotations that fill your application, matched to your specialty.',
                         ],
                     ],
                 ],
@@ -278,17 +283,41 @@ require_once __DIR__ . '/nav-mega.php';   // usmlewise_nav_mega(): Exam Coaching
         ?>
       </div>
       <div class="msp-nav__item msp-nav__item--has-dd">
-        <a href="/match-maker">Free Tools <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
+        <a href="/blog">Free Tools &amp; Resources <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
         <?php
-        // Free Tools megamenu (markup in partials/nav-mega.php). No "view all" card: there is
-        // no tools index page. Each page is [href, name, one-line description, right-hand
-        // heading, right-hand text]; the text paraphrases the page's own meta description.
+        // Free Tools & Resources megamenu (markup in partials/nav-mega.php): the Wiki and Blog plus
+        // every free tool, in one menu. No "view all" card: there is no resources index page.
+        // Each page is [href, name, one-line description, right-hand heading, right-hand text];
+        // the text paraphrases the page's own meta description.
+        // The Wiki is only listed while it is switched on (data/wiki.php), like the footer.
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/data/wiki.php';
+        $readPages = [];
+        if (USMLEWISE_WIKI_NAV_LIVE || usmlewise_wiki_show_drafts()) {
+            $readPages[] = [
+                '/wiki', 'Wiki', 'Guides, timelines, advice',
+                'The complete guide',
+                'Guides, timelines and advice on USMLE prep, the residency Match, research and US clinical experience.',
+            ];
+        }
+        $readPages[] = [
+            '/blog', 'Blog', 'Articles & match strategy',
+            'Read before you decide',
+            'Articles on USMLE prep, the residency Match, research and clinical experience, from our mentors and team.',
+        ];
         usmlewise_nav_mega([
             'all' => [
-                'head' => 'Tools that teach',
-                'text' => 'Interactive labs, simulators and planning tools for your USMLE prep and residency application, plus our course library and Qbank.',
+                'head' => 'Free, for every applicant',
+                'text' => 'Guides and articles, interactive labs, simulators and planning tools for your USMLE prep and residency application, plus our course library and Qbank.',
             ],
             'cats' => [
+                [
+                    'name'  => 'Guides & articles',
+                    'sub'   => 'Wiki and blog',
+                    'icon'  => 'book-open-text',
+                    'head'  => 'Read and learn',
+                    'text'  => 'In-depth guides and articles on USMLE prep, the Match, research and clinical experience.',
+                    'pages' => $readPages,
+                ],
                 [
                     'name'  => 'Study tools',
                     'sub'   => 'Courses and Qbank',
@@ -393,21 +422,6 @@ require_once __DIR__ . '/nav-mega.php';   // usmlewise_nav_mega(): Exam Coaching
             ],
         ]);
         ?>
-      </div>
-      <div class="msp-nav__item msp-nav__item--has-dd">
-        <a href="/blog">Free Resources <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>
-        <div class="msp-nav__dropdown">
-          <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/data/wiki.php'; if (USMLEWISE_WIKI_NAV_LIVE || usmlewise_wiki_show_drafts()): ?>
-          <a href="/wiki" class="msp-nav__dd-link">
-            <span class="msp-nav__dd-name">Wiki</span>
-            <span class="msp-nav__dd-meta">The complete IMG guide</span>
-          </a>
-          <?php endif; ?>
-          <a href="/blog" class="msp-nav__dd-link">
-            <span class="msp-nav__dd-name">Blog</span>
-            <span class="msp-nav__dd-meta">Guides &amp; match strategy</span>
-          </a>
-        </div>
       </div>
       <div class="msp-nav__item msp-nav__item--has-dd">
         <a href="/team">About Us <i data-lucide="chevron-down" width="12" height="12" class="msp-nav__dd-caret"></i></a>

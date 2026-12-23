@@ -34,9 +34,15 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-hero__frame-wrap">
             <div class="msp-hero__frame reveal">
               <picture>
-                <source srcset="/assets/Photos/doctors-day-cute-young-handsome-man-lab-coat-glasses-writing-notebook.webp" type="image/webp">
-                <img src="/assets/Photos/doctors-day-cute-young-handsome-man-lab-coat-glasses-writing-notebook.jpg" alt="Physician in lab coat writing in a notebook" fetchpriority="high" decoding="async" />
+                <source srcset="/assets/Photos/research-presenter-speaking.webp" type="image/webp">
+                <img src="/assets/Photos/research-presenter-speaking.jpg" alt="Presenter in a beige blazer speaking into a microphone in front of a screen" width="1200" height="1368" fetchpriority="high" decoding="async" />
               </picture>
+              <div class="msp-hero__caption">
+                <span>
+                  <b>Oral presentation by Muhammad Barakat</b>
+                  <small>Cross-sectional study</small>
+                </span>
+              </div>
             </div>
             <div class="msp-float-note" aria-hidden="true">
               <span class="msp-float-note__num">95<small>%</small></span>

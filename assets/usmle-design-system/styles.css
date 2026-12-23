@@ -2282,7 +2282,7 @@ svg.lucide {
   color: var(--uw-ink-500);
 }
 
-/* ---- Nested lists (Free Tools > Interactive Labs, Research > Research Courses, ...) ----
+/* ---- Nested lists (Free Resources > Interactive Labs, Research > Research Courses, ...) ----
    They open to the SIDE of the menu on hover or keyboard focus. The menu itself
    scrolls on short windows (overflow-y: auto) and a scroll box clips anything that
    sticks out of it, so the side list is position: fixed (a fixed box is not clipped
@@ -2567,4 +2567,43 @@ svg.lucide {
 a.msp-foot__social-link:hover,
 [data-theme="dark"] a.msp-foot__social-link:hover {
   color: var(--uw-red-500);
+}
+
+/* ---------- HERO PHOTO CAPTION (shared) ----------
+   Used on the /research, /research-coauthor and /research-catalyst heroes: a small
+   frosted chip in the top corner of the hero photo (.msp-hero__frame), markup in
+   those pages. The frame needs to be a positioning context for it. */
+.msp-hero__frame { position: relative; }
+.msp-hero__caption {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100% - 32px);
+  padding: 9px 13px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  color: var(--uw-blue-500);
+}
+.msp-hero__caption > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.msp-hero__caption b {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: var(--uw-ink-900);
+}
+.msp-hero__caption small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--uw-ink-600);
 }

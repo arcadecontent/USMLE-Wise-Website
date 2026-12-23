@@ -52,9 +52,15 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-hero__frame-wrap">
             <div class="msp-hero__frame reveal">
               <picture>
-                <source srcset="/assets/Photos/doctors-day-cute-young-handsome-man-lab-coat-glasses-writing-notebook.webp" type="image/webp">
-                <img src="/assets/Photos/doctors-day-cute-young-handsome-man-lab-coat-glasses-writing-notebook.jpg" alt="Physician in lab coat writing in a notebook" fetchpriority="high" decoding="async" />
+                <source srcset="/assets/Photos/research-presenter-speaking.webp" type="image/webp">
+                <img src="/assets/Photos/research-presenter-speaking.jpg" alt="Presenter in a beige blazer speaking into a microphone in front of a screen" width="1200" height="1368" fetchpriority="high" decoding="async" />
               </picture>
+              <div class="msp-hero__caption">
+                <span>
+                  <b>Oral presentation by Muhammad Barakat</b>
+                  <small>Cross-sectional study</small>
+                </span>
+              </div>
             </div>
             <div class="msp-float-note" aria-hidden="true">
               <span class="msp-float-note__num">95<small>%</small></span>
@@ -96,9 +102,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap">
           <div class="msp-why-r__inner">
             <div class="msp-why-r__copy reveal">
-              <span class="msp-eyebrow">Why research</span>
-              <h2 id="whyRTitle" class="msp-h2">Scores get you in the pile. Research gets you out of it.</h2>
-              <p class="msp-why-r__body">Program directors spend 90 seconds on most applications. Scores confirm you belong. Research tells them who you are.</p>
+              <h2 id="whyRTitle" class="msp-h2">How important is research?</h2>
+              <p class="msp-why-r__body">Research helps you stand out. Program directors spend about 90 seconds on most applications. Your scores show you belong. Your research shows who you are.</p>
             </div>
             <div class="msp-why-r__grid">
               <div class="msp-why-r__card reveal">
@@ -133,14 +138,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         aria-labelledby="servicesTitle"
       >
         <div class="msp-wrap">
-          <div class="msp-head reveal">
-            <span class="msp-eyebrow">What We Offer</span>
-            <h2 id="servicesTitle" class="msp-h2">
-              Our five research programs
-            </h2>
+          <div class="msp-head msp-head--stacked reveal">
+            <h2 id="servicesTitle" class="msp-h2">Our programs</h2>
             <p class="msp-sub">
-              From a $300 mentored paper to a full 12-month publication
-              pathway. Choose the level that fits your timeline and goals.
+              Five research programs, from a mentored paper to a 12-month
+              publication pathway. Pick the one that fits your timeline and goals.
             </p>
           </div>
 
@@ -325,11 +327,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         aria-labelledby="processTitle"
       >
         <div class="msp-wrap">
-          <div class="msp-head reveal">
-            <span class="msp-eyebrow">How it works</span>
-            <h2 id="processTitle" class="msp-h2">
-              Five stages from assessment to publication
-            </h2>
+          <div class="msp-head msp-head--stacked reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
+            <h2 id="processTitle" class="msp-h2" style="margin-inline:auto">How it works</h2>
+            <p class="msp-sub" style="margin-inline:auto;text-wrap:balance">Five stages, from assessment to publication.</p>
           </div>
 
           <div class="msp-steps-b">
@@ -397,10 +397,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       >
         <div class="msp-wrap">
           <div class="msp-head reveal">
-            <span class="msp-eyebrow">Our experts</span>
-            <h2 id="mentorsTitle" class="msp-h2">
-              Physicians who publish. Now helping you do the same.
-            </h2>
+            <h2 id="mentorsTitle" class="msp-h2">Our experts</h2>
           </div>
           <div class="msp-mtr-list-e">
 
@@ -612,8 +609,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <section class="msp-section msp-faq" id="faq" aria-labelledby="faqTitle">
         <div class="msp-wrap">
           <div class="msp-head reveal" style="max-width:68ch;margin-inline:auto;text-align:center">
-            <span class="msp-eyebrow" style="justify-content:center">F.A.Q</span>
-            <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto">
+            <h2 id="faqTitle" class="msp-h2" style="margin-inline:auto;max-width:none">
               Your questions, answered.
             </h2>
           </div>
@@ -663,40 +659,23 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       </section>
 
       <!-- ============== 7. FINAL CTA ============== -->
-      <section
-        class="msp-section msp-cta-wrap"
-        id="book"
-        aria-labelledby="ctaTitle"
-      >
+      <section class="rc-cta-wrap" id="book" aria-labelledby="ctaTitle">
         <div class="msp-wrap">
-          <div class="msp-cta-a reveal">
-            <div class="msp-cta-a__stat">
-              <div class="msp-cta-a__num">90<span>+</span></div>
-              <p class="msp-cta-a__stat-line">
-                Students &amp; professionals guided
-              </p>
-              <p class="msp-cta-a__stat-sub">
-                30+ publications &middot; 65+ projects mentored
-              </p>
-            </div>
-            <div class="msp-cta-a__content">
-              <h2 id="ctaTitle" class="msp-h2 msp-h2--invert">
-                Your first publication<br /><em>starts here.</em>
-              </h2>
-              <p class="msp-cta__sub">
-                Book a free guidance call. We'll match you with the right project for your specialty, timeline, and goals.
-              </p>
+          <div class="rc-cta rc-cta-card reveal">
+            <h2 id="ctaTitle" class="rc-cta__head">Your first publication<br>starts here.</h2>
+            <p class="rc-cta__sub">
+              Book a free guidance call. We'll match you with the right project
+              for your specialty, timeline, and goals.
+            </p>
+            <div class="rc-cta__actions">
               <a
                 class="btn btn--primary btn--xl"
                 href="https://team.manikmadaan.com/guidance-call/book"
                 target="_blank"
                 rel="noopener noreferrer"
+                >Book a Free Guidance Call</a
               >
-                Book a Free Guidance Call
-              </a>
-              <p class="msp-cta__trust">
-                Free 30-minute call. No commitment.
-              </p>
+              <a class="btn btn--outline btn--xl rc-cta__outline" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
             </div>
           </div>
         </div>

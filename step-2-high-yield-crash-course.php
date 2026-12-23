@@ -35,8 +35,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     </div>
     <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo msp-hero__frame--2 reveal" role="img" aria-label="Step 2 Recorded Crash Course">
       <picture>
-        <source srcset="/assets/Photos/dan-dimmock-3mt71MKGjQ0-unsplash-(1).webp" type="image/webp">
-        <img src="/assets/Photos/dan-dimmock-3mt71MKGjQ0-unsplash-(1).jpg" alt="" fetchpriority="high" decoding="async" style="object-position: 50% center" />
+        <source srcset="/assets/Photos/coaching-hero-first-aid-2.webp" type="image/webp">
+        <img src="/assets/Photos/coaching-hero-first-aid-2.jpg" alt="" fetchpriority="high" decoding="async" style="object-position: center 55%" />
       </picture>
       <span class="msp-hero__type-kicker">Recorded</span>
       <span class="msp-hero__type-name">Step 2<br>Crash<br>Course</span>

@@ -42,6 +42,25 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             </div>
           </div>
 
+          <div class="msp-hero__frame-wrap">
+            <div class="msp-hero__frame reveal">
+              <picture>
+                <source srcset="/assets/Photos/research-presenter-speaking.webp" type="image/webp">
+                <img src="/assets/Photos/research-presenter-speaking.jpg" alt="Presenter in a beige blazer speaking into a microphone in front of a screen" width="1200" height="1368" fetchpriority="high" decoding="async" />
+              </picture>
+              <div class="msp-hero__caption">
+                <span>
+                  <b>Oral presentation by Muhammad Barakat</b>
+                  <small>Cross-sectional study</small>
+                </span>
+              </div>
+            </div>
+            <div class="msp-float-note" aria-hidden="true">
+              <span class="msp-float-note__num">95<small>%</small></span>
+              <span class="msp-float-note__label">Match rate</span>
+              <span class="msp-float-note__sub">340+ students &middot; 4.9 rating</span>
+            </div>
+          </div>
         </div>
 
         <div class="msp-bar msp-wrap" aria-label="Track record">
