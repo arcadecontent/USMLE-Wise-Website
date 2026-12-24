@@ -20,6 +20,9 @@
     'step1-live': { eyebrow: 'Step 1 Live Crash Course', item: 'Step 1 Live Crash Course', sub: 'Next live cohort + 90-day QBank', price: 49900 },
     // The recorded Step 1 page sells Mastery's recorded course (STEP1_RECORDED_COURSE_ID), by its course id.
     'cmwv4zpoz0000rlbfq1l109c7': { eyebrow: 'Step 1 Recorded Crash Course', item: 'Step 1 Recorded Crash Course', sub: 'Self-paced, one-time payment', price: 19900 },
+    // The recorded Step 2 and Step 3 pages both sell Mastery's one recorded Step 2/3 course (STEP2_CRASH_COURSE_ID).
+    // Their buttons use data-cp-course: a plain buy form with this id opens the live cohort (FORM_PRODUCT below).
+    'cmtb3d8b90n2oqyu2t9a69zlc': { eyebrow: 'Step 2/3 Recorded Crash Course', item: 'Step 2/3 Recorded Crash Course', sub: 'Self-paced, one-time payment', price: 19900 },
     // The $99 seat deposit on /reserve-your-spot (Mastery src/lib/seat-deposit.ts). No course
     // content, so the thank-you text promises WhatsApp contact instead of a login.
     'seat-deposit': {
