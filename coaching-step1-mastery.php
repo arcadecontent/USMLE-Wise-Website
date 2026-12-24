@@ -72,8 +72,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         </div>
         <div class="msp-hero__frame-wrap reveal">
           <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo">
-            <img src="/assets/Photos/doctor-writing-with-stethoscope.webp" alt="A doctor writing notes beside a stethoscope" fetchpriority="high" decoding="async" style="object-position: left center" />
-            <span class="msp-hero__type-name">Step 1<br>Mastery</span>
+            <picture>
+              <source srcset="/assets/Photos/live-crash-course-student-studying.webp" type="image/webp">
+              <img src="/assets/Photos/live-crash-course-student-studying.jpg" alt="Student studying on a laptop with annotated notes on a tablet beside it" width="1200" height="1600" fetchpriority="high" decoding="async" style="object-position: center top" />
+            </picture>
             <span class="msp-hero__type-sub">6-month &middot; From the basics</span>
           </div>
         </div>

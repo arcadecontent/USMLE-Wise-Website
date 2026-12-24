@@ -154,8 +154,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           <div class="msp-hero__frame-wrap">
             <div class="msp-hero__frame reveal">
               <picture>
-                <source srcset="/assets/Photos/kaitlyn-baker-vZJdYl5JVXY-unsplash.webp" type="image/webp">
-                <img src="/assets/Photos/kaitlyn-baker-vZJdYl5JVXY-unsplash.jpg" alt="IMG physician studying with USMLE Wise course materials" fetchpriority="high" decoding="async" />
+                <source srcset="/assets/Photos/live-crash-course-student-studying.webp" type="image/webp">
+                <img src="/assets/Photos/live-crash-course-student-studying.jpg" alt="Student studying on a laptop with annotated notes on a tablet beside it" width="1200" height="1600" fetchpriority="high" decoding="async" style="object-position: center top" />
               </picture>
             </div>
             <div class="msp-float-note" aria-hidden="true">

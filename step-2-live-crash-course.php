@@ -46,11 +46,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
     </div>
     <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo msp-hero__frame--2 reveal" role="img" aria-label="Step 2 Live Crash Course">
       <picture>
-        <source srcset="/assets/Photos/surface-XHSYzoIC_SM-unsplash.webp" type="image/webp">
-        <img src="/assets/Photos/surface-XHSYzoIC_SM-unsplash.jpg" alt="" fetchpriority="high" decoding="async" style="object-position: center 20%" />
+        <source srcset="/assets/Photos/live-crash-course-student-studying.webp" type="image/webp">
+        <img src="/assets/Photos/live-crash-course-student-studying.jpg" alt="" width="1200" height="1600" fetchpriority="high" decoding="async" style="object-position: center top" />
       </picture>
-      <span class="msp-hero__type-kicker">Live</span>
-      <span class="msp-hero__type-name">Step 2<br>Crash<br>Course</span>
       <span class="msp-hero__type-sub"><?= (int) $cohort['days'] ?> days &middot; Live on Zoom</span>
     </div>
   </div>

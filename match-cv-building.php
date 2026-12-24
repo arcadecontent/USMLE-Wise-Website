@@ -120,7 +120,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
           </div>
         </div>
         <div class="msp-hero__frame-wrap reveal">
-          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--1" role="img" aria-label="CV Building Strategy">
+          <div class="msp-hero__frame msp-hero__frame--type msp-hero__frame--photo msp-hero__frame--1" role="img" aria-label="CV Building Strategy">
+            <picture>
+              <source srcset="/assets/Photos/live-crash-course-student-studying.webp" type="image/webp">
+              <img src="/assets/Photos/live-crash-course-student-studying.jpg" alt="" width="1200" height="1600" fetchpriority="high" decoding="async" style="object-position: center top" />
+            </picture>
             <span class="msp-hero__type-kicker">Match</span>
             <span class="msp-hero__type-name">CV<br>Building<br>Strategy</span>
             <span class="msp-hero__type-sub">Build your profile before you apply</span>
