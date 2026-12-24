@@ -34,8 +34,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <source srcset="/assets/Photos/coaching-hero-first-aid-2.webp" type="image/webp">
         <img src="/assets/Photos/coaching-hero-first-aid-2.jpg" alt="" fetchpriority="high" decoding="async" style="object-position: center 55%" />
       </picture>
-      <span class="msp-hero__type-kicker">Recorded</span>
-      <span class="msp-hero__type-name">Step 1<br>Crash<br>Course</span>
       <span class="msp-hero__type-sub">60 hours &middot; Self-paced</span>
     </div>
   </div>

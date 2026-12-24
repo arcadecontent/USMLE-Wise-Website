@@ -570,13 +570,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <img src="/assets/Photos/high-school-student.jpg" alt="High school student doing research" loading="lazy" decoding="async" />
               </picture>
             </div>
-            <div class="msp-float-note" aria-hidden="true">
-              <span class="msp-float-note__num">95<small>%</small></span>
-              <span class="msp-float-note__label">Match rate</span>
-              <span class="msp-float-note__sub"
-                >340+ students &middot; 4.9 rating</span
-              >
-            </div>
           </div>
         </div>
 

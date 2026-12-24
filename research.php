@@ -22,13 +22,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap msp-hero__grid">
           <div class="msp-hero__copy reveal">
             <h1 id="heroTitle" class="msp-h1">
-              Build the research profile
-              <span class="msp-h1__accent">that gets you noticed.</span>
+              We help you find research opportunities
+              <span class="msp-h1__accent">and get your work submitted.</span>
             </h1>
             <p class="msp-lede">
               Research is one of the most misunderstood parts of the residency
-              application. We help you find the right opportunities, get
-              published, and translate your work into application strength.
+              application. We help you find the right opportunities, get your
+              work submitted, and turn it into application strength.
             </p>
             <div class="msp-cta-row">
               <a
@@ -61,13 +61,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   <small>Cross-sectional study</small>
                 </span>
               </div>
-            </div>
-            <div class="msp-float-note" aria-hidden="true">
-              <span class="msp-float-note__num">95<small>%</small></span>
-              <span class="msp-float-note__label">Match rate</span>
-              <span class="msp-float-note__sub"
-                >340+ students &middot; 4.9 rating</span
-              >
             </div>
           </div>
         </div>
