@@ -26,10 +26,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <h1 id="heroTitle" class="msp-h1">USMLE Step&nbsp;2 Crash Course: pass in <em>70 hours</em>.</h1>
       <p class="msp-lede">70 hours of recorded, high-yield instruction from a team of 270+ Step&nbsp;2 scorers. Finish the course, and if you don't pass, you get your money back.</p>
       <div class="msp-cta-row">
-        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" style="display:inline-block">
-          <input type="hidden" name="courseId" value="cmtb3d8b90n2oqyu2t9a69zlc">
-          <button type="submit" class="cc-checkout-btn" data-cta="checkout"><span class="btn btn--primary btn--xl">Enroll Now</span></button>
-        </form>
+        <a class="btn btn--primary btn--xl" href="https://mastery.usmlewise.com/checkout/course?courseId=cmtb3d8b90n2oqyu2t9a69zlc" data-cp-course="cmtb3d8b90n2oqyu2t9a69zlc">Enroll Now</a>
         <a class="btn btn--outline btn--xl" href="#curriculum">See the Curriculum</a>
       </div>
     </div>
@@ -263,10 +260,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <div class="s1-offer__pay">
         <div class="s1-offer__price" id="s2-price">$199</div>
         <p class="s1-offer__price-note">One time &middot; Lifetime access</p>
-        <form id="s2-checkout" action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" style="width:100%">
-          <input type="hidden" name="courseId" value="cmtb3d8b90n2oqyu2t9a69zlc">
-          <button type="submit" class="cc-checkout-btn" data-cta="checkout"><span class="btn btn--primary btn--xl" style="width:100%">Enroll Now</span></button>
-        </form>
+        <a class="btn btn--primary btn--xl" href="https://mastery.usmlewise.com/checkout/course?courseId=cmtb3d8b90n2oqyu2t9a69zlc" data-cp-course="cmtb3d8b90n2oqyu2t9a69zlc" style="width:100%">Enroll Now</a>
         <div class="s1-offer__guarantee">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
           <span>Try the first module risk-free. Finish the course and don't pass? Full refund.</span>
@@ -334,10 +328,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
       <h2 id="ctaTitle" class="msp-h2">Ready to build the score you're proud of?</h2>
       <p class="msp-sub">Enroll today and get instant access to all 7 modules, the Rapid Review notes, and the N+1 framework that carries straight into Step&nbsp;3.</p>
       <div class="msp-cta-row">
-        <form action="https://mastery.usmlewise.com/api/checkout/single-course" method="post" target="_blank" style="display:inline-block">
-          <input type="hidden" name="courseId" value="cmtb3d8b90n2oqyu2t9a69zlc">
-          <button type="submit" class="cc-checkout-btn" data-cta="checkout"><span class="btn btn--primary btn--xl">Enroll Now</span></button>
-        </form>
+        <a class="btn btn--primary btn--xl" href="https://mastery.usmlewise.com/checkout/course?courseId=cmtb3d8b90n2oqyu2t9a69zlc" data-cp-course="cmtb3d8b90n2oqyu2t9a69zlc">Enroll Now</a>
         <a class="btn btn--outline btn--xl" href="https://wa.me/19192015700" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
       </div>
     </div>
