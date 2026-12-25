@@ -49,16 +49,21 @@
 
   var REG = 'Register to take part online';
   function regButton(phase, cls) {
-    if (phase === 'open') return '<a class="' + cls + '" href="' + CONFIG.registerUrl + '" target="_blank" rel="noopener noreferrer">' + REG + '</a>';
+    if (phase === 'open') return '<a class="' + cls + '" href="' + CONFIG.registerUrl + '" data-cp-course="imprint27-online">' + REG + '</a>';
     if (phase === 'soon') return '<span class="im-btn-off" role="status">Registration opens <b>' + fmtDay(CONFIG.opens) + '</b></span>';
     return '<span class="im-btn-off" role="status">Registration is closed</span>';
   }
   function countBox(v, w) { return '<div><b>' + v + '</b><span>' + unit(v, w) + '</span></div>'; }
   function countRow(p) { return '<div class="im-count__n">' + countBox(p.d, 'day') + countBox(p.h, 'hour') + countBox(p.m, 'minute') + '</div>'; }
 
+  var shownPhase = null;
   function render() {
     var now = Date.now(), phase = phaseNow(now), html = '', p, i;
 
+    /* The buttons open the checkout popup (js/course-pay.js). They are only redrawn when
+       registration opens or closes, so closing the popup can return focus to the button. */
+    if (phase !== shownPhase) {
+    shownPhase = phase;
     $('im-reg-slot').innerHTML = regButton(phase, 'btn btn--primary btn--xl');
     $('im-reg-slot2').innerHTML = phase === 'open'
       ? regButton(phase, 'btn btn--primary')
@@ -66,6 +71,7 @@
           ? 'Registration opens ' + fmtDay(CONFIG.opens) + ' and closes ' + fmtDay(CONFIG.closes) + '.'
           : 'Registration closed on ' + fmtDay(CONFIG.closes) + '.') + '</span>';
     $('im-reg-slot3').innerHTML = phase === 'open' ? regButton(phase, 'btn btn--outline btn--xl rc-cta__outline') : '';
+    }
 
     /* countdown */
     if (phase === 'soon') { p = parts(opensAt - now); html = '<p class="im-count__h">Registration opens in</p>' + countRow(p); }
@@ -109,7 +115,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-p="late"]'), function (el) { el.className = over ? 'is-on' : ''; });
     var etxt = over ? 'The early price has ended and the late price applies.'
       : known ? 'The early price applies until ' + fmtDay(eu) + '. After that the late price applies.'
-      : 'The date the early price ends is announced on the MEDMARK symposium page.';
+      : 'The date the early price ends will be announced.';
     Array.prototype.forEach.call(document.querySelectorAll('.im-early-txt'), function (el) { el.textContent = etxt; });
   }
 

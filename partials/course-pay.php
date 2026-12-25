@@ -181,6 +181,7 @@
   .cp-wa[hidden]{display:none}
   .cp-wa:hover{background:#1DB954}
   #cpDoneGo{width:100%;justify-content:center;box-sizing:border-box}
+  #cpDoneGo[hidden]{display:none}
   .cp__fine a,.cp-link{color:#2c3386;font-weight:600;text-decoration:underline}
   body.cp-open{overflow:hidden}
   @media (max-width:480px){.cp{padding:0;align-items:flex-end}.cp__panel{border-radius:16px 16px 0 0;max-height:94vh;padding:20px 16px}}

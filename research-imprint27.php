@@ -17,7 +17,11 @@ $scripts = [
 // Everything that changes between editions of the event lives here. The same values are
 // handed to js/research-imprint.js, which works out the registration state, the countdown
 // and the time-zone conversions from them.
-$imRegisterUrl = 'https://www.medmarkorg.com/apply/symposium-registration';
+// The online ticket is paid in the on-page popup (partials/course-pay.php, product
+// "imprint27-online"). The prices, the early-price date and the closing date charged are
+// set on Mastery (src/lib/imprint.ts), so change both together. The buyer is emailed a
+// confirmation; USMLE Wise and MEDMARK are emailed the attendee's details.
+$imRegisterUrl = 'https://wa.me/19192015700';  // Fallback if the checkout popup cannot load.
 $imAbstractUrl = 'https://www.medmarkorg.com/symposium#abstracts';
 $imPageUrl     = 'https://www.medmarkorg.com/symposium';
 $imMail        = 'medmark.researchhh@gmail.com';
@@ -44,7 +48,7 @@ $imConfig = [
     'pageUrl'     => $imPageUrl,
     'opens'       => '2026-12-25',
     'closes'      => '2027-03-15',
-    'earlyUntil'  => '',          // set to e.g. '2027-02-15' once MEDMARK announces when the early price ends
+    'earlyUntil'  => '2027-01-31', // last day of the early price; must match IMPRINT_EARLY_ENDS on Mastery
     'tzHours'     => 4,           // the organiser's time zone: Georgia, UTC+4
     'dates'       => $imDates,
     'webinars'    => $imWebinars,
@@ -67,10 +71,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               A student-led medical and dental research symposium organized by MEDMARK in Tbilisi, Georgia. This page is for taking part online: join the webinars and present live from wherever you are.
             </p>
             <div class="msp-cta-row">
-              <span id="im-reg-slot" class="im-reg-slot"><a class="btn btn--primary btn--xl" href="<?= $h($imRegisterUrl) ?>" target="_blank" rel="noopener noreferrer">Register to take part online</a></span>
+              <span id="im-reg-slot" class="im-reg-slot"><a class="btn btn--primary btn--xl" href="<?= $h($imRegisterUrl) ?>" data-cp-course="imprint27-online">Register to take part online</a></span>
               <a class="btn btn--outline btn--xl im-abs-link" href="<?= $h($imAbstractUrl) ?>" target="_blank" rel="noopener noreferrer">Submit an abstract</a>
             </div>
-            <p class="im-hint">On the registration form, choose <b>Online</b>.</p>
+            <p class="im-hint">Pay for your online ticket here and you are registered. No other form needed.</p>
             <div class="im-count" id="im-count" role="group" aria-label="Registration countdown">
               <p class="im-count__h">Registration opens 25 December 2026 and closes 15 March 2027.</p>
             </div>
@@ -189,7 +193,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap">
           <div class="msp-head msp-head--stacked reveal">
             <h2 id="ticketsTitle" class="msp-h2">Online tickets</h2>
-            <p class="msp-sub">There is one online ticket. Prices are in US dollars. On the registration form, choose <strong>Online</strong>.</p>
+            <p class="msp-sub">There is one online ticket. Prices are in US dollars. Pay on this page and your confirmation arrives by email.</p>
           </div>
           <div class="rc-payment reveal">
             <div class="rc-payment__inner">
@@ -197,9 +201,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <span class="rc-sec-label">Online ticket</span>
                 <div class="im-prices"><span data-p="early">Early $20</span><span data-p="late">Late $25</span></div>
                 <p class="rc-payment__note">Join online, with the pre-symposium webinars</p>
-                <p class="rc-payment__note im-early-txt" style="margin-top:10px">The date the early price ends is announced on the MEDMARK symposium page.</p>
+                <p class="rc-payment__note im-early-txt" style="margin-top:10px">The early price applies until 31 January 2027. After that the late price applies.</p>
               </div>
-              <span id="im-reg-slot2" class="im-reg-slot"><a class="btn btn--primary" href="<?= $h($imRegisterUrl) ?>" target="_blank" rel="noopener noreferrer">Register to take part online</a></span>
+              <span id="im-reg-slot2" class="im-reg-slot"><a class="btn btn--primary" href="<?= $h($imRegisterUrl) ?>" data-cp-course="imprint27-online">Register to take part online</a></span>
             </div>
           </div>
         </div>
@@ -210,7 +214,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap">
           <div class="msp-head msp-head--stacked reveal">
             <h2 id="datesTitle" class="msp-h2">Key dates</h2>
-            <p class="msp-sub">Dates may move slightly. The final dates and the ticket prices are confirmed on the MEDMARK symposium page.</p>
+            <p class="msp-sub">Dates may move slightly. The final dates are confirmed on the MEDMARK symposium page.</p>
           </div>
           <ol class="im-dates reveal" id="im-dates-list">
             <?php foreach ($imDates as $d): ?>
@@ -328,9 +332,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 ["What is IMPRINT'27?", "A student-led medical and dental research symposium organized by MEDMARK in Tbilisi, Georgia, with keynote talks, workshops, panel discussions, and oral and poster presentations. This page is for taking part online."],
                 ["When is it?", "Mid-April 2027 (exact date to be confirmed). The exact date is announced as soon as it is confirmed."],
                 ["Who can take part?", "Students and early-career researchers in medicine and dentistry, including through the international abstract round. To present, you need an accepted abstract."],
-                ["How much does it cost?", 'The online ticket is $20 if you register early and $25 after that. All prices are in US dollars. <span class="im-early-txt">The date the early price ends is announced on the MEDMARK symposium page.</span>'],
+                ["How much does it cost?", 'The online ticket is $20 if you register early and $25 after that. All prices are in US dollars. <span class="im-early-txt">The early price applies until 31 January 2027. After that the late price applies.</span>'],
                 ["When do registration and abstracts close?", "Registration opens 25 December 2026 and closes 15 March 2027. The main abstract round closes 31 December 2026 and the international round closes 31 January 2027."],
-                ["How does taking part online work?", "On the registration form, choose Online. Online presenters get a live slot of about 10 minutes (8 to present, 2 for questions), projected in front of the same judging panel. There are up to twelve online slots, every online presenter gets a certificate, and there is an online prize."],
+                ["How does taking part online work?", "Pay for the online ticket on this page and you are registered. MEDMARK, the organizer, sends your joining links before each session. To present, submit an abstract as well. Online presenters get a live slot of about 10 minutes (8 to present, 2 for questions), projected in front of the same judging panel. There are up to twelve online slots, every online presenter gets a certificate, and there is an online prize."],
                 ["What time are the webinars where I live?", "They start at 18:00 in Georgia (UTC+4), which is 19:30 in India. This page shows each webinar in your own time zone, and every webinar has an Add to calendar button."],
                 ["How do I submit an abstract?", "Use the MEDMARK Abstract Template and submit through the MEDMARK website. Two reviewers read every abstract. A shortlist is invited to a live slot, and a smaller group competes for the judged prize."],
                 ["Are the webinars recorded?", "Yes. The four webinars last about 60 minutes each and are recorded for the MEDMARK website. Recordings go up within 48 hours."],
@@ -352,10 +356,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap">
           <div class="rc-cta rc-cta-card reveal">
             <h2 id="ctaTitle" class="rc-cta__head">Take part in IMPRINT'27</h2>
-            <p class="rc-cta__sub">Registration and abstract submission happen on the MEDMARK website. On the registration form, choose Online.</p>
+            <p class="rc-cta__sub">Get your online ticket here. To present, submit an abstract on the MEDMARK website as well.</p>
             <div class="rc-cta__actions">
               <a class="btn btn--primary btn--xl im-abs-link" href="<?= $h($imAbstractUrl) ?>" target="_blank" rel="noopener noreferrer">Submit an abstract</a>
-              <span id="im-reg-slot3" class="im-reg-slot"><a class="btn btn--outline btn--xl rc-cta__outline" href="<?= $h($imRegisterUrl) ?>" target="_blank" rel="noopener noreferrer">Register to take part online</a></span>
+              <span id="im-reg-slot3" class="im-reg-slot"><a class="btn btn--outline btn--xl rc-cta__outline" href="<?= $h($imRegisterUrl) ?>" data-cp-course="imprint27-online">Register to take part online</a></span>
             </div>
           </div>
         </div>
@@ -372,4 +376,5 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
 
     <!-- ============== FOOTER ============== -->
 
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/course-pay.php'; ?>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/footer.php'; ?>
