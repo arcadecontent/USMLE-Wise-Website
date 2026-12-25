@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "IMPRINT'27 Research Symposium, online | USMLE Wise";
-$pageDescription = "Take part in IMPRINT'27 online: four webinars, a live online presentation slot, certificates and an online prize. A student-led medical and dental research symposium, mid-April 2027. USMLEWise is a sponsor.";
+$pageDescription = "Take part in IMPRINT'27 online: four webinars, a live online presentation slot, certificates and the Best Online Presentation award. A student-led medical and dental research symposium, mid-April 2027. USMLEWise is a sponsor.";
 $canonical = "https://usmlewise.com/research-imprint27";
 $bodyClass = "msp";
 $stylesheets = [
@@ -21,22 +21,24 @@ $imRegisterUrl = 'https://www.medmarkorg.com/apply/symposium-registration';
 $imAbstractUrl = 'https://www.medmarkorg.com/symposium#abstracts';
 $imPageUrl     = 'https://www.medmarkorg.com/symposium';
 $imMail        = 'medmark.researchhh@gmail.com';
+$imRelations   = 'medmark.relations@gmail.com';   // External Affairs: sponsors and partners
+// Key dates. The next-abstract-deadline line and the "Next" chip are worked out from these by js/research-imprint.js.
 $imDates = [
     ['25 December 2026', 'Registration opens'],
-    ['31 December 2026', 'Main abstract round closes'],
-    ['25 January 2027',  'Decisions on the main round sent'],
-    ['31 January 2027',  'International round closes'],
-    ['28 February 2027', 'Shortlist for the online live slots announced'],
+    ['31 January 2027',  'Abstract submissions close (main and international rounds together)'],
+    ['28 February 2027', 'Shortlist for the online live slots announced. Last day of the early price'],
+    ['1 March 2027',     'Late registration prices start'],
     ['15 March 2027',    'Registration closes. Prize finalists announced'],
     ['5 April 2027',     'Posters and slides due'],
     ['8 April 2027',     'Technical rehearsal for every online presenter'],
     ['Mid-April 2027',   "IMPRINT'27 day (exact date to be confirmed)"],
 ];
+// Webinars: date, time, topic (empty = to be decided), speaker(s).
 $imWebinars = [
-    ['Wed 27 January 2027', '18:00 Georgia, 19:30 India', 'Research basics and choosing a question'],
-    ['Wed 17 February 2027', '18:00 Georgia, 19:30 India', 'Writing a strong abstract and designing a poster'],
-    ['Wed 10 March 2027',   '18:00 Georgia, 19:30 India', 'Presenting in 8 minutes and handling Q&A'],
-    ['Wed 31 March 2027',   '18:00 Georgia, 19:30 India', 'Publishing student research'],
+    ['Wed 27 January 2027',  '18:00 Georgia, 19:30 India', '', 'Dr Kaushik Sreerama Reddy (MBBS, Post Doc at University of Pittsburgh)'],
+    ['Wed 17 February 2027', '18:00 Georgia, 19:30 India', '', 'Prof Pascale Salameh (Professor of Epidemiology, PharmD, MPH, PhD, HDR)'],
+    ['Wed 10 March 2027',    '18:00 Georgia, 19:30 India', '', 'Nandini Naik (USMLEWise Projects Senior Fellow) and Abhinay Sunkara (USMLEWise Education Senior Fellow)'],
+    ['Wed 31 March 2027',    '18:00 Georgia, 19:30 India', '', 'Dr Nino Buadze (Epidemiologist, Public Health Expert and Field Epidemiology Mentor)'],
 ];
 $imConfig = [
     'registerUrl' => $imRegisterUrl,
@@ -44,7 +46,7 @@ $imConfig = [
     'pageUrl'     => $imPageUrl,
     'opens'       => '2026-12-25',
     'closes'      => '2027-03-15',
-    'earlyUntil'  => '',          // set to e.g. '2027-02-15' once MEDMARK announces when the early price ends
+    'earlyUntil'  => '2027-02-28', // the LAST day of the early price; the late price applies from the next day
     'tzHours'     => 4,           // the organiser's time zone: Georgia, UTC+4
     'dates'       => $imDates,
     'webinars'    => $imWebinars,
@@ -123,13 +125,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <div class="rp-include__icon"><i data-lucide="book-open" width="18" height="18"></i></div>
               <span class="im-kicker">Learn</span>
               <h3 class="rp-include__head">Four webinars before the day</h3>
-              <p>Choosing a research question, writing a strong abstract and designing a poster, presenting in 8 minutes, and publishing student research. Each lasts about 60 minutes and is recorded.</p>
+              <p>Choosing a research question, writing a strong abstract and designing a poster, presenting in 8 minutes, and publishing student research. Each lasts about 60 minutes, sometimes up to twice that, and is recorded.</p>
             </div>
             <div class="rp-include reveal">
               <div class="rp-include__icon"><i data-lucide="award" width="18" height="18"></i></div>
               <span class="im-kicker">Be recognized</span>
               <h3 class="rp-include__head">Certificates and awards</h3>
-              <p>Attendees receive a CPD Certificate of Attendance, and every accepted online presenter receives a Certificate of Presentation. There is also an online prize for the best online presentation.</p>
+              <p>Attendees receive a CPD Certificate of Attendance, and every accepted online presenter receives a Certificate of Presentation. There is also a Best Online Presentation award. CPD credits are open to participants around the world who attend online, and their number depends on how many webinars you attend.</p>
             </div>
           </div>
 
@@ -177,8 +179,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <div class="rp-include__icon"><i data-lucide="handshake" width="18" height="18"></i></div>
               <span class="im-kicker">Partner</span>
               <h3 class="rp-include__head">Sponsor or partner with us</h3>
-              <p>Write to the research team and they will send you the details.</p>
-              <a class="im-go" href="mailto:<?= $h($imMail) ?>">Write to the team &rarr;</a>
+              <p>Write to the External Affairs team and they will send you the details.</p>
+              <a class="im-go" href="mailto:<?= $h($imRelations) ?>">Write to External Affairs &rarr;</a>
             </div>
           </div>
         </div>
@@ -197,7 +199,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 <span class="rc-sec-label">Online ticket</span>
                 <div class="im-prices"><span data-p="early">Early $20</span><span data-p="late">Late $25</span></div>
                 <p class="rc-payment__note">Join online, with the pre-symposium webinars</p>
-                <p class="rc-payment__note im-early-txt" style="margin-top:10px">The date the early price ends is announced on the MEDMARK symposium page.</p>
+                <p class="rc-payment__note im-early-txt" style="margin-top:10px">The early price applies until 28 February 2027. After that the late price applies.</p>
               </div>
               <span id="im-reg-slot2" class="im-reg-slot"><a class="btn btn--primary" href="<?= $h($imRegisterUrl) ?>" target="_blank" rel="noopener noreferrer">Register to take part online</a></span>
             </div>
@@ -225,11 +227,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap">
           <div class="msp-head msp-head--stacked reveal">
             <h2 id="webinarsTitle" class="msp-h2">Pre-symposium webinars</h2>
-            <p class="msp-sub">Four online sessions on Wednesdays, about 60 minutes each, recorded for the MEDMARK website. Recordings go up within 48 hours.</p>
+            <p class="msp-sub">Four online sessions on Wednesdays, about 60 minutes each and sometimes up to twice that, recorded for the MEDMARK website. Recordings go up within 48 hours.</p>
           </div>
           <ul class="im-web reveal" id="im-web-list">
             <?php foreach ($imWebinars as $i => $w): ?>
-            <li data-i="<?= $i ?>"><strong>Webinar <?= $i + 1 ?>: <?= $h($w[0]) ?></strong><span><?= $h($w[1]) ?> &middot; Planned topic: <?= $h($w[2]) ?></span></li>
+            <li data-i="<?= $i ?>"><strong>Webinar <?= $i + 1 ?>: <?= $h($w[0]) ?></strong><span><?= $h($w[1]) ?></span><span>Topic: <?= $w[2] !== '' ? $h($w[2]) : 'to be decided' ?></span><?php if (!empty($w[3])): ?><span><?= preg_match('/\)\s+and\s+/', $w[3]) ? 'Speakers' : 'Speaker' ?>: <?= $h($w[3]) ?></span><?php endif; ?></li>
             <?php endforeach; ?>
           </ul>
           <p class="im-cal-all" id="im-cal-all"></p>
@@ -243,8 +245,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <h2 id="abstractsTitle" class="msp-h2">Submitting an abstract</h2>
           </div>
           <div class="im-read reveal">
-            <p>Applicants use the MEDMARK Abstract Template and submit through the MEDMARK website. The main round closes <strong>31 December 2026</strong> and the international round closes <strong>31 January 2027</strong>.</p>
-            <p>Selection is a funnel, not a flat yes or no. Two reviewers read every abstract. A shortlist is invited to a live slot, and a smaller group competes for the judged prize. INSPECT-LB is the abstract selection and judging partner.</p>
+            <p>Applicants use the MEDMARK Abstract Template and submit through the MEDMARK website. Abstract submissions are open now and close on <strong>31 January 2027</strong>, for the main and the international round together.</p>
+            <p>Selection is a funnel, not a flat yes or no. Two reviewers read every abstract. A shortlist is invited to a live slot, and a smaller group competes for the judged prize. INSPECT-LB is the abstract selection and judging partner. Abstracts are judged by PhD researchers and US doctors.</p>
             <p>For online presenters, the shortlist for the live online slots is announced on <strong>28 February 2027</strong>, and every online presenter joins a technical rehearsal on <strong>8 April 2027</strong>. Posters and slides are due on <strong>5 April 2027</strong>.</p>
             <div class="msp-cta-row" style="margin-top:var(--space-6)">
               <a class="btn btn--primary btn--xl im-abs-link" href="<?= $h($imAbstractUrl) ?>" target="_blank" rel="noopener noreferrer">Submit an abstract</a>
@@ -263,7 +265,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <div class="rp-include reveal">
               <span class="im-kicker">Prize</span>
               <ul class="im-list">
-                <li><strong>Online prize</strong>, for the best online presentation.</li>
+                <li><strong>Best Online Presentation</strong>, for the best live online presentation.</li>
               </ul>
               <p class="im-note" style="margin-top:6px">The full list of awards is on the <a href="https://www.medmarkorg.com/symposium#awards" target="_blank" rel="noopener noreferrer">MEDMARK symposium page</a>.</p>
             </div>
@@ -292,12 +294,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
               <p>A USMLE and residency Match prep service for medical students and international medical graduates, from structured exam prep to Match advice.</p>
             </div>
             <div class="rp-include reveal">
-              <h3 class="rp-include__head">AMBOSS</h3>
-              <p>A medical knowledge and exam-prep platform used worldwide, known for its USMLE question banks and clinical knowledge library.</p>
-            </div>
-            <div class="rp-include reveal">
               <h3 class="rp-include__head">OneLine</h3>
               <p>One Line Enterprises LLP, an Indian enterprise in people and practice: HR services, and medical training aids such as suturing kits, life-support manikins and IV training arms.</p>
+            </div>
+            <div class="rp-include reveal">
+              <h3 class="rp-include__head">AMBOSS</h3>
+              <p>A medical knowledge and exam-prep platform used worldwide, known for its USMLE question banks and clinical knowledge library.</p>
             </div>
           </div>
           <span class="im-kicker" style="margin:34px 0 12px">Partners</span>
@@ -328,14 +330,14 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                 ["What is IMPRINT'27?", "A student-led medical and dental research symposium organized by MEDMARK in Tbilisi, Georgia, with keynote talks, workshops, panel discussions, and oral and poster presentations. This page is for taking part online."],
                 ["When is it?", "Mid-April 2027 (exact date to be confirmed). The exact date is announced as soon as it is confirmed."],
                 ["Who can take part?", "Students and early-career researchers in medicine and dentistry, including through the international abstract round. To present, you need an accepted abstract."],
-                ["How much does it cost?", 'The online ticket is $20 if you register early and $25 after that. All prices are in US dollars. <span class="im-early-txt">The date the early price ends is announced on the MEDMARK symposium page.</span>'],
-                ["When do registration and abstracts close?", "Registration opens 25 December 2026 and closes 15 March 2027. The main abstract round closes 31 December 2026 and the international round closes 31 January 2027."],
-                ["How does taking part online work?", "On the registration form, choose Online. Online presenters get a live slot of about 10 minutes (8 to present, 2 for questions), projected in front of the same judging panel. There are up to twelve online slots, every online presenter gets a certificate, and there is an online prize."],
+                ["How much does it cost?", 'The online ticket is $20 if you register early and $25 after that. All prices are in US dollars. <span class="im-early-txt">The early price applies until 28 February 2027. After that the late price applies.</span>'],
+                ["When do registration and abstract submissions close?", "Registration opens 25 December 2026 and closes 15 March 2027. Abstract submissions are open now and close on 31 January 2027, for the main and the international round together."],
+                ["How does taking part online work?", "On the registration form, choose Online. Online presenters get a live slot of about 10 minutes (8 to present, 2 for questions), projected in front of the same judging panel. There are up to twelve online slots, every online presenter gets a certificate, and there is a Best Online Presentation award."],
                 ["What time are the webinars where I live?", "They start at 18:00 in Georgia (UTC+4), which is 19:30 in India. This page shows each webinar in your own time zone, and every webinar has an Add to calendar button."],
-                ["How do I submit an abstract?", "Use the MEDMARK Abstract Template and submit through the MEDMARK website. Two reviewers read every abstract. A shortlist is invited to a live slot, and a smaller group competes for the judged prize."],
-                ["Are the webinars recorded?", "Yes. The four webinars last about 60 minutes each and are recorded for the MEDMARK website. Recordings go up within 48 hours."],
-                ["Will I get a certificate?", "Attendees receive a CPD Certificate of Attendance. Accepted online presenters receive a Certificate of Presentation; co-authors do not. CPD credit details are announced with the registration details."],
-                ["Who do I write to?", 'The research team answers questions about abstracts, registration and the webinars at medmark.researchhh@gmail.com. The Directory handles CPD, feedback, certificates and fees at medmark.org@gmail.com.'],
+                ["How do I submit an abstract?", "Use the MEDMARK Abstract Template and submit through the MEDMARK website. Two reviewers read every abstract. A shortlist is invited to a live slot, and a smaller group competes for the judged prize. Abstracts are judged by PhD researchers and US doctors."],
+                ["Are the webinars recorded?", "Yes. Each webinar lasts about 60 minutes and sometimes up to twice that. They are recorded for the MEDMARK website, and recordings go up within 48 hours."],
+                ["Will I get a certificate?", "Attendees receive a CPD Certificate of Attendance. Accepted online presenters receive a Certificate of Presentation; co-authors do not. CPD credits are open to participants around the world who attend online. The number of credits is decided and announced with the registration details, and it depends on how many webinars you attend."],
+                ["Who do I write to?", 'The research team answers questions about abstracts, registration and the webinars at medmark.researchhh@gmail.com. The Directory handles CPD, feedback, certificates and fees at medmark.org@gmail.com. Sponsors and partners write to the External Affairs team at ' . $imRelations . '.'],
             ];
             foreach ($imFaq as $qa): ?>
             <div class="accordion__item">

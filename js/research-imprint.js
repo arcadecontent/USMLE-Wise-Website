@@ -128,7 +128,9 @@
     return {
       uid: 'imprint27-webinar-' + (i + 1) + '@medmarkorg.com', start: start, end: start + 36e5,
       summary: "IMPRINT'27 webinar " + (i + 1) + (w[2] ? ': ' + w[2] : ''),
-      description: "Pre-symposium webinar for IMPRINT'27, about 60 minutes, online. " + w[1] + '. Recorded for the MEDMARK website.',
+      description: "Pre-symposium webinar for IMPRINT'27, online, about 60 minutes and sometimes up to twice that. " + w[1] + '.'
+        + (w[3] ? ' ' + (/\)\s+and\s+/.test(w[3]) ? 'Speakers' : 'Speaker') + ': ' + w[3] + '.' : '')
+        + ' Recorded for the MEDMARK website.',
       location: 'Online', url: CONFIG.pageUrl
     };
   }
