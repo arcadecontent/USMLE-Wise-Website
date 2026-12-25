@@ -30,6 +30,16 @@
       title: 'Pay your deposit', emailHint: 'Your confirmation and receipt are sent here.', doneHead: 'Your spot is reserved. Thank you!',
       done: 'Your spot is reserved. We’ve emailed your confirmation and receipt to {email}. Our team will message you on WhatsApp within 24 hours to confirm your place.'
     },
+    // The IMPRINT'27 online ticket on /research-imprint27 (Mastery src/lib/imprint.ts sets the real
+    // price and dates). No course content, so the thank-you text promises emails instead of a login.
+    'imprint27-online': {
+      eyebrow: "IMPRINT'27 Research Symposium", item: 'Online ticket', sub: 'Symposium + 4 webinars', noPromo: true,
+      price: Date.now() > Date.parse('2027-02-28T23:59:59.999+04:00') ? 2500 : 2000,
+      title: 'Register to take part online',
+      emailHint: 'Your confirmation and receipt are sent here. We share your name, email and WhatsApp number with MEDMARK, the event organizer, so they can send your joining links.',
+      doneHead: 'You’re registered. Thank you!',
+      done: 'Your online ticket is confirmed. We’re emailing your confirmation and receipt to {email}. MEDMARK, the organizer, will send your joining links before each session.'
+    },
     // Research Wise live registration closed 2026-11-15; the page sells the recordings course instead.
     'research-wise-recordings': { eyebrow: 'Research Wise', item: 'Session recordings & resources', sub: 'All 3 sessions + notes', price: 2000 },
     // Since 2026-11-16 each session is sold on its own ($20 each). The buyer ticks one or more days
@@ -428,6 +438,11 @@
         })
         .then(function (d) {
           paid = d.amount;
+          // A dated price can change while the page is open: show the new price instead of charging it unseen.
+          if (courseId === 'imprint27-online' && quote && d.amount !== quote.amount) {
+            quote = { product: courseId, courseId: courseId, amount: d.amount, originalAmount: d.amount, code: '', perk: null };
+            throw new Error('The ticket price is now ' + money(d.amount) + '. Press Pay again to continue at this price.');
+          }
           return stripe.confirmCardPayment(d.clientSecret, { payment_method: { card: cardNumber, billing_details: billing } });
         })
         .then(function (res) {
