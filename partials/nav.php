@@ -145,6 +145,20 @@ require_once __DIR__ . '/nav-mega.php';   // usmlewise_nav_mega(): Exam Coaching
                     ],
                 ],
                 [
+                    'name'  => 'Research events',
+                    'sub'   => 'Symposia and live events',
+                    'icon'  => 'calendar-days',
+                    'head'  => 'Present and learn live',
+                    'text'  => 'Research symposia and events where students present real work, learn from the webinars and earn certificates.',
+                    'pages' => [
+                        [
+                            '/research-imprint27', "IMPRINT'27 Research Symposium", 'Online symposium, mid-April 2027',
+                            'Present your research online',
+                            'Four webinars, a live online presentation slot, certificates and an online prize at a student-led research symposium in mid-April 2027.',
+                        ],
+                    ],
+                ],
+                [
                     'name'  => 'Fellowships & networking',
                     'sub'   => 'J-1 placement, faculty outreach',
                     'icon'  => 'globe',
