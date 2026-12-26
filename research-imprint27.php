@@ -32,9 +32,9 @@ $imDates = [
     ['31 January 2027',  'Abstract submissions close (main and international rounds together)'],
     ['28 February 2027', 'Shortlist for the online live slots announced. Last day of the early price'],
     ['1 March 2027',     'Late registration prices start'],
-    ['15 March 2027',    'Registration closes. Prize finalists announced'],
+    ['15 March 2027',    'Registration closes'],
     ['5 April 2027',     'Posters and slides due'],
-    ['8 April 2027',     'Technical rehearsal for every online presenter'],
+    ['8 April 2027',     'Technical rehearsal for every physical & online presenter'],
     ['Mid-April 2027',   "IMPRINT'27 day (exact date to be confirmed)"],
 ];
 // Webinars: date, time, topic (empty = to be decided), speaker(s).
@@ -66,6 +66,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
         <div class="msp-wrap msp-hero__grid">
           <div class="msp-hero__copy reveal">
             <p class="im-presents">USMLEWise is a sponsor of <b>IMPRINT'27 Research Symposium</b></p>
+            <div class="im-org-inline">
+              <img src="/assets/imprint27/medmark-logo.png" alt="" width="52" height="60" decoding="async" />
+              <span><small>Organized by</small><b>MEDMARK</b></span>
+            </div>
             <h1 id="heroTitle" class="msp-h1 im-h1">
               Present your research online. <span class="msp-h1__accent">Learn to write it up and publish it.</span>
             </h1>
@@ -93,6 +97,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
                   <b>Oral presentation by Muhammad Barakat</b>
                   <small>Cross-sectional study</small>
                 </span>
+              </div>
+              <div class="im-organizer">
+                <img src="/assets/imprint27/medmark-logo.png" alt="MEDMARK logo" width="52" height="60" decoding="async" />
+                <span><small>Organized by</small><b>MEDMARK</b></span>
               </div>
             </div>
           </div>
@@ -291,29 +299,27 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/head.php';
             <h2 id="partnersTitle" class="msp-h2">Sponsors and partners</h2>
           </div>
           <span class="im-kicker" style="margin-bottom:12px">Sponsors</span>
-          <div class="rp-includes__grid">
+          <div class="rp-includes__grid im-grid2">
             <div class="rp-include reveal">
-              <img class="im-logo" src="/assets/usmle-design-system/assets/Logo-Horizontal.svg" alt="" width="143" height="34" loading="lazy" />
+              <div class="im-logo-box"><img class="im-logo" src="/assets/usmle-design-system/assets/Logo-Horizontal.svg" alt="" width="143" height="34" loading="lazy" /></div>
               <h3 class="rp-include__head">USMLEWise</h3>
               <p>A USMLE and residency Match prep service for medical students and international medical graduates, from structured exam prep to Match advice.</p>
             </div>
             <div class="rp-include reveal">
+              <div class="im-logo-box"><img class="im-logo im-logo--white" src="/assets/imprint27/oneline-logo.webp?v=2" alt="" width="500" height="483" style="height:76px" loading="lazy" /></div>
               <h3 class="rp-include__head">OneLine</h3>
               <p>One Line Enterprises LLP, an Indian enterprise in people and practice: HR services, and medical training aids such as suturing kits, life-support manikins and IV training arms.</p>
-            </div>
-            <div class="rp-include reveal">
-              <h3 class="rp-include__head">AMBOSS</h3>
-              <p>A medical knowledge and exam-prep platform used worldwide, known for its USMLE question banks and clinical knowledge library.</p>
             </div>
           </div>
           <span class="im-kicker" style="margin:34px 0 12px">Partners</span>
           <div class="rp-includes__grid im-grid2">
             <div class="rp-include reveal">
+              <div class="im-logo-box"><img class="im-logo im-logo--white" src="/assets/imprint27/inspect-lb-logo.webp?v=2" alt="" width="720" height="266" style="height:auto;max-width:200px" loading="lazy" /></div>
               <h3 class="rp-include__head">INSPECT-LB</h3>
               <p>Abstract selection and judging partner.</p>
             </div>
             <div class="rp-include reveal">
-              <img class="im-logo" src="/assets/imprint27/medmark-logo.png" alt="" width="52" height="60" style="height:56px" loading="lazy" />
+              <div class="im-logo-box"><img class="im-logo im-logo--white" src="/assets/imprint27/medmark-logo.png" alt="" width="52" height="60" style="height:64px" loading="lazy" /></div>
               <h3 class="rp-include__head">MEDMARK</h3>
               <p>Core partner and organizer.</p>
             </div>

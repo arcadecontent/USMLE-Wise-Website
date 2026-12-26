@@ -22,6 +22,55 @@
 .im-h1 { font-size: clamp(30px, 3.4vw, 46px); }
 .im-h1 .msp-h1__accent { display: block; }
 
+/* Organizer card floating over the hero photo (bottom corner, opposite the caption chip) */
+.im-organizer {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 12px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+.im-organizer img { display: block; height: 62px; width: auto; }
+.im-organizer span { display: flex; flex-direction: column; gap: 2px; }
+.im-organizer small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--uw-ink-600);
+}
+.im-organizer b { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; color: var(--uw-ink-900); }
+/* The hero photo is hidden on phones, so the organizer shows as a small line above the headline instead */
+.im-org-inline { display: none; }
+@media (max-width: 768px) {
+  .im-org-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 8px 14px 8px 10px;
+    border: 1px solid var(--uw-border);
+    border-radius: var(--r-lg);
+    background: var(--uw-bg);
+  }
+  .im-org-inline img { display: block; height: 34px; width: auto; }
+  .im-org-inline span { display: flex; flex-direction: column; gap: 1px; }
+  .im-org-inline small { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--uw-ink-600); }
+  .im-org-inline b { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: var(--uw-ink-900); }
+}
+@media (max-width: 480px) {
+  .im-organizer { left: 12px; bottom: 12px; padding: 8px 12px 8px 10px; gap: 10px; }
+  .im-organizer img { height: 52px; }
+}
+
 .im-hint { margin: 14px 0 0; font-size: var(--fs-14); color: var(--uw-ink-600); }
 .im-hint b { color: var(--uw-ink-900); }
 
@@ -129,6 +178,9 @@
 .im-grid2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 820px) { .im-grid2 { grid-template-columns: 1fr; } }
 .rp-include .im-logo { display: block; height: 40px; width: auto; max-width: 150px; object-fit: contain; object-position: left; }
+.im-logo-box { display: flex; align-items: center; height: 76px; margin-bottom: 6px; }
+/* logos with a white background: blend into the card instead of showing a white box */
+.rp-include .im-logo--white { mix-blend-mode: multiply; }
 
 .im-proof { margin-top: clamp(36px, 5vw, 56px); }
 .im-proof .msp-bar { margin-top: 12px; }
